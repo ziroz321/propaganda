@@ -1,0 +1,319 @@
+{
+  "projectId": "ep_001_ueno_bank",
+  "chapters": [
+    {
+      "chapterId": "CH01",
+      "title": "The 4-Minute Unicorn",
+      "fullVoiceoverText": "It's a Tuesday morning — November 3, 2026. On the way to work, you open your banking app. No balance. No transfer button. Just one cold line on a blank screen: 'We cannot display your balance.' [PAUSE 0.8s] It isn't a server glitch. Overnight, three million people in Paraguay — sixty percent of the entire adult population — were locked out of every cent they owned. For two hundred eighty thousand of them, Ueno Bank wasn't a side app. It was their only bank. [DRAMATIC PAUSE 1.2s] Within hours, panicked crowds jammed shuttered branches. Riot police fired rubber bullets outside Congress. And within seven days, the President of Paraguay himself was thrown out of office and locked inside a military facility. [PAUSE 0.8s] Five years earlier, Ueno looked like a financial miracle. In September 2021, a family conglomerate called Grupo Vázquez bought a sleepy lender and handed it to thirty-six-year-old Miguel Vázquez. Half of Paraguay's adults had no bank account at all. Ueno made joining effortless: four minutes on a phone, instant cashback on groceries. Soon its logo covered national football jerseys, the country's biggest stadiums, and in March 2026, it sold three hundred fifty million dollars in international bonds — the largest deal of its kind in Paraguayan history. [PAUSE 0.6s] On paper, Miguel Vázquez was building Paraguay's first billion-dollar unicorn. Behind the balance sheet, the vault was already empty.",
+      "scenes": [
+        {
+          "sceneId": "CH01_SC01",
+          "chapterId": "CH01",
+          "order": 1,
+          "voiceoverText": "It's a Tuesday morning — November 3, 2026. On the way to work, you open your banking app. No balance. No transfer button. Just one cold line on a blank screen: 'We cannot display your balance.'",
+          "narrativeGoal": "[main] 1:1 thumbnail match opening inside a concrete morning crisis",
+          "visualDescription": "Close-up of a dark smartphone screen in a dim commuter hand; interface glitches and strips away to stark obsidian #07080A with floating crimson text: 'Balance Unavailable'. Zero cards or boxes.",
+          "rollType": "b_roll",
+          "shotType": "screen_recording",
+          "requiredAssets": ["commuter_phone_hand_clip", "blank_app_crimson_overlay"],
+          "suggestedEngine": "hyperframes",
+          "sfxCues": ["ui_motion:tap_click", "transitions:crt_glitch"],
+          "estimatedDurationMs": 14000
+        },
+        {
+          "sceneId": "CH01_SC02",
+          "chapterId": "CH01",
+          "order": 2,
+          "voiceoverText": "It isn't a server glitch. Overnight, three million people in Paraguay — sixty percent of the entire adult population — were locked out of every cent they owned. For two hundred eighty thousand of them, Ueno Bank wasn't a side app. It was their only bank.",
+          "narrativeGoal": "[main] Establish national scale with felt human stakes and TV-Head confrontation",
+          "visualDescription": "Beat to black, then TV-Head presenter standing (STAND_03) in obsidian studio with '3,000,000' pulsing on blank CRT screen; cuts to darkened vintage map of Paraguay zooming into Asuncion with floating amber '60% OF ADULTS' and crimson '280,000 SOLE ACCOUNT'.",
+          "rollType": "hybrid",
+          "aRollPoseId": "STAND_03",
+          "shotType": "a_roll",
+          "requiredAssets": ["paraguay_tactical_map", "stand_03_tv_presenter"],
+          "suggestedEngine": "hyperframes",
+          "sfxCues": ["impact_surprise:sub_hit", "ui_motion:counter_roll"],
+          "estimatedDurationMs": 18500
+        },
+        {
+          "sceneId": "CH01_SC03",
+          "chapterId": "CH01",
+          "order": 3,
+          "voiceoverText": "Within hours, panicked crowds jammed shuttered branches. Riot police fired rubber bullets outside Congress. And within seven days, the President of Paraguay himself was thrown out of office and locked inside a military facility.",
+          "narrativeGoal": "[main] Plant the 7-day presidential impeachment open loop before 0:45",
+          "visualDescription": "Rapid three-shot archival montage (0.4s-1.2s flash/fast rhythm): shuttered Ueno branch crowd, protesters holding anti-corruption signs, riot police line — slamming into a 1.2s silent_scene hold on Congress before crimson floating kinetic text: '7 DAYS LATER'.",
+          "rollType": "b_roll",
+          "shotType": "video",
+          "requiredAssets": ["shuttered_ueno_branch_footage", "asuncion_protest_footage", "congress_archival_clip"],
+          "suggestedEngine": "hyperframes",
+          "sfxCues": ["suspense_tension:riser_short", "impact_surprise:boom_low"],
+          "estimatedDurationMs": 16000
+        },
+        {
+          "sceneId": "CH01_SC04",
+          "chapterId": "CH01",
+          "order": 4,
+          "voiceoverText": "Five years earlier, Ueno looked like a financial miracle. In September 2021, a family conglomerate called Grupo Vázquez bought a sleepy lender and handed it to thirty-six-year-old Miguel Vázquez. Half of Paraguay's adults had no bank account at all. Ueno made joining effortless: four minutes on a phone, instant cashback on groceries.",
+          "narrativeGoal": "[main] Rewind to the seductive rise and 4-minute onboarding hook",
+          "visualDescription": "Minimal dark chapter card 'THE 4-MINUTE UNICORN' fades into high-contrast green-tinted phone UI pattern interrupt ('4 MIN SIGNUP'), then clean floating proportion graphic showing 50% unbanked adults filling rapidly.",
+          "rollType": "b_roll",
+          "shotType": "motion_graphics",
+          "requiredAssets": ["ueno_app_green_mockup", "unbanked_proportion_anim"],
+          "suggestedEngine": "hyperframes",
+          "sfxCues": ["transitions:whoosh_soft", "ui_motion:soft_ticks"],
+          "estimatedDurationMs": 22500
+        },
+        {
+          "sceneId": "CH01_SC05",
+          "chapterId": "CH01",
+          "order": 5,
+          "voiceoverText": "Soon its logo covered national football jerseys, the country's biggest stadiums, and in March 2026, it sold three hundred fifty million dollars in international bonds — the largest deal of its kind in Paraguayan history. On paper, Miguel Vázquez was building Paraguay's first billion-dollar unicorn. Behind the balance sheet, the vault was already empty.",
+          "narrativeGoal": "[main] First mini-payoff before 2:00 — shatter the unicorn illusion",
+          "visualDescription": "Press release document sweep highlighting 'US$ 350 million senior notes' in amber gold, then hard cut to TV-Head presenter sitting (SIT_04) leaning forward as studio lighting cools and floating crimson text lands: 'THE VAULT WAS EMPTY'.",
+          "rollType": "hybrid",
+          "aRollPoseId": "SIT_04",
+          "shotType": "document",
+          "requiredAssets": ["ueno_350m_bond_press_release", "sit_04_tv_presenter"],
+          "suggestedEngine": "hyperframes",
+          "sfxCues": ["transitions:paper_slide", "impact_surprise:sub_hit"],
+          "estimatedDurationMs": 23500
+        }
+      ]
+    },
+    {
+      "chapterId": "CH02",
+      "title": "The $42 Million Loophole",
+      "fullVoiceoverText": "So how does a bank selling three hundred fifty million dollars in bonds run out of cash? By breaking the oldest rule in banking. [PAUSE 0.6s] When you deposit money, a bank lends it out to strangers and earns interest. The danger begins when the bank's owners start lending your deposits to themselves. That's why Paraguay draws a hard legal line: no more than twenty percent of a bank's capital can go to insiders. [PAUSE 0.8s] Between September 2025 and May 2026, Ueno blew straight past that ceiling — funneling roughly one hundred forty-six million dollars to three companies tied to the Vázquez family. Nearly double the legal cap. [PAUSE 0.6s] Look at just one borrower: Grupo Handy, a local classifieds site bringing in eleven thousand dollars a month. Somehow, it walked out the front door with a forty-two-million-dollar loan. That's more than three hundred years of its own revenue, handed over in one shot. [DRAMATIC PAUSE 1.2s] And while cash walked out the back door, inspectors found Ueno booking ordinary operating expenses as assets — making a hollow bank look rich on paper. Strip away the accounting makeup, and its real capital cushion fell to less than half the legal minimum. [PAUSE 0.7s] Which leaves one obvious question: how does a bank break every rule in broad daylight for years without getting caught?",
+      "scenes": [
+        {
+          "sceneId": "CH02_SC01",
+          "chapterId": "CH02",
+          "order": 1,
+          "voiceoverText": "So how does a bank selling three hundred fifty million dollars in bonds run out of cash? By breaking the oldest rule in banking. When you deposit money, a bank lends it out to strangers and earns interest. The danger begins when the bank's owners start lending your deposits to themselves.",
+          "narrativeGoal": "[main] Causal seam handoff from CH01 into the insider-lending mechanism",
+          "visualDescription": "Cardless dark diagram: crisp white cash flow lines move from 'DEPOSITORS' into central vault, then bend backward in crimson #DC2626 into 'OWNERS' COMPANIES'. Zero boxes or cards.",
+          "rollType": "b_roll",
+          "shotType": "motion_graphics",
+          "requiredAssets": ["insider_lending_flow_diagram"],
+          "suggestedEngine": "hyperframes",
+          "sfxCues": ["transitions:whoosh_soft", "ui_motion:line_draw"],
+          "estimatedDurationMs": 20500
+        },
+        {
+          "sceneId": "CH02_SC02",
+          "chapterId": "CH02",
+          "order": 2,
+          "voiceoverText": "That's why Paraguay draws a hard legal line: no more than twenty percent of a bank's capital can go to insiders. Between September 2025 and May 2026, Ueno blew straight past that ceiling — funneling roughly one hundred forty-six million dollars to three companies tied to the Vázquez family. Nearly double the legal cap.",
+          "narrativeGoal": "[main] Cardless stat impact modeled on ref_en_001 Frame 6",
+          "visualDescription": "Darkened low-contrast textured bed (#13181F) with giant floating amber '20%' and crisp white subtitle 'Legal insider lending cap' — then bar chart shoots straight past the dashed red ceiling to '$146,000,000' in crimson.",
+          "rollType": "b_roll",
+          "shotType": "chart",
+          "requiredAssets": ["dark_scratched_metal_bg", "insider_cap_breach_chart"],
+          "suggestedEngine": "hyperframes",
+          "sfxCues": ["ui_motion:counter_roll", "impact_surprise:slam_tight"],
+          "estimatedDurationMs": 22000
+        },
+        {
+          "sceneId": "CH02_SC03",
+          "chapterId": "CH02",
+          "order": 3,
+          "voiceoverText": "Look at just one borrower: Grupo Handy, a local classifieds site bringing in eleven thousand dollars a month. Somehow, it walked out the front door with a forty-two-million-dollar loan. That's more than three hundred years of its own revenue, handed over in one shot.",
+          "narrativeGoal": "[main] Deliver the smoking-gun felt-scale number comparison",
+          "visualDescription": "Side-by-side cardless typographic scale: tiny muted '$11,000 / mo' on left vs. towering crimson '$42,000,000 LOAN' on right, followed by 1.2s silent_scene beat holding '300+ YEARS OF REVENUE'.",
+          "rollType": "b_roll",
+          "shotType": "kinetic_typography",
+          "requiredAssets": ["dark_textured_bed"],
+          "suggestedEngine": "hyperframes",
+          "sfxCues": ["impact_surprise:sub_hit"],
+          "estimatedDurationMs": 19500
+        },
+        {
+          "sceneId": "CH02_SC04",
+          "chapterId": "CH02",
+          "order": 4,
+          "voiceoverText": "And while cash walked out the back door, inspectors found Ueno booking ordinary operating expenses as assets — making a hollow bank look rich on paper. Strip away the accounting makeup, and its real capital cushion fell to less than half the legal minimum. Which leaves one obvious question: how does a bank break every rule in broad daylight for years without getting caught?",
+          "narrativeGoal": "[sub] Expose balance-sheet manipulation and hand off causally to CH03",
+          "visualDescription": "Minimal balance-sheet line illustration where 'EXPENSES' physically slide into the 'ASSETS' column before collapsing below a crimson 'LEGAL MINIMUM' line; cut to TV-Head standing (STAND_07) asking the bridge question.",
+          "rollType": "hybrid",
+          "aRollPoseId": "STAND_07",
+          "shotType": "a_roll",
+          "requiredAssets": ["balance_sheet_anim", "stand_07_tv_presenter"],
+          "suggestedEngine": "hyperframes",
+          "sfxCues": ["ui_motion:click_mech", "suspense_tension:low_drone"],
+          "estimatedDurationMs": 26500
+        }
+      ]
+    },
+    {
+      "chapterId": "CH03",
+      "title": "The Fox In The Vault",
+      "fullVoiceoverText": "Follow the blind eye, and the trail leads straight to the presidential palace. [PAUSE 0.6s] In August 2023, economist Santiago Peña became President of Paraguay. At the time, he held shares in the very parent group controlling Ueno — and kept holding them well into his presidency, until March 2025. [PAUSE 0.8s] Even before taking office, Peña picked a man named Carlos Carvallo to lead Paraguay's Central Bank — the exact institution charged with policing the country's banks. One small detail: Carvallo had just been running Financiera Ueno itself. The former boss of the bank was now its sole referee. [DRAMATIC PAUSE 1.0s] Almost immediately, public money began flooding in. From zero public funds in 2023, Ueno ballooned to roughly eight hundred fifty million dollars of state money by November 2026. The largest single pool — up to three hundred eighty million dollars — came from IPS, the state pension and healthcare fund paying thirty-two thousand retirees. [PAUSE 0.7s] Weeks before the crash, teachers and pensioners begged the fund to pull its money out. The fund's president promised a written reply. Then in October, Fitch warned of a credit downgrade — and President Peña brushed it off as a media campaign. [PAUSE 0.8s] Days later, Ueno couldn't even cover its legally required seventy-million-dollar emergency reserve. The Central Bank had no choice left. The app went dark.",
+      "scenes": [
+        {
+          "sceneId": "CH03_SC01",
+          "chapterId": "CH03",
+          "order": 1,
+          "voiceoverText": "Follow the blind eye, and the trail leads straight to the presidential palace. In August 2023, economist Santiago Peña became President of Paraguay. At the time, he held shares in the very parent group controlling Ueno — and kept holding them well into his presidency, until March 2025.",
+          "narrativeGoal": "[main] Introduce President Santiago Peña and the shareholding conflict",
+          "visualDescription": "Dark chapter title 'THE FOX IN THE VAULT' dissolves into archival footage of Santiago Peña speaking on stage, overlaid with a minimal crimson lower-third timeline line: 'AUG 2023 → MAR 2025: HELD PARENT-GROUP SHARES'.",
+          "rollType": "b_roll",
+          "shotType": "video",
+          "requiredAssets": ["santiago_pena_milken_clip", "timeline_overlay_2023_2025"],
+          "suggestedEngine": "hyperframes",
+          "sfxCues": ["transitions:crt_glitch", "suspense_tension:low_drone"],
+          "estimatedDurationMs": 20500
+        },
+        {
+          "sceneId": "CH03_SC02",
+          "chapterId": "CH03",
+          "order": 2,
+          "voiceoverText": "Even before taking office, Peña picked a man named Carlos Carvallo to lead Paraguay's Central Bank — the exact institution charged with policing the country's banks. One small detail: Carvallo had just been running Financiera Ueno itself. The former boss of the bank was now its sole referee.",
+          "narrativeGoal": "[main] Expose the regulatory capture loop visually",
+          "visualDescription": "3D spatial camera orbit (scene_3d) connecting three floating nodes in dark obsidian space: 'PRESIDENT PEÑA' → 'CENTRAL BANK CHIEF CARVALLO' → 'FORMERLY RAN UENO'. Crimson link locks into a closed triangle.",
+          "rollType": "b_roll",
+          "shotType": "scene_3d",
+          "requiredAssets": ["regulatory_capture_3d_graph"],
+          "suggestedEngine": "threejs",
+          "sfxCues": ["ui_motion:node_lock", "impact_surprise:sub_hit"],
+          "estimatedDurationMs": 21000
+        },
+        {
+          "sceneId": "CH03_SC03",
+          "chapterId": "CH03",
+          "order": 3,
+          "voiceoverText": "Almost immediately, public money began flooding in. From zero public funds in 2023, Ueno ballooned to roughly eight hundred fifty million dollars of state money by November 2026. The largest single pool — up to three hundred eighty million dollars — came from IPS, the state pension and healthcare fund paying thirty-two thousand retirees.",
+          "narrativeGoal": "[main] Visualize the $0 -> $850M public money surge and pension exposure",
+          "visualDescription": "Animated amber gold area chart climbing steeply from '$0 (2023)' to '$850M (NOV 2026)', highlighting the '$380M IPS PENSION FUND' slice in crimson with subtle '32,000 RETIREES' caption.",
+          "rollType": "b_roll",
+          "shotType": "chart",
+          "requiredAssets": ["public_funds_surge_chart"],
+          "suggestedEngine": "hyperframes",
+          "sfxCues": ["ui_motion:counter_roll", "suspense_tension:riser_subtle"],
+          "estimatedDurationMs": 22500
+        },
+        {
+          "sceneId": "CH03_SC04",
+          "chapterId": "CH03",
+          "order": 4,
+          "voiceoverText": "Weeks before the crash, teachers and pensioners begged the fund to pull its money out. The fund's president promised a written reply. Then in October, Fitch warned of a credit downgrade — and President Peña brushed it off as a media campaign. Days later, Ueno couldn't even cover its legally required seventy-million-dollar emergency reserve. The Central Bank had no choice left. The app went dark.",
+          "narrativeGoal": "[main] Escalate warnings into the $70M reserve cliff and blackout",
+          "visualDescription": "Escalating cut sequence: archival protest banners → Fitch warning headline highlight → crimson '$70M RESERVE MISSING' flash → hard cut to pure black audio_only screen for final line: 'The app went dark.'",
+          "rollType": "b_roll",
+          "shotType": "audio_only",
+          "requiredAssets": ["ips_protest_photo", "fitch_warning_doc"],
+          "suggestedEngine": "hyperframes",
+          "sfxCues": ["transitions:whoosh_fast", "impact_surprise:power_down"],
+          "estimatedDurationMs": 27000
+        }
+      ]
+    },
+    {
+      "chapterId": "CH04",
+      "title": "The 7-Day Collapse",
+      "fullVoiceoverText": "For three million people staring at a frozen screen, one question drowned out everything else: will I get my money back? [PAUSE 0.7s] Technically, yes — Paraguay guarantees deposits up to thirty-eight thousand dollars per person, covering ninety-seven percent of Ueno's customers. But the payout crawls at a seventeen-hundred-dollar initial cap, and anyone who never banked elsewhere first has to open an account at a rival bank just to claim their own paycheck. [PAUSE 0.6s] Worse still, the IPS pension fund's hundreds of millions sit far above insured limits, while seven thousand employees across Ueno and Grupo Vázquez face layoffs and unpaid wages. [PAUSE 0.8s] Then the handcuffs came out. Hours after arrest warrants dropped, Miguel Vázquez and five executives were jailed. Twenty-seven people were charged across three Attorney General investigations. [PAUSE 0.6s] And then the knife came from inside the President's own party. Horacio Cartes — the political kingmaker who backed Peña's rise — publicly backed his impeachment. [PAUSE 0.8s] Peña tried to resign with an apology. Congress threw him out anyway, stripping his lifetime senate immunity. In seven days, a billion-dollar banking miracle ended in street riots and a former president under military guard.",
+      "scenes": [
+        {
+          "sceneId": "CH04_SC01",
+          "chapterId": "CH04",
+          "order": 1,
+          "voiceoverText": "For three million people staring at a frozen screen, one question drowned out everything else: will I get my money back? Technically, yes — Paraguay guarantees deposits up to thirty-eight thousand dollars per person, covering ninety-seven percent of Ueno's customers. But the payout crawls at a seventeen-hundred-dollar initial cap, and anyone who never banked elsewhere first has to open an account at a rival bank just to claim their own paycheck.",
+          "narrativeGoal": "[main] Contrast official deposit insurance with painful liquidity reality",
+          "visualDescription": "TV-Head presenter sitting (SIT_09) breaking down the numbers, cutting to archival newspaper headline 'Over One Million Depositors Paid In Two Days' juxtaposed with floating crimson '$1,700 INITIAL CAP'.",
+          "rollType": "hybrid",
+          "aRollPoseId": "SIT_09",
+          "shotType": "document",
+          "requiredAssets": ["sit_09_tv_presenter", "depositors_paid_article"],
+          "suggestedEngine": "hyperframes",
+          "sfxCues": ["transitions:paper_slide", "ui_motion:soft_ticks"],
+          "estimatedDurationMs": 27500
+        },
+        {
+          "sceneId": "CH04_SC02",
+          "chapterId": "CH04",
+          "order": 2,
+          "voiceoverText": "Worse still, the IPS pension fund's hundreds of millions sit far above insured limits, while seven thousand employees across Ueno and Grupo Vázquez face layoffs and unpaid wages. Then the handcuffs came out. Hours after arrest warrants dropped, Miguel Vázquez and five executives were jailed. Twenty-seven people were charged across three Attorney General investigations.",
+          "narrativeGoal": "[main] Escalate collateral damage into executive arrests",
+          "visualDescription": "Fast-cut evidence sequence: floating amber '7,000 JOBS AT RISK' → TV news broadcast clip of arrested Ueno executives → crisp crimson floating stat '27 CHARGED'.",
+          "rollType": "b_roll",
+          "shotType": "video",
+          "requiredAssets": ["ueno_executives_arrest_broadcast", "shuttered_office_photo"],
+          "suggestedEngine": "hyperframes",
+          "sfxCues": ["transitions:crt_glitch", "impact_surprise:slam_tight"],
+          "estimatedDurationMs": 23500
+        },
+        {
+          "sceneId": "CH04_SC03",
+          "chapterId": "CH04",
+          "order": 3,
+          "voiceoverText": "And then the knife came from inside the President's own party. Horacio Cartes — the political kingmaker who backed Peña's rise — publicly backed his impeachment. Peña tried to resign with an apology. Congress threw him out anyway, stripping his lifetime senate immunity. In seven days, a billion-dollar banking miracle ended in street riots and a former president under military guard.",
+          "narrativeGoal": "[main] Climax — centered italic editorial quote over darkened broadcast (modeled on ref_en_001 Frame 16)",
+          "visualDescription": "Darkened broadcast footage with centered white italic serif quote: \"We support the impeachment of the president of the republic, Santiago Peña.\" — followed by 1.5s silent_scene slow push-in on empty Congress steps.",
+          "rollType": "b_roll",
+          "shotType": "kinetic_typography",
+          "requiredAssets": ["cartes_broadcast_darkened", "congress_steps_still"],
+          "suggestedEngine": "hyperframes",
+          "sfxCues": ["impact_surprise:boom_low", "environment_ambience:room_tone_low"],
+          "estimatedDurationMs": 26500
+        }
+      ]
+    },
+    {
+      "chapterId": "CH05",
+      "title": "Could Your App Go Blank?",
+      "fullVoiceoverText": "Watching from New York, London, or Sydney, it's easy to shrug and assume this only happens somewhere else. [PAUSE 0.6s] History disagrees. In 2014, Portugal's second-largest private bank collapsed over secret loans to its own controlling family. In 2019, India's PMC Bank hid insider loans behind twenty-one thousand fake accounts. That same year, China seized Baoshang Bank after its top shareholder borrowed twenty-two billion dollars it never repaid. Even in 2023, Silicon Valley Bank saw forty-two billion dollars flee in a single day. [PAUSE 0.8s] Yes, developed countries have bigger safety nets — two hundred fifty thousand dollars under US FDIC, two hundred fifty thousand in Australia, one hundred twenty thousand pounds in the UK. [PAUSE 0.6s] But as Paraguay just proved, insurance doesn't stop your balance from freezing on a Tuesday morning when your entire financial life lives inside one app. [DRAMATIC PAUSE 1.2s] So before you swipe past this screen, ask yourself two simple questions: who is keeping an eye on your bank — and who did they used to work for?",
+      "scenes": [
+        {
+          "sceneId": "CH05_SC01",
+          "chapterId": "CH05",
+          "order": 1,
+          "voiceoverText": "Watching from New York, London, or Sydney, it's easy to shrug and assume this only happens somewhere else. History disagrees. In 2014, Portugal's second-largest private bank collapsed over secret loans to its own controlling family. In 2019, India's PMC Bank hid insider loans behind twenty-one thousand fake accounts. That same year, China seized Baoshang Bank after its top shareholder borrowed twenty-two billion dollars it never repaid. Even in 2023, Silicon Valley Bank saw forty-two billion dollars flee in a single day.",
+          "narrativeGoal": "[main] Globalize the stakes with rapid historical parallels",
+          "visualDescription": "Tactical world map hops rapidly between Lisbon (2014), Mumbai (2019 — '21,000 FAKE ACCOUNTS'), Beijing (2019 — '$22B'), and California (2023 — '$42B IN 24 HOURS') with crisp amber pins and subtle camera push.",
+          "rollType": "b_roll",
+          "shotType": "map",
+          "requiredAssets": ["world_tactical_map_dark", "iceland_svb_archival_clips"],
+          "suggestedEngine": "hyperframes",
+          "sfxCues": ["ui_motion:map_ping", "transitions:whoosh_soft"],
+          "estimatedDurationMs": 33500
+        },
+        {
+          "sceneId": "CH05_SC02",
+          "chapterId": "CH05",
+          "order": 2,
+          "voiceoverText": "Yes, developed countries have bigger safety nets — two hundred fifty thousand dollars under US FDIC, two hundred fifty thousand in Australia, one hundred twenty thousand pounds in the UK. But as Paraguay just proved, insurance doesn't stop your balance from freezing on a Tuesday morning when your entire financial life lives inside one app.",
+          "narrativeGoal": "[main] Cardless global deposit-insurance comparison (modeled on ref_en_001 Frame 14)",
+          "visualDescription": "Darkened aerial city bed with oversized amber floating figures cycling cleanly: '$250,000 — United States' → '$250,000 — Australia' → '£120,000 — United Kingdom', then hard cut to the opening glowing phone screen freezing.",
+          "rollType": "b_roll",
+          "shotType": "kinetic_typography",
+          "requiredAssets": ["dark_city_aerial_bed", "commuter_phone_hand_clip"],
+          "suggestedEngine": "hyperframes",
+          "sfxCues": ["ui_motion:soft_ticks", "transitions:crt_glitch"],
+          "estimatedDurationMs": 22500
+        },
+        {
+          "sceneId": "CH05_SC03",
+          "chapterId": "CH05",
+          "order": 3,
+          "voiceoverText": "So before you swipe past this screen, ask yourself two simple questions: who is keeping an eye on your bank — and who did they used to work for?",
+          "narrativeGoal": "[main] Reframe close — TV-Head standing direct address, zero premature goodbye",
+          "visualDescription": "TV-Head presenter standing (STAND_01) centered in obsidian studio; CRT screen glows faintly with a minimalist eye-waveform; slow pull-back camera as frame fades cleanly to black on final word.",
+          "rollType": "a_roll",
+          "aRollPoseId": "STAND_01",
+          "shotType": "a_roll",
+          "requiredAssets": ["stand_01_tv_presenter"],
+          "suggestedEngine": "hyperframes",
+          "sfxCues": ["impact_surprise:sub_hit", "environment_ambience:crt_hum_fade"],
+          "estimatedDurationMs": 12500
+        }
+      ]
+    }
+  ],
+  "status": "awaiting_approval",
+  "meta": {
+    "schemaVersion": "1.0.0",
+    "version": 1,
+    "parentVersion": null,
+    "updatedAt": "2026-12-30T16:56:00Z",
+    "updatedBy": "propaganda-scriptwriter"
+  }
+}

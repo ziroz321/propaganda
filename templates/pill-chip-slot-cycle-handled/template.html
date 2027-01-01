@@ -1,0 +1,282 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=1920, height=1080" />
+<title>PROPAGANDA — pill-chip-slot-cycle-handled</title>
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html, body {
+    width: 1920px; height: 1080px; overflow: hidden;
+    background: #07080A; color: #F4F4F5;
+    font-family: "Space Grotesk", "Inter", "Cairo", sans-serif;
+  }
+  #root {
+    position: relative; width: 1920px; height: 1080px; overflow: hidden;
+    display: flex; align-items: center; justify-content: center;
+    background:
+      radial-gradient(54% 50% at 50% 48%, rgba(220,38,38,0.10) 0%, rgba(220,38,38,0) 70%),
+      linear-gradient(180deg, #090B0E 0%, #07080A 100%);
+  }
+  #vignette {
+    position: absolute; inset: 0; pointer-events: none;
+    background: radial-gradient(75% 75% at 50% 50%, rgba(0,0,0,0) 48%, rgba(0,0,0,0.62) 100%);
+  }
+  #grain {
+    position: absolute; inset: 0; pointer-events: none; opacity: 0.04;
+    background-image: radial-gradient(rgba(255,255,255,0.65) 0.6px, transparent 0.6px);
+    background-size: 5px 5px;
+  }
+  #measure {
+    position: absolute; visibility: hidden; pointer-events: none;
+  }
+  .meas-word {
+    white-space: nowrap;
+    font-family: "Space Grotesk", "Inter", "Cairo", sans-serif;
+    font-weight: 700; font-size: 88px; letter-spacing: -0.02em;
+  }
+  #sentence {
+    position: relative; z-index: 2;
+    display: flex; align-items: center; justify-content: center;
+  }
+  .side-word {
+    flex: none;
+    color: #F4F4F5;
+    font-weight: 800; font-size: 118px; letter-spacing: -0.025em;
+    white-space: nowrap;
+  }
+  #chip-wrap {
+    position: relative; flex: none;
+  }
+  #chip {
+    position: relative;
+    height: 192px;
+    margin: 0 54px;
+    flex: none;
+    border-radius: 999px;
+    background: linear-gradient(180deg, #1E222C 0%, #12151C 100%);
+    border: 2px solid rgba(220,38,38,0.45);
+    box-shadow:
+      inset 0 2px 0 rgba(255,255,255,0.12),
+      0 28px 80px rgba(0,0,0,0.65),
+      0 0 42px rgba(220,38,38,0.16);
+    overflow: hidden;
+  }
+  #wheel {
+    position: absolute; left: 0; right: 0; top: 0;
+  }
+  .wheel-row {
+    height: 192px;
+    display: flex; align-items: center; gap: 32px;
+    padding-left: 56px;
+    white-space: nowrap;
+  }
+  .wheel-icon {
+    width: 78px; height: 78px; border-radius: 50%;
+    display: inline-flex; align-items: center; justify-content: center;
+    flex-shrink: 0;
+  }
+  .wheel-label {
+    font-family: "Space Grotesk", "Inter", "Cairo", sans-serif;
+    font-weight: 700; font-size: 88px; letter-spacing: -0.02em;
+    color: #FFFFFF;
+  }
+  .ghost {
+    position: absolute; left: 50%;
+    font-family: "Space Grotesk", "Inter", "Cairo", sans-serif;
+    font-weight: 700; font-size: 84px; letter-spacing: -0.02em;
+    color: #F4F4F5; white-space: nowrap; pointer-events: none;
+  }
+  #ghost-top { top: -148px; }
+  #ghost-bot { top: 230px; }
+</style>
+</head>
+<body>
+<div id="root" data-composition-id="pill-chip-slot-cycle-handled" data-width="1920" data-height="1080" data-fps="30" data-duration="5">
+  <div id="measure"></div>
+  <div id="sentence">
+    <div id="left-word" class="side-word"></div>
+    <div id="chip-wrap">
+      <div id="chip">
+        <div id="wheel"></div>
+      </div>
+      <div id="ghost-top" class="ghost"></div>
+      <div id="ghost-bot" class="ghost"></div>
+    </div>
+    <div id="right-word" class="side-word"></div>
+  </div>
+  <div id="vignette"></div>
+  <div id="grain"></div>
+</div>
+<script>
+/*__PROPAGANDA_CONFIG__*/
+(function () {
+  const cfg = Object.assign({
+    leftWord: "Every",
+    rightWord: "Handled",
+    items: [
+      { label: "Audit", icon: "ledger" },
+      { label: "Merger", icon: "merge" },
+      { label: "Bailout", icon: "vault" },
+      { label: "Ruling", icon: "gavel" }
+    ],
+    accentColor: "#DC2626",
+    durationSec: 5.0
+  }, window.__PROPAGANDA_CONFIG__ || {});
+
+  const root = document.getElementById("root");
+  const durTotal = Math.max(2.5, Number(cfg.durationSec) || 5.0);
+  root.setAttribute("data-duration", String(durTotal));
+
+  const items = Array.isArray(cfg.items) && cfg.items.length >= 2
+    ? cfg.items
+    : [{ label: "Audit", icon: "ledger" }, { label: "Bailout", icon: "vault" }];
+
+  document.getElementById("left-word").textContent = cfg.leftWord || "Every";
+  document.getElementById("right-word").textContent = cfg.rightWord || "Handled";
+
+  const chipEl = document.getElementById("chip");
+  const wheelEl = document.getElementById("wheel");
+  const measureEl = document.getElementById("measure");
+  const ghostTop = document.getElementById("ghost-top");
+  const ghostBot = document.getElementById("ghost-bot");
+
+  function hexToRgb(h) {
+    const s = (h || "#DC2626").replace("#", "");
+    const n = parseInt(s.length === 3 ? s.split("").map(c => c + c).join("") : s, 16);
+    return [(n >> 16) & 255, (n >> 8) & 255, n & 255];
+  }
+  const ACC = hexToRgb(cfg.accentColor);
+  chipEl.style.borderColor = `rgba(${ACC[0]},${ACC[1]},${ACC[2]},0.48)`;
+
+  function iconSvg(kind) {
+    const attrs = 'fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"';
+    if (kind === "merge") return `<svg width="40" height="40" viewBox="0 0 24 24"><circle cx="7" cy="6" r="2.5" ${attrs}/><circle cx="17" cy="6" r="2.5" ${attrs}/><circle cx="12" cy="18" r="2.5" ${attrs}/><path d="M7 8.5c0 4 5 4 5 7M17 8.5c0 4-5 4-5 7" ${attrs}/></svg>`;
+    if (kind === "vault") return `<svg width="40" height="40" viewBox="0 0 24 24"><rect x="3.5" y="4.5" width="17" height="15" rx="2.5" ${attrs}/><circle cx="12" cy="12" r="3.5" ${attrs}/><path d="M12 8.5V12l2.2 1.8" ${attrs}/></svg>`;
+    if (kind === "gavel") return `<svg width="40" height="40" viewBox="0 0 24 24"><path d="M14 4l6 6-2.5 2.5-6-6L14 4zM12 10l-7 7M4 20h10" ${attrs}/></svg>`;
+    return `<svg width="40" height="40" viewBox="0 0 24 24"><rect x="4" y="3.5" width="16" height="17" rx="2" ${attrs}/><path d="M8 8h8M8 12h8M8 16h5" ${attrs}/></svg>`;
+  }
+
+  // Build measurement spans and wheel rows
+  const measSpans = [];
+  items.forEach((item) => {
+    const ms = document.createElement("span");
+    ms.className = "meas-word";
+    ms.textContent = item.label;
+    measureEl.appendChild(ms);
+    measSpans.push(ms);
+
+    const row = document.createElement("div");
+    row.className = "wheel-row";
+    row.innerHTML = `<span class="wheel-icon" style="background:rgba(${ACC[0]},${ACC[1]},${ACC[2]},0.18);color:${cfg.accentColor};box-shadow:inset 0 0 0 1.5px rgba(${ACC[0]},${ACC[1]},${ACC[2]},0.36)">${iconSvg(item.icon)}</span><span class="wheel-label">${item.label}</span>`;
+    wheelEl.appendChild(row);
+  });
+
+  // Pre-measure widths: text width + 240px for icon, gap, and symmetric capsule padding
+  const widths = items.map((item, i) => {
+    const measured = measSpans[i].offsetWidth || item.label.length * 52;
+    return measured + 236;
+  });
+
+  function cubicBezier(p1x, p1y, p2x, p2y) {
+    return function (t) {
+      if (t <= 0) return 0;
+      if (t >= 1) return 1;
+      let u = t;
+      for (let i = 0; i < 6; i++) {
+        const inv = 1 - u;
+        const x = 3 * inv * inv * u * p1x + 3 * inv * u * u * p2x + u * u * u;
+        const dx = 3 * inv * inv * p1x + 6 * inv * u * (p2x - p1x) + 3 * u * u * (1 - p2x);
+        if (Math.abs(dx) < 1e-5) break;
+        u = Math.max(0, Math.min(1, u - (x - t) / dx));
+      }
+      const inv = 1 - u;
+      return 3 * inv * inv * u * p1y + 3 * inv * u * u * p2y + u * u * u;
+    };
+  }
+  const easeOut = cubicBezier(0.16, 1, 0.3, 1);
+  const easeIn = cubicBezier(0.55, 0.05, 0.85, 0.15);
+  const easeInOut = cubicBezier(0.65, 0, 0.35, 1);
+  const easeOutIn = cubicBezier(0.15, 0.85, 0.85, 0.15);
+
+  function solveSpring(tSec, stiffness, damping, mass) {
+    if (tSec <= 0) return 0;
+    const w0 = Math.sqrt(stiffness / mass);
+    const zeta = damping / (2 * Math.sqrt(stiffness * mass));
+    if (zeta < 1) {
+      const wd = w0 * Math.sqrt(1 - zeta * zeta);
+      return 1 - Math.exp(-zeta * w0 * tSec) * (Math.cos(wd * tSec) + (zeta * w0 / wd) * Math.sin(wd * tSec));
+    }
+    return 1 - Math.exp(-w0 * tSec) * (1 + w0 * tSec);
+  }
+
+  function clamp01(v) { return Math.max(0, Math.min(1, v)); }
+  function seg(tNorm, a, b, fn) {
+    const p = clamp01((tNorm - a) / (b - a));
+    return fn ? fn(p) : p;
+  }
+
+  // Generate evenly spaced switch windows for N-1 transitions
+  const transitions = items.length - 1;
+  const winLen = Math.min(0.12, 0.52 / Math.max(1, transitions));
+  const starts = [];
+  if (transitions === 3) {
+    starts.push(0.25, 0.47, 0.69);
+  } else {
+    for (let i = 0; i < transitions; i++) {
+      starts.push(0.22 + (i * 0.56) / transitions);
+    }
+  }
+
+  const ROW_H = 192;
+
+  function seek(tSec) {
+    const t = Math.max(0, Math.min(durTotal, tSec));
+    const u = t / durTotal;
+
+    let pos = 0;
+    for (let i = 0; i < starts.length; i++) {
+      pos += seg(u, starts[i], starts[i] + winLen, easeInOut);
+    }
+
+    const ci = Math.min(items.length - 1, Math.floor(pos));
+    const frac = pos - ci;
+    const nextIdx = Math.min(ci + 1, items.length - 1);
+    const chipW = widths[ci] + (widths[nextIdx] - widths[ci]) * frac;
+
+    chipEl.style.width = chipW.toFixed(2) + "px";
+    wheelEl.style.transform = `translateY(${(-pos * ROW_H).toFixed(2)}px)`;
+
+    // Half-speed parallax ghost items above and below
+    const near = Math.round(pos);
+    const roll = (pos - near) * ROW_H * 0.5;
+    const settle = 1 - Math.min(1, Math.abs(pos - near) * 3);
+    const ghostOp = 0.16 * (0.4 + settle * 0.6);
+
+    ghostTop.textContent = near > 0 ? items[near - 1].label : "";
+    ghostTop.style.transform = `translateX(-50%) translateY(${(-roll).toFixed(2)}px)`;
+    ghostTop.style.opacity = near > 0 ? ghostOp.toFixed(4) : "0";
+
+    ghostBot.textContent = near < items.length - 1 ? items[near + 1].label : "";
+    ghostBot.style.transform = `translateX(-50%) translateY(${(-roll).toFixed(2)}px)`;
+    ghostBot.style.opacity = near < items.length - 1 ? ghostOp.toFixed(4) : "0";
+  }
+
+  const tl = {
+    _t: 0,
+    seek(t) { this._t = t; seek(t); return this; },
+    time(t) { if (t === undefined) return this._t; this._t = t; seek(t); return this; },
+    progress(p) { if (p === undefined) return this._t / durTotal; return this.seek(p * durTotal); },
+    duration() { return durTotal; },
+    totalDuration() { return durTotal; },
+    pause() { return this; },
+    paused() { return true; },
+  };
+  window.__timelines = window.__timelines || {};
+  window.__timelines["pill-chip-slot-cycle-handled"] = tl;
+  window.__hf = { seek };
+  seek(0);
+})();
+</script>
+</body>
+</html>

@@ -1,0 +1,14 @@
+{
+  "id": "card-stack",
+  "name": "Card Stack Fan Reveal",
+  "version": "1.0.0",
+  "category": "document_book",
+  "engine": "hyperframes",
+  "entryFile": "template.html",
+  "schemaFile": "schema.json",
+  "defaultConfigFile": "default.config.json",
+  "contactSheetPath": "preview/contact-sheet.png",
+  "supportsDynamicDuration": true,
+  "description": "Nine investigative dossier cards spring up from below into a weighted stack with landing dips and pre-fan squeeze, fan out around a lower wrist pivot as the camera pulls back, and extract the crimson center dossier with sheen and word-by-word headline.",
+  "tags": ["shotcraft", "ui-entrance", "card-stack", "fan", "dossier", "document_book"]
+}

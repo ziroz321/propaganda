@@ -1,0 +1,91 @@
+{
+  "schemaVersion": "propaganda.scene-spec.v1",
+  "sceneId": "CH02_SC08",
+  "chapterId": "CH02",
+  "orderIndex": 7,
+  "isHook": false,
+  "startSec": 47.86,
+  "endSec": 55.4,
+  "durationSec": 7.54,
+  "narrationText": "He quietly relaunched under a brand new name, Archegos Capital Management. And he wasn't making quiet passive bets.",
+  "clauses": [
+    {
+      "clauseIndex": 9,
+      "text": "He quietly relaunched under a brand new name, Archegos Capital Management.",
+      "startSec": 47.86,
+      "endSec": 52.74,
+      "wordCount": 11
+    },
+    {
+      "clauseIndex": 10,
+      "text": "And he wasn't making quiet passive bets.",
+      "startSec": 52.74,
+      "endSec": 54.7,
+      "wordCount": 7
+    }
+  ],
+  "entities": [
+    {
+      "text": "Archegos Capital Management",
+      "label": "ORG",
+      "startSec": 50.66,
+      "endSec": 52.74
+    }
+  ],
+  "rawTriggers": [
+    {
+      "triggerId": "CH02_SC08_TR01",
+      "timeSec": 50.66,
+      "localTimeSec": 2.8,
+      "word": "Archegos Capital Management",
+      "source": "entity_mention",
+      "weight": 0.8,
+      "entityLabel": "ORG"
+    },
+    {
+      "triggerId": "CH02_SC08_TR03",
+      "timeSec": 52.01,
+      "localTimeSec": 4.15,
+      "word": "[PAUSE]",
+      "source": "dramatic_pause",
+      "weight": 0.88
+    },
+    {
+      "triggerId": "CH02_SC08_TR02",
+      "timeSec": 52.74,
+      "localTimeSec": 4.88,
+      "word": "And",
+      "source": "clause_boundary",
+      "weight": 0.65
+    }
+  ],
+  "activeTriggers": [
+    {
+      "triggerId": "CH02_SC08_TR01",
+      "timeSec": 50.66,
+      "localTimeSec": 2.8,
+      "word": "Archegos Capital Management",
+      "source": "entity_mention",
+      "weight": 0.8,
+      "entityLabel": "ORG",
+      "kind": "in_scene_motion",
+      "motionHint": "camera_push_or_callout_highlight"
+    },
+    {
+      "triggerId": "CH02_SC08_TR03",
+      "timeSec": 52.01,
+      "localTimeSec": 4.15,
+      "word": "[PAUSE]",
+      "source": "dramatic_pause",
+      "weight": 0.88,
+      "kind": "in_scene_motion",
+      "motionHint": "camera_push_or_callout_highlight"
+    }
+  ],
+  "pauseAfterMs": 700,
+  "sceneType": "evidence_dossier",
+  "selectedTemplateId": "card-stack",
+  "buildMode": "template",
+  "activationRatio": 0.65,
+  "cutRatio": 0.25
+}

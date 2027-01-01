@@ -1,0 +1,81 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "title": "Map Pin Flight Path Configuration",
+  "type": "object",
+  "required": [
+    "durationSec",
+    "eyebrow",
+    "title",
+    "nodes"
+  ],
+  "properties": {
+    "durationSec": {
+      "type": "number",
+      "minimum": 2.0,
+      "maximum": 30.0,
+      "default": 5.0,
+      "description": "Total composition duration in seconds."
+    },
+    "eyebrow": {
+      "type": "string",
+      "default": "GLOBAL CONTAGION ROUTE",
+      "description": "Uppercase forensic eyebrow label above the title."
+    },
+    "title": {
+      "type": "string",
+      "default": "New York to Zurich & Tokyo",
+      "description": "Primary headline describing the route."
+    },
+    "accentColor": {
+      "type": "string",
+      "pattern": "^#([A-Fa-f0-9]{6}|[A-Fa-f0-9]{3})$",
+      "default": "#DC2626",
+      "description": "Primary highlight color for flight paths, active pins, and impact badge."
+    },
+    "routeStat": {
+      "type": "string",
+      "default": "$10B BANK LOSSES",
+      "description": "Impact metric pill revealed at the destination hub."
+    },
+    "backgroundPath": {
+      "type": "string",
+      "default": "",
+      "description": "Optional local background image path; falls back to dark vector world map if empty."
+    },
+    "nodes": {
+      "type": "array",
+      "minItems": 2,
+      "maxItems": 4,
+      "description": "Ordered list of 2 to 4 geographic hubs using normalized 0..100 coordinates.",
+      "items": {
+        "type": "object",
+        "required": ["label", "x", "y"],
+        "properties": {
+          "label": {
+            "type": "string",
+            "description": "City or hub name."
+          },
+          "sublabel": {
+            "type": "string",
+            "default": "",
+            "description": "Institution, desk, or secondary detail."
+          },
+          "x": {
+            "type": "number",
+            "minimum": 0,
+            "maximum": 100,
+            "description": "Horizontal map coordinate (0 = west, 100 = east)."
+          },
+          "y": {
+            "type": "number",
+            "minimum": 0,
+            "maximum": 100,
+            "description": "Vertical map coordinate (0 = north, 100 = south)."
+          }
+        },
+        "additionalProperties": false
+      }
+    }
+  },
+  "additionalProperties": true
+}

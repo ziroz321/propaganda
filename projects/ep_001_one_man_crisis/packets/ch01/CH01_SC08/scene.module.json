@@ -1,0 +1,9 @@
+{
+  "schemaVersion": "propaganda.scene-module.v1",
+  "sceneId": "CH01_SC08",
+  "mode": "custom",
+  "cameraPreset": "studio_breath",
+  "openingVisual": "The entire financial earthquake didn't come from a sprawling Wall Street",
+  "closingVisual": "The entire financial earthquake didn't come from a sprawling Wall Street",
+  "appliedTriggerIds": []
+}

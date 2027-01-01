@@ -1,0 +1,248 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=1920, height=1080" />
+<title>PROPAGANDA — brand-ink-open</title>
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html, body {
+    width: 1920px; height: 1080px; overflow: hidden;
+    background: #F4F4F5; color: #07080A;
+    font-family: "Space Grotesk", "Inter", "Cairo", sans-serif;
+  }
+  #root {
+    position: relative; width: 1920px; height: 1080px; overflow: hidden;
+    display: flex; align-items: center; justify-content: center;
+    background: #F4F4F5;
+  }
+  #paper-grain {
+    position: absolute; inset: 0; pointer-events: none; opacity: 0.045;
+    background-image:
+      radial-gradient(rgba(7,8,10,0.6) 0.7px, transparent 0.7px),
+      radial-gradient(rgba(7,8,10,0.35) 0.7px, transparent 0.7px);
+    background-size: 6px 6px;
+    background-position: 0 0, 3px 3px;
+  }
+  #vignette {
+    position: absolute; inset: 0; pointer-events: none;
+    background: radial-gradient(75% 75% at 50% 50%, rgba(7,8,10,0) 58%, rgba(7,8,10,0.10) 100%);
+  }
+  #lockup {
+    position: relative; z-index: 2; text-align: center;
+    transform-origin: center center;
+  }
+  #crosshair {
+    display: block; margin: 0 auto 34px;
+  }
+  #wordmark {
+    font-family: Georgia, "Times New Roman", "Space Grotesk", serif;
+    font-size: 136px; font-weight: 700; letter-spacing: -0.02em; line-height: 1;
+    white-space: pre; display: inline-flex; align-items: flex-end;
+    color: #07080A;
+  }
+  .glyph {
+    position: relative; display: inline-block;
+    transform-origin: center bottom;
+  }
+  .glint {
+    position: absolute; left: 50%; bottom: -8px;
+    transform: translateX(-50%);
+    height: 3px; border-radius: 2px;
+    background: #DC2626;
+  }
+  #kicker-wrap {
+    font-family: "JetBrains Mono", "IBM Plex Mono", ui-monospace, monospace;
+    font-size: 25px; font-weight: 500; letter-spacing: 0.16em;
+    margin-top: 34px; text-transform: uppercase; height: 32px;
+    display: flex; justify-content: center; align-items: center;
+    color: #52525B;
+  }
+  #kicker-text { white-space: pre; }
+  #kicker-cursor {
+    display: inline-block; width: 14px; height: 24px; margin-left: 5px;
+    background: #DC2626;
+  }
+</style>
+</head>
+<body>
+<div id="root" data-composition-id="brand-ink-open" data-width="1920" data-height="1080" data-fps="30" data-duration="3.5">
+  <div id="paper-grain"></div>
+  <div id="vignette"></div>
+  <div id="lockup">
+    <svg id="crosshair" width="64" height="64" viewBox="0 0 64 64">
+      <line id="cross-v" x1="32" y1="2" x2="32" y2="62" stroke="#DC2626" stroke-width="5" stroke-linecap="round" pathLength="100" stroke-dasharray="100" stroke-dashoffset="100" />
+      <line id="cross-h" x1="2" y1="32" x2="62" y2="32" stroke="#DC2626" stroke-width="5" stroke-linecap="round" pathLength="100" stroke-dasharray="100" stroke-dashoffset="100" />
+    </svg>
+    <div id="wordmark"></div>
+    <div id="kicker-wrap">
+      <span id="kicker-text"></span>
+      <span id="kicker-cursor"></span>
+    </div>
+  </div>
+</div>
+<script>
+window.__PROPAGANDA_CONFIG__ = {"wordmark":"black ledger","kicker":"FOLLOW THE CAPITAL. TRACE THE POWER.","backgroundColor":"#F4F4F5","inkColor":"#07080A","mutedInkColor":"#52525B","accentColor":"#DC2626","durationSec":3.5};
+(function () {
+  const cfg = Object.assign({
+    wordmark: "black ledger",
+    kicker: "FOLLOW THE CAPITAL. TRACE THE POWER.",
+    backgroundColor: "#F4F4F5",
+    inkColor: "#07080A",
+    mutedInkColor: "#52525B",
+    accentColor: "#DC2626",
+    durationSec: 3.5
+  }, window.__PROPAGANDA_CONFIG__ || {});
+
+  const root = document.getElementById("root");
+  const durTotal = Math.max(2.0, Number(cfg.durationSec) || 3.5);
+  root.setAttribute("data-duration", String(durTotal));
+  root.style.background = cfg.backgroundColor;
+  document.body.style.background = cfg.backgroundColor;
+
+  const lockup = document.getElementById("lockup");
+  const crosshair = document.getElementById("crosshair");
+  const crossV = document.getElementById("cross-v");
+  const crossH = document.getElementById("cross-h");
+  const wordmarkEl = document.getElementById("wordmark");
+  const kickerWrap = document.getElementById("kicker-wrap");
+  const kickerText = document.getElementById("kicker-text");
+  const kickerCursor = document.getElementById("kicker-cursor");
+
+  crossV.setAttribute("stroke", cfg.accentColor);
+  crossH.setAttribute("stroke", cfg.accentColor);
+  wordmarkEl.style.color = cfg.inkColor;
+  kickerWrap.style.color = cfg.mutedInkColor;
+  kickerCursor.style.background = cfg.accentColor;
+
+  const chars = String(cfg.wordmark || "black ledger").split("");
+  const glyphNodes = chars.map((ch) => {
+    const span = document.createElement("span");
+    span.className = "glyph";
+    span.textContent = ch === " " ? "\u00a0" : ch;
+    const glint = document.createElement("span");
+    glint.className = "glint";
+    glint.style.background = cfg.accentColor;
+    span.appendChild(glint);
+    wordmarkEl.appendChild(span);
+    return { span, glint };
+  });
+
+  function cubicBezier(p1x, p1y, p2x, p2y) {
+    return function (t) {
+      if (t <= 0) return 0;
+      if (t >= 1) return 1;
+      let u = t;
+      for (let i = 0; i < 6; i++) {
+        const inv = 1 - u;
+        const x = 3 * inv * inv * u * p1x + 3 * inv * u * u * p2x + u * u * u;
+        const dx = 3 * inv * inv * p1x + 6 * inv * u * (p2x - p1x) + 3 * u * u * (1 - p2x);
+        if (Math.abs(dx) < 1e-5) break;
+        u = Math.max(0, Math.min(1, u - (x - t) / dx));
+      }
+      const inv = 1 - u;
+      return 3 * inv * inv * u * p1y + 3 * inv * u * u * p2y + u * u * u;
+    };
+  }
+  const easeOut = cubicBezier(0.16, 1, 0.3, 1);
+  const easeIn = cubicBezier(0.55, 0.05, 0.85, 1.0 - 0.85);
+  const easeInOut = cubicBezier(0.65, 0, 0.35, 1);
+  const easeOutIn = cubicBezier(0.15, 0.85, 0.85, 0.15);
+  const easeCrossV = cubicBezier(0.3, 0, 0.2, 1);
+  const easeLetter = cubicBezier(0.2, 0.7, 0.25, 1);
+  const easeBrandOut = cubicBezier(0.4, 0, 0.5, 1);
+
+  function solveSpring(tSec, stiffness, damping, mass) {
+    if (tSec <= 0) return 0;
+    const w0 = Math.sqrt(stiffness / mass);
+    const zeta = damping / (2 * Math.sqrt(stiffness * mass));
+    if (zeta < 1) {
+      const wd = w0 * Math.sqrt(1 - zeta * zeta);
+      return 1 - Math.exp(-zeta * w0 * tSec) * (Math.cos(wd * tSec) + (zeta * w0 / wd) * Math.sin(wd * tSec));
+    }
+    return 1 - Math.exp(-w0 * tSec) * (1 + w0 * tSec);
+  }
+
+  function clamp01(v) { return Math.max(0, Math.min(1, v)); }
+  function interp(val, in0, in1, out0, out1, fn) {
+    const p = clamp01((val - in0) / (in1 - in0));
+    const e = fn ? fn(p) : p;
+    return out0 + (out1 - out0) * e;
+  }
+
+  const kickerStr = String(cfg.kicker || "").toUpperCase();
+  const baseFrames = 104;
+
+  function seek(tSec) {
+    const t = Math.max(0, Math.min(durTotal, tSec));
+    const frame = (t / durTotal) * baseFrames;
+
+    // Crosshair draw-on (0->9f vertical, 8->18f horizontal, 24->34f fade out)
+    const vDraw = interp(frame, 0, 9, 100, 0, easeCrossV);
+    const hDraw = interp(frame, 8, 18, 100, 0);
+    const crossFade = interp(frame, 24, 34, 1, 0);
+    crossV.setAttribute("stroke-dashoffset", vDraw.toFixed(2));
+    crossH.setAttribute("stroke-dashoffset", hDraw.toFixed(2));
+    crosshair.style.opacity = crossFade.toFixed(4);
+
+    // Glyph-by-glyph letterpress + under-glint
+    const step = chars.length > 15 ? Math.max(1.8, 42 / chars.length) : 3;
+    for (let i = 0; i < glyphNodes.length; i++) {
+      const delay = 10 + i * step;
+      const p = interp(frame, delay, delay + 12, 0, 1, easeLetter);
+      const glintCenter = delay + 12;
+      let glint = 0;
+      if (frame >= glintCenter - 4 && frame <= glintCenter + 4) {
+        glint = frame <= glintCenter
+          ? interp(frame, glintCenter - 4, glintCenter, 0, 1)
+          : interp(frame, glintCenter, glintCenter + 4, 1, 0);
+      }
+      const { span, glint: glintEl } = glyphNodes[i];
+      span.style.opacity = p.toFixed(4);
+      span.style.transform = `scale(${(1.6 - 0.6 * p).toFixed(4)})`;
+      span.style.filter = p < 0.995 ? `blur(${((1 - p) * 6).toFixed(2)}px)` : "none";
+      glintEl.style.width = `${(glint * 100).toFixed(1)}%`;
+      glintEl.style.opacity = glint.toFixed(4);
+    }
+
+    // Kicker typewriter (0.7f/char starting at f28) + blinking block cursor
+    const perChar = kickerStr.length > 36 ? 26 / kickerStr.length : 0.7;
+    const kickStart = 28;
+    const kickChars = Math.floor(Math.max(0, frame - kickStart) / perChar);
+    const kickDone = kickStart + kickerStr.length * perChar;
+    kickerText.textContent = kickerStr.slice(0, kickChars);
+
+    let cursorOn = false;
+    if (frame >= kickStart) {
+      if (frame < kickDone) cursorOn = true;
+      else if (frame <= 95) cursorOn = Math.floor((frame - kickDone) / 2) % 2 === 0;
+    }
+    kickerCursor.style.opacity = cursorOn ? "0.88" : "0";
+
+    // Full hold ~1s, then 7f upward lift + shrink + fade out
+    const brandOut = interp(frame, 97, 104, 0, 1, easeBrandOut);
+    const brandOpacity = 1 - brandOut;
+    const groupY = -brandOut * 40;
+    const groupScale = 1 - brandOut * 0.12;
+    lockup.style.opacity = brandOpacity.toFixed(4);
+    lockup.style.transform = `translateY(${groupY.toFixed(2)}px) scale(${groupScale.toFixed(4)})`;
+  }
+
+  const tl = {
+    _t: 0,
+    seek(t) { this._t = t; seek(t); return this; },
+    time(t) { if (t === undefined) return this._t; this._t = t; seek(t); return this; },
+    progress(p) { if (p === undefined) return this._t / durTotal; return this.seek(p * durTotal); },
+    duration() { return durTotal; },
+    totalDuration() { return durTotal; },
+    pause() { return this; },
+    paused() { return true; },
+  };
+  window.__timelines = window.__timelines || {};
+  window.__timelines["brand-ink-open"] = tl;
+  window.__hf = { seek };
+  seek(0);
+})();
+</script>
+</body>
+</html>

@@ -1,0 +1,15 @@
+Monday night, March 22, 2021. ViacomCBS looks at its soaring stock price and makes the most ordinary move in corporate finance: it announces a $3 billion offering of new stock and convertible preferred shares. Management isn't trying to trigger a panic. They're simply raising cash while shares look hot—completely unaware that one secretive client already controls over half their outstanding shares through hidden swaps. The instant new supply hits the market, that artificial price floor cracks.
+
+At five-to-one leverage, a routine dip isn't a bruise—it's a hemorrhage. The exact same borrowed firepower that multiplied $1.5 billion into $36 billion in a single year now runs violently in reverse. Tuesday morning, ViacomCBS slides, and the first margin calls slam into Archegos's Midtown desk. By Wednesday and Thursday, those cash demands swell into the billions. Bill Hwang empties his remaining reserves trying to prop up the trade, watching a $36 billion paper fortune bleed out hour by hour.
+
+Here is the flaw nobody priced in. When a normal fund fails, one lender quietly sells its shares. Archegos wasn't financed by one bank.
+
+Thursday night, March 25. Archegos runs out of cash and misses its margin calls. For the first time, the six competing prime brokers do the one thing they never did while collecting fees: they get on the same emergency call. Goldman Sachs, Morgan Stanley, Credit Suisse, Nomura, UBS, and Deutsche Bank dial in—and freeze. Every rival in that room realizes they're holding the exact same concentrated collateral: ViacomCBS, Discovery, Baidu, Tencent Music, and GSX Techedu. Together, they're wired to a $160 billion time bomb. Someone proposes a truce: coordinate a slow, orderly unwind so nobody craters the price.
+
+That truce didn't survive the night. In a prisoner's dilemma, if everyone holds, everyone survives. If one bank bolts first, it walks away whole.
+
+Friday morning, March 26, 2021. Before New York finishes its coffee, the pact shatters. Goldman Sachs and Morgan Stanley break ranks first, slamming the New York Stock Exchange with massive forced block trades. Twenty to thirty billion dollars of stock gets dumped before lunch. No bad earnings. No corporate scandal. Just the fastest desks sprinting for the only fire exit and slamming the door on everyone behind them.
+
+The stampede turns a slide into a free fall. Within one week of its March 19 close, ViacomCBS plunges more than fifty percent. Roughly $100 billion in market capitalization evaporates in broad daylight across Hwang's favorite names. Forty-eight hours after the banks picked up the phone, Bill Hwang's entire $36 billion fortune is reduced to ash—leaving Wall Street scrambling to figure out who is still holding the bag.
+
+Forty-eight hours erased one man's fortune in New York. But the real shockwave didn't stop at Midtown. It ripped straight into the vaults of Tokyo and Zurich.

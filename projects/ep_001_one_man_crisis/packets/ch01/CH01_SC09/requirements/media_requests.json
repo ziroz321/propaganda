@@ -1,0 +1,14 @@
+{
+  "schemaVersion": "propaganda.media-requests.v1",
+  "sceneId": "CH01_SC09",
+  "chapterId": "CH01",
+  "requests": [
+    {
+      "requestId": "CH01_SC09_BG",
+      "slotRole": "background_video",
+      "assetType": "stock_video",
+      "query": "one Manhattan",
+      "rationale": "Contextual visual backing for evidence_dossier (CH01_SC09)."
+    }
+  ]
+}

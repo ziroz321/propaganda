@@ -1,0 +1,366 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "type": "object",
+  "properties": {
+    "projectId": {
+      "type": "string",
+      "minLength": 1
+    },
+    "referenceSource": {
+      "type": "object",
+      "properties": {
+        "title": {
+          "type": "string",
+          "minLength": 1
+        },
+        "url": {
+          "type": "string"
+        },
+        "localPath": {
+          "type": "string"
+        },
+        "durationSec": {
+          "type": "number",
+          "exclusiveMinimum": 0
+        },
+        "width": {
+          "type": "integer",
+          "exclusiveMinimum": 0,
+          "maximum": 9007199254740991
+        },
+        "height": {
+          "type": "integer",
+          "exclusiveMinimum": 0,
+          "maximum": 9007199254740991
+        },
+        "fps": {
+          "type": "number",
+          "exclusiveMinimum": 0
+        }
+      },
+      "required": [
+        "title",
+        "durationSec",
+        "width",
+        "height",
+        "fps"
+      ],
+      "additionalProperties": false
+    },
+    "pacing": {
+      "type": "object",
+      "properties": {
+        "totalShots": {
+          "type": "integer",
+          "exclusiveMinimum": 0,
+          "maximum": 9007199254740991
+        },
+        "cutsPerMinute": {
+          "type": "number",
+          "minimum": 0
+        },
+        "avgShotSec": {
+          "type": "number",
+          "exclusiveMinimum": 0
+        },
+        "medianShotSec": {
+          "type": "number",
+          "exclusiveMinimum": 0
+        },
+        "minShotSec": {
+          "type": "number",
+          "exclusiveMinimum": 0
+        },
+        "maxShotSec": {
+          "type": "number",
+          "exclusiveMinimum": 0
+        },
+        "fastCutSharePct": {
+          "type": "number",
+          "minimum": 0,
+          "maximum": 100
+        },
+        "mediumShotSharePct": {
+          "type": "number",
+          "minimum": 0,
+          "maximum": 100
+        },
+        "longHoldSharePct": {
+          "type": "number",
+          "minimum": 0,
+          "maximum": 100
+        }
+      },
+      "required": [
+        "totalShots",
+        "cutsPerMinute",
+        "avgShotSec",
+        "medianShotSec",
+        "minShotSec",
+        "maxShotSec",
+        "fastCutSharePct",
+        "mediumShotSharePct",
+        "longHoldSharePct"
+      ],
+      "additionalProperties": false
+    },
+    "visualTone": {
+      "type": "object",
+      "properties": {
+        "avgLuma": {
+          "type": "number",
+          "minimum": 0,
+          "maximum": 255
+        },
+        "avgContrast": {
+          "type": "number",
+          "minimum": 0
+        },
+        "avgSaturation": {
+          "type": "number",
+          "minimum": 0,
+          "maximum": 255
+        },
+        "theme": {
+          "type": "string",
+          "enum": [
+            "dark_noir",
+            "high_contrast_mono",
+            "balanced_editorial",
+            "bright_clean"
+          ]
+        },
+        "palette": {
+          "minItems": 1,
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "hex": {
+                "type": "string",
+                "pattern": "^#[0-9A-Fa-f]{6}$"
+              },
+              "sharePct": {
+                "type": "number",
+                "minimum": 0,
+                "maximum": 100
+              },
+              "role": {
+                "default": "unknown",
+                "type": "string",
+                "enum": [
+                  "background",
+                  "primary",
+                  "secondary",
+                  "accent",
+                  "unknown"
+                ]
+              }
+            },
+            "required": [
+              "hex",
+              "sharePct",
+              "role"
+            ],
+            "additionalProperties": false
+          }
+        }
+      },
+      "required": [
+        "avgLuma",
+        "avgContrast",
+        "avgSaturation",
+        "theme",
+        "palette"
+      ],
+      "additionalProperties": false
+    },
+    "rules": {
+      "type": "object",
+      "properties": {
+        "recommendedBeatRangeSec": {
+          "type": "array",
+          "prefixItems": [
+            {
+              "type": "number",
+              "exclusiveMinimum": 0
+            },
+            {
+              "type": "number",
+              "exclusiveMinimum": 0
+            }
+          ],
+          "items": false,
+          "minItems": 2,
+          "maxItems": 2
+        },
+        "cardlessCinema": {
+          "default": true,
+          "type": "boolean"
+        },
+        "forbidDevHudJunkLabels": {
+          "default": true,
+          "type": "boolean"
+        },
+        "forbidDevAndEnglishJunkLabels": {
+          "default": true,
+          "type": "boolean"
+        },
+        "cleanBlankCrtScreen": {
+          "default": true,
+          "type": "boolean"
+        },
+        "zeroMusic": {
+          "default": true,
+          "type": "boolean"
+        },
+        "cameraSafety": {
+          "type": "object",
+          "properties": {
+            "maxZoom": {
+              "default": 1.1,
+              "type": "number"
+            },
+            "maxPanX": {
+              "default": 36,
+              "type": "number"
+            },
+            "maxPanY": {
+              "default": 20,
+              "type": "number"
+            },
+            "minSafePaddingPx": {
+              "default": 56,
+              "type": "number"
+            }
+          },
+          "required": [
+            "maxZoom",
+            "maxPanX",
+            "maxPanY",
+            "minSafePaddingPx"
+          ],
+          "additionalProperties": false
+        },
+        "typographyNotes": {
+          "default": [],
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "transitionNotes": {
+          "default": [],
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "compositionNotes": {
+          "default": [],
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        }
+      },
+      "required": [
+        "recommendedBeatRangeSec",
+        "cardlessCinema",
+        "forbidDevHudJunkLabels",
+        "cleanBlankCrtScreen",
+        "zeroMusic",
+        "cameraSafety",
+        "typographyNotes",
+        "transitionNotes",
+        "compositionNotes"
+      ],
+      "additionalProperties": false
+    },
+    "artifacts": {
+      "type": "object",
+      "properties": {
+        "contactSheetPath": {
+          "type": "string"
+        },
+        "scenesJsonPath": {
+          "type": "string"
+        },
+        "sourceJsonPath": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "scenesJsonPath",
+        "sourceJsonPath"
+      ],
+      "additionalProperties": false
+    },
+    "meta": {
+      "type": "object",
+      "properties": {
+        "schemaVersion": {
+          "default": "1.0.0",
+          "type": "string"
+        },
+        "version": {
+          "default": 1,
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 9007199254740991
+        },
+        "parentVersion": {
+          "default": null,
+          "anyOf": [
+            {
+              "type": "integer",
+              "minimum": 1,
+              "maximum": 9007199254740991
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "inputHash": {
+          "type": "string"
+        },
+        "updatedAt": {
+          "anyOf": [
+            {
+              "type": "string",
+              "format": "date-time",
+              "pattern": "^(?:(?:\\d\\d[2468][048]|\\d\\d[13579][26]|\\d\\d0[48]|[02468][048]00|[13579][26]00)-02-29|\\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\\d|30)|(?:02)-(?:0[1-9]|1\\d|2[0-8])))T(?:(?:[01]\\d|2[0-3]):[0-5]\\d:[0-5]\\d(?:\\.\\d+)?(?:Z|([+-](?:[01]\\d|2[0-3]):[0-5]\\d)))$"
+            },
+            {
+              "type": "string",
+              "minLength": 10
+            }
+          ]
+        },
+        "updatedBy": {
+          "default": "system",
+          "type": "string"
+        }
+      },
+      "required": [
+        "schemaVersion",
+        "version",
+        "parentVersion",
+        "updatedAt",
+        "updatedBy"
+      ],
+      "additionalProperties": false
+    }
+  },
+  "required": [
+    "projectId",
+    "referenceSource",
+    "pacing",
+    "visualTone",
+    "rules",
+    "artifacts",
+    "meta"
+  ],
+  "additionalProperties": false
+}

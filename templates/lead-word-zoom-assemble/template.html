@@ -1,0 +1,238 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=1920, height=1080" />
+<title>PROPAGANDA — lead-word-zoom-assemble</title>
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html, body {
+    width: 1920px; height: 1080px; overflow: hidden;
+    background: #07080A; color: #F4F4F5;
+    font-family: "Space Grotesk", "Inter", "Cairo", sans-serif;
+  }
+  #root {
+    position: relative; width: 1920px; height: 1080px; overflow: hidden;
+    background:
+      radial-gradient(56% 50% at 26% 24%, rgba(220,38,38,0.13) 0%, rgba(220,38,38,0) 72%),
+      radial-gradient(50% 46% at 80% 82%, rgba(34,211,238,0.08) 0%, rgba(34,211,238,0) 72%),
+      linear-gradient(180deg, #090B0E 0%, #07080A 100%);
+  }
+  #crash-wrap {
+    position: absolute; inset: 0;
+    transform-origin: center center;
+  }
+  #lift-wrap {
+    position: absolute; inset: 0;
+    display: flex; align-items: center; justify-content: center;
+  }
+  #headline-line {
+    position: relative; display: inline-block;
+    font-size: 98px; font-weight: 700; color: #F4F4F5;
+    letter-spacing: -0.03em; line-height: 1.1; white-space: nowrap;
+    text-rendering: geometricPrecision;
+  }
+  .word-span {
+    display: inline-block;
+  }
+  #baseline-ruler {
+    display: inline-block; width: 0; height: 0;
+  }
+  #subline {
+    position: absolute; left: 160px; right: 160px; top: 50%; margin-top: 64px;
+    text-align: center; font-family: "Inter", "IBM Plex Sans Arabic", sans-serif;
+    font-size: 34px; font-weight: 400; letter-spacing: -0.005em;
+    color: #A1A1AA;
+  }
+  #vignette {
+    position: absolute; inset: 0; pointer-events: none;
+    background: radial-gradient(75% 75% at 50% 50%, rgba(0,0,0,0) 50%, rgba(0,0,0,0.55) 100%);
+  }
+  #grain {
+    position: absolute; inset: 0; pointer-events: none; opacity: 0.04;
+    background-image: radial-gradient(rgba(255,255,255,0.7) 0.6px, transparent 0.6px);
+    background-size: 5px 5px;
+  }
+</style>
+</head>
+<body>
+<div id="root" data-composition-id="lead-word-zoom-assemble" data-width="1920" data-height="1080" data-fps="30" data-duration="2.8">
+  <div id="crash-wrap">
+    <div id="lift-wrap">
+      <span id="headline-line"></span>
+    </div>
+    <div id="subline"></div>
+  </div>
+  <div id="vignette"></div>
+  <div id="grain"></div>
+</div>
+<script>
+/*__PROPAGANDA_CONFIG__*/
+(function () {
+  const cfg = Object.assign({
+    headline: "Inside Shadow Banking",
+    highlightWord: "Shadow",
+    subline: "How trillions in unregulated credit moved beyond central bank sight.",
+    accentColor: "#DC2626",
+    durationSec: 2.8
+  }, window.__PROPAGANDA_CONFIG__ || {});
+
+  const root = document.getElementById("root");
+  const durTotal = Math.max(1.8, Number(cfg.durationSec) || 2.8);
+  root.setAttribute("data-duration", String(durTotal));
+
+  const crashWrap = document.getElementById("crash-wrap");
+  const liftWrap = document.getElementById("lift-wrap");
+  const lineEl = document.getElementById("headline-line");
+  const sublineEl = document.getElementById("subline");
+  sublineEl.textContent = cfg.subline || "";
+
+  const FONT_SIZE = 98;
+  const words = String(cfg.headline || "Inside Shadow Banking").trim().split(/\s+/).filter(Boolean);
+  const wordEls = [];
+
+  words.forEach((word, i) => {
+    const span = document.createElement("span");
+    span.className = "word-span";
+    span.textContent = word;
+    if (cfg.highlightWord && word === cfg.highlightWord) {
+      span.style.color = cfg.accentColor;
+    }
+    lineEl.appendChild(span);
+    wordEls.push(span);
+    if (i < words.length - 1) {
+      lineEl.appendChild(document.createTextNode(" "));
+    }
+  });
+  const ruler = document.createElement("span");
+  ruler.id = "baseline-ruler";
+  lineEl.appendChild(ruler);
+
+  // Measure anchor pivot: lead-word horizontal center + exact baseline
+  const lineWidth = lineEl.offsetWidth || 960;
+  const leadEl = wordEls[0];
+  const leadRatio = leadEl ? (leadEl.offsetLeft + leadEl.offsetWidth / 2) / lineWidth : 0.16;
+  const baseline = ruler.offsetTop || FONT_SIZE * 0.86;
+  const slideDistance = lineWidth * (0.5 - leadRatio);
+  lineEl.style.transformOrigin = `${(leadRatio * 100).toFixed(3)}% ${baseline.toFixed(2)}px`;
+
+  function cubicBezier(p1x, p1y, p2x, p2y) {
+    return function (t) {
+      if (t <= 0) return 0;
+      if (t >= 1) return 1;
+      let u = t;
+      for (let i = 0; i < 6; i++) {
+        const inv = 1 - u;
+        const x = 3 * inv * inv * u * p1x + 3 * inv * u * u * p2x + u * u * u;
+        const dx = 3 * inv * inv * p1x + 6 * inv * u * (p2x - p1x) + 3 * u * u * (1 - p2x);
+        if (Math.abs(dx) < 1e-5) break;
+        u = Math.max(0, Math.min(1, u - (x - t) / dx));
+      }
+      const inv = 1 - u;
+      return 3 * inv * inv * u * p1y + 3 * inv * u * u * p2y + u * u * u;
+    };
+  }
+  const easeOut = cubicBezier(0.16, 1, 0.3, 1);
+  const easeIn = cubicBezier(0.55, 0.05, 0.85, 0.15);
+  const easeInOut = cubicBezier(0.65, 0, 0.35, 1);
+  const easeOutIn = cubicBezier(0.15, 0.85, 0.85, 0.15);
+
+  const PUSH_EASE = cubicBezier(0.25, 1, 0.5, 1);
+  const ZOOM_EASE = cubicBezier(0.5, 0, 0.05, 1);
+  const WORD_EASE = cubicBezier(0.22, 0.8, 0.36, 1);
+
+  function solveSpring(tSec, stiffness, damping, mass) {
+    if (tSec <= 0) return 0;
+    const w0 = Math.sqrt(stiffness / mass);
+    const zeta = damping / (2 * Math.sqrt(stiffness * mass));
+    if (zeta < 1) {
+      const wd = w0 * Math.sqrt(1 - zeta * zeta);
+      return 1 - Math.exp(-zeta * w0 * tSec) * (Math.cos(wd * tSec) + (zeta * w0 / wd) * Math.sin(wd * tSec));
+    }
+    return 1 - Math.exp(-w0 * tSec) * (1 + w0 * tSec);
+  }
+
+  function clamp01(v) { return Math.max(0, Math.min(1, v)); }
+  function interp(val, in0, in1, out0, out1, fn) {
+    const p = clamp01((val - in0) / (in1 - in0));
+    const e = fn ? fn(p) : p;
+    return out0 + (out1 - out0) * e;
+  }
+
+  const INITIAL_SCALE = 2.3;
+  const INTRO_DURATION = 6;
+  const HOLD_DURATION = 12;
+  const PUSH_SCALE = 1.06;
+  const RECEDE_DURATION = 12;
+  const ASSEMBLE_DURATION = 24;
+  const WORD_DELAY = 6;
+  const WORD_STAGGER = 4;
+  const WORD_DURATION = 12;
+  const WORD_PUSH = 0.5;
+  const WORD_FADE = 2;
+  const BASE_FRAMES = 84;
+
+  function lineScale(f) {
+    return (
+      interp(f, 0, HOLD_DURATION, INITIAL_SCALE, INITIAL_SCALE * PUSH_SCALE, PUSH_EASE) +
+      interp(f, HOLD_DURATION, HOLD_DURATION + RECEDE_DURATION, 0, 1 - INITIAL_SCALE * PUSH_SCALE, ZOOM_EASE)
+    );
+  }
+
+  function seek(tSec) {
+    const t = Math.max(0, Math.min(durTotal, tSec));
+    const frame = (t / durTotal) * BASE_FRAMES;
+
+    const sc = lineScale(frame);
+    const tx = interp(frame, HOLD_DURATION, HOLD_DURATION + ASSEMBLE_DURATION, slideDistance, 0, ZOOM_EASE);
+    const introBlur = interp(frame, 0, INTRO_DURATION, 8 / INITIAL_SCALE, 0, easeOut);
+    const v = Math.abs(lineScale(frame + 0.5) - lineScale(frame - 0.5));
+    const blur = Math.min(3.5, v * 10) + introBlur;
+
+    lineEl.style.transform = `translateX(${tx.toFixed(2)}px) scale(${sc.toFixed(4)})`;
+    lineEl.style.filter = blur > 0.05 ? `blur(${blur.toFixed(2)}px)` : "none";
+
+    for (let i = 0; i < wordEls.length; i++) {
+      const isLead = i === 0;
+      const pushStart = HOLD_DURATION + WORD_DELAY + (i - 1) * WORD_STAGGER;
+      const op = isLead
+        ? interp(frame, 0, INTRO_DURATION, 0, 1)
+        : interp(frame, pushStart, pushStart + WORD_FADE, 0, 1);
+      wordEls[i].style.opacity = op.toFixed(4);
+      if (!isLead) {
+        const wTx = interp(frame, pushStart, pushStart + WORD_DURATION, WORD_PUSH * FONT_SIZE, 0, WORD_EASE);
+        wordEls[i].style.transform = `translateX(${wTx.toFixed(2)}px)`;
+      }
+    }
+
+    // Simultaneous lift & subline reveal (f32 -> f46)
+    const lift = interp(frame, 32, 46, 0, 1, easeOut);
+    liftWrap.style.transform = `translateY(${(lift * -56).toFixed(2)}px)`;
+    sublineEl.style.opacity = lift.toFixed(4);
+    sublineEl.style.transform = `translateY(${((1 - lift) * 16).toFixed(2)}px)`;
+
+    // Crash-zoom handoff in final 12f
+    const crash = interp(frame, BASE_FRAMES - 12, BASE_FRAMES - 1, 0, 1, easeIn);
+    crashWrap.style.transform = `scale(${(1 + crash * 0.2).toFixed(4)})`;
+    crashWrap.style.filter = crash > 0.01 ? `blur(${(crash * 9).toFixed(2)}px)` : "none";
+    crashWrap.style.opacity = (1 - crash * 0.55).toFixed(4);
+  }
+
+  const tl = {
+    _t: 0,
+    seek(t) { this._t = t; seek(t); return this; },
+    time(t) { if (t === undefined) return this._t; this._t = t; seek(t); return this; },
+    progress(p) { if (p === undefined) return this._t / durTotal; return this.seek(p * durTotal); },
+    duration() { return durTotal; },
+    totalDuration() { return durTotal; },
+    pause() { return this; },
+    paused() { return true; },
+  };
+  window.__timelines = window.__timelines || {};
+  window.__timelines["lead-word-zoom-assemble"] = tl;
+  window.__hf = { seek };
+  seek(0);
+})();
+</script>
+</body>
+</html>

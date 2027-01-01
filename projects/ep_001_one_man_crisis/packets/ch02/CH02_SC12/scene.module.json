@@ -1,0 +1,31 @@
+{
+  "schemaVersion": "propaganda.scene-module.v1",
+  "sceneId": "CH02_SC12",
+  "mode": "template",
+  "templateId": "document-highlight-reveal",
+  "templateConfig": {
+    "backgroundPath": "goldman_blacklist_visual.jpg",
+    "sourceLabel": "Goldman internal memo",
+    "lines": [
+      {
+        "text": "Goldman quietly lifted its own blacklist",
+        "highlight": true,
+        "appearAtMs": 0
+      },
+      {
+        "text": "Bill Hwang was invited back inside",
+        "highlight": true,
+        "appearAtMs": 1500
+      }
+    ],
+    "highlightColor": "#DC2626",
+    "durationSec": 8.04
+  },
+  "cameraPreset": "wide_push",
+  "openingVisual": "opening_visual.jpg",
+  "closingVisual": "closing_visual.jpg",
+  "appliedTriggerIds": [
+    "CH02_SC12_TR03",
+    "CH02_SC12_TR02"
+  ]
+}

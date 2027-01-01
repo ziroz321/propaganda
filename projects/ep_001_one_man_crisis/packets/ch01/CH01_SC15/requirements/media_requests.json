@@ -1,0 +1,14 @@
+{
+  "schemaVersion": "propaganda.media-requests.v1",
+  "sceneId": "CH01_SC15",
+  "chapterId": "CH01",
+  "requests": [
+    {
+      "requestId": "CH01_SC15_BG",
+      "slotRole": "background_video",
+      "assetType": "stock_video",
+      "query": "$160 billion",
+      "rationale": "Contextual visual backing for evidence_dossier (CH01_SC15)."
+    }
+  ]
+}

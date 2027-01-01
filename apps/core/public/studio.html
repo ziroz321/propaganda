@@ -1,0 +1,772 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>PROPAGANDA Core Studio</title>
+  <style>
+    :root {
+      --bg: #0b0d12;
+      --panel: #12151e;
+      --border: #232838;
+      --text: #e6e9f2;
+      --muted: #8b93a7;
+      --accent: #dc2626;
+      --blue: #38bdf8;
+      --green: #22c55e;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: "Inter", "Segoe UI", sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      height: 100vh;
+      display: grid;
+      grid-template-rows: 48px 1fr;
+      overflow: hidden;
+    }
+    header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 0 16px;
+      background: var(--panel);
+      border-bottom: 1px solid var(--border);
+    }
+    .brand { font-weight: 800; letter-spacing: 0.14em; font-size: 13px; display: flex; align-items: center; gap: 10px; }
+    .dot { width: 8px; height: 8px; border-radius: 50%; background: var(--accent); }
+    .toolbar { display: flex; align-items: center; gap: 8px; }
+    select, input, textarea, button {
+      font: inherit;
+      font-size: 12px;
+      background: #0d1017;
+      color: var(--text);
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      padding: 6px 10px;
+    }
+    button { cursor: pointer; font-weight: 600; transition: background 0.15s; }
+    button:hover { background: #1c2230; }
+    button.primary { background: var(--accent); border-color: var(--accent); color: #fff; }
+    button.primary:hover { background: #b91c1c; }
+    main {
+      display: grid;
+      grid-template-columns: minmax(210px, 240px) minmax(0, 1fr) minmax(270px, 315px);
+      height: 100%;
+      overflow: hidden;
+    }
+    aside {
+      background: var(--panel);
+      border-right: 1px solid var(--border);
+      overflow-y: auto;
+      padding: 10px;
+      min-width: 0;
+    }
+    aside.right { border-right: 0; border-left: 1px solid var(--border); }
+    .stage {
+      display: flex;
+      flex-direction: column;
+      padding: 12px;
+      gap: 10px;
+      overflow-y: auto;
+      align-items: center;
+      min-width: 0;
+    }
+    .pkt {
+      padding: 10px;
+      border: 1px solid transparent;
+      border-radius: 8px;
+      margin-bottom: 6px;
+      cursor: pointer;
+      background: #0e1118;
+    }
+    .pkt:hover { border-color: #323a52; }
+    .pkt.active { border-color: var(--accent); background: #18131a; }
+    .pkt-top { display: flex; justify-content: space-between; align-items: center; font-size: 12px; font-weight: 700; }
+    .pkt-meta { display: flex; gap: 6px; margin-top: 6px; flex-wrap: wrap; }
+    .pill {
+      font-size: 10px;
+      padding: 2px 6px;
+      border-radius: 4px;
+      background: #1b2030;
+      color: var(--muted);
+    }
+    .pill.cut { color: #fca5a5; background: rgba(220,38,38,0.18); }
+    .pill.mot { color: #7dd3fc; background: rgba(56,189,248,0.16); }
+    .stage {
+      display: flex;
+      flex-direction: column;
+      padding: 14px;
+      gap: 12px;
+      overflow-y: auto;
+      align-items: center;
+    }
+    .monitor-wrap {
+      width: 100%;
+      max-width: 960px;
+      aspect-ratio: 16 / 9;
+      background: #000;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      overflow: hidden;
+      position: relative;
+    }
+    .monitor-wrap iframe {
+      width: 1920px;
+      height: 1080px;
+      border: 0;
+      transform-origin: 0 0;
+      pointer-events: none;
+    }
+    .scrubber {
+      width: 100%;
+      max-width: 960px;
+      background: var(--panel);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 10px 14px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+    .scrub-row { display: flex; align-items: center; gap: 10px; }
+    .scrub-row input[type=range] { flex: 1; padding: 0; }
+    .track-row {
+      display: grid;
+      grid-template-columns: 62px 1fr;
+      align-items: center;
+      gap: 6px;
+    }
+    .track-lbl {
+      font-size: 10px;
+      font-weight: 700;
+      color: var(--muted);
+      letter-spacing: 0.05em;
+    }
+    .shots-bar {
+      display: flex;
+      height: 22px;
+      border-radius: 5px;
+      overflow: hidden;
+      background: #0b0d12;
+      gap: 2px;
+    }
+    .shot-seg {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 10px;
+      font-weight: 700;
+      background: #1e293b;
+      color: #e2e8f0;
+      white-space: nowrap;
+      overflow: hidden;
+    }
+    .shot-seg.tpl { background: #3b1d28; color: #fecaca; }
+    .shot-seg.gap { background: transparent; border: 1px dashed #263145; color: #64748b; }
+    .shot-seg.v1base { background: #12332a; color: #86efac; width: 100%; }
+    .narration {
+      width: 100%;
+      max-width: 960px;
+      font-size: 13px;
+      line-height: 1.5;
+      color: #cbd5e1;
+      background: var(--panel);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 10px 14px;
+    }
+    .field { display: flex; flex-direction: column; gap: 5px; margin-bottom: 12px; }
+    .field label { font-size: 11px; color: var(--muted); font-weight: 600; text-transform: uppercase; letter-spacing: 0.06em; }
+    .sheet-thumb {
+      width: 100%;
+      border-radius: 6px;
+      border: 1px solid var(--border);
+      margin-top: 6px;
+      display: none;
+    }
+    .trig-item {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 6px;
+      padding: 6px 8px;
+      background: #0d1017;
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      margin-bottom: 5px;
+      font-size: 11px;
+    }
+    .tabs { display: flex; gap: 6px; width: 100%; max-width: 960px; }
+    .tab-btn { padding: 6px 12px; font-size: 12px; background: var(--panel); border: 1px solid var(--border); color: var(--muted); }
+    .tab-btn.active { border-color: var(--accent); color: #fff; background: #1c1419; }
+    .status-toast { font-size: 11px; color: var(--green); }
+    #liveBar {
+      display: none;
+      width: 100%;
+      max-width: 960px;
+      background: #141926;
+      border: 1px solid #2b354f;
+      border-radius: 8px;
+      padding: 8px 12px;
+      font-size: 12px;
+      color: #cbd5e1;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+    .prog-track { flex: 1; height: 6px; background: #0b0d12; border-radius: 99px; overflow: hidden; }
+    .prog-fill { height: 100%; width: 0%; background: var(--accent); transition: width 0.25s; }
+    .modal-bg {
+      display: none;
+      position: fixed;
+      inset: 0;
+      background: rgba(0,0,0,0.72);
+      z-index: 100;
+      align-items: center;
+      justify-content: center;
+    }
+    .modal-bg.open { display: flex; }
+    .modal-box {
+      width: 440px;
+      background: var(--panel);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 18px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="brand"><span class="dot"></span> PROPAGANDA CORE STUDIO</div>
+    <div class="toolbar">
+      <button onclick="openNewEpModal()">+ New Episode</button>
+      <input id="projectInput" value="ep_001_one_man_crisis" style="width:170px" />
+      <input id="chapterInput" value="CH01" style="width:70px" />
+      <button onclick="loadChapter()">Load</button>
+      <button onclick="runLiveAi()">Run AI Workers</button>
+      <button onclick="stitchChapter()">Re-Stitch</button>
+      <button class="primary" onclick="renderChapter360p()">Render 360p</button>
+      <span id="toast" class="status-toast"></span>
+    </div>
+  </header>
+
+  <main>
+    <aside id="packetList"></aside>
+
+    <section class="stage">
+      <div class="tabs">
+        <button id="tabPacket" class="tab-btn active" onclick="switchStageTab('packet')">Packet Editor</button>
+        <button id="tabChapter" class="tab-btn" onclick="switchStageTab('chapter')">Full Chapter (V1 + V2 + Audio)</button>
+      </div>
+      <div id="liveBar">
+        <span id="liveText">Idle</span>
+        <div class="prog-track"><div id="liveFill" class="prog-fill"></div></div>
+      </div>
+      <div class="monitor-wrap" id="monitorWrap">
+        <iframe id="previewFrame" scrolling="no"></iframe>
+      </div>
+      <audio id="chapterAudio" preload="metadata" style="display:none"></audio>
+      <div class="scrubber">
+        <div class="scrub-row">
+          <button id="playBtn" onclick="togglePlay()">Play</button>
+          <input id="timeRange" type="range" min="0" max="5" step="0.04" value="0" oninput="seekPreview(this.value)" />
+          <span id="timeLabel" style="font-size:12px;width:85px;text-align:right">0.00s / 0.00s</span>
+        </div>
+        <div class="track-row">
+          <span class="track-lbl">V2 OVER</span>
+          <div class="shots-bar" id="shotsBar"></div>
+        </div>
+        <div class="track-row">
+          <span class="track-lbl">V1 A-ROLL</span>
+          <div class="shots-bar"><div class="shot-seg v1base">CONTINUOUS A-ROLL BASE (TVHEAD_TALK_60S · Cam A / Cam B)</div></div>
+        </div>
+      </div>
+      <div class="narration" id="narrationBox">Select a scene packet on the left.</div>
+    </section>
+
+    <aside class="right">
+      <div class="field">
+        <label>Scene Type</label>
+        <select id="sceneTypeSel"></select>
+      </div>
+      <div class="field">
+        <label>Build Mode</label>
+        <select id="modeSel" onchange="refreshPreview()">
+          <option value="template">template (39 HyperFrames Library)</option>
+          <option value="custom">custom (B-Roll / A-Roll)</option>
+        </select>
+      </div>
+      <div class="field">
+        <label>Template (39 Ready)</label>
+        <select id="templateSel" onchange="onTemplateChange()"></select>
+        <img id="sheetThumb" class="sheet-thumb" alt="contact sheet" />
+      </div>
+      <div class="field" style="display:grid;grid-template-columns:1fr 1fr;gap:8px">
+        <div>
+          <label>Start Offset: <span id="offsetVal">0.15s</span></label>
+          <input id="offsetRange" type="range" min="0" max="2.5" step="0.05" value="0.15" style="width:100%;padding:0" oninput="onTrimChange()" />
+        </div>
+        <div>
+          <label>Speed: <span id="speedVal">1.00x</span></label>
+          <input id="speedRange" type="range" min="0.8" max="1.6" step="0.05" value="1.0" style="width:100%;padding:0" oninput="onTrimChange()" />
+        </div>
+      </div>
+      <div class="field">
+        <label>Overlay Title (Optional, max 6 words)</label>
+        <input id="overlayTitleInput" placeholder="Leave empty for clean frame" />
+      </div>
+      <div class="field">
+        <div style="display:flex;justify-content:space-between;align-items:center">
+          <label>Template Config (JSON)</label>
+          <button style="padding:2px 8px;font-size:10px" onclick="autoFillFacts()">Auto-Fill Facts</button>
+        </div>
+        <textarea id="cfgJson" rows="7" style="font-family:Consolas,monospace;font-size:11px"></textarea>
+      </div>
+      <div class="field">
+        <label>Active Triggers (Click to toggle cut / motion)</label>
+        <div id="triggerList"></div>
+      </div>
+      <button class="primary" style="width:100%" onclick="savePacket()">Save Packet & Preview</button>
+    </aside>
+  </main>
+
+  <div id="newEpModal" class="modal-bg">
+    <div class="modal-box">
+      <div style="display:flex;justify-content:space-between;align-items:center">
+        <b style="font-size:13px">Stage 0 — New Documentary Episode</b>
+        <button onclick="closeNewEpModal()">✕</button>
+      </div>
+      <div class="field"><label>Project Slug</label><input id="epSlug" placeholder="ep_002_enron_collapse" /></div>
+      <div class="field"><label>Documentary Topic / Premise</label><textarea id="epTopic" rows="3" placeholder="How one hidden accounting loophole erased $74 billion..."></textarea></div>
+      <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px">
+        <div class="field"><label>Target Min</label><input id="epDur" type="number" value="10" min="3" max="30" /></div>
+        <div class="field"><label>Voice</label><select id="epVoice"><option value="Charon">Charon</option><option value="Fenrir">Fenrir</option><option value="Orus">Orus</option></select></div>
+      </div>
+      <button class="primary" onclick="launchStage0()">Generate Story → Script → Voiceover → CH01</button>
+    </div>
+  </div>
+
+  <script>
+    let allTemplates = [];
+    let chapterData = null;
+    let selectedIdx = 0;
+    let stageTab = "packet";
+    let playing = false;
+    let rafId = null;
+    let playStartWall = 0;
+    let playStartSec = 0;
+
+    function switchStageTab(tab) {
+      if (playing) togglePlay();
+      stageTab = tab;
+      document.getElementById("tabPacket").classList.toggle("active", tab === "packet");
+      document.getElementById("tabChapter").classList.toggle("active", tab === "chapter");
+      const range = document.getElementById("timeRange");
+      const audio = document.getElementById("chapterAudio");
+      if (tab === "chapter" && chapterData) {
+        const proj = document.getElementById("projectInput").value.trim();
+        const ch = document.getElementById("chapterInput").value.trim();
+        const dur = chapterData.durationSec || 60;
+        range.max = dur.toFixed(2);
+        range.value = "0";
+        document.getElementById("timeLabel").textContent = `0.00s / ${dur.toFixed(2)}s`;
+        audio.src = `/chapter-audio/${proj}/${ch}`;
+        const iframe = document.getElementById("previewFrame");
+        iframe.src = `/chapter-preview/${proj}/${ch}/index.html`;
+        fitIframe();
+        document.getElementById("narrationBox").textContent = `Full Chapter 2-Track Preview (V1 A-Roll Base + V2 Overlays + ${ch}_master.wav)`;
+      } else if (chapterData) {
+        audio.pause();
+        selectPacket(selectedIdx);
+      }
+    }
+
+    function fitIframe() {
+      const wrap = document.getElementById("monitorWrap");
+      const iframe = document.getElementById("previewFrame");
+      const s = wrap.clientWidth / 1920;
+      iframe.style.transform = `scale(${s})`;
+    }
+    window.addEventListener("resize", fitIframe);
+
+    async function init() {
+      const tRes = await fetch("/api/templates").then((r) => r.json());
+      allTemplates = tRes.templates || [];
+      const sel = document.getElementById("templateSel");
+      sel.innerHTML = `<option value="">-- none --</option>` + allTemplates
+        .map((t) => `<option value="${t.id}">[${t.naturalDurationSec}s · ${t.category}] ${t.id}</option>`)
+        .join("");
+      fitIframe();
+      await loadChapter();
+    }
+
+    async function loadChapter() {
+      const proj = document.getElementById("projectInput").value.trim();
+      const ch = document.getElementById("chapterInput").value.trim();
+      const res = await fetch(`/api/packets/${proj}/${ch}`);
+      if (!res.ok) {
+        setToast("Chapter packets not found");
+        return;
+      }
+      chapterData = await res.json();
+      const stSel = document.getElementById("sceneTypeSel");
+      stSel.innerHTML = chapterData.sceneTypes
+        .map((s) => `<option value="${s.sceneTypeId}">${s.sceneTypeId} (act:${s.activationRatio} / cut:${s.cutRatio})</option>`)
+        .join("");
+      renderPacketList();
+      selectPacket(Math.min(selectedIdx, chapterData.packets.length - 1));
+    }
+
+    function renderPacketList() {
+      const el = document.getElementById("packetList");
+      el.innerHTML = chapterData.packets.map((p, idx) => {
+        const cuts = (p.spec.activeTriggers || []).filter((t) => t.kind === "shot_cut").length;
+        const mots = (p.spec.activeTriggers || []).filter((t) => t.kind === "in_scene_motion").length;
+        return `<div class="pkt ${idx === selectedIdx ? "active" : ""}" onclick="selectPacket(${idx})">
+          <div class="pkt-top">
+            <span>${p.spec.sceneId}</span>
+            <span style="color:var(--muted)">${p.spec.durationSec.toFixed(1)}s</span>
+          </div>
+          <div class="pkt-meta">
+            <span class="pill">${p.spec.sceneType || "?"}</span>
+            <span class="pill cut">${cuts} cuts</span>
+            <span class="pill mot">${mots} motion</span>
+          </div>
+        </div>`;
+      }).join("");
+    }
+
+    function selectPacket(idx) {
+      selectedIdx = idx;
+      renderPacketList();
+      const p = chapterData.packets[idx];
+      if (stageTab === "chapter") {
+        // In Full Chapter mode, clicking a packet jumps the playhead + audio directly to that scene!
+        const range = document.getElementById("timeRange");
+        range.value = p.spec.startSec.toFixed(2);
+        seekPreview(p.spec.startSec);
+        document.getElementById("narrationBox").textContent = `[${p.spec.sceneId} · ${p.spec.startSec.toFixed(1)}s] ${p.spec.narrationText}`;
+        return;
+      }
+      document.getElementById("narrationBox").textContent = p.spec.narrationText;
+      document.getElementById("sceneTypeSel").value = p.spec.sceneType || "";
+      document.getElementById("modeSel").value = p.module?.mode || p.spec.buildMode || "template";
+      document.getElementById("templateSel").value = p.module?.templateId || p.spec.selectedTemplateId || "";
+      document.getElementById("overlayTitleInput").value = p.module?.overlayTitle || "";
+      const off = p.module?.templateOffsetSec ?? 0.15;
+      const spd = p.module?.templateSpeed ?? 1.0;
+      document.getElementById("offsetRange").value = String(off);
+      document.getElementById("offsetVal").textContent = `${Number(off).toFixed(2)}s`;
+      document.getElementById("speedRange").value = String(spd);
+      document.getElementById("speedVal").textContent = `${Number(spd).toFixed(2)}x`;
+
+      const tplId = document.getElementById("templateSel").value;
+      const tpl = allTemplates.find((t) => t.id === tplId);
+      const cfg = p.module?.templateConfig || tpl?.defaultConfig || {};
+      document.getElementById("cfgJson").value = JSON.stringify(cfg, null, 2);
+
+      const range = document.getElementById("timeRange");
+      range.max = p.spec.durationSec.toFixed(2);
+      range.value = "0";
+      document.getElementById("timeLabel").textContent = `0.00s / ${p.spec.durationSec.toFixed(2)}s`;
+
+      renderShotsBar(p);
+      renderTriggers(p);
+      updateContactSheet(tplId);
+      refreshPreview();
+    }
+
+    function renderShotsBar(p) {
+      const bar = document.getElementById("shotsBar");
+      const total = p.spec.durationSec || 1;
+      bar.innerHTML = (p.subShots || []).map((s) => {
+        const dur = (s.endLocalSec - s.startLocalSec).toFixed(1);
+        const pct = (((s.endLocalSec - s.startLocalSec) / total) * 100).toFixed(1);
+        if (s.mode === "aroll") {
+          return `<div class="shot-seg gap" style="width:${pct}%" title="V2 transparent -> reveals V1 A-Roll">↳ V1 A-ROLL (${dur}s)</div>`;
+        }
+        const cls = s.mode === "template" ? "tpl" : "";
+        return `<div class="shot-seg ${cls}" style="width:${pct}%" title="${s.mode} · ${s.framing}">${s.mode.toUpperCase()} (${dur}s)</div>`;
+      }).join("");
+    }
+
+    function renderTriggers(p) {
+      const el = document.getElementById("triggerList");
+      el.innerHTML = (p.spec.activeTriggers || []).map((t, i) => `
+        <div class="trig-item">
+          <span><b>${t.localTimeSec.toFixed(2)}s</b> · ${t.word}</span>
+          <button onclick="toggleTriggerKind(${i})">${t.kind}</button>
+        </div>
+      `).join("") || `<div style="font-size:11px;color:var(--muted)">No active triggers</div>`;
+    }
+
+    function toggleTriggerKind(i) {
+      const t = chapterData.packets[selectedIdx].spec.activeTriggers[i];
+      t.kind = t.kind === "shot_cut" ? "in_scene_motion" : "shot_cut";
+      renderTriggers(chapterData.packets[selectedIdx]);
+    }
+
+    function updateContactSheet(tplId) {
+      const img = document.getElementById("sheetThumb");
+      if (tplId) {
+        img.src = `/templates-assets/${tplId}/contact-sheet.png`;
+        img.style.display = "block";
+      } else {
+        img.style.display = "none";
+      }
+    }
+
+    function onTemplateChange() {
+      const tplId = document.getElementById("templateSel").value;
+      updateContactSheet(tplId);
+      const tpl = allTemplates.find((t) => t.id === tplId);
+      if (tpl) {
+        document.getElementById("cfgJson").value = JSON.stringify(tpl.defaultConfig, null, 2);
+      }
+      refreshPreview();
+    }
+
+    function onTrimChange() {
+      const off = Number(document.getElementById("offsetRange").value || 0);
+      const spd = Number(document.getElementById("speedRange").value || 1);
+      document.getElementById("offsetVal").textContent = `${off.toFixed(2)}s`;
+      document.getElementById("speedVal").textContent = `${spd.toFixed(2)}x`;
+      seekPreview(document.getElementById("timeRange").value);
+    }
+
+    function refreshPreview() {
+      const tplId = document.getElementById("templateSel").value;
+      const iframe = document.getElementById("previewFrame");
+      if (!tplId) {
+        iframe.srcdoc = `<body style="margin:0;background:#0a0c12;color:#94a3b8;display:flex;align-items:center;justify-content:center;height:100vh;font:36px sans-serif">Custom B-Roll / A-Roll Scene (Re-Stitch to preview full chapter)</body>`;
+        return;
+      }
+      const tpl = allTemplates.find((t) => t.id === tplId);
+      let cfgStr = "{}";
+      try {
+        const parsed = JSON.parse(document.getElementById("cfgJson").value || "{}");
+        // Keep template at its naturalDurationSec (NEVER stretch into slow-motion!)
+        parsed.durationSec = tpl?.naturalDurationSec || parsed.durationSec || 4.5;
+        cfgStr = JSON.stringify(parsed);
+      } catch {}
+      iframe.src = `/preview/template/${tplId}?cfg=${encodeURIComponent(cfgStr)}`;
+      fitIframe();
+    }
+
+    function seekPreview(sec) {
+      const s = Number(sec);
+      const dur = stageTab === "chapter"
+        ? (chapterData?.durationSec || 60)
+        : chapterData.packets[selectedIdx].spec.durationSec;
+      document.getElementById("timeLabel").textContent = `${s.toFixed(2)}s / ${dur.toFixed(2)}s`;
+      try {
+        const win = document.getElementById("previewFrame").contentWindow;
+        const tl = win?.__timelines ? Object.values(win.__timelines)[0] : null;
+        if (stageTab === "chapter") {
+          const audio = document.getElementById("chapterAudio");
+          if (!playing && Math.abs((audio.currentTime || 0) - s) > 0.15) {
+            audio.currentTime = s;
+          }
+          if (tl && typeof tl.seek === "function") tl.seek(s);
+        } else {
+          const off = Number(document.getElementById("offsetRange").value || 0);
+          const spd = Number(document.getElementById("speedRange").value || 1);
+          if (tl && typeof tl.seek === "function") tl.seek(off + s * spd);
+        }
+      } catch {}
+    }
+
+    function togglePlay() {
+      playing = !playing;
+      document.getElementById("playBtn").textContent = playing ? "Pause" : "Play";
+      const audio = document.getElementById("chapterAudio");
+      const iframeWin = document.getElementById("previewFrame").contentWindow;
+      const chapterTl = iframeWin?.__timelines ? Object.values(iframeWin.__timelines)[0] : null;
+      if (!playing) {
+        if (rafId) cancelAnimationFrame(rafId);
+        audio.pause();
+        if (chapterTl && typeof chapterTl.pause === "function") chapterTl.pause();
+        return;
+      }
+      const range = document.getElementById("timeRange");
+      const dur = stageTab === "chapter"
+        ? (chapterData?.durationSec || 60)
+        : chapterData.packets[selectedIdx].spec.durationSec;
+      playStartWall = performance.now();
+      playStartSec = Number(range.value) >= dur - 0.05 ? 0 : Number(range.value);
+      if (stageTab === "chapter") {
+        if (chapterTl && typeof chapterTl.play === "function") chapterTl.play();
+        audio.currentTime = playStartSec;
+        audio.play().catch(() => {});
+      }
+      const tick = () => {
+        if (!playing) return;
+        const cur = stageTab === "chapter" && !audio.paused
+          ? Math.min(dur, audio.currentTime)
+          : Math.min(dur, playStartSec + (performance.now() - playStartWall) / 1000);
+        range.value = cur.toFixed(2);
+        seekPreview(cur);
+        if (cur >= dur) {
+          playing = false;
+          audio.pause();
+          document.getElementById("playBtn").textContent = "Play";
+          return;
+        }
+        rafId = requestAnimationFrame(tick);
+      };
+      rafId = requestAnimationFrame(tick);
+    }
+
+    async function autoFillFacts() {
+      const proj = document.getElementById("projectInput").value.trim();
+      const ch = document.getElementById("chapterInput").value.trim();
+      const p = chapterData.packets[selectedIdx];
+      const tplId = document.getElementById("templateSel").value;
+      if (!tplId) return;
+      const res = await fetch(`/api/packets/${proj}/${ch}/${p.spec.sceneId}/autofill`, {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ templateId: tplId }),
+      }).then((r) => r.json());
+      if (res.ok && res.templateConfig) {
+        document.getElementById("cfgJson").value = JSON.stringify(res.templateConfig, null, 2);
+        refreshPreview();
+        setToast(`Auto-filled facts for ${p.spec.sceneId}`);
+      }
+    }
+
+    async function savePacket() {
+      const proj = document.getElementById("projectInput").value.trim();
+      const ch = document.getElementById("chapterInput").value.trim();
+      const p = chapterData.packets[selectedIdx];
+      let cfg = {};
+      try { cfg = JSON.parse(document.getElementById("cfgJson").value || "{}"); } catch {}
+      const res = await fetch(`/api/packets/${proj}/${ch}/${p.spec.sceneId}`, {
+        method: "PUT",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({
+          sceneType: document.getElementById("sceneTypeSel").value,
+          mode: document.getElementById("modeSel").value,
+          templateId: document.getElementById("templateSel").value || null,
+          templateConfig: cfg,
+          templateOffsetSec: Number(document.getElementById("offsetRange").value || 0.15),
+          templateSpeed: Number(document.getElementById("speedRange").value || 1.0),
+          overlayTitle: document.getElementById("overlayTitleInput").value.trim(),
+          activeTriggers: p.spec.activeTriggers,
+        }),
+      });
+      if (res.ok) {
+        setToast(`Saved ${p.spec.sceneId}`);
+        await loadChapter();
+      }
+    }
+
+    async function stitchChapter() {
+      const proj = document.getElementById("projectInput").value.trim();
+      const ch = document.getElementById("chapterInput").value.trim();
+      const res = await fetch(`/api/chapters/${proj}/${ch}/stitch`, { method: "POST" }).then((r) => r.json());
+      setToast(`Stitched ${res.sceneCount} scenes · ${res.totalSubShots} shots · ${res.mountedTemplateCount} templates · ${res.v1ARollRevealCount} V1 A-Roll reveals`);
+    }
+
+    function setToast(msg) {
+      const el = document.getElementById("toast");
+      el.textContent = msg;
+      setTimeout(() => { if (el.textContent === msg) el.textContent = ""; }, 4000);
+    }
+
+    function showLiveBar(text, pct) {
+      const bar = document.getElementById("liveBar");
+      bar.style.display = "flex";
+      document.getElementById("liveText").textContent = text;
+      if (typeof pct === "number") {
+        document.getElementById("liveFill").style.width = `${Math.max(0, Math.min(100, pct))}%`;
+      }
+    }
+
+    async function runLiveAi() {
+      const proj = document.getElementById("projectInput").value.trim();
+      const ch = document.getElementById("chapterInput").value.trim();
+      showLiveBar(`Starting OmniRoute AI Workers for ${ch}...`, 5);
+      await fetch(`/api/chapters/${proj}/${ch}/run-live`, {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ mode: "auto-pilot" }),
+      });
+    }
+
+    async function renderChapter360p() {
+      const proj = document.getElementById("projectInput").value.trim();
+      const ch = document.getElementById("chapterInput").value.trim();
+      showLiveBar(`Rendering ${ch} at 360p (draft)...`, 5);
+      const res = await fetch(`/api/chapters/${proj}/${ch}/render`, {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ quality: "draft" }),
+      });
+      if (!res.ok) setToast("Re-Stitch chapter first before rendering");
+    }
+
+    function openNewEpModal() { document.getElementById("newEpModal").classList.add("open"); }
+    function closeNewEpModal() { document.getElementById("newEpModal").classList.remove("open"); }
+
+    async function launchStage0() {
+      const slug = document.getElementById("epSlug").value.trim() || `ep_${Date.now()}`;
+      const topic = document.getElementById("epTopic").value.trim();
+      if (!topic) { setToast("Enter a topic first"); return; }
+      const targetDurationMin = Number(document.getElementById("epDur").value || 10);
+      const voice = document.getElementById("epVoice").value;
+      closeNewEpModal();
+      document.getElementById("projectInput").value = slug;
+      document.getElementById("chapterInput").value = "CH01";
+      showLiveBar(`Stage 0: Building Story Blueprint for ${slug}...`, 10);
+      await fetch("/api/stage0/full-chapter", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ slug, topic, targetDurationMin, voice, runVisualPipeline: true }),
+      });
+    }
+
+    function connectEvents() {
+      const es = new EventSource("/api/events");
+      es.onmessage = (ev) => {
+        try {
+          const e = JSON.parse(ev.data);
+          if (e.type === "stage0_story") {
+            showLiveBar(`Stage 0: Story Architect designing ${e.slug}...`, 15);
+          } else if (e.type === "stage0_script") {
+            showLiveBar(`Stage 0: Writing ${e.chapterId} narration script...`, 30);
+          } else if (e.type === "stage0_voiceover") {
+            showLiveBar(`Stage 0: Generating Gemini TTS (${e.voice})...`, 50);
+          } else if (e.type === "stage0_timescript") {
+            showLiveBar(`Stage 0: Extracting word-level TimeScript...`, 70);
+          } else if (e.type === "stage0_complete") {
+            showLiveBar(`Stage 0 Complete! Launching visual pipeline...`, 80);
+          } else if (e.type === "stage_start") {
+            showLiveBar(`AI Pipeline: ${e.stage}`, 20);
+          } else if (e.type === "packet_built") {
+            showLiveBar(`Built ${e.sceneId} via ${e.workerModel} (score ${e.critiqueScore})`, 60);
+          } else if (e.type === "chapter_complete") {
+            showLiveBar(`AI Complete: ${e.sceneCount} scenes ready`, 100);
+            loadChapter();
+          } else if (e.type === "render_progress") {
+            showLiveBar(`Render (${e.code}): ${e.pct ?? 0}%`, Number(e.pct ?? 10));
+          } else if (e.type === "render_complete") {
+            showLiveBar(`Render Complete! Opening MP4...`, 100);
+            setToast("Render 360p Complete");
+            window.open(e.videoUrl, "_blank");
+          } else if (e.type === "render_error" || e.type === "pipeline_error") {
+            showLiveBar(`Error: ${e.error || e.code}`, 0);
+          }
+        } catch {}
+      };
+    }
+
+    connectEvents();
+    init();
+  </script>
+</body>
+</html>

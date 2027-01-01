@@ -1,0 +1,60 @@
+# Dependencies
+node_modules/
+.pnpm-store/
+.venv/
+.models/
+__pycache__/
+
+# Build & local render state
+dist/
+build/
+.turbo/
+.hyperframes/
+.tmp-contact-frames/
+
+# Environment & secrets
+.env
+.env.local
+.env.*.local
+
+# Heavy media, archives & runtime data
+a-roll/
+tmp/
+data/*.db
+data/*.db-wal
+data/*.db-shm
+data/*.sqlite*
+*.sqlite
+*.sqlite-wal
+*.sqlite-shm
+*.db
+*.db-wal
+*.db-shm
+
+# Heavy TV-Head video/GIF animations in brand-kit (keep PNG cutouts & SFX)
+packages/brand-kit/assets/tv-head/**/*.mp4
+packages/brand-kit/assets/tv-head/**/*.webm
+packages/brand-kit/assets/tv-head/**/*.gif
+
+# Archives & ALL heavy media inside projects/ (keep scripts, JSON, HTML, CSS, MD, PY)
+projects/_archive/
+projects/**/*.mp4
+projects/**/*.webm
+projects/**/*.mov
+projects/**/*.mkv
+projects/**/*.m4a
+projects/**/*.wav
+projects/**/*.mp3
+projects/**/*.png
+projects/**/*.jpg
+projects/**/*.jpeg
+projects/**/*.webp
+projects/**/*.gif
+
+# Duplicated vendored JS libraries inside projects/ (e.g. copies of three.core.js)
+projects/**/vendor/**/*.js
+projects/**/media/**/*.js
+
+# OS / IDE
+.DS_Store
+Thumbs.db

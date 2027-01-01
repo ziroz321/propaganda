@@ -1,0 +1,14 @@
+{
+  "durationSec": 4.8,
+  "eyebrow": "EXPOSURE COMPARISON",
+  "title": "What Wall Street Saw vs. Reality",
+  "leftLabel": "PUBLIC 13F FILINGS",
+  "leftValue": "$0",
+  "leftSubtext": "Exempt as a private family office",
+  "rightLabel": "ACTUAL EXPOSURE",
+  "rightValue": "$160B",
+  "rightSubtext": "Hidden across 6 prime brokers via swaps",
+  "deltaBadge": "ZERO VISIBILITY",
+  "leftColor": "#38BDF8",
+  "rightColor": "#DC2626"
+}

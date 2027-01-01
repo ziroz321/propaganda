@@ -1,0 +1,412 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<title>Avatar Bracket Carousel</title>
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html, body, #root {
+    width: 1920px;
+    height: 1080px;
+    overflow: hidden;
+    background: #07080A;
+    font-family: "Space Grotesk", "Inter", "Cairo", sans-serif;
+    -webkit-font-smoothing: antialiased;
+  }
+  #stage {
+    position: relative;
+    width: 1920px;
+    height: 1080px;
+    overflow: hidden;
+  }
+  .backdrop-glow {
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+  }
+  .vignette {
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    background: radial-gradient(ellipse 72% 72% at 50% 48%, transparent 38%, rgba(0, 0, 0, 0.72) 100%);
+  }
+  .crt-lines {
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    opacity: 0.06;
+    background: repeating-linear-gradient(
+      0deg,
+      rgba(255, 255, 255, 0.14) 0px,
+      rgba(255, 255, 255, 0.14) 1px,
+      transparent 1px,
+      transparent 4px
+    );
+  }
+  .row {
+    position: absolute;
+    inset: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 88px;
+  }
+  .word {
+    color: #F4F4F5;
+    font-weight: 700;
+    font-size: 132px;
+    letter-spacing: -0.035em;
+    line-height: 1;
+    white-space: nowrap;
+    will-change: transform, opacity, filter;
+  }
+  .slot {
+    position: relative;
+    width: 368px;
+    height: 368px;
+    flex: none;
+  }
+  .slot-glow {
+    position: absolute;
+    inset: -72px;
+    border-radius: 50%;
+    pointer-events: none;
+  }
+  .queue-anchor {
+    position: absolute;
+    left: 50%;
+    top: 50%;
+    width: 0;
+    height: 0;
+  }
+  .medallion {
+    position: absolute;
+    left: -116px;
+    top: -116px;
+    width: 232px;
+    height: 232px;
+    border-radius: 50%;
+    border: 2px solid rgba(255, 255, 255, 0.14);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: rgba(244, 244, 245, 0.95);
+    box-shadow:
+      inset 0 3px 0 rgba(255, 255, 255, 0.22),
+      0 4px 10px rgba(0, 0, 0, 0.45),
+      0 32px 72px -16px rgba(0, 0, 0, 0.78);
+    will-change: transform, opacity, filter;
+  }
+  .bracket-wrap {
+    position: absolute;
+    inset: 0;
+    z-index: 3;
+    pointer-events: none;
+    will-change: transform, opacity;
+  }
+  .role-chip {
+    position: absolute;
+    left: 50%;
+    top: 50%;
+    z-index: 4;
+    width: 320px;
+    height: 76px;
+    border-radius: 38px;
+    background: linear-gradient(180deg, rgba(24, 27, 34, 0.97), rgba(14, 16, 21, 0.98));
+    border: 1.5px solid rgba(255, 255, 255, 0.12);
+    box-shadow:
+      inset 0 1.5px 0 rgba(255, 255, 255, 0.08),
+      0 16px 40px -8px rgba(0, 0, 0, 0.75);
+    overflow: hidden;
+    will-change: transform, opacity;
+  }
+  .role-item {
+    position: absolute;
+    inset: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 18px;
+    color: #E4E4E7;
+    font-family: "JetBrains Mono", "IBM Plex Mono", monospace;
+    font-size: 34px;
+    font-weight: 600;
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+    will-change: transform, opacity;
+  }
+  .role-dot {
+    width: 14px;
+    height: 14px;
+    border-radius: 50%;
+    flex: none;
+  }
+</style>
+</head>
+<body>
+<div id="root" data-composition-id="avatar-bracket-carousel" data-width="1920" data-height="1080" data-fps="30" data-duration="5.2">
+  <div id="stage">
+    <div id="bgGlow" class="backdrop-glow"></div>
+    <div class="row">
+      <div id="wordLeft" class="word"></div>
+      <div class="slot">
+        <div id="slotGlow" class="slot-glow"></div>
+        <div id="queueAnchor" class="queue-anchor"></div>
+        <div id="bracketWrap" class="bracket-wrap">
+          <svg width="368" height="368" viewBox="0 0 92 92" style="overflow:visible;">
+            <path id="c0" d="M4,26 L4,4 L26,4" fill="none" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round" />
+            <path id="c1" d="M66,4 L88,4 L88,26" fill="none" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round" />
+            <path id="c2" d="M88,66 L88,88 L66,88" fill="none" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round" />
+            <path id="c3" d="M26,88 L4,88 L4,66" fill="none" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round" />
+          </svg>
+        </div>
+        <div id="roleChip" class="role-chip"></div>
+      </div>
+      <div id="wordRight" class="word"></div>
+    </div>
+    <div class="crt-lines"></div>
+    <div class="vignette"></div>
+  </div>
+</div>
+
+<script>
+(function () {
+  const DEFAULTS = {
+    durationSec: 5.2,
+    prefix: "Inside the",
+    suffix: "network",
+    accentColor: "#DC2626",
+    bgColor: "#07080A",
+    items: [
+      { role: "Financier", icon: "vault", shade: "#242834" },
+      { role: "Lobbyist", icon: "briefcase", shade: "#2C3140" },
+      { role: "Auditor", icon: "ledger", shade: "#343B4D" },
+      { role: "Regulator", icon: "scales", shade: "#3D4559" }
+    ]
+  };
+
+/*__PROPAGANDA_CONFIG__*/
+  const cfg = Object.assign({}, DEFAULTS, window.__PROPAGANDA_CONFIG__ || {});
+  const items = Array.isArray(cfg.items) && cfg.items.length >= 2 ? cfg.items : DEFAULTS.items;
+  const dur = Math.max(2, Number(cfg.durationSec) || DEFAULTS.durationSec);
+
+  const root = document.getElementById("root");
+  root.setAttribute("data-duration", String(dur));
+  document.documentElement.style.background = cfg.bgColor;
+  document.body.style.background = cfg.bgColor;
+  root.style.background = cfg.bgColor;
+
+  // 4-curve Cubic Bezier solver
+  function cubicBezier(p1x, p1y, p2x, p2y) {
+    return function (x) {
+      if (x <= 0) return 0;
+      if (x >= 1) return 1;
+      let t = x;
+      for (let i = 0; i < 8; i++) {
+        const mt = 1 - t;
+        const bx = 3 * mt * mt * t * p1x + 3 * mt * t * t * p2x + t * t * t;
+        const dx = 3 * mt * mt * p1x + 6 * mt * t * (p2x - p1x) + 3 * t * t * (1 - p2x);
+        if (Math.abs(dx) < 1e-6) break;
+        t = Math.max(0, Math.min(1, t - (bx - x) / dx));
+      }
+      const mt = 1 - t;
+      return 3 * mt * mt * t * p1y + 3 * mt * t * t * p2y + t * t * t;
+    };
+  }
+  const easeOut = cubicBezier(0.16, 1, 0.3, 1);
+  const easeIn = cubicBezier(0.55, 0.05, 0.85, 0.15);
+  const easeInOut = cubicBezier(0.65, 0, 0.35, 1);
+  const easeOutIn = cubicBezier(0.15, 0.85, 0.85, 0.15);
+
+  function solveSpring(tSec, stiffness, damping, mass) {
+    if (tSec <= 0) return 0;
+    const m = mass || 1;
+    const w0 = Math.sqrt(stiffness / m);
+    const zeta = damping / (2 * Math.sqrt(stiffness * m));
+    if (zeta < 1) {
+      const wd = w0 * Math.sqrt(1 - zeta * zeta);
+      const env = Math.exp(-zeta * w0 * tSec);
+      return 1 - env * (Math.cos(wd * tSec) + (zeta * w0 / wd) * Math.sin(wd * tSec));
+    }
+    const env = Math.exp(-w0 * tSec);
+    return 1 - env * (1 + w0 * tSec);
+  }
+
+  function clamp01(v) { return v < 0 ? 0 : v > 1 ? 1 : v; }
+  function seg(t, a, b, fn) {
+    const p = clamp01((t - a) / Math.max(1e-6, b - a));
+    return fn ? fn(p) : p;
+  }
+
+  function hexToRgb(hex) {
+    const h = (hex || "#DC2626").replace("#", "");
+    const n = parseInt(h.length === 3 ? h.split("").map(c => c + c).join("") : h, 16);
+    return [(n >> 16) & 255, (n >> 8) & 255, n & 255];
+  }
+  function lighten(hex, amt) {
+    const [r, g, b] = hexToRgb(hex);
+    const adj = c => Math.max(0, Math.min(255, Math.round(amt >= 0 ? c + (255 - c) * amt : c * (1 + amt))));
+    return `rgb(${adj(r)},${adj(g)},${adj(b)})`;
+  }
+
+  const ICONS = {
+    vault: '<rect x="3.5" y="4.5" width="17" height="15" rx="2.2"/><circle cx="12" cy="12" r="3.6"/><path d="M12 8.4V10M12 14v1.6M8.4 12H10M14 12h1.6"/>',
+    briefcase: '<rect x="3.5" y="7.5" width="17" height="12" rx="2.2"/><path d="M8.5 7.5V5.6c0-.9.7-1.6 1.6-1.6h3.8c.9 0 1.6.7 1.6 1.6v1.9"/><path d="M3.5 12.5h17"/>',
+    ledger: '<path d="M5 4.5h11.5L19 7v12.5H5z"/><path d="M8.5 9.5h7M8.5 13h7M8.5 16.5h4.5"/>',
+    scales: '<path d="M12 4.5v15M7 19.5h10M5.5 8h13"/><path d="M5.5 8l-2 5h4zM18.5 8l-2 5h4z"/>',
+    globe: '<circle cx="12" cy="12" r="8"/><path d="M4 12h16M12 4a12 12 0 0 1 0 16M12 4a12 12 0 0 0 0 16"/>',
+    key: '<circle cx="8.5" cy="12" r="3.8"/><path d="M12.3 12H20M17 12v3M19.5 12v2.2"/>'
+  };
+
+  const [ar, ag, ab] = hexToRgb(cfg.accentColor);
+  const bgGlow = document.getElementById("bgGlow");
+  bgGlow.style.background =
+    `radial-gradient(ellipse 68% 58% at 44% 34%, rgba(255,255,255,0.045) 0%, transparent 62%),` +
+    `radial-gradient(circle at 50% 50%, rgba(${ar},${ag},${ab},0.10) 0%, transparent 48%)`;
+
+  const slotGlow = document.getElementById("slotGlow");
+  slotGlow.style.background = `radial-gradient(circle, rgba(${ar},${ag},${ab},0.22) 0%, rgba(${ar},${ag},${ab},0) 64%)`;
+
+  const wordLeft = document.getElementById("wordLeft");
+  const wordRight = document.getElementById("wordRight");
+  wordLeft.textContent = cfg.prefix;
+  wordRight.textContent = cfg.suffix;
+
+  const corners = [0, 1, 2, 3].map(i => document.getElementById("c" + i));
+  const CORNER_DIR = [[-1, -1], [1, -1], [1, 1], [-1, 1]];
+  corners.forEach(c => {
+    c.setAttribute("stroke", cfg.accentColor);
+    c.style.filter = `drop-shadow(0 0 4px rgba(${ar},${ag},${ab},0.55))`;
+  });
+
+  const queueAnchor = document.getElementById("queueAnchor");
+  const roleChip = document.getElementById("roleChip");
+  const bracketWrap = document.getElementById("bracketWrap");
+
+  const medallionEls = [];
+  const roleEls = [];
+  const defaultShades = ["#242834", "#2C3140", "#343B4D", "#3D4559", "#464F66", "#505973"];
+
+  items.forEach((item, k) => {
+    const shade = item.shade || defaultShades[k % defaultShades.length];
+    const med = document.createElement("div");
+    med.className = "medallion";
+    med.style.background = `radial-gradient(120% 100% at 32% 18%, ${lighten(shade, 0.24)} 0%, ${shade} 55%, ${lighten(shade, -0.22)} 100%)`;
+    med.innerHTML = `<svg width="104" height="104" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">${ICONS[item.icon] || ICONS.vault}</svg>`;
+    queueAnchor.appendChild(med);
+    medallionEls.push(med);
+
+    const roleEl = document.createElement("div");
+    roleEl.className = "role-item";
+    roleEl.innerHTML = `<span class="role-dot" style="background:${cfg.accentColor};box-shadow:0 0 10px rgba(${ar},${ag},${ab},0.7);"></span><span>${item.role}</span>`;
+    roleChip.appendChild(roleEl);
+    roleEls.push(roleEl);
+  });
+
+  // Compute switch points dynamically for N items (default 4 items -> [0.24, 0.46, 0.68])
+  const nSwitches = Math.max(1, items.length - 1);
+  const SWITCHES = [];
+  const firstSwitch = 0.24;
+  const lastSwitchEnd = 0.82;
+  const switchSpan = nSwitches > 1 ? (lastSwitchEnd - 0.14 - firstSwitch) / (nSwitches - 1) : 0;
+  for (let i = 0; i < nSwitches; i++) {
+    SWITCHES.push(firstSwitch + i * switchSpan);
+  }
+  const STEP = 304; // 76 * 4
+
+  function springNorm(k) {
+    if (k <= 0) return 0;
+    if (k >= 1) return 1;
+    // Closed-form spring tuned to match E.spring(k, 0.25) feel (single crisp overshoot)
+    return solveSpring(k * 0.65, 220, 15.5, 1);
+  }
+
+  function posAt(tt) {
+    let p = 0;
+    for (let i = 0; i < SWITCHES.length; i++) {
+      const s0 = SWITCHES[i];
+      p += seg(tt, s0, s0 + 0.14, springNorm);
+    }
+    return p;
+  }
+
+  function seek(tSec) {
+    const clamped = Math.max(0, Math.min(dur, tSec));
+    const t = clamped / dur;
+
+    const pos = posAt(t);
+    const dt = 1 / 155;
+    const vel = posAt(t + dt * 0.5) - posAt(t - dt * 0.5);
+
+    let breath = 0;
+    for (let i = 0; i < SWITCHES.length; i++) {
+      const s0 = SWITCHES[i];
+      breath += Math.sin(seg(t, s0, s0 + 0.10) * Math.PI);
+    }
+
+    const lock = seg(t, 0.03, 0.17, easeOut);
+    const lockOp = seg(t, 0.03, 0.09, easeOut);
+    const wl = seg(t, 0.0, 0.13, easeOut);
+    const wr = seg(t, 0.035, 0.165, easeOut);
+
+    wordLeft.style.opacity = wl.toFixed(4);
+    wordLeft.style.transform = `translateY(${((1 - wl) * 40).toFixed(2)}px)`;
+    wordLeft.style.filter = wl < 0.995 ? `blur(${((1 - wl) * 8).toFixed(2)}px)` : "none";
+
+    wordRight.style.opacity = wr.toFixed(4);
+    wordRight.style.transform = `translateY(${((1 - wr) * 40).toFixed(2)}px)`;
+    wordRight.style.filter = wr < 0.995 ? `blur(${((1 - wr) * 8).toFixed(2)}px)` : "none";
+
+    slotGlow.style.opacity = lockOp.toFixed(4);
+
+    bracketWrap.style.opacity = lockOp.toFixed(4);
+    bracketWrap.style.transform = `scale(${(1 + Math.min(1, breath) * 0.07).toFixed(4)})`;
+    for (let i = 0; i < 4; i++) {
+      const dx = CORNER_DIR[i][0] * (1 - lock) * 14;
+      const dy = CORNER_DIR[i][1] * (1 - lock) * 14;
+      corners[i].setAttribute("transform", `translate(${dx.toFixed(2)} ${dy.toFixed(2)})`);
+    }
+
+    roleChip.style.opacity = lockOp.toFixed(4);
+    roleChip.style.transform = `translate(-50%, 232px) translateY(${((1 - lockOp) * 24).toFixed(2)}px)`;
+
+    const smear = Math.min(0.08, Math.abs(vel) * 0.24);
+    for (let k = 0; k < items.length; k++) {
+      const d = Math.abs(k - pos);
+      const sc = Math.max(0.5, 1 - d * 0.38);
+      const op = Math.max(0, 1 - d * 0.62);
+      const enter = seg(t, 0.02 + k * 0.03, 0.12 + k * 0.03, easeOut);
+      const ty = (k - pos) * STEP + (1 - enter) * 48;
+      const blurPx = Math.min(12, d * 9.6);
+
+      const med = medallionEls[k];
+      med.style.opacity = (op * enter).toFixed(4);
+      med.style.transform = `translateY(${ty.toFixed(2)}px) scale(${(sc * (1 - smear * 0.5)).toFixed(4)}, ${(sc * (1 + smear)).toFixed(4)})`;
+      med.style.filter = blurPx > 0.15 ? `blur(${blurPx.toFixed(2)}px)` : "none";
+
+      const rEl = roleEls[k];
+      rEl.style.transform = `translateY(${((k - pos) * 56).toFixed(2)}px)`;
+      rEl.style.opacity = Math.max(0, 1 - d * 2.2).toFixed(4);
+    }
+  }
+
+  let curTime = 0;
+  let isPaused = true;
+  const tl = {
+    seek(t) { curTime = t; seek(t); return tl; },
+    time(t) { if (t === undefined) return curTime; return tl.seek(t); },
+    progress(p) { if (p === undefined) return curTime / dur; return tl.seek(p * dur); },
+    duration() { return dur; },
+    totalDuration() { return dur; },
+    pause() { isPaused = true; return tl; },
+    paused(v) { if (v === undefined) return isPaused; isPaused = !!v; return tl; }
+  };
+
+  window.__timelines = window.__timelines || {};
+  window.__timelines["avatar-bracket-carousel"] = tl;
+  window.__hf = { seek };
+  seek(0);
+})();
+</script>
+</body>
+</html>

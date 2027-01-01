@@ -1,0 +1,24 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "type": "object",
+  "required": ["title", "points", "durationSec"],
+  "properties": {
+    "title": { "type": "string", "description": "عنوان الرسم البياني بالعربية" },
+    "unit": { "type": "string", "default": "مليار دولار" },
+    "lineColor": { "type": "string", "default": "#DC2626" },
+    "points": {
+      "type": "array",
+      "minItems": 3,
+      "items": {
+        "type": "object",
+        "required": ["label", "value"],
+        "properties": {
+          "label": { "type": "string" },
+          "value": { "type": "number" },
+          "highlight": { "type": "boolean" }
+        }
+      }
+    },
+    "durationSec": { "type": "number", "minimum": 4, "maximum": 14, "default": 7 }
+  }
+}

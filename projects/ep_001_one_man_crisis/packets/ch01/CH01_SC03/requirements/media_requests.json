@@ -1,0 +1,14 @@
+{
+  "schemaVersion": "propaganda.media-requests.v1",
+  "sceneId": "CH01_SC03",
+  "chapterId": "CH01",
+  "requests": [
+    {
+      "requestId": "CH01_SC03_BG",
+      "slotRole": "background_video",
+      "assetType": "stock_video",
+      "query": "20 billion $30 billion zero",
+      "rationale": "Contextual visual backing for cinematic_broll (CH01_SC03)."
+    }
+  ]
+}

@@ -1,0 +1,15 @@
+{
+  "sceneId": "CH02_SC06",
+  "assets": [
+    {
+      "requestId": "CH02_SC06_AROLL",
+      "slotRole": "aroll_clip",
+      "assetType": "brand_kit_aroll",
+      "fileName": "aroll_clip_TVHEAD_TALK_60S_1080P_HFLIP.webm",
+      "sourcePath": "C:\\Users\\moh15\\propaganda\\packages\\brand-kit\\assets\\tv-head\\animated-talking\\TVHEAD_TALK_60S_1080P_HFLIP.webm",
+      "sha256": "c2c922cd20660c9587bfa9da51812319e0ba6cc2463c488ca4dcf29fa0858b9e",
+      "arollOffsetSec": 0.93,
+      "arollMirrored": true
+    }
+  ]
+}

@@ -1,0 +1,82 @@
+{
+  "schemaVersion": "propaganda.scene-spec.v1",
+  "sceneId": "CH01_SC07",
+  "chapterId": "CH01",
+  "orderIndex": 6,
+  "isHook": false,
+  "startSec": 50.3,
+  "endSec": 56.74,
+  "durationSec": 6.44,
+  "narrationText": "Everyone assumed a giant sovereign wealth fund was imploding behind closed doors. They were completely wrong.",
+  "clauses": [
+    {
+      "clauseIndex": 8,
+      "text": "Everyone assumed a giant sovereign wealth fund was imploding behind closed doors.",
+      "startSec": 50.3,
+      "endSec": 54.26,
+      "wordCount": 12
+    },
+    {
+      "clauseIndex": 9,
+      "text": "They were completely wrong.",
+      "startSec": 55.06,
+      "endSec": 56.74,
+      "wordCount": 4
+    }
+  ],
+  "entities": [],
+  "rawTriggers": [
+    {
+      "triggerId": "CH01_SC07_TR03",
+      "timeSec": 54.4,
+      "localTimeSec": 4.1,
+      "word": "[PAUSE]",
+      "source": "dramatic_pause",
+      "weight": 0.88
+    },
+    {
+      "triggerId": "CH01_SC07_TR02",
+      "timeSec": 55.06,
+      "localTimeSec": 4.76,
+      "word": "They",
+      "source": "clause_boundary",
+      "weight": 0.65
+    },
+    {
+      "triggerId": "CH01_SC07_TR01",
+      "timeSec": 56.02,
+      "localTimeSec": 5.72,
+      "word": "wrong.",
+      "source": "contrast_pivot",
+      "weight": 0.85
+    }
+  ],
+  "activeTriggers": [
+    {
+      "triggerId": "CH01_SC07_TR03",
+      "timeSec": 54.4,
+      "localTimeSec": 4.1,
+      "word": "[PAUSE]",
+      "source": "dramatic_pause",
+      "weight": 0.88,
+      "kind": "shot_cut",
+      "motionHint": "switch_angle_or_broll"
+    },
+    {
+      "triggerId": "CH01_SC07_TR01",
+      "timeSec": 56.02,
+      "localTimeSec": 5.72,
+      "word": "wrong.",
+      "source": "contrast_pivot",
+      "weight": 0.85,
+      "kind": "in_scene_motion",
+      "motionHint": "camera_push_or_callout_highlight"
+    }
+  ],
+  "pauseAfterMs": 0,
+  "sceneType": "kinetic_statement",
+  "selectedTemplateId": "pill-slot-cycle",
+  "buildMode": "template",
+  "activationRatio": 0.8,
+  "cutRatio": 0.45
+}

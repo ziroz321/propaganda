@@ -1,0 +1,41 @@
+{
+  "schemaVersion": "propaganda.scene-module.v1",
+  "sceneId": "CH02_SC11",
+  "mode": "custom",
+  "templateConfig": {
+    "Nomura": {
+      "startSec": 73.94,
+      "endSec": 74.7
+    },
+    "UBS": {
+      "startSec": 74.7,
+      "endSec": 75.26
+    },
+    "Deutsche Bank": {
+      "startSec": 75.46,
+      "endSec": 76.26
+    },
+    "Goldman Sachs": {
+      "startSec": 80.7,
+      "endSec": 81.5
+    },
+    "millions": {
+      "startSec": 84.82,
+      "endSec": 85.3
+    },
+    "Goldman": {
+      "startSec": 86.42,
+      "endSec": 86.82
+    }
+  },
+  "customHtml": "<p><span data-start=\"73.94\" data-end=\"79.1\">Nomura, UBS, and Deutsche Bank lined up to finance his trades and collect his fees,</span> <span data-start=\"80.7\" data-end=\"86.82\">while Goldman Sachs watched its fiercest competitors pocket millions from the exact man Goldman had turned away.</span></p><img src=\"opening_visual.png\" alt=\"Side view of a quiet trading floor representing sidelines\" style=\"display:none;\"/><img src=\"closing_visual.png\" alt=\"Collage of competing banks highlighting rivalry\" style=\"display:none;\"/>",
+  "cameraPreset": "wide_push",
+  "openingVisual": "opening_visual.png",
+  "closingVisual": "closing_visual.png",
+  "appliedTriggerIds": [
+    "CH02_SC11_TR01",
+    "CH02_SC11_TR02",
+    "CH02_SC11_TR08",
+    "CH02_SC11_TR09"
+  ]
+}

@@ -1,0 +1,14 @@
+{
+  "schemaVersion": "propaganda.media-requests.v1",
+  "sceneId": "CH01_SC07",
+  "chapterId": "CH01",
+  "requests": [
+    {
+      "requestId": "CH01_SC07_BG",
+      "slotRole": "background_video",
+      "assetType": "stock_video",
+      "query": "kinetic_statement",
+      "rationale": "Contextual visual backing for kinetic_statement (CH01_SC07)."
+    }
+  ]
+}

@@ -1,0 +1,24 @@
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+html, body { width: 100%; height: 100%; overflow: hidden; background: #07090d; font-family: "Inter", "Segoe UI", sans-serif; color: #f4f6fa; }
+#viewport { position: relative; width: 100vw; height: 100vh; overflow: hidden; }
+#root { position: absolute; left: 0; top: 0; width: 1920px; height: 1080px; transform-origin: 0 0; overflow: hidden; background: #07080a; }
+#v1-aroll-base { position: absolute; inset: 0; z-index: 2; overflow: hidden; }
+.v1-studio-bg { position: absolute; inset: 0; background: radial-gradient(circle at 50% 42%, #192131 0%, #090c12 72%); }
+.v1-rim-glow { position: absolute; inset: 0; background: radial-gradient(circle at 50% 62%, rgba(56,189,248,0.16), transparent 64%); }
+#v1-cam-wrap { position: absolute; inset: 0; will-change: transform; }
+.v1-host { position: absolute; inset: 0; width: 1920px; height: 1080px; object-fit: contain; }
+#v2-overlay-track { position: absolute; inset: 0; z-index: 10; pointer-events: none; }
+.scene-slot { position: absolute; inset: 0; opacity: 0; visibility: hidden; overflow: hidden; will-change: transform, opacity; }
+.sub-shot { position: absolute; inset: 0; opacity: 0; visibility: hidden; overflow: hidden; will-change: transform, opacity; }
+.tpl-frame { position: absolute; inset: 0; width: 1920px; height: 1080px; border: 0; pointer-events: none; background: #07080a; }
+.media-bg { position: absolute; inset: 0; width: 1920px; height: 1080px; object-fit: cover; }
+.media-scrim { position: absolute; inset: 0; background: linear-gradient(180deg, rgba(7,9,13,0.18) 0%, rgba(7,9,13,0.58) 100%); z-index: 4; }
+.headline-block { position: absolute; z-index: 16; max-width: 1200px; }
+.headline-block.center { left: 110px; bottom: 120px; text-align: left; }
+.hl-title { font-size: 60px; font-weight: 800; line-height: 1.1; color: #f8fafc; text-shadow: 0 6px 24px rgba(0,0,0,0.75); }
+.hl-bar { width: 96px; height: 5px; background: #dc2626; margin-top: 16px; }
+.motion-callout { position: absolute; top: 88px; right: 96px; z-index: 22; display: flex; align-items: center; gap: 14px; padding: 14px 24px; background: rgba(10,12,18,0.88); border-left: 5px solid #dc2626; border-radius: 4px; opacity: 0; transform: translate3d(40px, 0, 0); pointer-events: none; }
+.mc-tag { font-size: 20px; font-weight: 700; letter-spacing: 0.16em; color: #ef4444; }
+.mc-val { font-size: 32px; font-weight: 800; color: #ffffff; }
+#vignette { position: absolute; inset: 0; pointer-events: none; z-index: 30; background: radial-gradient(circle at center, transparent 58%, rgba(0,0,0,0.62) 100%); }
+#cut-dip { position: absolute; inset: 0; pointer-events: none; z-index: 40; background: #000; opacity: 0; }

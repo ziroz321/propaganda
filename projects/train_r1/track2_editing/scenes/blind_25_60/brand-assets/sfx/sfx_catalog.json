@@ -1,0 +1,412 @@
+{
+  "version": "3.0.0",
+  "policy": {
+    "zero_music": true,
+    "real_recordings_only": true,
+    "target_lufs": -14.0,
+    "true_peak_dbtp": -1.5
+  },
+  "groups": [
+    "camera",
+    "transitions",
+    "ui_evidence",
+    "drama_impact",
+    "ambience_nature"
+  ],
+  "count": 20,
+  "items": [
+    {
+      "sfx_id": "cam_air_pan_ov_01",
+      "category": "camera",
+      "narrative_category": "camera",
+      "path": "camera/cam_air_pan_ov_01.wav",
+      "duration_ms": 490,
+      "peak_offset_ms": 70,
+      "sample_rate": 48000,
+      "channels": 1,
+      "peak_dbfs": -1.5,
+      "tags": [
+        "air",
+        "attack",
+        "bamboo",
+        "cc0",
+        "cut",
+        "domain",
+        "flup",
+        "freesound",
+        "h2",
+        "luft",
+        "openverse"
+      ],
+      "source": {
+        "provider": "openverse_freesound",
+        "license": "cc0",
+        "creator": "qubodup",
+        "landing_url": "https://freesound.org/people/qubodup/sounds/60026"
+      }
+    },
+    {
+      "sfx_id": "cam_focus_lock_ov_01",
+      "category": "camera",
+      "narrative_category": "camera",
+      "path": "camera/cam_focus_lock_ov_01.wav",
+      "duration_ms": 1529,
+      "peak_offset_ms": 22,
+      "sample_rate": 48000,
+      "channels": 1,
+      "peak_dbfs": -1.5,
+      "tags": [
+        "auto-focus",
+        "beep",
+        "camera",
+        "cc0",
+        "digital",
+        "focus",
+        "freesound",
+        "openverse",
+        "photography",
+        "picture"
+      ],
+      "source": {
+        "provider": "openverse_freesound",
+        "license": "cc0",
+        "creator": "athenspublic",
+        "landing_url": "https://freesound.org/people/athenspublic/sounds/266753"
+      }
+    },
+    {
+      "sfx_id": "cam_lens_move_ov_01",
+      "category": "camera",
+      "narrative_category": "camera",
+      "path": "camera/cam_lens_move_ov_01.wav",
+      "duration_ms": 1483,
+      "peak_offset_ms": 1094,
+      "sample_rate": 48000,
+      "channels": 1,
+      "peak_dbfs": -1.5,
+      "tags": [
+        "Camera",
+        "D800",
+        "Kamera",
+        "Lens",
+        "Mirror",
+        "Nikon",
+        "Shutter",
+        "Sound",
+        "cc0",
+        "freesound",
+        "openverse"
+      ],
+      "source": {
+        "provider": "openverse_freesound",
+        "license": "cc0",
+        "creator": "spy15",
+        "landing_url": "https://freesound.org/people/spy15/sounds/270874"
+      }
+    },
+    {
+      "sfx_id": "cam_silk_whoosh_dsp_01",
+      "category": "camera",
+      "narrative_category": "camera",
+      "path": "camera/cam_silk_whoosh_dsp_01.wav",
+      "duration_ms": 850,
+      "peak_offset_ms": 428,
+      "sample_rate": 48000,
+      "channels": 1,
+      "peak_dbfs": -1.5,
+      "tags": [
+        "camera",
+        "real",
+        "cc0"
+      ]
+    },
+    {
+      "sfx_id": "cam_whoosh_soft_ov_01",
+      "category": "camera",
+      "narrative_category": "camera",
+      "path": "camera/cam_whoosh_soft_ov_01.wav",
+      "duration_ms": 947,
+      "peak_offset_ms": 444,
+      "sample_rate": 48000,
+      "channels": 1,
+      "peak_dbfs": -1.5,
+      "tags": [
+        "buzz",
+        "cc0",
+        "digital",
+        "electrical",
+        "freesound",
+        "openverse",
+        "whoosh"
+      ],
+      "source": {
+        "provider": "openverse_freesound",
+        "license": "cc0",
+        "creator": "ludvique",
+        "landing_url": "https://freesound.org/people/ludvique/sounds/71852"
+      }
+    },
+    {
+      "sfx_id": "trans_cinematic_whoosh_dsp_01",
+      "category": "transitions",
+      "narrative_category": "transitions",
+      "path": "transitions/trans_cinematic_whoosh_dsp_01.wav",
+      "duration_ms": 700,
+      "peak_offset_ms": 378,
+      "sample_rate": 48000,
+      "channels": 1,
+      "peak_dbfs": -1.5,
+      "tags": [
+        "transitions",
+        "real",
+        "cc0"
+      ]
+    },
+    {
+      "sfx_id": "trans_swish_cut_ov_01",
+      "category": "transitions",
+      "narrative_category": "transitions",
+      "path": "transitions/trans_swish_cut_ov_01.wav",
+      "duration_ms": 743,
+      "peak_offset_ms": 38,
+      "sample_rate": 48000,
+      "channels": 1,
+      "peak_dbfs": -1.5,
+      "tags": [
+        "cc0",
+        "freesound",
+        "knife",
+        "knives",
+        "metal",
+        "openverse",
+        "swish"
+      ],
+      "source": {
+        "provider": "openverse_freesound",
+        "license": "cc0",
+        "creator": "jawbutch",
+        "landing_url": "https://freesound.org/people/jawbutch/sounds/344403"
+      }
+    },
+    {
+      "sfx_id": "trans_tape_glitch_dsp_01",
+      "category": "transitions",
+      "narrative_category": "transitions",
+      "path": "transitions/trans_tape_glitch_dsp_01.wav",
+      "duration_ms": 360,
+      "peak_offset_ms": 133,
+      "sample_rate": 48000,
+      "channels": 1,
+      "peak_dbfs": -1.5,
+      "tags": [
+        "transitions",
+        "real",
+        "cc0"
+      ]
+    },
+    {
+      "sfx_id": "trans_whoosh_fast_ov_01",
+      "category": "transitions",
+      "narrative_category": "transitions",
+      "path": "transitions/trans_whoosh_fast_ov_01.wav",
+      "duration_ms": 2624,
+      "peak_offset_ms": 755,
+      "sample_rate": 48000,
+      "channels": 1,
+      "peak_dbfs": -1.5,
+      "tags": [
+        "cc0",
+        "fast",
+        "freesound",
+        "impact",
+        "move",
+        "openverse",
+        "transition",
+        "whoosh",
+        "woosh"
+      ],
+      "source": {
+        "provider": "openverse_freesound",
+        "license": "cc0",
+        "creator": "chriskalos",
+        "landing_url": "https://freesound.org/people/chriskalos/sounds/172779"
+      }
+    },
+    {
+      "sfx_id": "paper_turn_real_ov_01",
+      "category": "ui_evidence",
+      "narrative_category": "ui_evidence",
+      "path": "ui_evidence/paper_turn_real_ov_01.wav",
+      "duration_ms": 1894,
+      "peak_offset_ms": 855,
+      "sample_rate": 48000,
+      "channels": 1,
+      "peak_dbfs": -1.5,
+      "tags": [
+        "ui_evidence",
+        "real",
+        "cc0"
+      ]
+    },
+    {
+      "sfx_id": "shutter_real_ov_01",
+      "category": "ui_evidence",
+      "narrative_category": "ui_evidence",
+      "path": "ui_evidence/shutter_real_ov_01.wav",
+      "duration_ms": 295,
+      "peak_offset_ms": 111,
+      "sample_rate": 48000,
+      "channels": 1,
+      "peak_dbfs": -1.5,
+      "tags": [
+        "ui_evidence",
+        "real",
+        "cc0"
+      ]
+    },
+    {
+      "sfx_id": "typewriter_real_ov_01",
+      "category": "ui_evidence",
+      "narrative_category": "ui_evidence",
+      "path": "ui_evidence/typewriter_real_ov_01.wav",
+      "duration_ms": 275,
+      "peak_offset_ms": 44,
+      "sample_rate": 48000,
+      "channels": 1,
+      "peak_dbfs": -1.5,
+      "tags": [
+        "ui_evidence",
+        "real",
+        "cc0"
+      ]
+    },
+    {
+      "sfx_id": "ui_marker_sweep_dsp_01",
+      "category": "ui_evidence",
+      "narrative_category": "ui_evidence",
+      "path": "ui_evidence/ui_marker_sweep_dsp_01.wav",
+      "duration_ms": 650,
+      "peak_offset_ms": 117,
+      "sample_rate": 48000,
+      "channels": 1,
+      "peak_dbfs": -1.5,
+      "tags": [
+        "ui_evidence",
+        "real",
+        "cc0"
+      ]
+    },
+    {
+      "sfx_id": "ui_soft_lock_dsp_01",
+      "category": "ui_evidence",
+      "narrative_category": "ui_evidence",
+      "path": "ui_evidence/ui_soft_lock_dsp_01.wav",
+      "duration_ms": 180,
+      "peak_offset_ms": 8,
+      "sample_rate": 48000,
+      "channels": 1,
+      "peak_dbfs": -1.5,
+      "tags": [
+        "ui_evidence",
+        "real",
+        "cc0"
+      ]
+    },
+    {
+      "sfx_id": "clock_tick_real_ov_01",
+      "category": "drama_impact",
+      "narrative_category": "drama_impact",
+      "path": "drama_impact/clock_tick_real_ov_01.wav",
+      "duration_ms": 2000,
+      "peak_offset_ms": 1045,
+      "sample_rate": 48000,
+      "channels": 1,
+      "peak_dbfs": -1.5,
+      "tags": [
+        "drama_impact",
+        "real",
+        "cc0"
+      ]
+    },
+    {
+      "sfx_id": "drama_sub_hit_dsp_01",
+      "category": "drama_impact",
+      "narrative_category": "drama_impact",
+      "path": "drama_impact/drama_sub_hit_dsp_01.wav",
+      "duration_ms": 1250,
+      "peak_offset_ms": 50,
+      "sample_rate": 48000,
+      "channels": 1,
+      "peak_dbfs": -1.5,
+      "tags": [
+        "drama_impact",
+        "real",
+        "cc0"
+      ]
+    },
+    {
+      "sfx_id": "drama_tension_riser_dsp_01",
+      "category": "drama_impact",
+      "narrative_category": "drama_impact",
+      "path": "drama_impact/drama_tension_riser_dsp_01.wav",
+      "duration_ms": 2400,
+      "peak_offset_ms": 2216,
+      "sample_rate": 48000,
+      "channels": 1,
+      "peak_dbfs": -1.5,
+      "tags": [
+        "drama_impact",
+        "real",
+        "cc0"
+      ]
+    },
+    {
+      "sfx_id": "drama_verdict_thud_dsp_01",
+      "category": "drama_impact",
+      "narrative_category": "drama_impact",
+      "path": "drama_impact/drama_verdict_thud_dsp_01.wav",
+      "duration_ms": 750,
+      "peak_offset_ms": 45,
+      "sample_rate": 48000,
+      "channels": 1,
+      "peak_dbfs": -1.5,
+      "tags": [
+        "drama_impact",
+        "real",
+        "cc0"
+      ]
+    },
+    {
+      "sfx_id": "amb_crt_hum_dsp_01",
+      "category": "ambience_nature",
+      "narrative_category": "ambience_nature",
+      "path": "ambience_nature/amb_crt_hum_dsp_01.wav",
+      "duration_ms": 5000,
+      "peak_offset_ms": 3500,
+      "sample_rate": 48000,
+      "channels": 1,
+      "peak_dbfs": -1.5,
+      "tags": [
+        "ambience_nature",
+        "real",
+        "cc0"
+      ]
+    },
+    {
+      "sfx_id": "amb_window_rain_dsp_01",
+      "category": "ambience_nature",
+      "narrative_category": "ambience_nature",
+      "path": "ambience_nature/amb_window_rain_dsp_01.wav",
+      "duration_ms": 5000,
+      "peak_offset_ms": 4200,
+      "sample_rate": 48000,
+      "channels": 1,
+      "peak_dbfs": -1.5,
+      "tags": [
+        "ambience_nature",
+        "real",
+        "cc0"
+      ]
+    }
+  ]
+}

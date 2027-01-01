@@ -1,0 +1,405 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=1920, height=1080, initial-scale=1.0" />
+<title>Sakuga Timing Shift</title>
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+  html, body, #root {
+    width: 1920px;
+    height: 1080px;
+    overflow: hidden;
+    background: #F4F2EC;
+    font-family: "Inter", "Space Grotesk", "IBM Plex Sans Arabic", sans-serif;
+    -webkit-font-smoothing: antialiased;
+  }
+  .layer-abs { position: absolute; inset: 0; overflow: hidden; }
+  .grain {
+    position: absolute; inset: 0; pointer-events: none;
+    opacity: 0.05; mix-blend-mode: multiply;
+    background-image: radial-gradient(rgba(11,12,16,0.28) 1px, transparent 0);
+    background-size: 4px 4px;
+  }
+</style>
+</head>
+<body>
+<div id="root" data-composition-id="sakuga-timing-shift" data-width="1920" data-height="1080" data-fps="30" data-duration="5"></div>
+<script>
+/*__PROPAGANDA_CONFIG__*/
+(function () {
+  const DEFAULT_CFG = {
+    durationSec: 5.0,
+    cardHeader: "CAPITAL VELOCITY",
+    cardTag: "FY 2025",
+    metricMain: "$4.8",
+    metricUnit: "T",
+    cardSub: "uninsured shadow credit",
+    accentColor: "#DC2626",
+    sheetLabel: "Exposure sheet"
+  };
+
+  const cfg = Object.assign({}, DEFAULT_CFG, window.__PROPAGANDA_CONFIG__ || {});
+  const DURATION = Math.max(3.0, Number(cfg.durationSec) || 5.0);
+  const root = document.getElementById("root");
+  root.setAttribute("data-duration", String(DURATION));
+
+  function cubicBezier(x1, y1, x2, y2) {
+    return function (x) {
+      if (x <= 0) return 0;
+      if (x >= 1) return 1;
+      let t = x;
+      for (let i = 0; i < 6; i++) {
+        const mt = 1 - t;
+        const bx = 3 * mt * mt * t * x1 + 3 * mt * t * t * x2 + t * t * t;
+        const dx = 3 * mt * mt * x1 + 6 * mt * t * (x2 - x1) + 3 * t * t * (1 - x2);
+        if (Math.abs(dx) < 1e-6) break;
+        t = Math.max(0, Math.min(1, t - (bx - x) / dx));
+      }
+      const mt = 1 - t;
+      return 3 * mt * mt * t * y1 + 3 * mt * t * t * y2 + t * t * t;
+    };
+  }
+  const EASE = {
+    easeOut: cubicBezier(0.16, 1, 0.3, 1),
+    easeIn: cubicBezier(0.55, 0.05, 0.85, 0.15),
+    easeInOut: cubicBezier(0.65, 0, 0.35, 1),
+    easeOutIn: cubicBezier(0.15, 0.85, 0.85, 0.15),
+    outCubic: cubicBezier(0.215, 0.61, 0.355, 1)
+  };
+  function solveSpring(tSec, stiffness, damping, mass) {
+    if (tSec <= 0) return 0;
+    const m = mass || 1, k = stiffness || 180, c = damping || 18;
+    const w0 = Math.sqrt(k / m), zeta = c / (2 * Math.sqrt(k * m));
+    if (zeta < 1) {
+      const wd = w0 * Math.sqrt(1 - zeta * zeta);
+      return 1 - Math.exp(-zeta * w0 * tSec) * (Math.cos(wd * tSec) + (zeta * w0 / wd) * Math.sin(wd * tSec));
+    }
+    return 1 - Math.exp(-w0 * tSec) * (1 + w0 * tSec);
+  }
+  function clamp(v, lo, hi) { return Math.max(lo, Math.min(hi, v)); }
+  function mix(a, b, t) { return a + (b - a) * t; }
+  function ramp(f, start, dur, easeFn) {
+    const p = clamp((f - start) / dur, 0, 1);
+    return easeFn ? easeFn(p) : p;
+  }
+  function outPoly4(t) { return 1 - Math.pow(1 - clamp(t, 0, 1), 4); }
+  function inOutCubic(t) {
+    const p = clamp(t, 0, 1);
+    return p < 0.5 ? 4 * p * p * p : 1 - Math.pow(-2 * p + 2, 3) / 2;
+  }
+  function hash(n) {
+    const s = Math.sin(n * 127.3) * 43758.5453;
+    return s - Math.floor(s);
+  }
+
+  const INK = "#0B0C10";
+  const INK2 = "#4A4E5A";
+  const INK3 = "#7C8190";
+  const PAPER = "#F4F2EC";
+  const SURF = "#FFFFFF";
+  const ACC = cfg.accentColor || "#DC2626";
+  const PENCIL = "#3B6EB5";
+
+  const W = 1920;
+  const CARD_W = 600;
+  const CARD_H = 360;
+  const CARD_Y = 330;
+  const X_LEFT = 140;
+  const X_RIGHT = 1180;
+  const X_CENTER = (W - CARD_W) / 2; // 660
+  const OVERSHOOT = 40;
+
+  const SWITCH = 48;
+  const ARRIVE = 68;
+  const SETTLE = 74;
+  const BOIL_FREEZE = 108;
+
+  const STRIP_N = 30;
+  const CELL = 44;
+  const CELL_GAP = 6;
+  const STRIP_W = STRIP_N * CELL + (STRIP_N - 1) * CELL_GAP;
+  const STRIP_X = (W - STRIP_W) / 2;
+  const STRIP_Y = 826;
+
+  // Build field guide ticks
+  let ticks = "";
+  for (let i = 0; i < 17; i++) {
+    const tx = (110 + i * 106.25).toFixed(2);
+    ticks += '<line x1="' + tx + '" x2="' + tx + '" y1="110" y2="124"/>';
+  }
+
+  // Build exposure sheet cells
+  let cellsHtml = "";
+  for (let i = 0; i < STRIP_N; i++) {
+    cellsHtml += '<div id="cell-' + i + '" style="position:absolute;left:' + (i * (CELL + CELL_GAP)) + 'px;top:0;width:' + CELL + 'px;height:64px;border-radius:4px;display:flex;align-items:center;justify-content:center;"></div>';
+  }
+
+  // Build 9 speed lines
+  let spPaths = "";
+  for (let i = 0; i < 9; i++) {
+    spPaths += '<path id="sp-' + i + '" d="" fill="' + INK + '" opacity="0.85"/>';
+  }
+
+  root.innerHTML =
+    '<div id="cam-wrap" class="layer-abs" style="transform-origin:50% 46%;background:radial-gradient(ellipse 90% 80% at 45% 22%, #FAF8F3 0%, ' + PAPER + ' 65%, #E7E3D9 100%);">' +
+      // Peg holes
+      '<div style="position:absolute;top:34px;left:613px;width:34px;height:34px;border-radius:17px;background:rgba(11,12,16,0.13);box-shadow:inset 0 3px 5px rgba(11,12,16,0.22);"></div>' +
+      '<div style="position:absolute;top:34px;left:910px;width:100px;height:34px;border-radius:17px;background:rgba(11,12,16,0.13);box-shadow:inset 0 3px 5px rgba(11,12,16,0.22);"></div>' +
+      '<div style="position:absolute;top:34px;left:1273px;width:34px;height:34px;border-radius:17px;background:rgba(11,12,16,0.13);box-shadow:inset 0 3px 5px rgba(11,12,16,0.22);"></div>' +
+      // Pencil field guide
+      '<svg width="1920" height="1080" style="position:absolute;inset:0;pointer-events:none;">' +
+        '<g stroke="rgba(59,110,181,0.22)" stroke-width="1.5" fill="none">' +
+          '<rect x="110" y="110" width="1700" height="860" rx="4"/>' +
+          '<rect x="260" y="190" width="1400" height="700" stroke-dasharray="10 8"/>' +
+          '<line x1="940" x2="980" y1="540" y2="540"/>' +
+          '<line x1="960" x2="960" y1="520" y2="560"/>' +
+          ticks +
+        '</g>' +
+        '<text x="1800" y="100" text-anchor="end" fill="rgba(59,110,181,0.48)" font-size="22" font-family="JetBrains Mono, monospace">12 FLD</text>' +
+      '</svg>' +
+      // Impact frame overlay (f48-49)
+      '<div id="impact-bg" class="layer-abs" style="background:' + INK + ';display:none;">' +
+        '<svg width="1920" height="1080" style="position:absolute;inset:0;"><path id="focus-lines" d="" fill="' + PAPER + '" opacity="0.92"/></svg>' +
+      '</div>' +
+      // Center dashed landing slot
+      '<div id="landing-slot" style="position:absolute;left:' + (X_CENTER - 10) + 'px;top:' + (CARD_Y - 10) + 'px;width:' + (CARD_W + 20) + 'px;height:' + (CARD_H + 20) + 'px;border-radius:36px;border:2px dashed rgba(59,110,181,0.42);"></div>' +
+      // Speed lines SVG
+      '<svg id="speed-svg" width="1920" height="1080" style="position:absolute;inset:0;display:none;pointer-events:none;">' + spPaths + '</svg>' +
+      // Hero Cel Card
+      '<div id="card-wrap" style="position:absolute;left:0;top:' + CARD_Y + 'px;transform-origin:50% 100%;">' +
+        '<div id="card-shadow" style="position:absolute;width:' + CARD_W + 'px;height:' + CARD_H + 'px;border-radius:30px;background:' + INK + ';opacity:0.92;"></div>' +
+        '<div style="position:relative;width:' + CARD_W + 'px;height:' + CARD_H + 'px;border-radius:30px;background:' + SURF + ';border:5px solid ' + INK + ';padding:30px 40px;overflow:hidden;">' +
+          '<div style="position:absolute;right:-60px;bottom:-80px;width:360px;height:220px;border-radius:50%;background:rgba(11,12,16,0.045);"></div>' +
+          '<div style="display:flex;align-items:center;gap:14px;">' +
+            '<svg width="36" height="36" viewBox="0 0 36 36"><rect x="2" y="2" width="32" height="32" rx="8" fill="' + INK + '"/><rect x="8" y="9" width="20" height="5" rx="1.5" fill="' + ACC + '"/><rect x="8" y="18" width="14" height="5" rx="1.5" fill="#F4F4F5"/></svg>' +
+            '<div style="font-family:\'Space Grotesk\',sans-serif;font-size:28px;font-weight:800;color:' + INK + ';letter-spacing:0.02em;">' + cfg.cardHeader + '</div>' +
+            '<div style="margin-left:auto;font-family:\'JetBrains Mono\',monospace;font-size:20px;font-weight:600;color:' + INK2 + ';">' + cfg.cardTag + '</div>' +
+          '</div>' +
+          '<div style="font-family:\'Space Grotesk\',sans-serif;font-size:154px;font-weight:900;color:' + INK + ';margin-top:22px;letter-spacing:-0.05em;line-height:0.9;">' +
+            cfg.metricMain + '<span style="color:' + ACC + ';font-size:116px;margin-left:4px;">' + cfg.metricUnit + '</span>' +
+          '</div>' +
+          '<div style="font-size:34px;font-weight:600;color:' + INK2 + ';margin-top:18px;">' + cfg.cardSub + '</div>' +
+        '</div>' +
+      '</div>' +
+      // Top-left boiling timing badge
+      '<div id="badge-wrap" style="position:absolute;left:150px;top:120px;">' +
+        '<div id="badge-boil" style="transform-origin:0% 60%;display:inline-block;">' +
+          '<div style="display:flex;align-items:baseline;gap:26px;">' +
+            '<div id="badge-main" style="font-family:\'Space Grotesk\',sans-serif;font-size:110px;font-weight:900;font-style:italic;letter-spacing:-0.04em;color:' + INK + ';">ON <span id="badge-num">3s</span></div>' +
+            '<div id="badge-jp" style="font-family:Georgia,serif;font-size:38px;font-weight:700;color:' + ACC + ';">3コマ打ち</div>' +
+          '</div>' +
+          '<svg width="300" height="24" style="display:block;margin-top:2px;overflow:visible;">' +
+            '<path id="badge-ul" d="" fill="none" stroke="' + INK + '" stroke-width="8" stroke-linecap="round"/>' +
+          '</svg>' +
+        '</div>' +
+        '<div id="badge-sub" style="font-size:34px;font-weight:500;color:' + INK2 + ';margin-top:10px;">10 drawings per second</div>' +
+      '</div>' +
+      // Top-right sheet counter
+      '<div id="tr-meta" style="position:absolute;right:150px;top:146px;text-align:right;font-family:\'JetBrains Mono\',monospace;font-size:24px;font-weight:600;letter-spacing:0.12em;color:' + INK3 + ';">' +
+        '<div id="tr-line1">ARCHIVE · REEL 04</div>' +
+        '<div id="tr-line2" style="margin-top:8px;">A01 · 16 dwg</div>' +
+      '</div>' +
+      // Bottom 30-cell Exposure Sheet
+      '<div id="strip-wrap" style="position:absolute;left:' + STRIP_X + 'px;top:' + STRIP_Y + 'px;">' +
+        '<div style="position:absolute;left:-6px;top:-6px;width:' + (STRIP_W + 12) + 'px;height:76px;border-radius:8px;border:1.5px solid rgba(11,12,16,0.25);"></div>' +
+        cellsHtml +
+        '<div style="position:absolute;left:0;top:92px;width:' + STRIP_W + 'px;display:flex;justify-content:space-between;font-size:30px;font-weight:500;color:' + INK3 + ';">' +
+          '<span>' + cfg.sheetLabel + '</span>' +
+          '<span style="font-family:\'JetBrains Mono\',monospace;font-size:26px;">1 sec · 30 frames</span>' +
+        '</div>' +
+      '</div>' +
+      '<div class="grain"></div>' +
+    '</div>';
+
+  const camWrap = document.getElementById("cam-wrap");
+  const impactBg = document.getElementById("impact-bg");
+  const focusLinesPath = document.getElementById("focus-lines");
+  const landingSlot = document.getElementById("landing-slot");
+  const speedSvg = document.getElementById("speed-svg");
+  const spEls = [];
+  for (let i = 0; i < 9; i++) spEls.push(document.getElementById("sp-" + i));
+  const cardWrap = document.getElementById("card-wrap");
+  const cardShadow = document.getElementById("card-shadow");
+  const badgeWrap = document.getElementById("badge-wrap");
+  const badgeBoil = document.getElementById("badge-boil");
+  const badgeMain = document.getElementById("badge-main");
+  const badgeNum = document.getElementById("badge-num");
+  const badgeJp = document.getElementById("badge-jp");
+  const badgeUl = document.getElementById("badge-ul");
+  const badgeSub = document.getElementById("badge-sub");
+  const trMeta = document.getElementById("tr-meta");
+  const trLine2 = document.getElementById("tr-line2");
+  const stripWrap = document.getElementById("strip-wrap");
+  const cellEls = [];
+  for (let i = 0; i < STRIP_N; i++) cellEls.push(document.getElementById("cell-" + i));
+
+  function pos1(t) {
+    return mix(X_LEFT, X_RIGHT, clamp(t / (SWITCH - 3), 0, 1));
+  }
+  function pos2(t) {
+    if (t < ARRIVE) {
+      return mix(X_RIGHT, X_CENTER - OVERSHOOT, outPoly4((t - SWITCH) / (ARRIVE - SWITCH)));
+    }
+    return mix(X_CENTER - OVERSHOOT, X_CENTER, inOutCubic((t - ARRIVE) / (SETTLE - ARRIVE)));
+  }
+
+  let currentTime = 0;
+  function seek(tSec) {
+    currentTime = clamp(Number(tSec) || 0, 0, DURATION);
+    const f = (currentTime / DURATION) * 150;
+
+    const onThrees = f < SWITCH;
+    const impact = f >= SWITCH && f <= SWITCH + 1.5;
+
+    const q = Math.floor(f / 3) * 3;
+    const drawing = Math.floor(q / 3);
+    const x = onThrees ? pos1(q) : pos2(f);
+
+    const rot = onThrees
+      ? Math.sin(q * 0.7) * 5
+      : mix(-4, 0, EASE.outCubic(clamp((f - SWITCH) / 8, 0, 1)));
+    const hop = onThrees ? (drawing % 2 === 0 ? -18 : -2) : 0;
+    const poseSX = onThrees ? (drawing % 2 === 0 ? 0.97 : 1.035) : 1;
+    const poseSY = onThrees ? (drawing % 2 === 0 ? 1.035 : 0.97) : 1;
+
+    const v = onThrees ? 0 : Math.abs(pos2(f) - pos2(f - 1));
+    const sFac = Math.min(v / 60, 1);
+    const stretchX = 1 + 0.3 * sFac;
+    const stretchY = 1 - 0.1 * sFac;
+
+    let sqX = 1, sqY = 1;
+    if (f >= SETTLE - 2 && f <= SETTLE + 1) {
+      const p = EASE.outCubic((f - (SETTLE - 2)) / 3);
+      sqX = mix(1, 0.92, p);
+      sqY = mix(1, 1.07, p);
+    } else if (f > SETTLE + 1 && f <= SETTLE + 6) {
+      const p = EASE.outCubic((f - (SETTLE + 1)) / 5);
+      sqX = mix(0.92, 1, p);
+      sqY = mix(1.07, 1, p);
+    }
+
+    const shOff = onThrees ? (hop < -5 ? 18 : 10) : 10 + 10 * sFac;
+
+    // Camera gentle push on hold
+    const cam = mix(1, 1.02, ramp(f, SETTLE, 150 - SETTLE, EASE.easeOut));
+    camWrap.style.transform = "scale(" + cam.toFixed(5) + ")";
+
+    // Impact frame
+    if (impact) {
+      impactBg.style.display = "block";
+      landingSlot.style.display = "none";
+      stripWrap.style.display = "none";
+      const cx = x + CARD_W / 2;
+      const cy = CARD_Y + CARD_H / 2;
+      let d = "";
+      for (let i = 0; i < 64; i++) {
+        const a = (i / 64) * Math.PI * 2 + hash(i + Math.floor(f)) * 0.05;
+        const r0 = 300 + hash(i * 1.7 + Math.floor(f)) * 220;
+        const r1 = 1500;
+        const wd = 0.012 + hash(i * 4.1) * 0.02;
+        d += "M" + (cx + Math.cos(a) * r0).toFixed(1) + "," + (cy + Math.sin(a) * r0).toFixed(1) +
+             " L" + (cx + Math.cos(a - wd) * r1).toFixed(1) + "," + (cy + Math.sin(a - wd) * r1).toFixed(1) +
+             " L" + (cx + Math.cos(a + wd) * r1).toFixed(1) + "," + (cy + Math.sin(a + wd) * r1).toFixed(1) + " Z ";
+      }
+      focusLinesPath.setAttribute("d", d);
+    } else {
+      impactBg.style.display = "none";
+      landingSlot.style.display = "block";
+      stripWrap.style.display = "block";
+    }
+
+    // Speed lines
+    if (!onThrees && !impact && sFac > 0.08) {
+      speedSvg.style.display = "block";
+      for (let i = 0; i < 9; i++) {
+        const yy = CARD_Y + 20 + hash(i * 7.3 + f * 0.37) * (CARD_H - 40);
+        const len = (160 + hash(i * 3.1 + f) * 260) * sFac;
+        const x0 = x + CARD_W * stretchX * 0.8 + hash(i * 5.7 + f * 1.3) * 80;
+        const th = 3 + hash(i * 2.9) * 6;
+        spEls[i].setAttribute("d", "M" + x0.toFixed(1) + " " + (yy - th / 2).toFixed(1) + " L" + (x0 + len).toFixed(1) + " " + yy.toFixed(1) + " L" + x0.toFixed(1) + " " + (yy + th / 2).toFixed(1) + " Z");
+      }
+    } else {
+      speedSvg.style.display = "none";
+    }
+
+    // Card transform & shadow
+    cardWrap.style.transform = "translate(" + x.toFixed(2) + "px, " + hop.toFixed(2) + "px) rotate(" + rot.toFixed(2) + "deg) scaleX(" + (stretchX * sqX * poseSX).toFixed(4) + ") scaleY(" + (stretchY * sqY * poseSY).toFixed(4) + ")";
+    cardShadow.style.left = shOff.toFixed(1) + "px";
+    cardShadow.style.top = (shOff + (onThrees ? -hop * 0.6 : 0)).toFixed(1) + "px";
+    cardShadow.style.background = impact ? ACC : INK;
+    cardShadow.style.opacity = impact ? "1" : "0.92";
+
+    // Boiling badge
+    const qb = Math.min(Math.floor(f / 4) * 4, BOIL_FREEZE);
+    const bx = (hash(qb + 1) - 0.5) * 5;
+    const by = (hash(qb + 2) - 0.5) * 5;
+    const brot = (hash(qb + 3) - 0.5) * 2;
+    const ul0 = (hash(qb * 3 + 11) - 0.5) * 8;
+    const ul1 = (hash(qb * 3 + 18) - 0.5) * 8;
+    const ul2 = (hash(qb * 3 + 25) - 0.5) * 8;
+    const ul3 = (hash(qb * 3 + 32) - 0.5) * 8;
+
+    let pop = 1;
+    if (f >= SWITCH && f <= SWITCH + 3) pop = mix(1, 1.25, EASE.outCubic((f - SWITCH) / 3));
+    else if (f > SWITCH + 3 && f <= SWITCH + 10) pop = mix(1.25, 1, EASE.outCubic((f - SWITCH - 3) / 7));
+
+    const labelIn = ramp(f, 0, 14, EASE.easeOut);
+    const lineColor = impact ? PAPER : INK;
+    badgeWrap.style.opacity = labelIn.toFixed(3);
+    badgeWrap.style.transform = "translateY(" + mix(16, 0, labelIn).toFixed(1) + "px)";
+    badgeBoil.style.transform = "translate(" + bx.toFixed(2) + "px, " + by.toFixed(2) + "px) rotate(" + brot.toFixed(2) + "deg) scale(" + pop.toFixed(3) + ")";
+    badgeMain.style.color = lineColor;
+    badgeNum.textContent = onThrees ? "3s" : "1s";
+    badgeNum.style.color = onThrees ? lineColor : ACC;
+    badgeJp.textContent = onThrees ? "3コマ打ち" : "1コマ打ち";
+    badgeUl.setAttribute("d", "M 4 " + (12 + ul0).toFixed(1) + " Q 90 " + (8 + ul1).toFixed(1) + " 170 " + (13 + ul2).toFixed(1) + " T 296 " + (10 + ul3).toFixed(1));
+    badgeUl.setAttribute("stroke", onThrees ? lineColor : ACC);
+    badgeSub.textContent = onThrees ? "10 drawings per second" : "30 drawings per second";
+    badgeSub.style.color = impact ? "#D4D4D8" : INK2;
+
+    trMeta.style.opacity = labelIn.toFixed(3);
+    trMeta.style.color = impact ? "#D4D4D8" : INK3;
+    trLine2.textContent = onThrees
+      ? "A" + String(drawing + 1).padStart(2, "0") + " · 16 dwg"
+      : "B" + String(Math.min(Math.floor(f - SWITCH), SETTLE - SWITCH) + 1).padStart(2, "0") + " · " + (SETTLE - SWITCH + 1) + " dwg";
+
+    // Exposure sheet cells
+    const stripIn = ramp(f, 4, 16, EASE.easeOut);
+    stripWrap.style.opacity = stripIn.toFixed(3);
+    stripWrap.style.transform = "translateY(" + mix(14, 0, stripIn).toFixed(1) + "px)";
+    const head = Math.floor(Math.min(f, 110)) % STRIP_N;
+    for (let i = 0; i < STRIP_N; i++) {
+      const cell = cellEls[i];
+      const isKey = onThrees ? (i % 3 === 0) : true;
+      const isHead = i === head;
+      const num = onThrees ? (i / 3 + 1) : (i + 1);
+      cell.style.background = isHead ? "rgba(220,38,38,0.14)" : "transparent";
+      cell.style.boxShadow = isHead ? ("inset 0 0 0 2.5px " + ACC) : "inset 0 0 0 1px rgba(11,12,16,0.12)";
+      const col = onThrees ? INK : ACC;
+      if (isKey) {
+        cell.innerHTML = '<div style="width:34px;height:34px;border-radius:17px;border:2.5px solid ' + col + ';display:flex;align-items:center;justify-content:center;font-family:\'JetBrains Mono\',monospace;font-size:16px;font-weight:700;color:' + col + ';">' + num + '</div>';
+      } else {
+        cell.innerHTML = '<div style="width:3px;height:44px;border-radius:2px;background:rgba(11,12,16,0.42);"></div>';
+      }
+    }
+  }
+
+  const tl = {
+    seek: function (t) { seek(t); return tl; },
+    time: function (t) { if (t !== undefined) { seek(t); return tl; } return currentTime; },
+    progress: function (p) { if (p !== undefined) { seek(p * DURATION); return tl; } return currentTime / DURATION; },
+    duration: function () { return DURATION; },
+    totalDuration: function () { return DURATION; },
+    pause: function () { return tl; },
+    paused: function () { return true; }
+  };
+
+  window.__timelines = window.__timelines || {};
+  window.__timelines["sakuga-timing-shift"] = tl;
+  window.__hf = { seek: seek };
+  seek(0);
+})();
+</script>
+</body>
+</html>

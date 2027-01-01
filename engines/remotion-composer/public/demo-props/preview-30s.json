@@ -1,0 +1,112 @@
+{
+  "theme": "flat-motion-graphics",
+  "cuts": [
+    {
+      "id": "demo-hook",
+      "source": "",
+      "type": "hero_title",
+      "in_seconds": 0,
+      "out_seconds": 4,
+      "text": "OpenMontage Studio",
+      "subtitle": "30-Second Preview Demo — Ready on Windows",
+      "backgroundColor": "#0F172A"
+    },
+    {
+      "id": "demo-stat",
+      "source": "",
+      "type": "stat_card",
+      "in_seconds": 4,
+      "out_seconds": 8.5,
+      "stat": "30s",
+      "subtitle": "Fast Low-Res Preview Render Pipeline",
+      "accentColor": "#22D3EE",
+      "backgroundColor": "#0F172A"
+    },
+    {
+      "id": "demo-bars",
+      "source": "",
+      "type": "bar_chart",
+      "in_seconds": 8.5,
+      "out_seconds": 14,
+      "title": "Render Speed by Resolution (fps)",
+      "chartData": [
+        { "label": "360p Preview", "value": 95 },
+        { "label": "720p HD", "value": 55 },
+        { "label": "1080p Full", "value": 30 },
+        { "label": "4K Ultra", "value": 12 }
+      ],
+      "chartColors": ["#34D399", "#22D3EE", "#A78BFA", "#F59E0B"],
+      "showGrid": true,
+      "showValues": true,
+      "backgroundColor": "#0F172A"
+    },
+    {
+      "id": "demo-pie",
+      "source": "",
+      "type": "pie_chart",
+      "in_seconds": 14,
+      "out_seconds": 19.5,
+      "title": "Production Time Saved",
+      "chartData": [
+        { "label": "Automated Editing", "value": 60 },
+        { "label": "Asset Synthesis", "value": 25 },
+        { "label": "Manual Review", "value": 15 }
+      ],
+      "chartColors": ["#22D3EE", "#34D399", "#F59E0B"],
+      "donut": true,
+      "centerLabel": "Automated",
+      "centerValue": "85%",
+      "showLegend": true,
+      "backgroundColor": "#0F172A"
+    },
+    {
+      "id": "demo-kpis",
+      "source": "",
+      "type": "kpi_grid",
+      "in_seconds": 19.5,
+      "out_seconds": 25,
+      "title": "System Readiness",
+      "chartData": [
+        { "label": "Python 3.12", "value": 100, "change": 100, "suffix": "%" },
+        { "label": "FFmpeg 9.0", "value": 100, "change": 100, "suffix": "%" },
+        { "label": "Remotion", "value": 100, "change": 100, "suffix": "%" }
+      ],
+      "columns": 3,
+      "chartColors": ["#34D399", "#22D3EE", "#A78BFA"],
+      "chartAnimation": "cascade",
+      "backgroundColor": "#0F172A"
+    },
+    {
+      "id": "demo-close",
+      "source": "",
+      "type": "text_card",
+      "in_seconds": 25,
+      "out_seconds": 29,
+      "text": "OpenMontage Installed & Ready.",
+      "subtitle": "Start creating your next video!",
+      "color": "#F8FAFC",
+      "backgroundColor": "#0F172A"
+    }
+  ],
+  "overlays": [
+    {
+      "type": "section_title",
+      "in_seconds": 8.8,
+      "out_seconds": 12.0,
+      "text": "Performance",
+      "subtitle": "Low-res preview mode",
+      "accentColor": "#34D399"
+    },
+    {
+      "type": "stat_reveal",
+      "in_seconds": 14.5,
+      "out_seconds": 18.5,
+      "text": "85%",
+      "subtitle": "Automated workflow",
+      "accentColor": "#22D3EE",
+      "position": "bottom-right"
+    }
+  ],
+  "captions": [],
+  "audio": {}
+}

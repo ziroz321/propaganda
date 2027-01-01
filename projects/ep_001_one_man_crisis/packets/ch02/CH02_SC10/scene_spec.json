@@ -1,0 +1,146 @@
+{
+  "schemaVersion": "propaganda.scene-spec.v1",
+  "sceneId": "CH02_SC10",
+  "chapterId": "CH02",
+  "orderIndex": 9,
+  "isHook": false,
+  "startSec": 64.9,
+  "endSec": 73.94,
+  "durationSec": 9.04,
+  "narrationText": "One by one, rival banks decided that moral outrage was simply too expensive. Morgan Stanley opened its doors. Credit Suisse welcomed him in.",
+  "clauses": [
+    {
+      "clauseIndex": 12,
+      "text": "One by one, rival banks decided that moral outrage was simply too expensive.",
+      "startSec": 64.9,
+      "endSec": 69.18,
+      "wordCount": 13
+    },
+    {
+      "clauseIndex": 13,
+      "text": "Morgan Stanley opened its doors.",
+      "startSec": 69.94,
+      "endSec": 72.02,
+      "wordCount": 5
+    },
+    {
+      "clauseIndex": 14,
+      "text": "Credit Suisse welcomed him in.",
+      "startSec": 72.02,
+      "endSec": 73.94,
+      "wordCount": 5
+    }
+  ],
+  "entities": [
+    {
+      "text": "One",
+      "label": "CARDINAL",
+      "startSec": 64.9,
+      "endSec": 65.22
+    },
+    {
+      "text": "one",
+      "label": "CARDINAL",
+      "startSec": 65.42,
+      "endSec": 65.82
+    },
+    {
+      "text": "Morgan Stanley",
+      "label": "ORG",
+      "startSec": 69.94,
+      "endSec": 70.82
+    },
+    {
+      "text": "Credit Suisse",
+      "label": "ORG",
+      "startSec": 72.02,
+      "endSec": 72.82
+    }
+  ],
+  "rawTriggers": [
+    {
+      "triggerId": "CH02_SC10_TR01",
+      "timeSec": 64.9,
+      "localTimeSec": 0,
+      "word": "One",
+      "source": "numeric_fact",
+      "weight": 0.8,
+      "entityLabel": "CARDINAL"
+    },
+    {
+      "triggerId": "CH02_SC10_TR02",
+      "timeSec": 65.42,
+      "localTimeSec": 0.52,
+      "word": "one",
+      "source": "numeric_fact",
+      "weight": 0.8,
+      "entityLabel": "CARDINAL"
+    },
+    {
+      "triggerId": "CH02_SC10_TR05",
+      "timeSec": 69.26,
+      "localTimeSec": 4.36,
+      "word": "[PAUSE]",
+      "source": "dramatic_pause",
+      "weight": 0.88
+    },
+    {
+      "triggerId": "CH02_SC10_TR03",
+      "timeSec": 69.94,
+      "localTimeSec": 5.04,
+      "word": "Morgan Stanley",
+      "source": "entity_mention",
+      "weight": 0.8,
+      "entityLabel": "ORG"
+    },
+    {
+      "triggerId": "CH02_SC10_TR04",
+      "timeSec": 72.02,
+      "localTimeSec": 7.12,
+      "word": "Credit Suisse",
+      "source": "entity_mention",
+      "weight": 0.8,
+      "entityLabel": "ORG"
+    }
+  ],
+  "activeTriggers": [
+    {
+      "triggerId": "CH02_SC10_TR01",
+      "timeSec": 64.9,
+      "localTimeSec": 0,
+      "word": "One",
+      "source": "numeric_fact",
+      "weight": 0.8,
+      "entityLabel": "CARDINAL",
+      "kind": "in_scene_motion",
+      "motionHint": "camera_push_or_callout_highlight"
+    },
+    {
+      "triggerId": "CH02_SC10_TR05",
+      "timeSec": 69.26,
+      "localTimeSec": 4.36,
+      "word": "[PAUSE]",
+      "source": "dramatic_pause",
+      "weight": 0.88,
+      "kind": "shot_cut",
+      "motionHint": "switch_angle_or_broll"
+    },
+    {
+      "triggerId": "CH02_SC10_TR04",
+      "timeSec": 72.02,
+      "localTimeSec": 7.12,
+      "word": "Credit Suisse",
+      "source": "entity_mention",
+      "weight": 0.8,
+      "entityLabel": "ORG",
+      "kind": "in_scene_motion",
+      "motionHint": "camera_push_or_callout_highlight"
+    }
+  ],
+  "pauseAfterMs": 0,
+  "sceneType": "evidence_dossier",
+  "selectedTemplateId": "steep-tilt-glide",
+  "buildMode": "template",
+  "activationRatio": 0.65,
+  "cutRatio": 0.25
+}

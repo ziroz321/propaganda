@@ -1,0 +1,14 @@
+{
+  "schemaVersion": "propaganda.media-requests.v1",
+  "sceneId": "CH02_SC02",
+  "chapterId": "CH02",
+  "requests": [
+    {
+      "requestId": "CH02_SC02_BG",
+      "slotRole": "background_video",
+      "assetType": "stock_video",
+      "query": "evidence_dossier",
+      "rationale": "Contextual visual backing for evidence_dossier (CH02_SC02)."
+    }
+  ]
+}

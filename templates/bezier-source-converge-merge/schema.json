@@ -1,0 +1,42 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "type": "object",
+  "required": ["durationSec", "caption", "hubLabel", "accentColor", "sources"],
+  "properties": {
+    "durationSec": {
+      "type": "number",
+      "minimum": 2.5,
+      "maximum": 15,
+      "default": 5.6
+    },
+    "caption": {
+      "type": "string",
+      "default": "Four jurisdictions. One beneficial owner."
+    },
+    "hubLabel": {
+      "type": "string",
+      "default": "APEX"
+    },
+    "accentColor": {
+      "type": "string",
+      "default": "#DC2626"
+    },
+    "bgColor": {
+      "type": "string",
+      "default": "#07080A"
+    },
+    "sources": {
+      "type": "array",
+      "minItems": 4,
+      "maxItems": 4,
+      "items": {
+        "type": "object",
+        "required": ["label", "icon"],
+        "properties": {
+          "label": { "type": "string" },
+          "icon": { "type": "string", "enum": ["bank", "shell", "ledger", "wire"] }
+        }
+      }
+    }
+  }
+}

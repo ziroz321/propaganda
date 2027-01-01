@@ -1,0 +1,14 @@
+{
+  "schemaVersion": "propaganda.media-requests.v1",
+  "sceneId": "CH02_SC08",
+  "chapterId": "CH02",
+  "requests": [
+    {
+      "requestId": "CH02_SC08_BG",
+      "slotRole": "background_video",
+      "assetType": "stock_video",
+      "query": "Archegos Capital Management",
+      "rationale": "Contextual visual backing for evidence_dossier (CH02_SC08)."
+    }
+  ]
+}

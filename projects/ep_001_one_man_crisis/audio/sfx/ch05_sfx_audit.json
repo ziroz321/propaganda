@@ -1,0 +1,49 @@
+{
+  "output": "C:\\Users\\moh15\\propaganda\\projects\\ep_001_one_man_crisis\\audio\\sfx\\ch05_master.wav",
+  "sfx_stem": "C:\\Users\\moh15\\propaganda\\projects\\ep_001_one_man_crisis\\audio\\sfx\\ch05_sfx_stem.wav",
+  "sfx_events_mixed": 12,
+  "align_to_peak": true,
+  "zero_music": true,
+  "loudnorm": {
+    "output_i": "-14.12",
+    "output_tp": "-1.50",
+    "output_lra": "4.30"
+  },
+  "listening_checkpoints_top5": [
+    {
+      "rank": 1,
+      "reason": "loudest_impact_peak",
+      "timestamp_sec": 0.18,
+      "sfx_id": "drama_sub_hit_dsp_01",
+      "note": "Verify punch clarity & no clipping at -7.0 dB (peak-shifted 50ms)"
+    },
+    {
+      "rank": 2,
+      "reason": "densest_sfx_cluster",
+      "timestamp_sec": 0.13,
+      "sfx_id": "drama_sub_hit_dsp_01",
+      "note": "2 SFX cues within a 3.0s window \u2014 check that narration stays clean"
+    },
+    {
+      "rank": 3,
+      "reason": "largest_peak_alignment_shift",
+      "timestamp_sec": 59.1,
+      "sfx_id": "cam_whoosh_soft_ov_01",
+      "note": "SFX pre-rolled by -444ms so peak hits visual cut frame"
+    },
+    {
+      "rank": 4,
+      "reason": "opening_sfx_entry",
+      "timestamp_sec": 0.13,
+      "sfx_id": "drama_sub_hit_dsp_01",
+      "note": "Check clean hook entry & ambient floor transition"
+    },
+    {
+      "rank": 5,
+      "reason": "closing_sfx_tail",
+      "timestamp_sec": 180.4,
+      "sfx_id": "drama_verdict_thud_dsp_01",
+      "note": "Verify clean ending tail without abrupt cutoff"
+    }
+  ]
+}

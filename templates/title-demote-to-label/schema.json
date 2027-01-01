@@ -1,0 +1,42 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Title Demote To Label Config",
+  "type": "object",
+  "required": ["chapter1Word", "chapter2Word", "durationSec"],
+  "properties": {
+    "chapter1Word": {
+      "type": "string",
+      "description": "Short 1-word Chapter 01 hero title (period added automatically)."
+    },
+    "chapter1Lead": {
+      "type": "string",
+      "description": "Act 1 lead headline."
+    },
+    "chapter1LeadMuted": {
+      "type": "string",
+      "description": "Act 1 muted continuation of the lead headline."
+    },
+    "chapter2Word": {
+      "type": "string",
+      "description": "Short 1-word Chapter 02 hero title with selection sweep."
+    },
+    "highlightTranscript": {
+      "type": "string",
+      "description": "Highlighted transcript line in Act 2 connected by leader wire."
+    },
+    "publicationName": {
+      "type": "string",
+      "description": "Editorial publication/archive header name."
+    },
+    "accentColor": {
+      "type": "string",
+      "description": "Signature accent color for period, selection sweep, and leader wire (default crimson #DC2626)."
+    },
+    "durationSec": {
+      "type": "number",
+      "minimum": 5.0,
+      "maximum": 14.0,
+      "description": "Total duration in seconds (default 8.2s)."
+    }
+  }
+}

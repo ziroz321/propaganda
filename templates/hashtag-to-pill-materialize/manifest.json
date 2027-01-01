@@ -1,0 +1,14 @@
+{
+  "id": "hashtag-to-pill-materialize",
+  "name": "Hashtag To Pill Materialize",
+  "version": "1.0.0",
+  "category": "kinetic_typography",
+  "engine": "hyperframes",
+  "entryFile": "template.html",
+  "schemaFile": "schema.json",
+  "defaultConfigFile": "default.config.json",
+  "contactSheetPath": "preview/contact-sheet.png",
+  "supportsDynamicDuration": true,
+  "description": "Two-hard-cut, one-glide narrative: human-jittered hashtag typing with solid non-blinking crimson cursor, 1-frame hard-cut materialization into a wide elevated capsule tag, smooth scale-and-slide to the dossier tag slot with directional blur, and a second 1-frame hard-cut revealing the full investigative archive page.",
+  "tags": ["shotcraft", "hashtag", "hard-cut", "materialize", "pill", "dossier"]
+}

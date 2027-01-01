@@ -1,0 +1,14 @@
+{
+  "schemaVersion": "propaganda.media-requests.v1",
+  "sceneId": "CH02_SC13",
+  "chapterId": "CH02",
+  "requests": [
+    {
+      "requestId": "CH02_SC13_BG",
+      "slotRole": "background_video",
+      "assetType": "stock_video",
+      "query": "only half Hwang Washington",
+      "rationale": "Contextual visual backing for kinetic_statement (CH02_SC13)."
+    }
+  ]
+}

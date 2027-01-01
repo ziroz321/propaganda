@@ -1,0 +1,25 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "type": "object",
+  "required": ["heading", "entries", "durationSec"],
+  "properties": {
+    "heading": { "type": "string" },
+    "accentColor": { "type": "string", "default": "#22D3EE" },
+    "alertColor": { "type": "string", "default": "#DC2626" },
+    "entries": {
+      "type": "array",
+      "minItems": 2,
+      "items": {
+        "type": "object",
+        "required": ["label", "value"],
+        "properties": {
+          "label": { "type": "string" },
+          "value": { "type": "string" },
+          "alert": { "type": "boolean" },
+          "appearAtMs": { "type": "number" }
+        }
+      }
+    },
+    "durationSec": { "type": "number", "minimum": 4, "maximum": 14, "default": 7 }
+  }
+}

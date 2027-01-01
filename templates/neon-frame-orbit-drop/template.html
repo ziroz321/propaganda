@@ -1,0 +1,473 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<title>Neon Frame Orbit Drop</title>
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html, body, #root {
+    width: 1920px;
+    height: 1080px;
+    overflow: hidden;
+    background: #07080A;
+    font-family: "Space Grotesk", "Inter", "Cairo", sans-serif;
+    -webkit-font-smoothing: antialiased;
+  }
+  #stage {
+    position: relative;
+    width: 1920px;
+    height: 1080px;
+    overflow: hidden;
+  }
+  #perspWrap {
+    position: absolute;
+    inset: 0;
+    perspective: 1500px;
+  }
+  #orbitRig {
+    position: absolute;
+    left: 295px;
+    top: 135px;
+    width: 1330px;
+    height: 790px;
+    transform-style: preserve-3d;
+  }
+  #panelWrap {
+    position: relative;
+    width: 1330px;
+    height: 790px;
+  }
+  .home-page {
+    width: 1330px;
+    height: 790px;
+    background: linear-gradient(180deg, #161922 0%, #101218 100%);
+    border-radius: 10px;
+    display: flex;
+    overflow: visible;
+    color: #F4F4F5;
+    border: 1px solid rgba(255, 255, 255, 0.08);
+  }
+  .sidebar {
+    width: 286px;
+    background: #0D0F14;
+    border-radius: 10px 0 0 10px;
+    border-right: 1px solid rgba(255, 255, 255, 0.07);
+    padding: 26px 20px;
+  }
+  .main-pane {
+    flex: 1;
+    padding: 28px 36px;
+  }
+  .fw {
+    position: relative;
+  }
+  .fw-sh {
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+  }
+  .vignette {
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    background: radial-gradient(ellipse 75% 75% at 50% 50%, transparent 44%, rgba(3, 2, 6, 0.65) 100%);
+  }
+</style>
+</head>
+<body>
+<div id="root" data-composition-id="neon-frame-orbit-drop" data-width="1920" data-height="1080" data-fps="30" data-duration="4.67">
+  <div id="stage">
+    <svg id="bgFramesSvg" width="1920" height="1080" style="position:absolute;inset:0;pointer-events:none;">
+      <defs>
+        <filter id="nfod-bgblur" x="-60%" y="-60%" width="220%" height="220%">
+          <feGaussianBlur stdDeviation="6" />
+        </filter>
+      </defs>
+      <g id="bgFramesMount"></g>
+    </svg>
+
+    <div id="perspWrap">
+      <div id="orbitRig">
+        <div id="panelDropShadow" style="position:absolute;inset:0;border-radius:10px;box-shadow:0 30px 90px -10px rgba(0,0,0,0.82),0 8px 24px rgba(0,0,0,0.5);transform:translateZ(-1px);pointer-events:none;"></div>
+        <div id="rimGlow" style="position:absolute;left:-10px;top:-10px;width:1350px;height:810px;border-radius:14px;pointer-events:none;"></div>
+
+        <div id="panelWrap">
+          <div id="homePage" class="home-page"></div>
+          <div id="darkOverlay" style="position:absolute;inset:0;border-radius:10px;background:linear-gradient(150deg,rgba(15,10,24,0.55),rgba(0,0,0,0.82));pointer-events:none;"></div>
+        </div>
+
+        <svg width="1410" height="870" viewBox="-40 -40 1410 870" style="position:absolute;left:-40px;top:-40px;pointer-events:none;">
+          <defs>
+            <linearGradient id="nfod-fg" gradientUnits="userSpaceOnUse" x1="0" y1="0" x2="1330" y2="790">
+              <stop id="og0" offset="0%" stop-color="#DC2626" />
+              <stop offset="45%" stop-color="#F59E0B" />
+              <stop id="og1" offset="100%" stop-color="#22D3EE" />
+            </linearGradient>
+            <filter id="nfod-fblur" x="-40%" y="-40%" width="180%" height="180%"><feGaussianBlur stdDeviation="9" /></filter>
+            <filter id="nfod-fblur2" x="-40%" y="-40%" width="180%" height="180%"><feGaussianBlur stdDeviation="3" /></filter>
+          </defs>
+          <g id="frameMount"></g>
+        </svg>
+      </div>
+    </div>
+    <div class="vignette"></div>
+  </div>
+</div>
+
+<script>
+(function () {
+  const DEFAULTS = {
+    durationSec: 4.67,
+    brandName: "MERIDIAN",
+    headerTitle: "Compliance Desk",
+    dateLabel: "Tuesday, Oct 14",
+    searchPlaceholder: "Search filings, shell entities, and offshore wires...",
+    accentColor: "#DC2626",
+    secondaryAccent: "#22D3EE",
+    bgColor: "#07080A"
+  };
+
+/*__PROPAGANDA_CONFIG__*/
+  const cfg = Object.assign({}, DEFAULTS, window.__PROPAGANDA_CONFIG__ || {});
+  const dur = Math.max(2.5, Number(cfg.durationSec) || DEFAULTS.durationSec);
+
+  const root = document.getElementById("root");
+  root.setAttribute("data-duration", String(dur));
+  document.documentElement.style.background = cfg.bgColor;
+  document.body.style.background = cfg.bgColor;
+  root.style.background = cfg.bgColor;
+
+  function cubicBezier(p1x, p1y, p2x, p2y) {
+    return function (x) {
+      if (x <= 0) return 0;
+      if (x >= 1) return 1;
+      let t = x;
+      for (let i = 0; i < 8; i++) {
+        const mt = 1 - t;
+        const bx = 3 * mt * mt * t * p1x + 3 * mt * t * t * p2x + t * t * t;
+        const dx = 3 * mt * mt * p1x + 6 * mt * t * (p2x - p1x) + 3 * t * t * (1 - p2x);
+        if (Math.abs(dx) < 1e-6) break;
+        t = Math.max(0, Math.min(1, t - (bx - x) / dx));
+      }
+      const mt = 1 - t;
+      return 3 * mt * mt * t * p1y + 3 * mt * t * t * p2y + t * t * t;
+    };
+  }
+  const easeOut = cubicBezier(0.16, 1, 0.3, 1);
+  const easeIn = cubicBezier(0.55, 0.05, 0.85, 0.15);
+  const easeInOut = cubicBezier(0.65, 0, 0.35, 1);
+  const easeOutIn = cubicBezier(0.15, 0.85, 0.85, 0.15);
+  const easeFall = cubicBezier(0.5, 0.05, 0.6, 1);
+  const orbitEase = cubicBezier(0.42, 0.05, 0.32, 1);
+  const traceEase = cubicBezier(0.3, 0.1, 0.3, 1);
+
+  function solveSpring(tSec, stiffness, damping, mass) {
+    if (tSec <= 0) return 0;
+    const m = mass || 1;
+    const w0 = Math.sqrt(stiffness / m);
+    const zeta = damping / (2 * Math.sqrt(stiffness * m));
+    if (zeta < 1) {
+      const wd = w0 * Math.sqrt(1 - zeta * zeta);
+      return 1 - Math.exp(-zeta * w0 * tSec) * (Math.cos(wd * tSec) + (zeta * w0 / wd) * Math.sin(wd * tSec));
+    }
+    return 1 - Math.exp(-w0 * tSec) * (1 + w0 * tSec);
+  }
+
+  function clamp01(v) { return v < 0 ? 0 : v > 1 ? 1 : v; }
+  function ramp(f, start, len, fn) {
+    const p = clamp01((f - start) / Math.max(1e-6, len));
+    return fn ? fn(p) : p;
+  }
+  function hexToRgb(hex) {
+    const h = (hex || "#DC2626").replace("#", "");
+    const n = parseInt(h.length === 3 ? h.split("").map(c => c + c).join("") : h, 16);
+    return [(n >> 16) & 255, (n >> 8) & 255, n & 255];
+  }
+
+  const [ar, ag, ab] = hexToRgb(cfg.accentColor);
+  const [sr, sg, sb] = hexToRgb(cfg.secondaryAccent || "#22D3EE");
+  document.getElementById("og0").setAttribute("stop-color", cfg.accentColor);
+  document.getElementById("og1").setAttribute("stop-color", cfg.secondaryAccent || "#22D3EE");
+  document.getElementById("rimGlow").style.boxShadow =
+    `-18px -8px 42px 6px rgba(${ar},${ag},${ab},0.42), 22px 24px 56px 12px rgba(${sr},${sg},${sb},0.28), 0 14px 80px 22px rgba(${ar},${ag},${ab},0.18)`;
+
+  // Deterministic PRNG for 18 background skewed neon rectangles
+  function mulberry32(a) {
+    return function () {
+      let t = (a += 0x6d2b79f5);
+      t = Math.imul(t ^ (t >>> 15), t | 1);
+      t ^= t + Math.imul(t ^ (t >>> 7), t | 61);
+      return ((t ^ (t >>> 14)) >>> 0) / 4294967296;
+    };
+  }
+  const rng = mulberry32(20260718);
+  const HUES = [cfg.accentColor, cfg.secondaryAccent || "#22D3EE", "#F59E0B", "#EF4444", "#38BDF8"];
+  const svgNS = "http://www.w3.org/2000/svg";
+  const bgMount = document.getElementById("bgFramesMount");
+  const bgItems = [];
+  for (let i = 0; i < 18; i++) {
+    const x = rng() * 2000 - 120, y = rng() * 1100 - 60;
+    const w = 160 + rng() * 460, h = 70 + rng() * 210;
+    const hue = HUES[Math.floor(rng() * HUES.length)];
+    const phase = rng() * 90, period = 55 + rng() * 70, skew = -14 + rng() * 10;
+    const g = document.createElementNS(svgNS, "g");
+    g.setAttribute("transform", `translate(${x.toFixed(1)} ${y.toFixed(1)}) skewY(${(skew * 0.4).toFixed(1)}) skewX(${skew.toFixed(1)})`);
+    const rGlow = document.createElementNS(svgNS, "rect");
+    rGlow.setAttribute("width", w.toFixed(1)); rGlow.setAttribute("height", h.toFixed(1)); rGlow.setAttribute("rx", "4");
+    rGlow.setAttribute("fill", "none"); rGlow.setAttribute("stroke", hue); rGlow.setAttribute("stroke-width", "6");
+    rGlow.setAttribute("filter", "url(#nfod-bgblur)");
+    const rLine = document.createElementNS(svgNS, "rect");
+    rLine.setAttribute("width", w.toFixed(1)); rLine.setAttribute("height", h.toFixed(1)); rLine.setAttribute("rx", "4");
+    rLine.setAttribute("fill", "none"); rLine.setAttribute("stroke", hue); rLine.setAttribute("stroke-width", "1.6");
+    g.appendChild(rGlow); g.appendChild(rLine);
+    bgMount.appendChild(g);
+    bgItems.push({ rGlow, rLine, phase, period });
+  }
+
+  // Dual-head frame paths
+  const PW = 1330, PH = 790, PL = 1000;
+  const FRAME_D = `M 0 ${PH / 2} L 0 0 L ${PW} 0 L ${PW} ${PH} L 0 ${PH} Z`;
+  const frameMount = document.getElementById("frameMount");
+  const framePairs = [1, -1].map(dir => {
+    const g = document.createElementNS(svgNS, "g");
+    const glow = document.createElementNS(svgNS, "path");
+    glow.setAttribute("d", FRAME_D); glow.setAttribute("pathLength", String(PL)); glow.setAttribute("fill", "none");
+    glow.setAttribute("stroke", "url(#nfod-fg)"); glow.setAttribute("stroke-width", "14"); glow.setAttribute("filter", "url(#nfod-fblur)");
+    const line = document.createElementNS(svgNS, "path");
+    line.setAttribute("d", FRAME_D); line.setAttribute("pathLength", String(PL)); line.setAttribute("fill", "none");
+    line.setAttribute("stroke", "url(#nfod-fg)"); line.setAttribute("stroke-width", "3.5");
+    const spark = document.createElementNS(svgNS, "path");
+    spark.setAttribute("d", FRAME_D); spark.setAttribute("pathLength", String(PL)); spark.setAttribute("fill", "none");
+    spark.setAttribute("stroke", "#FFFFFF"); spark.setAttribute("stroke-width", "6"); spark.setAttribute("stroke-linecap", "round");
+    spark.setAttribute("filter", "url(#nfod-fblur2)");
+    g.appendChild(glow); g.appendChild(line); g.appendChild(spark);
+    frameMount.appendChild(g);
+    return { dir, glow, line, spark };
+  });
+
+  // Build HomePage UI with FloatWrap elements (ALL drop simultaneously!)
+  const floatWraps = [];
+  function makeFloat(H, innerHtml) {
+    const wrap = document.createElement("div");
+    wrap.className = "fw";
+    const sh = document.createElement("div");
+    sh.className = "fw-sh";
+    sh.innerHTML = innerHtml;
+    const body = document.createElement("div");
+    body.innerHTML = innerHtml;
+    wrap.appendChild(sh); wrap.appendChild(body);
+    floatWraps.push({ H: H * 1.7, sh, body });
+    return wrap;
+  }
+
+  const homePage = document.getElementById("homePage");
+  const sidebar = document.createElement("div");
+  sidebar.className = "sidebar";
+
+  sidebar.appendChild(makeFloat(84, `
+    <div style="display:flex;align-items:center;gap:11px;margin-bottom:24px;padding:0 4px;">
+      <div style="width:30px;height:30px;border-radius:8px;background:${cfg.accentColor};display:flex;align-items:center;justify-content:center;font-weight:800;font-size:16px;color:#fff;">M</div>
+      <div style="font-family:'JetBrains Mono',monospace;font-size:17px;font-weight:700;letter-spacing:0.1em;color:#F4F4F5;">${cfg.brandName}</div>
+    </div>
+  `));
+
+  ["Dashboard", "Flagged", "Entities", "Filings", "Wires", "Audit Log"].forEach((n, i) => {
+    sidebar.appendChild(makeFloat(66, `
+      <div style="display:flex;align-items:center;gap:11px;height:36px;padding:0 10px;border-radius:8px;background:${i === 0 ? "#1C202B" : "transparent"};margin-bottom:2px;">
+        <div style="width:10px;height:10px;border-radius:3px;background:${i === 0 ? cfg.accentColor : "#52525B"};"></div>
+        <div style="font-size:15px;font-weight:${i === 0 ? 700 : 500};color:${i === 0 ? "#F4F4F5" : "#A1A1AA"};">${n}</div>
+        ${i === 1 ? `<div style="margin-left:auto;font-family:'JetBrains Mono',monospace;font-size:11px;font-weight:700;color:#fff;background:${cfg.accentColor};border-radius:8px;padding:2px 7px;">14</div>` : ""}
+      </div>
+    `));
+  });
+
+  sidebar.appendChild(makeFloat(62, `<div style="font-family:'JetBrains Mono',monospace;font-size:11px;font-weight:700;letter-spacing:0.1em;color:#71717A;margin:24px 10px 10px;">JURISDICTIONS</div>`));
+
+  [["Cayman Islands", cfg.accentColor], ["Delaware LLC", "#F59E0B"], ["Zurich Escrow", cfg.secondaryAccent || "#22D3EE"], ["Cyprus Trust", "#10B981"], ["Panama Filing", "#A1A1AA"]].forEach(([n, c]) => {
+    sidebar.appendChild(makeFloat(66, `
+      <div style="display:flex;align-items:center;gap:11px;height:34px;padding:0 10px;">
+        <div style="width:18px;height:18px;border-radius:5px;background:${c};color:#07080A;font-size:10px;font-weight:800;display:flex;align-items:center;justify-content:center;">${n[0]}</div>
+        <div style="font-size:14px;color:#A1A1AA;">${n}</div>
+      </div>
+    `));
+  });
+
+  const mainPane = document.createElement("div");
+  mainPane.className = "main-pane";
+
+  mainPane.appendChild(makeFloat(90, `
+    <div style="display:flex;align-items:baseline;gap:16px;margin-bottom:20px;">
+      <div style="font-size:30px;font-weight:700;color:#F4F4F5;letter-spacing:-0.025em;">${cfg.headerTitle}</div>
+      <div style="font-family:'JetBrains Mono',monospace;font-size:14px;color:#71717A;">${cfg.dateLabel}</div>
+    </div>
+  `));
+
+  mainPane.appendChild(makeFloat(80, `
+    <div style="height:46px;border-radius:12px;margin-bottom:24px;display:flex;align-items:center;padding:0 16px;background:#1A1E28;border:1px solid rgba(255,255,255,0.10);">
+      <div style="font-size:15px;color:#71717A;">${cfg.searchPlaceholder}</div>
+      <div style="margin-left:auto;font-family:'JetBrains Mono',monospace;font-size:12px;color:#A1A1AA;background:#0D0F14;border-radius:6px;padding:3px 8px;border:1px solid rgba(255,255,255,0.08);">CTRL K</div>
+    </div>
+  `));
+
+  const chipsGrid = document.createElement("div");
+  chipsGrid.style.cssText = "display:flex;gap:14px;flex-wrap:wrap;margin-bottom:26px;";
+  [
+    ["Cayman Wire #402", "$84.5M · Flagged"],
+    ["Shell Equity Swap", "Delaware · 4h ago"],
+    ["Zurich Escrow Log", "Mirror · Yesterday"],
+    ["SEC Footnote 14", "Redacted · Mon"],
+    ["Nominee Director", "3 Entities · Mon"],
+    ["Board Minutes Q3", "Sealed · Last week"]
+  ].forEach(([t, m], i) => {
+    chipsGrid.appendChild(makeFloat(76, `
+      <div style="width:294px;height:72px;background:#1A1E28;border:1px solid rgba(255,255,255,0.09);border-radius:10px;padding:13px 14px;display:flex;gap:12px;align-items:center;">
+        <div style="width:30px;height:30px;border-radius:8px;background:${i === 0 ? cfg.accentColor : "#252A38"};flex:none;"></div>
+        <div>
+          <div style="font-size:15px;font-weight:650;color:#F4F4F5;">${t}</div>
+          <div style="font-family:'JetBrains Mono',monospace;font-size:12px;color:#71717A;margin-top:4px;">${m}</div>
+        </div>
+      </div>
+    `));
+  });
+  mainPane.appendChild(chipsGrid);
+
+  mainPane.appendChild(makeFloat(60, `
+    <div style="display:flex;gap:26px;margin-bottom:6px;border-bottom:1px solid rgba(255,255,255,0.08);">
+      <div style="font-size:14.5px;font-weight:700;color:#F4F4F5;padding-bottom:10px;border-bottom:2px solid ${cfg.accentColor};">Active Alerts</div>
+      <div style="font-size:14.5px;color:#71717A;padding-bottom:10px;">Pending Review</div>
+      <div style="font-size:14.5px;color:#71717A;padding-bottom:10px;">Subpoenas</div>
+      <div style="font-size:14.5px;color:#71717A;padding-bottom:10px;">Resolved</div>
+    </div>
+  `));
+
+  [
+    ["Unreconciled intercompany credit line — Cayman", cfg.accentColor, "Blocked", "Today"],
+    ["Off-balance derivative tranche maturity warning", "#F59E0B", "In review", "Tomorrow"],
+    ["Missing beneficial ownership affidavit — Cyprus", cfg.accentColor, "Blocked", "Today"],
+    ["Auditor override memorandum — Q3 restatement", cfg.secondaryAccent || "#22D3EE", "Active", "Fri"],
+    ["Cross-border escrow settlement verification", "#10B981", "Queued", "Mon"]
+  ].forEach(([title, col, st, due]) => {
+    mainPane.appendChild(makeFloat(64, `
+      <div style="display:flex;align-items:center;gap:14px;height:46px;border-bottom:1px solid rgba(255,255,255,0.06);">
+        <div style="width:14px;height:14px;border-radius:7px;border:2px solid ${col};flex:none;"></div>
+        <div style="font-size:15px;color:#E4E4E7;font-weight:500;">${title}</div>
+        <div style="margin-left:auto;font-family:'JetBrains Mono',monospace;font-size:12px;font-weight:700;color:${st === "Blocked" ? "#FCA5A5" : "#A1A1AA"};background:${st === "Blocked" ? "rgba(220,38,38,0.22)" : "rgba(255,255,255,0.07)"};border-radius:6px;padding:3px 9px;">${st}</div>
+        <div style="width:82px;text-align:right;font-family:'JetBrains Mono',monospace;font-size:13px;color:${due === "Today" ? "#FCA5A5" : "#71717A"};">${due}</div>
+      </div>
+    `));
+  });
+
+  homePage.appendChild(sidebar);
+  homePage.appendChild(mainPane);
+
+  const perspWrap = document.getElementById("perspWrap");
+  const orbitRig = document.getElementById("orbitRig");
+  const panelWrap = document.getElementById("panelWrap");
+  const panelDropShadow = document.getElementById("panelDropShadow");
+  const rimGlow = document.getElementById("rimGlow");
+  const darkOverlay = document.getElementById("darkOverlay");
+
+  const LAND = 0.52, FALL = 0.30;
+
+  function seek(tSec) {
+    const clamped = Math.max(0, Math.min(dur, tSec));
+    const frame = (clamped / dur) * 140;
+
+    const trace = ramp(frame, 0, 14, traceEase);
+    const lit = 0.25 + 0.75 * ramp(frame, 8, 22, easeInOut);
+    const frameLine = 1 - 0.65 * ramp(frame, 96, 34);
+
+    let rim = 0.7;
+    if (frame < 20) rim = 0.7 + 0.3 * (frame / 20);
+    else if (frame < 108) rim = 1 - 0.25 * ((frame - 20) / 88);
+    else rim = 0.75 - 0.25 * clamp01((frame - 108) / 30);
+
+    let bgLit = 0.3;
+    if (frame < 30) bgLit = 0.3 + 0.7 * (frame / 30);
+    else if (frame < 100) bgLit = 1 - 0.15 * ((frame - 30) / 70);
+    else bgLit = 0.85 - 0.75 * clamp01((frame - 100) / 36);
+
+    const orbit = ramp(frame, 0, 128, orbitEase);
+    const rotY = 38 - 64 * orbit;
+    const rotX = 6 - 2.5 * orbit;
+    const rotZ = 3 - 7.5 * orbit;
+    const scale = 0.80 + 0.08 * Math.sin(orbit * Math.PI) + 0.10 * orbit;
+    const pOrigin = 30 + 34 * orbit;
+
+    perspWrap.style.perspectiveOrigin = `${pOrigin.toFixed(2)}% 44%`;
+    orbitRig.style.transform = `scale(${scale.toFixed(4)}) rotateY(${rotY.toFixed(3)}deg) rotateX(${rotX.toFixed(3)}deg) rotateZ(${rotZ.toFixed(3)}deg)`;
+
+    panelWrap.style.opacity = trace > 0.4 ? "1" : "0";
+    panelWrap.style.filter = `brightness(${Math.max(0.06, lit).toFixed(3)})`;
+    darkOverlay.style.opacity = (1 - lit).toFixed(3);
+    panelDropShadow.style.opacity = Math.min(1, trace * 1.4).toFixed(3);
+    rimGlow.style.opacity = (rim * Math.min(1, trace * 1.6)).toFixed(3);
+
+    // Simultaneous drop for ALL elements!
+    const drop = ramp(frame, 10, 108);
+    const dropP = clamp01((drop - (LAND - FALL)) / FALL);
+    const remain = 1 - easeFall(dropP);
+
+    for (let i = 0; i < floatWraps.length; i++) {
+      const fw = floatWraps[i];
+      const h = remain * fw.H;
+      fw.body.style.transform = `translate(${(-h * 0.36).toFixed(2)}px, ${(-h * 0.82).toFixed(2)}px) scale(${(1 + h * 0.0007).toFixed(4)})`;
+      if (h > 1) {
+        fw.sh.style.opacity = Math.max(0.08, 0.34 - h * 0.0011).toFixed(3);
+        fw.sh.style.transform = `translate(${(h * 0.26).toFixed(2)}px, ${(h * 0.48).toFixed(2)}px) scale(${(1 + h * 0.0012).toFixed(4)})`;
+        fw.sh.style.filter = `brightness(0) blur(${(1.5 + h * 0.11).toFixed(2)}px)`;
+      } else {
+        fw.sh.style.opacity = "0";
+      }
+    }
+
+    // Dual-head frame trace
+    const headP = trace * (PL / 2);
+    for (let i = 0; i < framePairs.length; i++) {
+      const fp = framePairs[i];
+      const off = fp.dir === 1 ? 0 : -(PL - headP);
+      fp.glow.setAttribute("stroke-dasharray", `${headP.toFixed(1)} ${PL}`);
+      fp.glow.setAttribute("stroke-dashoffset", off.toFixed(1));
+      fp.glow.setAttribute("opacity", (0.62 * rim).toFixed(3));
+      fp.line.setAttribute("stroke-dasharray", `${headP.toFixed(1)} ${PL}`);
+      fp.line.setAttribute("stroke-dashoffset", off.toFixed(1));
+      fp.line.setAttribute("opacity", (0.95 * frameLine).toFixed(3));
+      if (trace < 0.999) {
+        fp.spark.setAttribute("stroke-dasharray", `8 ${PL}`);
+        fp.spark.setAttribute("stroke-dashoffset", (fp.dir === 1 ? -Math.max(0, headP - 8) : -(PL - headP)).toFixed(1));
+        fp.spark.setAttribute("opacity", "0.95");
+      } else {
+        fp.spark.setAttribute("opacity", "0");
+      }
+    }
+
+    // Background skewed neon frames
+    for (let i = 0; i < bgItems.length; i++) {
+      const b = bgItems[i];
+      const breath = 0.5 + 0.5 * Math.sin(((frame + b.phase) / b.period) * Math.PI * 2);
+      const op = bgLit * (0.16 + 0.36 * breath);
+      b.rGlow.setAttribute("opacity", (op * 0.78).toFixed(3));
+      b.rLine.setAttribute("opacity", op.toFixed(3));
+    }
+  }
+
+  let curTime = 0;
+  let isPaused = true;
+  const tl = {
+    seek(t) { curTime = t; seek(t); return tl; },
+    time(t) { if (t === undefined) return curTime; return tl.seek(t); },
+    progress(p) { if (p === undefined) return curTime / dur; return tl.seek(p * dur); },
+    duration() { return dur; },
+    totalDuration() { return dur; },
+    pause() { isPaused = true; return tl; },
+    paused(v) { if (v === undefined) return isPaused; isPaused = !!v; return tl; }
+  };
+
+  window.__timelines = window.__timelines || {};
+  window.__timelines["neon-frame-orbit-drop"] = tl;
+  window.__hf = { seek };
+  seek(0);
+})();
+</script>
+</body>
+</html>

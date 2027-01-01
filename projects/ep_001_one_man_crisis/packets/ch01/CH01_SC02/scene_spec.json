@@ -1,0 +1,29 @@
+{
+  "schemaVersion": "propaganda.scene-spec.v1",
+  "sceneId": "CH01_SC02",
+  "chapterId": "CH01",
+  "orderIndex": 1,
+  "isHook": true,
+  "startSec": 12.28,
+  "endSec": 16.08,
+  "durationSec": 3.8,
+  "narrationText": "Massive, frantic blocks of stock hit the tape all at once.",
+  "clauses": [
+    {
+      "clauseIndex": 1,
+      "text": "Massive, frantic blocks of stock hit the tape all at once.",
+      "startSec": 12.28,
+      "endSec": 16.08,
+      "wordCount": 11
+    }
+  ],
+  "entities": [],
+  "rawTriggers": [],
+  "activeTriggers": [],
+  "pauseAfterMs": 0,
+  "sceneType": "software_terminal",
+  "selectedTemplateId": "neon-frame-forerun",
+  "buildMode": "template",
+  "activationRatio": 0.65,
+  "cutRatio": 0.3
+}

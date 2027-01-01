@@ -1,0 +1,14 @@
+{
+  "schemaVersion": "propaganda.media-requests.v1",
+  "sceneId": "CH01_SC10",
+  "chapterId": "CH01",
+  "requests": [
+    {
+      "requestId": "CH01_SC10_BG",
+      "slotRole": "background_video",
+      "assetType": "stock_video",
+      "query": "Archegos Capital Management Bill Hwang",
+      "rationale": "Contextual visual backing for cinematic_broll (CH01_SC10)."
+    }
+  ]
+}

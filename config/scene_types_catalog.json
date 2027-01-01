@@ -1,0 +1,191 @@
+{
+  "schemaVersion": "propaganda.scene-types-catalog.v1",
+  "description": "Official PROPAGANDA documentary scene types with identity-bound Ratio-Based Motion Triggers (activationRatio, cutRatio) and mapped HyperFrames templates.",
+  "sceneTypes": [
+    {
+      "sceneTypeId": "hook_montage",
+      "label": "Hook Montage",
+      "pacingProfile": "fast_escalating",
+      "activationRatio": 0.9,
+      "cutRatio": 0.75,
+      "maxConsecutive": 2,
+      "targetDurationSec": { "min": 2.0, "max": 5.0 },
+      "allowedModes": ["template", "custom"],
+      "preferredTemplates": [
+        "stat-counter-impact",
+        "trailer-grammar-moves",
+        "chapter-title-glitch",
+        "spotlight-sweep"
+      ],
+      "cameraDefaults": {
+        "preset": "wide_push",
+        "allowCutZoom": true
+      },
+      "notes": "High-impact opening beats (0:00-0:30). Most linguistic triggers become shot cuts."
+    },
+    {
+      "sceneTypeId": "aroll_studio",
+      "label": "A-Roll TV-Head Presenter",
+      "pacingProfile": "calm_grounded",
+      "activationRatio": 0.45,
+      "cutRatio": 0.15,
+      "maxConsecutive": 1,
+      "targetDurationSec": { "min": 4.0, "max": 10.0 },
+      "allowedModes": ["custom", "template"],
+      "preferredTemplates": [
+        "a-roll-tv-presenter"
+      ],
+      "aRollPolicy": {
+        "primaryPack": "animated-talking",
+        "allowStandingPngForQuickEmphasis": true,
+        "forbidLegacyGifWebm": true
+      },
+      "cameraDefaults": {
+        "preset": "studio_breath",
+        "allowCutZoom": true
+      },
+      "notes": "Uses 1080p VP9 animated-talking pack with ledger-tracked startOffsetSec, or transparent STAND_02..10.png for quick emphasis beats. Blank CRT screen mandatory."
+    },
+    {
+      "sceneTypeId": "evidence_dossier",
+      "label": "Evidence & Document Dossier",
+      "pacingProfile": "analytical_steady",
+      "activationRatio": 0.65,
+      "cutRatio": 0.25,
+      "maxConsecutive": 2,
+      "targetDurationSec": { "min": 5.0, "max": 10.0 },
+      "allowedModes": ["template", "custom"],
+      "preferredTemplates": [
+        "newspaper-headline-cutout",
+        "person-bio-dossier",
+        "document-highlight-reveal",
+        "steep-tilt-glide",
+        "card-stack",
+        "deck-deal-flyin",
+        "page-waterfall-wall"
+      ],
+      "cameraDefaults": {
+        "preset": "detail_pan",
+        "allowCutZoom": false
+      },
+      "notes": "Most active triggers drive in-scene motion (highlighter sweeps, card deals, 3D dossier tilt) rather than hard shot cuts."
+    },
+    {
+      "sceneTypeId": "data_chart_crash",
+      "label": "Financial Chart & Data Impact",
+      "pacingProfile": "medium_punchy",
+      "activationRatio": 0.75,
+      "cutRatio": 0.35,
+      "maxConsecutive": 2,
+      "targetDurationSec": { "min": 4.0, "max": 9.0 },
+      "allowedModes": ["template", "custom"],
+      "preferredTemplates": [
+        "before-after-split",
+        "financial-chart-animated",
+        "dataviz-landscape-open",
+        "stat-counter-impact",
+        "timeline-events-scroll"
+      ],
+      "cameraDefaults": {
+        "preset": "wide_push",
+        "allowCutZoom": true
+      },
+      "notes": "Numbers and dates must strictly match verified script/research facts (gate-facts enforced)."
+    },
+    {
+      "sceneTypeId": "system_diagram",
+      "label": "System & Network Diagram",
+      "pacingProfile": "analytical_steady",
+      "activationRatio": 0.6,
+      "cutRatio": 0.2,
+      "maxConsecutive": 1,
+      "targetDurationSec": { "min": 5.0, "max": 10.0 },
+      "allowedModes": ["template", "custom"],
+      "preferredTemplates": [
+        "map-pin-flight-path",
+        "bezier-source-converge-merge",
+        "integration-hub-map",
+        "draw-svg-trace",
+        "avatar-bracket-carousel",
+        "panel-grid-moves"
+      ],
+      "cameraDefaults": {
+        "preset": "orbit_drift",
+        "allowCutZoom": false
+      },
+      "notes": "Explains institutional flows, shell companies, bank syndicates, or cause-and-effect chains."
+    },
+    {
+      "sceneTypeId": "kinetic_statement",
+      "label": "Kinetic Typography & Quote",
+      "pacingProfile": "fast_punchy",
+      "activationRatio": 0.8,
+      "cutRatio": 0.45,
+      "maxConsecutive": 1,
+      "targetDurationSec": { "min": 3.0, "max": 7.0 },
+      "allowedModes": ["template"],
+      "preferredTemplates": [
+        "kinetic-quote-statement",
+        "split-text-stagger",
+        "lead-word-zoom-assemble",
+        "outline-word-fill",
+        "stroke-segment-build",
+        "title-demote-to-label",
+        "font-weight-pump",
+        "text-as-mask",
+        "hashtag-to-pill-materialize",
+        "pill-slot-cycle",
+        "pill-chip-slot-cycle-handled",
+        "neon-triple-marquee"
+      ],
+      "cameraDefaults": {
+        "preset": "cut_zoom_in",
+        "allowCutZoom": true
+      },
+      "notes": "High-contrast typographic punctuation for key verdicts, ironies, and chapter pivots."
+    },
+    {
+      "sceneTypeId": "cinematic_broll",
+      "label": "Cinematic B-Roll & Atmosphere",
+      "pacingProfile": "medium_dynamic",
+      "activationRatio": 0.7,
+      "cutRatio": 0.6,
+      "maxConsecutive": 2,
+      "targetDurationSec": { "min": 4.0, "max": 9.0 },
+      "allowedModes": ["custom", "template"],
+      "preferredTemplates": [
+        "graze-face-tour",
+        "orbit-ring-title-open",
+        "sakuga-timing-shift",
+        "spotlight-sweep"
+      ],
+      "cameraDefaults": {
+        "preset": "wide_push",
+        "allowCutZoom": true
+      },
+      "notes": "Grounded stock video or Flow i2v hero plates with continuous camera motion and zero static frames."
+    },
+    {
+      "sceneTypeId": "software_terminal",
+      "label": "Software & Terminal Simulation",
+      "pacingProfile": "medium_focused",
+      "activationRatio": 0.65,
+      "cutRatio": 0.3,
+      "maxConsecutive": 1,
+      "targetDurationSec": { "min": 4.0, "max": 9.0 },
+      "allowedModes": ["template", "custom"],
+      "preferredTemplates": [
+        "ui-terminal-simulation",
+        "neon-frame-forerun",
+        "neon-frame-orbit-drop",
+        "glow-wake-sleep-panel",
+        "icon-field-colorize"
+      ],
+      "cameraDefaults": {
+        "preset": "detail_pan",
+        "allowCutZoom": false
+      },
+      "notes": "Trading desks, audit logs, compliance screens, or forensic UI callouts."
+    }
+  ]
+}

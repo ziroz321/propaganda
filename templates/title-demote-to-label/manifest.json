@@ -1,0 +1,14 @@
+{
+  "id": "title-demote-to-label",
+  "name": "Title Demote To Label",
+  "version": "1.0.0",
+  "category": "kinetic_typography",
+  "engine": "hyperframes",
+  "entryFile": "template.html",
+  "schemaFile": "schema.json",
+  "defaultConfigFile": "default.config.json",
+  "contactSheetPath": "preview/contact-sheet.png",
+  "supportsDynamicDuration": true,
+  "description": "Two-act Swiss editorial dossier choreography: Act 1 hero title rises centered then continuously demotes (scale 1->0.22) to a top-left chapter label as 3 evidence cards grow beneath; Act 2 retires label 01 upward while title 02 receives a sweeping text-selection highlight + caret before demoting into an annotated transcript with leader-line evidence match.",
+  "tags": ["shotcraft", "chapter", "demote", "editorial", "selection", "dossier"]
+}

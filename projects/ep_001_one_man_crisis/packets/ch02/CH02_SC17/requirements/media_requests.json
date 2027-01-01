@@ -1,0 +1,14 @@
+{
+  "schemaVersion": "propaganda.media-requests.v1",
+  "sceneId": "CH02_SC17",
+  "chapterId": "CH02",
+  "requests": [
+    {
+      "requestId": "CH02_SC17_BG",
+      "slotRole": "background_video",
+      "assetType": "stock_video",
+      "query": "cinematic_broll",
+      "rationale": "Contextual visual backing for cinematic_broll (CH02_SC17)."
+    }
+  ]
+}

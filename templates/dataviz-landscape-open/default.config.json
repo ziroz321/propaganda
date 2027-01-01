@@ -1,0 +1,18 @@
+{
+  "durationSec": 6,
+  "eyebrow": "OFFSHORE CAPITAL FLOWS · 2008–2025",
+  "headlineLine1": "Every shell company,",
+  "headlineLine2": "one ledger.",
+  "bgColor": "#07080A",
+  "accentColor": "#DC2626",
+  "tributaryColor": "#94A3B8",
+  "inkColor": "#F4F4F5",
+  "labels": [
+    { "id": "CAY-409", "note": "Cayman Trust" },
+    { "id": "LUX-118", "note": "Luxembourg HoldCo" },
+    { "id": "DEL-882", "note": "Delaware LLC" },
+    { "id": "PAN-204", "note": "Panama Bearer" },
+    { "id": "ZUR-517", "note": "Zurich Escrow" },
+    { "id": "SGP-631", "note": "Singapore Vault" }
+  ]
+}

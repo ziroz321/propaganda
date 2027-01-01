@@ -1,0 +1,19 @@
+{
+  "real_cuts": 75,
+  "mean": 16.74,
+  "median": 9.42,
+  "max": 63.54,
+  "bands": {
+    "flash<0.5": 0,
+    "fast0.5-1.2": 6,
+    "medium1.2-2.5": 5,
+    "calm2.5-5": 9,
+    "long5-10": 19,
+    "ultra>10": 36
+  },
+  "hook_first30s_shots": 2,
+  "hook_durs": [
+    22.0,
+    24.54
+  ]
+}

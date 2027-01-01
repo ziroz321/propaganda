@@ -1,0 +1,101 @@
+{
+  "projectId": "ep_001_ueno_bank",
+  "topic": "The 2026 Ueno Bank Collapse in Paraguay: How Insider Lending, Political Capture, and $850M in Public Funds Locked 3 Million People Out of Their Money Overnight",
+  "narrativeAngle": "This wasn't an economic crash — it was a closed-loop capture of an entire nation's banking app, where the regulator used to run the bank, the president owned shares in its parent group, and a $11K/month side business walked away with $42M of depositors' cash.",
+  "coreMessage": "A modern banking app feels invincible until the person guarding the vault is on the same payroll as the people emptying it.",
+  "packaging": {
+    "titleCandidates": [
+      "How One Banking App Locked Out 60% of a Country Overnight",
+      "The $850 Million Bank Heist That Toppled a President",
+      "3 Million People. Zero Balance. Inside the Ueno Bank Collapse",
+      "How a $11,000/Month Startup Got a $42 Million Bank Loan — And Crashed a Nation"
+    ],
+    "thumbnailConcepts": [
+      "Concept 1: Split high-contrast frame — left: glowing phone screen displaying 'Balance Unavailable' in crimson #DC2626; right: silhouetted crowds outside a shuttered bank; 3 bold words: '3 MILLION LOCKED OUT'",
+      "Concept 2: Monochrome portrait of a blank TV-Head silhouette facing a collapsing green-to-crimson balance bar ('$850M GONE'); clean dark studio backdrop, zero clutter"
+    ],
+    "hookStrategy": "Mystery / Stakes Hybrid — 0:00-0:03 opens directly on a glowing smartphone screen turning blank with 'Balance Unavailable' in crimson (1:1 thumbnail match), immediately pulling the viewer into Tuesday, November 3, 2026, before revealing that 60% of an entire country's adults woke up to the exact same screen."
+  },
+  "hook": "Tuesday morning, November 3, 2026. You open your banking app on the way to work. No balance. No transfer button. Just one line of text on a blank screen: 'We cannot display your balance.' It isn't a server outage — it's the morning 3 million people in Paraguay discovered their country's biggest bank was empty, and within seven days, the president himself would be locked inside a military facility.",
+  "chapters": [
+    {
+      "chapterId": "CH01",
+      "order": 1,
+      "title": "The 4-Minute Unicorn",
+      "narrativeGoal": "Establish how Ueno Bank conquered 60% of Paraguay's adults in under five years — BUT reveal that the explosive growth masked a fatal secret behind the balance sheet.",
+      "keyEvents": [
+        "September 2021: Grupo Vázquez acquires Financiera El Comercio and rebrands it as Ueno Bank under 36-year-old Miguel Vázquez.",
+        "Half of Paraguay's adults were unbanked; Ueno offers 4-minute phone onboarding and instant grocery cashback, scaling to 3 million users (60% of adults, 280,000 sole-bank customers).",
+        "National football team sponsorships, stadium naming rights, and a record $350M international bond sale in March 2026.",
+        "First mini-payoff before 2:00: On paper it looked like Paraguay's first $1B unicorn — BUT inspectors were about to discover the bank was legally hollow."
+      ],
+      "turningPoint": "If Ueno Bank was raising $350M on Wall Street and signing millions of users, how did it suddenly run out of cash? The answer breaks banking's oldest law.",
+      "estimatedDurationSec": 95
+    },
+    {
+      "chapterId": "CH02",
+      "order": 2,
+      "title": "The $42 Million Loophole",
+      "narrativeGoal": "Expose the exact insider-lending and accounting-fraud mechanism — THEREFORE forcing the central question: how did regulators miss a $146M hole in plain sight?",
+      "keyEvents": [
+        "Paraguay legally caps insider loans at 20% of a bank's capital.",
+        "Between September 2025 and May 2026, Ueno lent ~$146M to three family-linked companies — nearly double the legal cap.",
+        "Smoking gun: Grupo Handy, an online classifieds site making ~$11,000/month, walked away with a $42 million loan.",
+        "Accounting manipulation: Ueno booked routine operating expenses as assets, hiding that its real capital cushion was less than half the legal minimum."
+      ],
+      "turningPoint": "A bank cannot bend every accounting law for years without someone at the top looking away — and that trail led straight to the presidential palace.",
+      "estimatedDurationSec": 105
+    },
+    {
+      "chapterId": "CH03",
+      "order": 3,
+      "title": "The Fox In The Vault",
+      "narrativeGoal": "Trace the political capture connecting President Santiago Peña, Central Bank chief Carlos Carvallo, and $850M in public funds — BUT show how Fitch's warning and a $70M reserve shortfall finally cracked the dam.",
+      "keyEvents": [
+        "August 2023: Economist Santiago Peña becomes President while holding shares in Ueno's parent group until March 2025.",
+        "Before taking office, Peña appoints Carlos Carvallo — the former head of Financiera Ueno itself — to run Paraguay's Central Bank.",
+        "Public funds in Ueno explode from $0 in 2023 to $800M-$850M by November 2026, including $355M-$380M from the IPS state pension fund (32,000 retirees).",
+        "October 2026: Fitch warns of a downgrade; Peña dismisses it as a 'media campaign' — weeks later Ueno misses its $70M emergency reserve requirement and the Central Bank intervenes."
+      ],
+      "turningPoint": "The app goes dark on November 3 — THEREFORE triggering riots in the streets, a $1,700 withdrawal cap, and a political earthquake.",
+      "estimatedDurationSec": 115
+    },
+    {
+      "chapterId": "CH04",
+      "order": 4,
+      "title": "The 7-Day Collapse",
+      "narrativeGoal": "Deliver the climax: the human cost to depositors and 7,000 workers, the arrest of 27 executives, and the impeachment of President Peña — BUT ask whether this can happen anywhere else.",
+      "keyEvents": [
+        "Deposit guarantee covers up to $38,000 (97% of accounts), but payouts crawl at a ~$1,700 initial cap while the IPS pension fund sits far above insured limits.",
+        "~7,000 employees across Ueno and Grupo Vázquez face layoffs and unpaid wages; over 1 million first-time bank users lose faith in banking.",
+        "Miguel Vázquez and 5 executives jailed; 27 people charged across three Attorney General investigations.",
+        "Climax: Colorado Party ally Horacio Cartes turns on Peña; Congress impeaches Peña within a week, stripping his lifetime senate immunity and placing him in military detention."
+      ],
+      "turningPoint": "Watching from abroad, it is tempting to assume developed banking systems are immune — BUT history proves the same blueprint has struck far bigger economies.",
+      "estimatedDurationSec": 110
+    },
+    {
+      "chapterId": "CH05",
+      "order": 5,
+      "title": "Could Your App Go Blank?",
+      "narrativeGoal": "Widen the stakes globally (Portugal, India, China, Iceland, SVB) and close by reframing the opening smartphone screen with one piercing question.",
+      "keyEvents": [
+        "Historical insider-lending collapses: Banco Espírito Santo (Portugal, 2014), PMC Bank (India, 2019 — 21,000 fake accounts), Baoshang Bank (China, 2019 — $22B), Iceland's top 3 banks (2008).",
+        "Modern speed of panic: Silicon Valley Bank ($42B run in 24 hours, 2023).",
+        "Safety nets vs. reality: US FDIC ($250K), Australia ($250K), UK (£120K) protect balances — but frozen liquidity still hurts anyone relying on one single app.",
+        "Reframe close: Return to the glowing phone screen — who is watching your bank, and who did they used to work for?"
+      ],
+      "estimatedDurationSec": 85
+    }
+  ],
+  "climax": "Within seven days of the blank app screen, Ueno Bank's founder is jailed, 27 officials are charged, Horacio Cartes turns on his own ally, and Congress strips President Santiago Peña of power and immunity — proving the collapse wasn't a market accident, but an inside job exposed by a $70M reserve cliff.",
+  "conclusion": "Return directly to the glowing smartphone screen from second 0:00: deposit insurance may eventually repay your balance, but trust and instant access vanish the second oversight is captured. Close on one sharp question — 'Do you know who's watching your bank, and who they used to work for?' — with zero premature farewell.",
+  "status": "awaiting_approval",
+  "meta": {
+    "schemaVersion": "1.0.0",
+    "version": 1,
+    "parentVersion": null,
+    "updatedAt": "2026-12-30T16:55:00Z",
+    "updatedBy": "propaganda-story-architect"
+  }
+}

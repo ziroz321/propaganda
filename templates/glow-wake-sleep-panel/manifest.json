@@ -1,0 +1,14 @@
+{
+  "id": "glow-wake-sleep-panel",
+  "name": "Glow Wake-Sleep Panel",
+  "version": "1.0.0",
+  "category": "transitions_effects",
+  "engine": "hyperframes",
+  "entryFile": "template.html",
+  "schemaFile": "schema.json",
+  "defaultConfigFile": "default.config.json",
+  "contactSheetPath": "preview/contact-sheet.png",
+  "supportsDynamicDuration": true,
+  "description": "Mechanical linear spotlight sweep across a tilted 3D dual-layer investigative dossier panel in darkness, driven by a 4-layer edge-hugging neon light streak that wakes the interface on arrival and returns it to shadow with a right-edge afterglow.",
+  "tags": ["shotcraft", "spotlight", "wake-sleep", "neon-edge", "3d-panel", "ui-entrance", "transition"]
+}

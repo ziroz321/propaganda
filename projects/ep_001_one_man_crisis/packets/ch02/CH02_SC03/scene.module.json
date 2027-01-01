@@ -1,0 +1,14 @@
+{
+  "schemaVersion": "propaganda.scene-module.v1",
+  "sceneId": "CH02_SC03",
+  "mode": "custom",
+  "customHtml": "<div class=\"dossier\"><h2>Bill Hwang</h2><p>In 2012, Bill Hwang's hedge fund Tiger Asia Management pleaded guilty to wire fraud tied to illegal insider trading in Chinese bank stocks.</p></div>",
+  "cameraPreset": "wide_push",
+  "openingVisual": "visual_open_CH02_SC03",
+  "closingVisual": "visual_close_CH02_SC03",
+  "appliedTriggerIds": [
+    "CH02_SC03_TR01",
+    "CH02_SC03_TR02",
+    "CH02_SC03_TR04"
+  ]
+}

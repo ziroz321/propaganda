@@ -1,0 +1,72 @@
+[
+  {
+    "sfx_id": "amb_crt_hum_dsp_01",
+    "at_ms": 150,
+    "gain_db": -20.0,
+    "align_to_peak": false,
+    "note": "CH04 subtle room/weather ambience bed"
+  },
+  {
+    "sfx_id": "drama_verdict_thud_dsp_01",
+    "at_ms": 220,
+    "gain_db": -8.5,
+    "align_to_peak": true,
+    "note": "CH04_SC01 chapter title card hit"
+  },
+  {
+    "sfx_id": "cam_whoosh_soft_ov_01",
+    "at_ms": 22200,
+    "gain_db": -11.5,
+    "align_to_peak": true,
+    "note": "CH04_SC02 presenter return"
+  },
+  {
+    "sfx_id": "ui_soft_lock_dsp_01",
+    "at_ms": 29800,
+    "gain_db": -10.0,
+    "align_to_peak": true,
+    "note": "CH04_SC03 data chart lock"
+  },
+  {
+    "sfx_id": "cam_air_pan_ov_01",
+    "at_ms": 67760,
+    "gain_db": -11.5,
+    "align_to_peak": true,
+    "note": "CH04_SC04 spatial camera arrival"
+  },
+  {
+    "sfx_id": "cam_whoosh_soft_ov_01",
+    "at_ms": 100620,
+    "gain_db": -11.5,
+    "align_to_peak": true,
+    "note": "CH04_SC05 presenter return"
+  },
+  {
+    "sfx_id": "cam_air_pan_ov_01",
+    "at_ms": 109340,
+    "gain_db": -11.5,
+    "align_to_peak": true,
+    "note": "CH04_SC06 spatial camera arrival"
+  },
+  {
+    "sfx_id": "ui_soft_lock_dsp_01",
+    "at_ms": 144060,
+    "gain_db": -10.0,
+    "align_to_peak": true,
+    "note": "CH04_SC07 data chart lock"
+  },
+  {
+    "sfx_id": "cam_whoosh_soft_ov_01",
+    "at_ms": 175480,
+    "gain_db": -11.5,
+    "align_to_peak": true,
+    "note": "CH04_SC08 presenter return"
+  },
+  {
+    "sfx_id": "drama_verdict_thud_dsp_01",
+    "at_ms": 183680,
+    "gain_db": -8.0,
+    "align_to_peak": true,
+    "note": "CH04 closing turning-point punctuation"
+  }
+]

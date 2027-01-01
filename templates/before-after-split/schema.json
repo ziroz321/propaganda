@@ -1,0 +1,81 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "title": "Before / After Split Configuration",
+  "type": "object",
+  "required": [
+    "durationSec",
+    "eyebrow",
+    "title",
+    "leftLabel",
+    "leftValue",
+    "rightLabel",
+    "rightValue"
+  ],
+  "properties": {
+    "durationSec": {
+      "type": "number",
+      "minimum": 2.0,
+      "maximum": 30.0,
+      "default": 4.8,
+      "description": "Total composition duration in seconds."
+    },
+    "eyebrow": {
+      "type": "string",
+      "default": "EXPOSURE COMPARISON",
+      "description": "Uppercase forensic eyebrow label."
+    },
+    "title": {
+      "type": "string",
+      "default": "What Wall Street Saw vs. Reality",
+      "description": "Primary comparison title."
+    },
+    "leftLabel": {
+      "type": "string",
+      "default": "PUBLIC 13F FILINGS",
+      "description": "Label for the left comparison panel."
+    },
+    "leftValue": {
+      "type": "string",
+      "default": "$0",
+      "description": "Primary metric or value on the left side (numeric values auto-count)."
+    },
+    "leftSubtext": {
+      "type": "string",
+      "default": "Exempt as a private family office",
+      "description": "Supporting context under leftValue."
+    },
+    "rightLabel": {
+      "type": "string",
+      "default": "ACTUAL EXPOSURE",
+      "description": "Label for the right comparison panel."
+    },
+    "rightValue": {
+      "type": "string",
+      "default": "$160B",
+      "description": "Primary metric or value on the right side (numeric values auto-count)."
+    },
+    "rightSubtext": {
+      "type": "string",
+      "default": "Hidden across 6 prime brokers via swaps",
+      "description": "Supporting context under rightValue."
+    },
+    "deltaBadge": {
+      "type": "string",
+      "default": "ZERO VISIBILITY",
+      "description": "Center callout badge popping in over the vertical divider."
+    },
+    "leftColor": {
+      "type": "string",
+      "pattern": "^#([A-Fa-f0-9]{6}|[A-Fa-f0-9]{3})$",
+      "default": "#38BDF8",
+      "description": "Accent color for the left panel."
+    },
+    "rightColor": {
+      "type": "string",
+      "pattern": "^#([A-Fa-f0-9]{6}|[A-Fa-f0-9]{3})$",
+      "default": "#DC2626",
+      "description": "Accent color for the right panel."
+    }
+  },
+  "additionalProperties": true
+}

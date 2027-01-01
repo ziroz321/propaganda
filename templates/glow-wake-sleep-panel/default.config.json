@@ -1,0 +1,19 @@
+{
+  "durationSec": 4.6,
+  "brandName": "FINANCE ARCHIVE",
+  "boardTitle": "Sovereign Liquidity Review",
+  "accentColor": "#DC2626",
+  "afterglowColor": "#22D3EE",
+  "leftColumnTitle": "UNDER AUDIT",
+  "rightColumnTitle": "FLAGGED EXPOSURES",
+  "leftCards": [
+    { "code": "CAYMAN · SPV-04", "title": "Offshore Reserve Collateralization", "amount": "$1.42B" },
+    { "code": "ZURICH · TR-19", "title": "Interbank Overnight Repo Pool", "amount": "$890M" },
+    { "code": "LUX · HLD-88", "title": "Compute Lease Securitization", "amount": "$2.15B" }
+  ],
+  "rightCards": [
+    { "code": "NYC · CDS-02", "title": "Unhedged Sovereign Swap Tranche", "amount": "$3.60B" },
+    { "code": "LDN · MRG-11", "title": "Shadow Credit Margin Facility", "amount": "$640M" },
+    { "code": "SGP · FND-07", "title": "Cross-Border Settlement Gap", "amount": "$1.18B" }
+  ]
+}

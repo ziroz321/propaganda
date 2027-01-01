@@ -1,0 +1,42 @@
+{
+  "schemaVersion": "propaganda.asset-usage-ledger.v1",
+  "chapterId": "ep_001_one_man_crisis:CH01",
+  "entries": [
+    {
+      "id": 1,
+      "chapter_id": "ep_001_one_man_crisis:CH01",
+      "scene_id": "CH01_SC08",
+      "asset_key": "aroll:TVHEAD_TALK_60S_1080P@0",
+      "asset_type": "brand_kit_aroll",
+      "query_text": null,
+      "template_id": null,
+      "aroll_offset_sec": 0,
+      "sha256": null,
+      "recorded_at": "2027-01-01T11:02:06.739Z"
+    },
+    {
+      "id": 2,
+      "chapter_id": "ep_001_one_man_crisis:CH01",
+      "scene_id": "CH01_SC12",
+      "asset_key": "aroll:TVHEAD_TALK_60S_1080P@7.6",
+      "asset_type": "brand_kit_aroll",
+      "query_text": null,
+      "template_id": null,
+      "aroll_offset_sec": 7.6,
+      "sha256": null,
+      "recorded_at": "2027-01-01T11:02:06.753Z"
+    },
+    {
+      "id": 3,
+      "chapter_id": "ep_001_one_man_crisis:CH01",
+      "scene_id": "CH01_SC16",
+      "asset_key": "aroll:TVHEAD_TALK_60S_1080P@14.32",
+      "asset_type": "brand_kit_aroll",
+      "query_text": null,
+      "template_id": null,
+      "aroll_offset_sec": 14.32,
+      "sha256": null,
+      "recorded_at": "2027-01-01T11:02:06.767Z"
+    }
+  ]
+}

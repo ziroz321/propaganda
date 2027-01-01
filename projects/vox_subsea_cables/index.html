@@ -1,0 +1,589 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=1920, height=1080" />
+    <title>الشبكة الخفية — الكابلات البحرية (Vox 2.5D)</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Cairo:wght@600;700;800;900&family=IBM+Plex+Mono:wght@500;600;700&display=swap"
+      rel="stylesheet"
+    />
+    <script src="https://cdn.jsdelivr.net/npm/gsap@3.14.2/dist/gsap.min.js"></script>
+    <style>
+      * {
+        box-sizing: border-box;
+        margin: 0;
+        padding: 0;
+      }
+
+      html,
+      body {
+        width: 100%;
+        height: 100%;
+        overflow: hidden;
+        background: #080c10;
+        font-family: "Cairo", "Segoe UI", Tahoma, sans-serif;
+        color: #f8f7f3;
+      }
+
+      #root {
+        position: relative;
+        width: 100%;
+        height: 100%;
+        overflow: hidden;
+        background: #080c10;
+      }
+
+      .clip {
+        position: absolute;
+        inset: 0;
+        overflow: hidden;
+      }
+
+      .stage {
+        position: absolute;
+        inset: 0;
+        perspective: 1400px;
+        overflow: hidden;
+      }
+
+      .camera {
+        position: absolute;
+        inset: 0;
+        transform-style: preserve-3d;
+      }
+
+      .layer-wrap {
+        position: absolute;
+        inset: 0;
+        transform-style: preserve-3d;
+      }
+
+      .layer-img {
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+        display: block;
+      }
+
+      .vignette {
+        position: absolute;
+        inset: 0;
+        pointer-events: none;
+        background: radial-gradient(
+          ellipse at center,
+          transparent 54%,
+          rgba(5, 9, 14, 0.58) 100%
+        );
+      }
+
+      /* Vox Editorial Typography & Callouts */
+      .vox-header {
+        position: absolute;
+        top: 62px;
+        right: 76px;
+        max-width: 680px;
+        text-align: right;
+      }
+
+      .vox-header-left {
+        position: absolute;
+        top: 56px;
+        left: 72px;
+        max-width: 660px;
+        text-align: right;
+      }
+
+      .vox-kicker {
+        display: inline-block;
+        background: #ffd83d;
+        color: #111317;
+        font-family: "IBM Plex Mono", "Cairo", monospace;
+        font-size: 20px;
+        font-weight: 700;
+        letter-spacing: 0.08em;
+        padding: 7px 16px;
+        border-radius: 3px;
+        margin-bottom: 14px;
+        box-shadow: 0 8px 24px rgba(0, 0, 0, 0.35);
+      }
+
+      .vox-title {
+        font-size: 56px;
+        font-weight: 900;
+        line-height: 1.18;
+        color: #ffffff;
+        text-shadow: 0 6px 30px rgba(0, 0, 0, 0.72);
+      }
+
+      .vox-highlight {
+        background: #ffd83d;
+        color: #111317;
+        padding: 0 14px;
+        border-radius: 4px;
+        text-shadow: none;
+      }
+
+      .vox-sub {
+        margin-top: 14px;
+        font-size: 28px;
+        font-weight: 600;
+        color: rgba(255, 255, 255, 0.94);
+        background: rgba(9, 14, 20, 0.72);
+        border-right: 5px solid #ffd83d;
+        padding: 10px 18px;
+        border-radius: 4px;
+        display: inline-block;
+      }
+
+      /* Big Vox Stat Card */
+      .stat-badge {
+        position: absolute;
+        top: 72px;
+        left: 76px;
+        background: rgba(11, 16, 22, 0.82);
+        border: 2px solid rgba(255, 216, 61, 0.75);
+        border-top: 6px solid #ffd83d;
+        padding: 18px 28px;
+        border-radius: 6px;
+        text-align: center;
+        box-shadow: 0 16px 40px rgba(0, 0, 0, 0.5);
+      }
+
+      .stat-num {
+        font-family: "IBM Plex Mono", sans-serif;
+        font-size: 76px;
+        font-weight: 700;
+        color: #ffd83d;
+        line-height: 1;
+        direction: ltr;
+      }
+
+      .stat-label {
+        margin-top: 6px;
+        font-size: 20px;
+        font-weight: 700;
+        color: #e5e7eb;
+      }
+
+      /* SVG Callout Leader Lines */
+      .callout-svg {
+        position: absolute;
+        inset: 0;
+        width: 1920px;
+        height: 1080px;
+        pointer-events: none;
+      }
+
+      .callout-box {
+        position: absolute;
+        background: rgba(10, 15, 22, 0.88);
+        border: 1.5px solid rgba(255, 216, 61, 0.8);
+        border-right: 5px solid #ffd83d;
+        padding: 12px 18px;
+        border-radius: 5px;
+        box-shadow: 0 12px 32px rgba(0, 0, 0, 0.55);
+        text-align: right;
+      }
+
+      .callout-box-title {
+        font-size: 28px;
+        font-weight: 800;
+        color: #ffd83d;
+        line-height: 1.2;
+      }
+
+      .callout-box-sub {
+        margin-top: 4px;
+        font-size: 21px;
+        font-weight: 600;
+        color: #e2e8f0;
+      }
+
+      /* Lower Editorial Progress Bar */
+      .progress-track {
+        position: absolute;
+        bottom: 0;
+        left: 0;
+        right: 0;
+        height: 7px;
+        background: rgba(255, 255, 255, 0.14);
+        z-index: 60;
+      }
+
+      .progress-fill {
+        width: 100%;
+        height: 100%;
+        background: #ffd83d;
+        transform-origin: left center;
+      }
+
+      /* Scene Transition Flash/Wipe */
+      .dive-curtain {
+        position: absolute;
+        inset: 0;
+        background: linear-gradient(180deg, #061826 0%, #0b3a53 50%, #05111c 100%);
+        pointer-events: none;
+        z-index: 50;
+      }
+    </style>
+  </head>
+  <body>
+    <div
+      id="root"
+      data-composition-id="vox-subsea"
+      data-start="0"
+      data-width="1920"
+      data-height="1080"
+      data-duration="12"
+    >
+      <!-- ================= SCENE 1: WAR ROOM & GLOBAL NETWORK (0s - 6.0s) ================= -->
+      <section id="scene1" class="clip" data-start="0" data-duration="6.2" data-track-index="0">
+        <div id="s1-stage" class="stage">
+          <div id="s1-camera" class="camera">
+            <div id="s1-bg" class="layer-wrap" style="transform-origin: 50% 50%">
+              <img class="layer-img" src="assets/scene1/layers/layer_00_background.jpg" alt="" />
+            </div>
+            <div id="s1-globe" class="layer-wrap" style="transform-origin: 50.75% 49.84%">
+              <img class="layer-img" src="assets/scene1/layers/layer_01_fg1.png" alt="" />
+            </div>
+            <div id="s1-phone" class="layer-wrap" style="transform-origin: 16.29% 63.56%">
+              <img class="layer-img" src="assets/scene1/layers/layer_02_fg2.png" alt="" />
+            </div>
+            <div id="s1-compass" class="layer-wrap" style="transform-origin: 74.47% 58.56%">
+              <img class="layer-img" src="assets/scene1/layers/layer_03_fg3.png" alt="" />
+            </div>
+            <div id="s1-cable" class="layer-wrap" style="transform-origin: 82.1% 85%">
+              <img class="layer-img" src="assets/scene1/layers/layer_04_fg4.png" alt="" />
+            </div>
+          </div>
+
+          <div class="vignette"></div>
+
+          <!-- Vox Stat Counter (Top Left) -->
+          <div id="s1-stat" class="stat-badge">
+            <div id="s1-stat-num" class="stat-num">99%</div>
+            <div class="stat-label">من حركة الإنترنت العالمية</div>
+          </div>
+
+          <!-- Vox Headline (Top Right) -->
+          <div id="s1-header" class="vox-header">
+            <div class="vox-kicker">THE HIDDEN NETWORK · 01</div>
+            <div class="vox-title">
+              إنترنت العالم <span class="vox-highlight">ليس في السماء</span>
+            </div>
+            <div class="vox-sub">
+              أكثر من 550 كابلاً بحرياً تنقل بيانات القارات يومياً
+            </div>
+          </div>
+
+          <!-- Vox SVG Callout Lines -->
+          <svg class="callout-svg" viewBox="0 0 1920 1080">
+            <path
+              id="s1-line-globe"
+              d="M 860 440 L 560 370 L 470 370"
+              fill="none"
+              stroke="#ffd83d"
+              stroke-width="3.5"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+            />
+            <circle id="s1-dot-globe" cx="860" cy="440" r="8" fill="#ffd83d" stroke="#111317" stroke-width="3" />
+
+            <path
+              id="s1-line-cable"
+              d="M 1576 918 L 1340 905 L 1195 905"
+              fill="none"
+              stroke="#ffd83d"
+              stroke-width="3.5"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+            />
+            <circle id="s1-dot-cable" cx="1576" cy="918" r="8" fill="#ffd83d" stroke="#111317" stroke-width="3" />
+          </svg>
+
+          <div id="s1-card-globe" class="callout-box" style="left: 76px; top: 315px; width: 390px">
+            <div class="callout-box-title">مسارات ضوئية عابرة للمحيط</div>
+            <div class="callout-box-sub">أسرع وأكثر استقراراً من الأقمار الصناعية</div>
+          </div>
+
+          <div id="s1-card-cable" class="callout-box" style="left: 810px; top: 835px; width: 380px">
+            <div class="callout-box-title">سمك الكابل: 17 ملم فقط</div>
+            <div class="callout-box-sub">بحجم خرطوم حديقة — ينقل تيرابايت/ث</div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ================= SCENE 2: DEEP OCEAN CROSS-SECTION (5.8s - 12.0s) ================= -->
+      <section id="scene2" class="clip" data-start="5.8" data-duration="6.2" data-track-index="1">
+        <div id="s2-stage" class="stage">
+          <div id="s2-camera" class="camera">
+            <div id="s2-bg" class="layer-wrap" style="transform-origin: 50% 50%">
+              <img class="layer-img" src="assets/scene2/layers/layer_00_background.jpg" alt="" />
+            </div>
+            <div id="s2-ship" class="layer-wrap" style="transform-origin: 47.56% 13.07%">
+              <img class="layer-img" src="assets/scene2/layers/layer_01_fg1.png" alt="" />
+            </div>
+            <div id="s2-dropcable" class="layer-wrap" style="transform-origin: 19.83% 48.07%">
+              <img class="layer-img" src="assets/scene2/layers/layer_02_fg2.png" alt="" />
+            </div>
+            <div id="s2-seabedcable" class="layer-wrap" style="transform-origin: 50% 81.18%">
+              <img class="layer-img" src="assets/scene2/layers/layer_03_fg3.png" alt="" />
+            </div>
+            <div id="s2-repeater" class="layer-wrap" style="transform-origin: 59.93% 82.97%">
+              <img class="layer-img" src="assets/scene2/layers/layer_04_fg4.png" alt="" />
+            </div>
+          </div>
+
+          <div class="vignette"></div>
+
+          <!-- Vox Headline (Top Right) -->
+          <div id="s2-header" class="vox-header">
+            <div class="vox-kicker">DEEP OCEAN INFRASTRUCTURE · 02</div>
+            <div class="vox-title">
+              على عمق <span class="vox-highlight">8,000 متر</span> تحت الماء
+            </div>
+            <div class="vox-sub">
+              سفن متخصصة تمدّ الكابل بدقة على قاع المحيط المظلم
+            </div>
+          </div>
+
+          <!-- Vox SVG Callout Lines -->
+          <svg class="callout-svg" viewBox="0 0 1920 1080">
+            <path
+              id="s2-line-ship"
+              d="M 850 155 L 620 155 L 540 210"
+              fill="none"
+              stroke="#ffd83d"
+              stroke-width="3.5"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+            />
+            <circle id="s2-dot-ship" cx="850" cy="155" r="8" fill="#ffd83d" stroke="#111317" stroke-width="3" />
+
+            <path
+              id="s2-line-repeater"
+              d="M 1150 865 L 1280 680 L 1435 680"
+              fill="none"
+              stroke="#ffd83d"
+              stroke-width="3.5"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+            />
+            <circle id="s2-dot-repeater" cx="1150" cy="865" r="8" fill="#ffd83d" stroke="#111317" stroke-width="3" />
+          </svg>
+
+          <div id="s2-card-ship" class="callout-box" style="left: 165px; top: 185px; width: 370px">
+            <div class="callout-box-title">سفينة مدّ الكابلات البحرية</div>
+            <div class="callout-box-sub">تحمل آلاف الكيلومترات من الألياف الضوئية</div>
+          </div>
+
+          <div id="s2-card-repeater" class="callout-box" style="left: 1440px; top: 635px; width: 390px">
+            <div class="callout-box-title">مكرّر الإشارة الضوئية (Repeater)</div>
+            <div class="callout-box-sub">يُضخّم نبضات الضوء كل 80 كم تحت ضغط هائل</div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Editorial Dive Transition Curtain -->
+      <div id="dive-curtain" class="dive-curtain"></div>
+
+      <!-- Continuous Bottom Progress Bar -->
+      <div class="progress-track">
+        <div id="progress-fill" class="progress-fill"></div>
+      </div>
+    </div>
+
+    <script>
+      const tl = gsap.timeline({ paused: true });
+
+      // Helper for SVG path draw-in
+      function prepPath(sel) {
+        const el = document.querySelector(sel);
+        const len = el.getTotalLength();
+        gsap.set(el, { strokeDasharray: len, strokeDashoffset: len });
+        return len;
+      }
+
+      prepPath("#s1-line-globe");
+      prepPath("#s1-line-cable");
+      prepPath("#s2-line-ship");
+      prepPath("#s2-line-repeater");
+
+      // Bottom progress bar (0 -> 12s)
+      tl.fromTo("#progress-fill", { scaleX: 0 }, { scaleX: 1, duration: 12, ease: "none" }, 0);
+
+      // Keep dive curtain hidden initially
+      tl.set("#dive-curtain", { opacity: 0 }, 0);
+
+      // ==================== SCENE 1 (0.0s - 6.0s) ====================
+      // Slow 2.5D camera push-in + gentle orbital parallax
+      tl.fromTo(
+        "#s1-camera",
+        { scale: 1.03, rotationY: -2.2, rotationX: 0.8 },
+        { scale: 1.11, rotationY: 2.4, rotationX: -0.6, duration: 6.0, ease: "sine.inOut" },
+        0
+      );
+
+      // Background depth plane
+      tl.fromTo(
+        "#s1-bg",
+        { opacity: 0, z: -80, scale: 1.08 },
+        { opacity: 1, z: -80, scale: 1.08, duration: 0.7, ease: "power2.out" },
+        0
+      );
+
+      // Hero Globe enters from center with subtle 2.5D depth
+      tl.fromTo(
+        "#s1-globe",
+        { opacity: 0, y: 42, scale: 0.9, z: 45 },
+        { opacity: 1, y: 0, scale: 1, z: 45, duration: 0.85, ease: "back.out(1.25)" },
+        0.45
+      );
+
+      // Rotary Telephone on left
+      tl.fromTo(
+        "#s1-phone",
+        { opacity: 0, x: -55, y: 18, scale: 0.94, z: 65 },
+        { opacity: 1, x: 0, y: 0, scale: 1, z: 65, duration: 0.75, ease: "power3.out" },
+        1.1
+      );
+
+      // Brass Compass on right
+      tl.fromTo(
+        "#s1-compass",
+        { opacity: 0, y: -35, scale: 0.9, z: 55 },
+        { opacity: 1, y: 0, scale: 1, z: 55, duration: 0.7, ease: "back.out(1.3)" },
+        1.55
+      );
+
+      // Yellow Fiber-Optic Cable (closest foreground Z-plane)
+      tl.fromTo(
+        "#s1-cable",
+        { opacity: 0, y: 40, scale: 0.92, z: 95 },
+        { opacity: 1, y: 0, scale: 1, z: 95, duration: 0.75, ease: "back.out(1.2)" },
+        1.95
+      );
+
+      // Vox Headline & Stat Counter
+      tl.fromTo(
+        "#s1-header",
+        { opacity: 0, y: 24 },
+        { opacity: 1, y: 0, duration: 0.65, ease: "power3.out" },
+        0.35
+      );
+
+      const statObj = { val: 0 };
+      const statNumEl = document.getElementById("s1-stat-num");
+      tl.fromTo(
+        "#s1-stat",
+        { opacity: 0, y: -24, scale: 0.92 },
+        { opacity: 1, y: 0, scale: 1, duration: 0.6, ease: "back.out(1.3)" },
+        0.75
+      );
+      tl.to(
+        statObj,
+        {
+          val: 99,
+          duration: 1.4,
+          ease: "power2.out",
+          onUpdate: () => {
+            statNumEl.textContent = Math.round(statObj.val) + "%";
+          },
+        },
+        0.85
+      );
+
+      // Scene 1 Callouts
+      tl.fromTo("#s1-dot-globe", { opacity: 0, scale: 0 }, { opacity: 1, scale: 1, duration: 0.25 }, 2.65);
+      tl.to("#s1-line-globe", { strokeDashoffset: 0, duration: 0.5, ease: "power2.out" }, 2.75);
+      tl.fromTo("#s1-card-globe", { opacity: 0, x: 18 }, { opacity: 1, x: 0, duration: 0.45, ease: "power3.out" }, 3.05);
+
+      tl.fromTo("#s1-dot-cable", { opacity: 0, scale: 0 }, { opacity: 1, scale: 1, duration: 0.25 }, 3.35);
+      tl.to("#s1-line-cable", { strokeDashoffset: 0, duration: 0.5, ease: "power2.out" }, 3.45);
+      tl.fromTo("#s1-card-cable", { opacity: 0, x: -18 }, { opacity: 1, x: 0, duration: 0.45, ease: "power3.out" }, 3.75);
+
+      // ==================== TRANSITION: OCEAN DIVE (5.6s - 6.2s) ====================
+      tl.fromTo(
+        "#dive-curtain",
+        { opacity: 0, y: 1080 },
+        { opacity: 1, y: 0, duration: 0.35, ease: "power2.in" },
+        5.55
+      );
+      tl.to("#dive-curtain", { opacity: 0, y: -1080, duration: 0.45, ease: "power2.out" }, 5.95);
+
+      // ==================== SCENE 2 (5.8s - 12.0s) ====================
+      // Underwater 2.5D parallax drift (slow dive downward + gentle zoom)
+      tl.fromTo(
+        "#s2-camera",
+        { scale: 1.05, y: 24, rotationY: 1.8, rotationX: -0.6 },
+        { scale: 1.11, y: -22, rotationY: -2.0, rotationX: 0.7, duration: 6.2, ease: "sine.inOut" },
+        5.8
+      );
+
+      // Ocean & seabed background
+      tl.fromTo(
+        "#s2-bg",
+        { opacity: 0, z: -75, scale: 1.08 },
+        { opacity: 1, z: -75, scale: 1.08, duration: 0.5, ease: "power2.out" },
+        5.85
+      );
+
+      // Cable-laying ship sails in on the surface + subtle wave bobbing
+      tl.fromTo(
+        "#s2-ship",
+        { opacity: 0, x: -140, y: 6, z: 35, rotation: -1.5 },
+        { opacity: 1, x: 0, y: 0, z: 35, rotation: 0.5, duration: 1.1, ease: "power2.out" },
+        6.1
+      );
+      tl.to("#s2-ship", { y: -6, rotation: -0.8, duration: 1.6, ease: "sine.inOut" }, 7.2);
+      tl.to("#s2-ship", { y: 4, rotation: 0.7, duration: 1.6, ease: "sine.inOut" }, 8.8);
+      tl.to("#s2-ship", { y: -3, rotation: -0.4, duration: 1.6, ease: "sine.inOut" }, 10.4);
+
+      // Descending cable unfurls from ship down to seabed
+      tl.fromTo(
+        "#s2-dropcable",
+        { opacity: 1, clipPath: "inset(0% 0% 100% 0%)", z: 48 },
+        { opacity: 1, clipPath: "inset(0% 0% 0% 0%)", z: 48, duration: 1.15, ease: "power2.inOut" },
+        6.85
+      );
+
+      // Glowing yellow-and-black subsea cable reveals across the ocean floor
+      tl.fromTo(
+        "#s2-seabedcable",
+        { opacity: 1, clipPath: "inset(0% 100% 0% 0%)", z: 75 },
+        { opacity: 1, clipPath: "inset(0% 0% 0% 0%)", z: 75, duration: 1.1, ease: "power2.out" },
+        7.55
+      );
+
+      // Metallic subsea repeater locks in with a crisp mechanical pop
+      tl.fromTo(
+        "#s2-repeater",
+        { opacity: 0, scale: 0.78, y: -26, z: 105 },
+        { opacity: 1, scale: 1, y: 0, z: 105, duration: 0.75, ease: "back.out(1.4)" },
+        8.25
+      );
+
+      // Scene 2 Vox Headline
+      tl.fromTo(
+        "#s2-header",
+        { opacity: 0, y: 24 },
+        { opacity: 1, y: 0, duration: 0.65, ease: "power3.out" },
+        6.3
+      );
+
+      // Scene 2 Callouts
+      tl.fromTo("#s2-dot-ship", { opacity: 0, scale: 0 }, { opacity: 1, scale: 1, duration: 0.25 }, 7.5);
+      tl.to("#s2-line-ship", { strokeDashoffset: 0, duration: 0.5, ease: "power2.out" }, 7.6);
+      tl.fromTo("#s2-card-ship", { opacity: 0, x: -18 }, { opacity: 1, x: 0, duration: 0.45, ease: "power3.out" }, 7.9);
+
+      tl.fromTo("#s2-dot-repeater", { opacity: 0, scale: 0 }, { opacity: 1, scale: 1, duration: 0.25 }, 8.95);
+      tl.to("#s2-line-repeater", { strokeDashoffset: 0, duration: 0.5, ease: "power2.out" }, 9.05);
+      tl.fromTo("#s2-card-repeater", { opacity: 0, x: 18 }, { opacity: 1, x: 0, duration: 0.45, ease: "power3.out" }, 9.35);
+
+      window.__timelines["vox-subsea"] = tl;
+    </script>
+  </body>
+</html>

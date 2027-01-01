@@ -1,0 +1,162 @@
+{
+  "projectId": "ep_001_ueno_bank",
+  "items": [
+    {
+      "assetId": "aroll_stand_03",
+      "type": "a_roll_pose",
+      "sourceProvider": "brand_kit",
+      "localPath": "packages/brand-kit/assets/tv-head/standing/STAND_03.png",
+      "linkedSceneIds": ["CH01_SC02"],
+      "licenseNote": "PROPAGANDA proprietary brand kit (16:9 blank CRT)",
+      "tags": ["standing", "business", "hook"],
+      "status": "approved"
+    },
+    {
+      "assetId": "aroll_sit_04",
+      "type": "a_roll_pose",
+      "sourceProvider": "brand_kit",
+      "localPath": "packages/brand-kit/assets/tv-head/sitting/SIT_04.png",
+      "linkedSceneIds": ["CH01_SC05"],
+      "licenseNote": "PROPAGANDA proprietary brand kit (16:9 blank CRT)",
+      "tags": ["sitting", "precision", "numbers"],
+      "status": "approved"
+    },
+    {
+      "assetId": "aroll_stand_07",
+      "type": "a_roll_pose",
+      "sourceProvider": "brand_kit",
+      "localPath": "packages/brand-kit/assets/tv-head/standing/STAND_07.png",
+      "linkedSceneIds": ["CH02_SC04"],
+      "licenseNote": "PROPAGANDA proprietary brand kit (16:9 blank CRT)",
+      "tags": ["standing", "serious", "observer"],
+      "status": "approved"
+    },
+    {
+      "assetId": "aroll_sit_09",
+      "type": "a_roll_pose",
+      "sourceProvider": "brand_kit",
+      "localPath": "packages/brand-kit/assets/tv-head/sitting/SIT_09.png",
+      "linkedSceneIds": ["CH04_SC01"],
+      "licenseNote": "PROPAGANDA proprietary brand kit (16:9 blank CRT)",
+      "tags": ["sitting", "key_point", "turning_point"],
+      "status": "approved"
+    },
+    {
+      "assetId": "aroll_stand_01",
+      "type": "a_roll_pose",
+      "sourceProvider": "brand_kit",
+      "localPath": "packages/brand-kit/assets/tv-head/standing/STAND_01.png",
+      "linkedSceneIds": ["CH05_SC03"],
+      "licenseNote": "PROPAGANDA proprietary brand kit (16:9 blank CRT)",
+      "tags": ["standing", "verdict", "authority"],
+      "status": "approved"
+    },
+    {
+      "assetId": "bg_dark_scratched_metal",
+      "type": "background",
+      "sourceProvider": "brand_kit",
+      "localPath": "packages/brand-kit/assets/backgrounds/landscape-16x9/dark-scratched-metal-1080p.jpg",
+      "linkedSceneIds": ["CH01_SC01", "CH02_SC02", "CH02_SC03"],
+      "licenseNote": "PROPAGANDA proprietary brand kit (1920x1080 rotated landscape)",
+      "tags": ["dark_noir", "metal", "cardless_bed"],
+      "status": "approved"
+    },
+    {
+      "assetId": "bg_slate_scratched_concrete",
+      "type": "background",
+      "sourceProvider": "brand_kit",
+      "localPath": "packages/brand-kit/assets/backgrounds/landscape-16x9/slate-scratched-concrete-1080p.jpg",
+      "linkedSceneIds": ["CH03_SC02", "CH03_SC03", "CH04_SC03"],
+      "licenseNote": "PROPAGANDA proprietary brand kit (1920x1080 rotated landscape)",
+      "tags": ["dark_noir", "concrete", "editorial"],
+      "status": "approved"
+    },
+    {
+      "assetId": "sfx_whoosh_soft_01",
+      "type": "sfx",
+      "sourceProvider": "brand_kit",
+      "localPath": "packages/brand-kit/assets/sfx/transitions/whoosh_soft_01.wav",
+      "linkedSceneIds": ["CH01_SC04", "CH02_SC01", "CH05_SC01"],
+      "licenseNote": "PROPAGANDA curated SFX library (zero_music policy)",
+      "tags": ["transitions", "whoosh", "soft"],
+      "status": "approved"
+    },
+    {
+      "assetId": "sfx_whoosh_fast_01",
+      "type": "sfx",
+      "sourceProvider": "brand_kit",
+      "localPath": "packages/brand-kit/assets/sfx/transitions/whoosh_fast_01.wav",
+      "linkedSceneIds": ["CH03_SC04"],
+      "licenseNote": "PROPAGANDA curated SFX library (zero_music policy)",
+      "tags": ["transitions", "whoosh", "fast"],
+      "status": "approved"
+    },
+    {
+      "assetId": "sfx_swipe_clean_01",
+      "type": "sfx",
+      "sourceProvider": "brand_kit",
+      "localPath": "packages/brand-kit/assets/sfx/transitions/swipe_clean_01.wav",
+      "linkedSceneIds": ["CH01_SC05", "CH04_SC01"],
+      "licenseNote": "PROPAGANDA curated SFX library (zero_music policy)",
+      "tags": ["transitions", "paper_slide"],
+      "status": "approved"
+    },
+    {
+      "assetId": "broll_commuter_phone_dark",
+      "type": "video",
+      "sourceProvider": "pixabay_mcp",
+      "localPath": "projects/ep_001_ueno_bank/assets/video/commuter_phone_dark_ots.mp4",
+      "linkedSceneIds": ["CH01_SC01", "CH05_SC02"],
+      "licenseNote": "Pending Pixabay MCP download — query: 'commuter smartphone dark OTS' (min 1280px landscape)",
+      "tags": ["stock", "pov_ots", "hook_callback"],
+      "status": "pending"
+    },
+    {
+      "assetId": "broll_city_aerial_dark",
+      "type": "video",
+      "sourceProvider": "pixabay_mcp",
+      "localPath": "projects/ep_001_ueno_bank/assets/video/financial_district_night_drone.mp4",
+      "linkedSceneIds": ["CH05_SC02"],
+      "licenseNote": "Pending Pixabay MCP download — query: 'financial district night drone' (min 1280px landscape)",
+      "tags": ["stock", "pov_drone", "global_stakes"],
+      "status": "pending"
+    },
+    {
+      "assetId": "archival_ueno_news_pack",
+      "type": "image",
+      "sourceProvider": "local_upload",
+      "localPath": "projects/ep_001_ueno_bank/assets/archival/ueno_press_and_news_stills/",
+      "linkedSceneIds": ["CH01_SC03", "CH01_SC05", "CH03_SC01", "CH03_SC04", "CH04_SC02", "CH04_SC03"],
+      "licenseNote": "Public news & press-release documentary fair-use archival stills (user/editor verified)",
+      "tags": ["archival", "evidence", "paraguay"],
+      "status": "pending"
+    },
+    {
+      "assetId": "bespoke_tactical_maps",
+      "type": "map",
+      "sourceProvider": "custom",
+      "localPath": "projects/ep_001_ueno_bank/scenes/maps/",
+      "linkedSceneIds": ["CH01_SC02", "CH05_SC01"],
+      "licenseNote": "Programmatic HyperFrames bespoke map composition",
+      "tags": ["bespoke", "map", "cardless"],
+      "status": "pending"
+    },
+    {
+      "assetId": "bespoke_regulatory_3d",
+      "type": "model_3d",
+      "sourceProvider": "custom",
+      "localPath": "projects/ep_001_ueno_bank/scenes/ch03_sc02_capture_3d/",
+      "linkedSceneIds": ["CH03_SC02"],
+      "licenseNote": "Programmatic Three.js / HyperFrames 3D obsidian node graph",
+      "tags": ["bespoke", "3d", "key_insight"],
+      "status": "pending"
+    }
+  ],
+  "meta": {
+    "schemaVersion": "1.0.0",
+    "version": 1,
+    "parentVersion": null,
+    "updatedAt": "2026-12-30T17:22:00Z",
+    "updatedBy": "propaganda-asset-director"
+  }
+}

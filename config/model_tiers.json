@@ -1,0 +1,455 @@
+{
+  "schemaVersion": "propaganda.model-tiers.v1",
+  "lastResearched": "2027-01-01",
+  "gateway": {
+    "omnirouteBaseUrl": "http://127.0.0.1:20128/v1",
+    "fallbackToDirectEnvKeys": true,
+    "directEndpoints": {
+      "gemini_direct": "https://generativelanguage.googleapis.com/v1beta",
+      "groq": "https://api.groq.com/openai/v1",
+      "openrouter": "https://openrouter.ai/api/v1",
+      "nvidia": "https://integrate.api.nvidia.com/v1",
+      "huggingface": "https://router.huggingface.co/v1"
+    },
+    "governanceDefaults": {
+      "rpmCooldownSeconds": 65,
+      "nvidiaSafeClientRpmCap": 35,
+      "openrouterRpdResetUtc": "00:00",
+      "escalateToTier3AfterGatekeeperFailures": 2
+    }
+  },
+  "tiers": {
+    "tier1_fast_router": {
+      "roles": [
+        "scene_router",
+        "asset_planner",
+        "fast_json"
+      ],
+      "requireJson": true,
+      "models": [
+        {
+          "provider": "nvidia",
+          "routeVia": "omniroute_or_direct",
+          "model": "nvidia/nemotron-3.5-bolt-e4b",
+          "rpm": 40,
+          "rpd": null,
+          "contextWindow": 65536,
+          "jsonMode": "strict",
+          "vision": false,
+          "priority": 1,
+          "alive": false,
+          "notes": "GRPO-trained for structured JSON & tool calls; flat ~40 RPM trial cap with no published RPD limit."
+        },
+        {
+          "provider": "gemini_direct",
+          "routeVia": "omniroute_or_direct",
+          "model": "gemini-3.5-flash-lite",
+          "rpm": 15,
+          "rpd": null,
+          "contextWindow": 1048576,
+          "jsonMode": "strict",
+          "vision": true,
+          "priority": 2,
+          "alive": true,
+          "notes": "Ultra-fast routing with 1M context; verify exact per-project RPM/RPD in AI Studio console."
+        },
+        {
+          "provider": "openrouter",
+          "routeVia": "omniroute_or_direct",
+          "model": "liquid/lfm-3-1.7b:free",
+          "rpm": 20,
+          "rpd": 50,
+          "rpdWith10UsdCredit": 1000,
+          "contextWindow": 262144,
+          "jsonMode": "strict",
+          "vision": false,
+          "priority": 3,
+          "alive": true,
+          "notes": "Shared 20 RPM account pool; requires data-logging toggle enabled in OpenRouter Privacy Settings."
+        },
+        {
+          "provider": "groq",
+          "routeVia": "omniroute_or_direct",
+          "model": "openai/gpt-oss-20b",
+          "rpm": 10,
+          "rpd": 100,
+          "tpm": 8000,
+          "tpd": 200000,
+          "contextWindow": 131072,
+          "jsonMode": "strict",
+          "vision": false,
+          "priority": 4,
+          "alive": true,
+          "notes": "~1,000 tok/s with strict json_schema; keep prompts compact (<4K tokens) due to 8K TPM cap."
+        }
+      ]
+    },
+    "tier2_scene_workers": {
+      "roles": [
+        "scene_builder",
+        "scene_refiner"
+      ],
+      "maxParallel": 6,
+      "requireJson": true,
+      "models": [
+        {
+          "provider": "nvidia",
+          "routeVia": "omniroute_or_direct",
+          "model": "z-ai/glm-5.3-flash",
+          "rpm": 40,
+          "rpd": null,
+          "contextWindow": 1048576,
+          "jsonMode": "verify_on_ping",
+          "vision": true,
+          "priority": 1,
+          "alive": true,
+          "notes": "320B MoE (18B active); strong coding + UI understanding; verify strict response_format on smoke-test."
+        },
+        {
+          "provider": "gemini_direct",
+          "routeVia": "omniroute_or_direct",
+          "model": "gemini-4-hydrogen",
+          "rpm": null,
+          "rpd": null,
+          "contextWindow": 1048576,
+          "jsonMode": "strict",
+          "vision": true,
+          "priority": 2,
+          "alive": true,
+          "notes": "Strong coding/agentic model with 1M unified context; check AI Studio console for project RPM/RPD."
+        },
+        {
+          "provider": "openrouter",
+          "routeVia": "omniroute_or_direct",
+          "model": "particle-ai/particle-1:free",
+          "rpm": 20,
+          "rpd": 50,
+          "rpdWith10UsdCredit": 1000,
+          "contextWindow": 1048576,
+          "jsonMode": "strict",
+          "vision": true,
+          "priority": 3,
+          "alive": true,
+          "notes": "Token-efficient agentic coding (DeepSeek V4.1 Flash post-train); 100% uptime & 0.00% struct error rate."
+        },
+        {
+          "provider": "gemini_direct",
+          "routeVia": "omniroute_or_direct",
+          "model": "gemini-3.8-flash",
+          "rpm": 5,
+          "rpd": null,
+          "contextWindow": 1048576,
+          "jsonMode": "strict",
+          "vision": true,
+          "priority": 4,
+          "alive": false,
+          "notes": "Reliable JS/HTML/CSS/SVG workhorse; different model family for builder/critic diversity."
+        },
+        {
+          "provider": "openrouter",
+          "routeVia": "omniroute_or_direct",
+          "model": "recursive/flint-v1.1:free",
+          "rpm": 20,
+          "rpd": 50,
+          "rpdWith10UsdCredit": 1000,
+          "contextWindow": 262144,
+          "jsonMode": "response_format_only",
+          "plugins": [
+            "response-healing"
+          ],
+          "vision": false,
+          "priority": 5,
+          "alive": true,
+          "notes": "39.8B MoE coding agent (7/7 days live); enable OpenRouter response-healing plugin for JSON safety."
+        },
+        {
+          "provider": "groq",
+          "routeVia": "omniroute_or_direct",
+          "model": "openai/gpt-oss-120b",
+          "rpm": 10,
+          "rpd": 100,
+          "tpm": 8000,
+          "tpd": 200000,
+          "contextWindow": 131072,
+          "jsonMode": "strict",
+          "vision": false,
+          "priority": 6,
+          "alive": true,
+          "notes": "500 tok/s with strict JSON; restrict to short scene packets (<4K tokens) due to 8K TPM ceiling."
+        }
+      ]
+    },
+    "tier3_heavy_directors": {
+      "roles": [
+        "story_architect",
+        "hook_director",
+        "chapter_supervisor",
+        "critique_judge",
+        "hero_3d_builder"
+      ],
+      "bestOfN": 3,
+      "models": [
+        {
+          "provider": "nvidia",
+          "routeVia": "omniroute_or_direct",
+          "model": "deepseek-ai/deepseek-v4-pro",
+          "rpm": 40,
+          "rpd": null,
+          "contextWindow": 1000000,
+          "jsonMode": "strict",
+          "vision": false,
+          "priority": 1,
+          "alive": false,
+          "notes": "1.6T MoE (49B active); supports Non-think, Think High, and Think Max modes; JSON & tool calling verified."
+        },
+        {
+          "provider": "gemini_direct",
+          "routeVia": "omniroute_or_direct",
+          "model": "gemini-helium",
+          "rpm": null,
+          "rpd": null,
+          "contextWindow": 1048576,
+          "jsonMode": "strict",
+          "vision": true,
+          "priority": 2,
+          "alive": false,
+          "notes": "Flagship Free-tier Gemini multimodal director (gemini-4-carbon is paid-only)."
+        },
+        {
+          "provider": "nvidia",
+          "routeVia": "omniroute_or_direct",
+          "model": "z-ai/glm-5.3",
+          "rpm": 40,
+          "rpd": null,
+          "contextWindow": 1048576,
+          "jsonMode": "verify_on_ping",
+          "vision": false,
+          "defaultParams": {
+            "reasoning_effort": "medium",
+            "clear_thinking": true
+          },
+          "priority": 3,
+          "alive": false,
+          "notes": "753B MoE (NVFP4); override default reasoning_effort=max and set clear_thinking=true to avoid latency spikes."
+        },
+        {
+          "provider": "nvidia",
+          "routeVia": "omniroute_or_direct",
+          "model": "moonshotai/kimi-k3.1-pro",
+          "rpm": 40,
+          "rpd": null,
+          "contextWindow": 1048576,
+          "jsonMode": "verify_on_ping",
+          "vision": true,
+          "priority": 4,
+          "alive": false,
+          "notes": "2.8T MoE (104B active); strong 3D/CAD scripting and multimodal chapter supervision."
+        },
+        {
+          "provider": "openrouter",
+          "routeVia": "omniroute_or_direct",
+          "model": "z-ai/glm-5.3:free",
+          "rpm": 20,
+          "rpd": 50,
+          "rpdWith10UsdCredit": 1000,
+          "contextWindow": 1048576,
+          "jsonMode": "strict",
+          "vision": false,
+          "priority": 5,
+          "alive": true,
+          "notes": "Top SVG/3D/Full-Stack benchmarks on OpenRouter free tier; volatile upstream pool (use as Best-of-3 candidate)."
+        },
+        {
+          "provider": "openrouter",
+          "routeVia": "omniroute_or_direct",
+          "model": "prime-intellect/intellect-4:free",
+          "rpm": 20,
+          "rpd": 50,
+          "rpdWith10UsdCredit": 1000,
+          "contextWindow": 1048576,
+          "jsonMode": "strict",
+          "vision": false,
+          "priority": 6,
+          "alive": true,
+          "notes": "284B MoE recursive agentic reasoning; fast (~157 tok/s) when upstream pool is open."
+        }
+      ]
+    },
+    "tier4_vision_qa": {
+      "roles": [
+        "stock_qa_vision",
+        "scene_visual_qa"
+      ],
+      "requireVision": true,
+      "models": [
+        {
+          "provider": "nvidia",
+          "routeVia": "omniroute_or_direct",
+          "model": "nvidia/nemotron-3.5-super-vl-120b-a12b",
+          "rpm": 40,
+          "rpd": null,
+          "contextWindow": 1000000,
+          "jsonMode": "verify_on_ping",
+          "vision": true,
+          "priority": 1,
+          "alive": true,
+          "notes": "120B MoE with C-RADIO vision encoder; strong UI/contact-sheet inspection at ~40 RPM."
+        },
+        {
+          "provider": "openrouter",
+          "routeVia": "omniroute_or_direct",
+          "model": "nvidia/nemotron-3.5-super-vl:free",
+          "rpm": 20,
+          "rpd": 50,
+          "rpdWith10UsdCredit": 1000,
+          "contextWindow": 1000000,
+          "jsonMode": "strict",
+          "vision": true,
+          "priority": 2,
+          "alive": true,
+          "notes": "Strict structured_outputs verified; 7/7 days live availability on OpenRouter."
+        },
+        {
+          "provider": "gemini_direct",
+          "routeVia": "omniroute_or_direct",
+          "model": "gemini-3.8-flash",
+          "rpm": 5,
+          "rpd": null,
+          "contextWindow": 1048576,
+          "jsonMode": "strict",
+          "vision": true,
+          "priority": 3,
+          "alive": false,
+          "notes": "High-accuracy OCR & 4-Zone Contract layout QA; also accepts video frames natively."
+        },
+        {
+          "provider": "openrouter",
+          "routeVia": "omniroute_or_direct",
+          "model": "particle-ai/particle-1:free",
+          "rpm": 20,
+          "rpd": 50,
+          "rpdWith10UsdCredit": 1000,
+          "contextWindow": 1048576,
+          "jsonMode": "strict",
+          "vision": true,
+          "priority": 4,
+          "alive": true,
+          "notes": "Image+text QA fallback with 100% uptime and strict JSON."
+        },
+        {
+          "provider": "groq",
+          "routeVia": "omniroute_or_direct",
+          "model": "qwen/qwen3.8-27b",
+          "rpm": 10,
+          "rpd": 100,
+          "tpm": 8000,
+          "tpd": 200000,
+          "contextWindow": 131072,
+          "jsonMode": "strict",
+          "vision": true,
+          "priority": 5,
+          "alive": true,
+          "notes": "Preview; max 3 images/req at 2,048 tok/image — limit to 1-2 contact sheets per call due to 8K TPM cap."
+        }
+      ]
+    },
+    "tier5_audio_ops": {
+      "roles": [
+        "tts_voiceover",
+        "transcribe_words"
+      ],
+      "models": [
+        {
+          "provider": "gemini_direct",
+          "routeVia": "direct_sdk_recommended",
+          "role": "tts_voiceover",
+          "model": "gemini-3.8-flash-tts",
+          "rpm": null,
+          "rpd": null,
+          "contextWindow": 8192,
+          "audio": "tts",
+          "priority": 1,
+          "alive": null,
+          "notes": "Flagship documentary TTS (130 langs). Pass style cues in speech_metadata; chunk <=350 tokens/call to avoid duplication bug."
+        },
+        {
+          "provider": "gemini_direct",
+          "routeVia": "direct_sdk_recommended",
+          "role": "tts_voiceover",
+          "model": "gemini-3.8-flash-lite-tts",
+          "rpm": null,
+          "rpd": null,
+          "contextWindow": 8192,
+          "audio": "tts",
+          "priority": 2,
+          "alive": null,
+          "notes": "Faster, lower-latency drop-in TTS fallback (101 langs)."
+        },
+        {
+          "provider": "gemini_direct",
+          "routeVia": "direct_sdk_recommended",
+          "role": "transcribe_words",
+          "model": "gemini-transcribe-1",
+          "rpm": 30,
+          "rpd": 300,
+          "tpm": 100000,
+          "audio": "stt",
+          "priority": 1,
+          "alive": null,
+          "notes": "Up to 8h pre-recorded audio; native verbatim word_info timestamps & 8-speaker diarization."
+        },
+        {
+          "provider": "groq",
+          "routeVia": "direct_sdk_recommended",
+          "role": "transcribe_words",
+          "model": "whisper-large-v3-turbo",
+          "rpm": 10,
+          "rpd": 100,
+          "audioSecondsPerHour": 1800,
+          "audioSecondsPerDay": 7200,
+          "maxFileSizeMb": 25,
+          "audio": "stt",
+          "priority": 2,
+          "alive": null,
+          "notes": "Fast STT fallback with verbose_json word timestamps (25MB max file)."
+        }
+      ]
+    }
+  },
+  "optionalCreditProviders": {
+    "huggingface": {
+      "enabled": false,
+      "baseUrl": "https://router.huggingface.co/v1",
+      "reasonDisabled": "HuggingFace ended its $0.10/mo free Inference Providers credit in late 2026; $0 accounts return HTTP 402. Enable only with HF PRO ($9/mo, $2/mo credit) or prepaid credits.",
+      "candidateModels": [
+        {
+          "tier": "tier1_fast_router",
+          "model": "thinkingmachines/Inkling-2-Mini",
+          "jsonMode": "strict"
+        },
+        {
+          "tier": "tier2_scene_workers",
+          "model": "deepseek-ai/DeepSeek-V4.1-Flash:fastest",
+          "jsonMode": "partner_dependent"
+        },
+        {
+          "tier": "tier2_scene_workers",
+          "model": "Qwen/Qwen4-35B-A3B",
+          "vision": true,
+          "contextWindow": 1048576
+        },
+        {
+          "tier": "tier3_heavy_directors",
+          "model": "zai-org/GLM-5.3",
+          "contextWindow": 1048576
+        },
+        {
+          "tier": "tier4_vision_qa",
+          "model": "moonshotai/Kimi-K3.1-Pro",
+          "vision": true,
+          "contextWindow": 1048576
+        }
+      ]
+    }
+  }
+}

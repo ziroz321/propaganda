@@ -1,0 +1,14 @@
+{
+  "durationSec": 4.4,
+  "eyebrow": "FORENSIC AUDIT · SUMMARY",
+  "versionTag": "EX-04 · 2024",
+  "title": "Offshore exposure",
+  "heroStat": "87%",
+  "description": "Share of holding assets routed through non-disclosing shell entities.",
+  "chartTitle": "OUTFLOW · BY QUARTER",
+  "footerTitle": "MERIDIAN HOLDINGS",
+  "footerMeta": "Verified against Cayman registry",
+  "accentColor": "#DC2626",
+  "bgColor": "#07080A",
+  "bars": [28, 34, 31, 42, 39, 49, 55, 52, 64, 76, 84, 96]
+}

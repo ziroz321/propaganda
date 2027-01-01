@@ -1,0 +1,73 @@
+{
+  "schemaVersion": "propaganda.scene-spec.v1",
+  "sceneId": "CH01_SC09",
+  "chapterId": "CH01",
+  "orderIndex": 8,
+  "isHook": false,
+  "startSec": 64.34,
+  "endSec": 74.62,
+  "durationSec": 10.28,
+  "narrationText": "It radiated out of one quiet, unmarked midtown Manhattan office, a tiny operation that wasn't even registered with federal regulators as a hedge fund.",
+  "clauses": [
+    {
+      "clauseIndex": 11,
+      "text": "It radiated out of one quiet, unmarked midtown Manhattan office, a tiny operation that wasn't even registered with federal regulators as a hedge fund.",
+      "startSec": 64.34,
+      "endSec": 74.62,
+      "wordCount": 24
+    }
+  ],
+  "entities": [
+    {
+      "text": "one",
+      "label": "CARDINAL",
+      "startSec": 65.74,
+      "endSec": 66.3
+    },
+    {
+      "text": "Manhattan",
+      "label": "GPE",
+      "startSec": 68.1,
+      "endSec": 68.7
+    }
+  ],
+  "rawTriggers": [
+    {
+      "triggerId": "CH01_SC09_TR01",
+      "timeSec": 65.74,
+      "localTimeSec": 1.4,
+      "word": "one",
+      "source": "numeric_fact",
+      "weight": 0.8,
+      "entityLabel": "CARDINAL"
+    },
+    {
+      "triggerId": "CH01_SC09_TR02",
+      "timeSec": 68.1,
+      "localTimeSec": 3.76,
+      "word": "Manhattan",
+      "source": "entity_mention",
+      "weight": 0.8,
+      "entityLabel": "GPE"
+    }
+  ],
+  "activeTriggers": [
+    {
+      "triggerId": "CH01_SC09_TR01",
+      "timeSec": 65.74,
+      "localTimeSec": 1.4,
+      "word": "one",
+      "source": "numeric_fact",
+      "weight": 0.8,
+      "entityLabel": "CARDINAL",
+      "kind": "in_scene_motion",
+      "motionHint": "camera_push_or_callout_highlight"
+    }
+  ],
+  "pauseAfterMs": 0,
+  "sceneType": "evidence_dossier",
+  "selectedTemplateId": "document-highlight-reveal",
+  "buildMode": "template",
+  "activationRatio": 0.65,
+  "cutRatio": 0.25
+}

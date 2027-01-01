@@ -1,0 +1,854 @@
+{
+  "projectId": "ref_en_001",
+  "sourceVideoPath": "C:\\Users\\moh15\\propaganda\\projects\\ref_en_001\\source\\reference.mp4",
+  "engines": {
+    "diarization": "sherpa-onnx (pyannote-seg-3.0 + 3dspeaker)",
+    "ocr": "rapidocr-onnxruntime",
+    "cueDetector": "regex_deictic_v1"
+  },
+  "speakers": [
+    {
+      "speakerId": "SPEAKER_00",
+      "role": "narrator",
+      "totalSpeechSec": 848.39,
+      "sharePct": 92.73,
+      "segmentCount": 169,
+      "displayName": "ColdFusion Narrator (Main)"
+    },
+    {
+      "speakerId": "SPEAKER_01",
+      "role": "narrator",
+      "totalSpeechSec": 49.75,
+      "sharePct": 5.44,
+      "segmentCount": 10,
+      "displayName": "ColdFusion Narrator (Intro/Transition EQ)"
+    },
+    {
+      "speakerId": "SPEAKER_02",
+      "role": "archive_clip",
+      "totalSpeechSec": 7.61,
+      "sharePct": 0.83,
+      "segmentCount": 1,
+      "displayName": "International TV News Anchor"
+    },
+    {
+      "speakerId": "SPEAKER_03",
+      "role": "archive_clip",
+      "totalSpeechSec": 4.99,
+      "sharePct": 0.55,
+      "segmentCount": 1,
+      "displayName": "SNT Paraguayan Street Report / Witness"
+    },
+    {
+      "speakerId": "SPEAKER_04",
+      "role": "guest_evidence",
+      "totalSpeechSec": 2.19,
+      "sharePct": 0.24,
+      "segmentCount": 0
+    },
+    {
+      "speakerId": "SPEAKER_05",
+      "role": "guest_evidence",
+      "totalSpeechSec": 1.99,
+      "sharePct": 0.22,
+      "segmentCount": 0
+    }
+  ],
+  "audioEvidence": [
+    {
+      "evidenceId": "AUD_EV_001",
+      "speakerId": "SPEAKER_01",
+      "speakerRole": "guest_evidence",
+      "startSec": 0.05,
+      "endSec": 45.67,
+      "durationSec": 45.62,
+      "segmentIds": [
+        "SEG_0001",
+        "SEG_0002",
+        "SEG_0003",
+        "SEG_0004",
+        "SEG_0005",
+        "SEG_0006",
+        "SEG_0007",
+        "SEG_0008",
+        "SEG_0009"
+      ],
+      "transcriptText": "Hi, welcome to another episode of Cold Fusion. It's just another Tuesday. You start your day as you normally do. On the way to work, you decide to check your banking app. Instead of the usual interface, it's a blank screen with one line of text. We cannot display the belt and it's not a glitch. That was the reality for millions in Paraguay on the 3rd of November, 2026. A few hours earlier, the country's central bank had announced that it was taking over way no bank. This was a massive deal because about 3 million people banked with way no. Roughly 60% of the adult population. For 280,000 of them, it was the only bank they had. Their salaries, their savings, they were all deposited there and overnight they were locked out of every cent.",
+      "audioClipPath": "C:\\Users\\moh15\\propaganda\\projects\\ref_en_001\\analysis\\evidence\\audio\\AUD_EV_001.wav",
+      "reusePolicy": "reference_only",
+      "verificationStatus": "watch_verified",
+      "speakerLabel": "ColdFusion Narrator (Intro)",
+      "contextSummary": "Intro narration with background music EQ; not a third-party speaker."
+    },
+    {
+      "evidenceId": "AUD_EV_002",
+      "speakerId": "SPEAKER_02",
+      "speakerRole": "guest_evidence",
+      "startSec": 45.79,
+      "endSec": 53.21,
+      "durationSec": 7.42,
+      "segmentIds": [
+        "SEG_0010"
+      ],
+      "transcriptText": "It's engulfed in political turmoil after a banking scandal put its president and major institutions under scrutiny.",
+      "audioClipPath": "C:\\Users\\moh15\\propaganda\\projects\\ref_en_001\\analysis\\evidence\\audio\\AUD_EV_002.wav",
+      "reusePolicy": "reuse_raw",
+      "verificationStatus": "watch_verified",
+      "speakerLabel": "International TV News Anchor",
+      "contextSummary": "Archival broadcast clip summarizing political turmoil following the Ueno Bank scandal."
+    },
+    {
+      "evidenceId": "AUD_EV_003",
+      "speakerId": "SPEAKER_03",
+      "speakerRole": "guest_evidence",
+      "startSec": 76.51,
+      "endSec": 90.88,
+      "durationSec": 14.37,
+      "segmentIds": [
+        "SEG_0016"
+      ],
+      "transcriptText": "It was pandemonium. Within a week, Congress had thrown the country's president out of office",
+      "audioClipPath": "C:\\Users\\moh15\\propaganda\\projects\\ref_en_001\\analysis\\evidence\\audio\\AUD_EV_003.wav",
+      "reusePolicy": "quote_only",
+      "verificationStatus": "watch_verified",
+      "speakerLabel": "SNT Street Report / Witness",
+      "contextSummary": "Overlaps SNT depositor testimony and impeachment escalation."
+    },
+    {
+      "evidenceId": "AUD_EV_004",
+      "speakerId": "SPEAKER_01",
+      "speakerRole": "guest_evidence",
+      "startSec": 117.74,
+      "endSec": 120.82,
+      "durationSec": 3.08,
+      "segmentIds": [
+        "SEG_0023"
+      ],
+      "transcriptText": "Could something like this happen where you live? Let's take a look.",
+      "audioClipPath": "C:\\Users\\moh15\\propaganda\\projects\\ref_en_001\\analysis\\evidence\\audio\\AUD_EV_004.wav",
+      "reusePolicy": "reference_only",
+      "verificationStatus": "watch_verified",
+      "speakerLabel": "ColdFusion Narrator (Hook Transition)",
+      "contextSummary": "Narrator transition line into the main investigation."
+    }
+  ],
+  "deicticCues": [
+    {
+      "cueId": "CUE_001",
+      "segmentId": "SEG_0023",
+      "timestampSec": 117.74,
+      "matchedPhrases": [
+        "take a look"
+      ],
+      "transcriptText": "Could something like this happen where you live? Let's take a look.",
+      "framePaths": [
+        "C:\\Users\\moh15\\propaganda\\projects\\ref_en_001\\analysis\\evidence\\frames\\CUE_001_a_117s.png",
+        "C:\\Users\\moh15\\propaganda\\projects\\ref_en_001\\analysis\\evidence\\frames\\CUE_001_b_118s.png",
+        "C:\\Users\\moh15\\propaganda\\projects\\ref_en_001\\analysis\\evidence\\frames\\CUE_001_c_120s.png"
+      ],
+      "primaryFramePath": "C:\\Users\\moh15\\propaganda\\projects\\ref_en_001\\analysis\\evidence\\frames\\CUE_001_a_117s.png",
+      "ocrText": "QUE NADIE CANTE | VICTORIA | HASTA VERLE | LANA | EN | CARCEL | jJUICIO POLTICO YA! | ColdFusion",
+      "reusePolicy": "recreate_in_brand_style",
+      "verificationStatus": "watch_verified",
+      "shotId": "SHOT_020",
+      "visualDescription": "Protest poster tied to a metal gate showing President Santiago Pena with dollar signs over his eyes reading: QUE NADIE CANTE VICTORIA HASTA VERLE EN LA CARCEL — JUICIO POLITICO YA!"
+    }
+  ],
+  "visualDocuments": [
+    {
+      "docId": "DOC_001",
+      "shotId": "SHOT_003",
+      "timestampSec": 37.57,
+      "category": "chart_data",
+      "framePath": "C:\\Users\\moh15\\propaganda\\projects\\ref_en_001\\analysis\\evidence\\documents\\DOC_001_SHOT_003_37s.png",
+      "ocrText": "TIMES\nNOW\nTIMESNOW.IN\nParaguay\nAdult Population\nUENO\nDepositors\nColdFusion",
+      "ocrLineCount": 8,
+      "ocrWordCount": 9,
+      "avgOcrConfidence": 0.987,
+      "linkedSegmentIds": [
+        "SEG_0008",
+        "SEG_0009"
+      ],
+      "reusePolicy": "recreate_in_brand_style",
+      "verificationStatus": "watch_verified",
+      "titleOrSummary": "Times Now: ~3M Ueno depositors (~60% of Paraguay adult population)"
+    },
+    {
+      "docId": "DOC_002",
+      "shotId": "SHOT_011",
+      "timestampSec": 78.362,
+      "category": "interview_clip",
+      "framePath": "C:\\Users\\moh15\\propaganda\\projects\\ref_en_001\\analysis\\evidence\\documents\\DOC_002_SHOT_011_78s.png",
+      "ocrText": "SNT\nThey\nleft us without money, without anything,\nCoidFusion",
+      "ocrLineCount": 4,
+      "ocrWordCount": 9,
+      "avgOcrConfidence": 0.951,
+      "linkedSegmentIds": [
+        "SEG_0016"
+      ],
+      "reusePolicy": "reuse_raw",
+      "verificationStatus": "watch_verified",
+      "titleOrSummary": "SNT street interview with depositor: They left us without money, without anything"
+    },
+    {
+      "docId": "DOC_003",
+      "shotId": "SHOT_018",
+      "timestampSec": 102.302,
+      "category": "chart_data",
+      "framePath": "C:\\Users\\moh15\\propaganda\\projects\\ref_en_001\\analysis\\evidence\\documents\\DOC_003_SHOT_018_102s.png",
+      "ocrText": ":45\nDigital Wallet\nCredit Card\nDebit Card\n1034.07\n*1234\n中\nPay\nColdFusion",
+      "ocrLineCount": 9,
+      "ocrWordCount": 12,
+      "avgOcrConfidence": 0.967,
+      "linkedSegmentIds": [
+        "SEG_0019"
+      ],
+      "reusePolicy": "recreate_in_brand_style",
+      "verificationStatus": "extracted"
+    },
+    {
+      "docId": "DOC_004",
+      "shotId": "SHOT_019",
+      "timestampSec": 110.393,
+      "category": "document",
+      "framePath": "C:\\Users\\moh15\\propaganda\\projects\\ref_en_001\\analysis\\evidence\\documents\\DOC_004_SHOT_019_110s.png",
+      "ocrText": "menfalyfinanaera\ntambiendependendel\ncontextosocalypolitco\nHelpaisifinuestro\nbiernoesiaenfeimg\ndoasugente!!\nCARCEL PARA LOS\nRESPONSABLES!\nColdFusion",
+      "ocrLineCount": 9,
+      "ocrWordCount": 11,
+      "avgOcrConfidence": 0.906,
+      "linkedSegmentIds": [
+        "SEG_0021"
+      ],
+      "reusePolicy": "recreate_in_brand_style",
+      "verificationStatus": "extracted"
+    },
+    {
+      "docId": "DOC_005",
+      "shotId": "SHOT_020",
+      "timestampSec": 115.816,
+      "category": "document",
+      "framePath": "C:\\Users\\moh15\\propaganda\\projects\\ref_en_001\\analysis\\evidence\\documents\\DOC_005_SHOT_020_115s.png",
+      "ocrText": "QUE NADIE CANTE\nVICTORIA\nHASTAVERLE\nLAN\nEN\nCARCEL\niJUICIO POLTICO YA!\nColdFusion",
+      "ocrLineCount": 8,
+      "ocrWordCount": 12,
+      "avgOcrConfidence": 0.944,
+      "linkedSegmentIds": [
+        "SEG_0022",
+        "SEG_0023"
+      ],
+      "reusePolicy": "recreate_in_brand_style",
+      "verificationStatus": "extracted"
+    },
+    {
+      "docId": "DOC_006",
+      "shotId": "SHOT_022",
+      "timestampSec": 143.81,
+      "category": "chart_data",
+      "framePath": "C:\\Users\\moh15\\propaganda\\projects\\ref_en_001\\analysis\\evidence\\documents\\DOC_006_SHOT_022_143s.png",
+      "ocrText": "S800-850Million\napproximate public money in Ueno Banks\nGs.10.500.000\nColdFusion",
+      "ocrLineCount": 4,
+      "ocrWordCount": 9,
+      "avgOcrConfidence": 0.985,
+      "linkedSegmentIds": [
+        "SEG_0026",
+        "SEG_0027"
+      ],
+      "reusePolicy": "recreate_in_brand_style",
+      "verificationStatus": "watch_verified",
+      "titleOrSummary": "-850 Million approximate public money in Ueno Bank"
+    },
+    {
+      "docId": "DOC_007",
+      "shotId": "SHOT_024",
+      "timestampSec": 174.325,
+      "category": "chart_data",
+      "framePath": "C:\\Users\\moh15\\propaganda\\projects\\ref_en_001\\analysis\\evidence\\documents\\DOC_007_SHOT_024_174s.png",
+      "ocrText": "2/10\nAY\nPA\nPeople had a debit card or credit card in Paraguay in 2023\nColdFusion",
+      "ocrLineCount": 5,
+      "ocrWordCount": 16,
+      "avgOcrConfidence": 0.993,
+      "linkedSegmentIds": [
+        "SEG_0031",
+        "SEG_0032"
+      ],
+      "reusePolicy": "recreate_in_brand_style",
+      "verificationStatus": "watch_verified",
+      "titleOrSummary": "2/10 people had a debit or credit card in Paraguay in 2023"
+    },
+    {
+      "docId": "DOC_008",
+      "shotId": "SHOT_026",
+      "timestampSec": 193.093,
+      "category": "chart_data",
+      "framePath": "C:\\Users\\moh15\\propaganda\\projects\\ref_en_001\\analysis\\evidence\\documents\\DOC_008_SHOT_026_193s.png",
+      "ocrText": "VICTORJVIERMORELMIRANDA\nSelecciona la cuentadeorigen\nAHDRROSALAVISTA\nCuenta Fielco\n890.500\nGS.7.524.093\nlatranquilidaddequetodassuscuentas,ahorros\nColdFusion",
+      "ocrLineCount": 8,
+      "ocrWordCount": 11,
+      "avgOcrConfidence": 0.96,
+      "linkedSegmentIds": [
+        "SEG_0035",
+        "SEG_0036"
+      ],
+      "reusePolicy": "recreate_in_brand_style",
+      "verificationStatus": "extracted"
+    },
+    {
+      "docId": "DOC_009",
+      "shotId": "SHOT_028",
+      "timestampSec": 196.48,
+      "category": "chart_data",
+      "framePath": "C:\\Users\\moh15\\propaganda\\projects\\ref_en_001\\analysis\\evidence\\documents\\DOC_009_SHOT_028_196s.png",
+      "ocrText": "Mini credito\nMonto\nGs.620.000\nMac Gs. 1.000.000\nFecha de pago\nsdecadames\n15 de cada mes\n30 de cada mes\nGs.52.300\nMonto de cuota:\ndondelatecnologiaestaraalserviciodelagente\nColdFusion",
+      "ocrLineCount": 12,
+      "ocrWordCount": 25,
+      "avgOcrConfidence": 0.918,
+      "linkedSegmentIds": [
+        "SEG_0036"
+      ],
+      "reusePolicy": "recreate_in_brand_style",
+      "verificationStatus": "extracted"
+    },
+    {
+      "docId": "DOC_010",
+      "shotId": "SHOT_029",
+      "timestampSec": 205.889,
+      "category": "news_headline",
+      "framePath": "C:\\Users\\moh15\\propaganda\\projects\\ref_en_001\\analysis\\evidence\\documents\\DOC_010_SHOT_029_205s.png",
+      "ocrText": "FTX\nFTX\nMiami Heat's FTX Arena no more: Judge strikes\ncounty deal with bankrupt crypto company",
+      "ocrLineCount": 4,
+      "ocrWordCount": 16,
+      "avgOcrConfidence": 0.98,
+      "linkedSegmentIds": [
+        "SEG_0037",
+        "SEG_0038"
+      ],
+      "reusePolicy": "recreate_in_brand_style",
+      "verificationStatus": "watch_verified",
+      "titleOrSummary": "FTX Arena naming rights struck down by judge (parallel)"
+    },
+    {
+      "docId": "DOC_011",
+      "shotId": "SHOT_030",
+      "timestampSec": 217.034,
+      "category": "document",
+      "framePath": "C:\\Users\\moh15\\propaganda\\projects\\ref_en_001\\analysis\\evidence\\documents\\DOC_011_SHOT_030_217s.png",
+      "ocrText": "uenobankUs$350 million senior notes,the\nlargest ever by aParaguayan bank\nIn a landmark transaction for Paraguay's financial system, ueno bank announced the successful closing of its inaugural international bond\nissuance, raising a total of USS350 miion in global markets. The transaction, completed on March 3, 2026, represents the largest\ninternational issuance ever done by a Paraguayan bank, strengthening Paraguay's presence and visibity in global capital markets.\nStrongBackingfrom Global lInvestors\nThe issuance demonstrated strong backing from global investors in ueno bank's business model,resulting in demand 1.5 times higher than\nthe amount offered. The bonds were structured as Senior Unsecured Notes with a five-year maturity and a 6.70% coupon rate, issued\nunder the Rule 144A / Regulation S framework and governed by the laws of the State of New York.\nFundingParaguay's Next Stage of EconomicGrowth\nThe USS35O million raised in international markets will be used to expand financing for Paraguayan companies, strengthen key sectors of\nthe economy, support job creation and further integrate the country into the global financial system.\nBackingfromLeading Institutions\nSuogsu ag-do q pooddns sem pue ssaood aouabp anp q6nosoui e umoo panoaxa sem uoesuen au",
+      "ocrLineCount": 14,
+      "ocrWordCount": 185,
+      "avgOcrConfidence": 0.946,
+      "linkedSegmentIds": [
+        "SEG_0039",
+        "SEG_0040"
+      ],
+      "reusePolicy": "reuse_raw",
+      "verificationStatus": "watch_verified",
+      "titleOrSummary": "Ueno Bank Press Release (Mar 3, 2026): US senior notes, 6.70% coupon, 1.5x demand"
+    },
+    {
+      "docId": "DOC_012",
+      "shotId": "SHOT_044",
+      "timestampSec": 292.559,
+      "category": "other",
+      "framePath": "C:\\Users\\moh15\\propaganda\\projects\\ref_en_001\\analysis\\evidence\\documents\\DOC_012_SHOT_044_292s.png",
+      "ocrText": "8:022\nSources\nNotes\nSummary\nNotepad Meeting Hi\nprovide support for specific corporate\nevents, as the event support needed js\nnot as clearly defined as it should bo,\n• Team members have started connecting\nwith their GTM counterparts on Slack and\nin the issue tracker, though real-time\nconnections are limited.\n▪ The Corporate Events team needs\nassistance in tracking down\ncommitments, as they currently\na significant amount of coordin.i\n\"cat herding.\"\n•The following tentative assignments we\nconfirmed during the meeting:\no Platform team for relnvent.\nCI/CD team for Google Next.\no GitOps team for KuboCon.\n• Formal commitment from GTM campaign\nmanagors for corporate event support is\nAsk Plaud about this note\nColdFusion",
+      "ocrLineCount": 26,
+      "ocrWordCount": 112,
+      "avgOcrConfidence": 0.972,
+      "linkedSegmentIds": [
+        "SEG_0054",
+        "SEG_0055"
+      ],
+      "reusePolicy": "reference_only",
+      "verificationStatus": "watch_verified",
+      "titleOrSummary": "EXCLUDED: Mid-roll sponsor read (Plaud AI)"
+    },
+    {
+      "docId": "DOC_013",
+      "shotId": "SHOT_045",
+      "timestampSec": 297.28,
+      "category": "other",
+      "framePath": "C:\\Users\\moh15\\propaganda\\projects\\ref_en_001\\analysis\\evidence\\documents\\DOC_013_SHOT_045_297s.png",
+      "ocrText": "27\n8:12\nAsk Plaud\nHowdoestheKubernetes\nagentimproveGitOpsat\nGitLab?\nAnalyzingyour question...\nColdFusion",
+      "ocrLineCount": 8,
+      "ocrWordCount": 10,
+      "avgOcrConfidence": 0.979,
+      "linkedSegmentIds": [
+        "SEG_0055"
+      ],
+      "reusePolicy": "reference_only",
+      "verificationStatus": "watch_verified",
+      "titleOrSummary": "EXCLUDED: Mid-roll sponsor read (Plaud AI)"
+    },
+    {
+      "docId": "DOC_014",
+      "shotId": "SHOT_052",
+      "timestampSec": 399.066,
+      "category": "screenshot_ui",
+      "framePath": "C:\\Users\\moh15\\propaganda\\projects\\ref_en_001\\analysis\\evidence\\documents\\DOC_014_SHOT_052_399s.png",
+      "ocrText": "HENDYLA.COM\nHENDYLA.\nDireccion de entrega\nResumen dela cor\nS42 Million\nConfigura\nla direccion de envio\nPage\ncompletando\nProductos y entrega\nlos datos solicitados\nColdFusion",
+      "ocrLineCount": 12,
+      "ocrWordCount": 24,
+      "avgOcrConfidence": 0.948,
+      "linkedSegmentIds": [
+        "SEG_0074",
+        "SEG_0075"
+      ],
+      "reusePolicy": "recreate_in_brand_style",
+      "verificationStatus": "extracted"
+    },
+    {
+      "docId": "DOC_015",
+      "shotId": "SHOT_053",
+      "timestampSec": 436.386,
+      "category": "chart_data",
+      "framePath": "C:\\Users\\moh15\\propaganda\\projects\\ref_en_001\\analysis\\evidence\\documents\\DOC_015_SHOT_053_436s.png",
+      "ocrText": "SOURCE:\nAFPTV,PARAGUAYANPRESIDENCY\nNET25\nNET2S\nSANTIAGOPENASWORNIN\nMATA\nAGILA\nASPARAGUAY'SPRESIDENT\n09:57PM\nH.28;ANALOGFREETVCH.25;SKYCABLECH.18;DESTINYCHNET25.COM",
+      "ocrLineCount": 10,
+      "ocrWordCount": 10,
+      "avgOcrConfidence": 0.97,
+      "linkedSegmentIds": [
+        "SEG_0082"
+      ],
+      "reusePolicy": "recreate_in_brand_style",
+      "verificationStatus": "extracted"
+    },
+    {
+      "docId": "DOC_016",
+      "shotId": "SHOT_054",
+      "timestampSec": 439.589,
+      "category": "chart_data",
+      "framePath": "C:\\Users\\moh15\\propaganda\\projects\\ref_en_001\\analysis\\evidence\\documents\\DOC_016_SHOT_054_439s.png",
+      "ocrText": "SOURCE:\nAFPTV,PARAGUAYANPRESIDENCY\nNET25\nNET2S\nSANTIAGOPENASWORNIN\nMATA\nAGILA\nASPARAGUAY'SPRESIDENT\n099:57PM\nETVCH.25;SKYCABLECH.18;DESTINYCH.18;CABLELINKCHNET25.COM",
+      "ocrLineCount": 10,
+      "ocrWordCount": 10,
+      "avgOcrConfidence": 0.969,
+      "linkedSegmentIds": [
+        "SEG_0082",
+        "SEG_0083"
+      ],
+      "reusePolicy": "recreate_in_brand_style",
+      "verificationStatus": "extracted"
+    },
+    {
+      "docId": "DOC_017",
+      "shotId": "SHOT_056",
+      "timestampSec": 482.632,
+      "category": "chart_data",
+      "framePath": "C:\\Users\\moh15\\propaganda\\projects\\ref_en_001\\analysis\\evidence\\documents\\DOC_017_SHOT_056_482s.png",
+      "ocrText": "ueno\nBienvenido a\ntu banca web!\n$0\n2023\nColdFusion",
+      "ocrLineCount": 6,
+      "ocrWordCount": 9,
+      "avgOcrConfidence": 0.932,
+      "linkedSegmentIds": [
+        "SEG_0090"
+      ],
+      "reusePolicy": "recreate_in_brand_style",
+      "verificationStatus": "extracted"
+    },
+    {
+      "docId": "DOC_018",
+      "shotId": "SHOT_058",
+      "timestampSec": 496.262,
+      "category": "chart_data",
+      "framePath": "C:\\Users\\moh15\\propaganda\\projects\\ref_en_001\\analysis\\evidence\\documents\\DOC_018_SHOT_058_496s.png",
+      "ocrText": "REGLAMENTO DE\nS355M - S380M\nPS\n088-021/18）\nColdFusion",
+      "ocrLineCount": 5,
+      "ocrWordCount": 8,
+      "avgOcrConfidence": 0.967,
+      "linkedSegmentIds": [
+        "SEG_0092"
+      ],
+      "reusePolicy": "recreate_in_brand_style",
+      "verificationStatus": "watch_verified",
+      "titleOrSummary": " -  IPS institutional exposure (Reglamento 088-021/18)"
+    },
+    {
+      "docId": "DOC_019",
+      "shotId": "SHOT_059",
+      "timestampSec": 501.467,
+      "category": "news_headline",
+      "framePath": "C:\\Users\\moh15\\propaganda\\projects\\ref_en_001\\analysis\\evidence\\documents\\DOC_019_SHOT_059_501s.png",
+      "ocrText": "08:42\n20°\n32,000\nRetirees collecting pensions from Ueno\nMULTIPLAZA\nCAIDA DE UENO BANK BAJO LA MIRA DE LA FISCALIA\nGW\nCLIENTES DEL BANCO NO PUEDEN REALIZAR OPERACIONES\nColdFusion",
+      "ocrLineCount": 9,
+      "ocrWordCount": 28,
+      "avgOcrConfidence": 0.963,
+      "linkedSegmentIds": [
+        "SEG_0093"
+      ],
+      "reusePolicy": "recreate_in_brand_style",
+      "verificationStatus": "watch_verified",
+      "titleOrSummary": "32,000 retirees collecting pensions from Ueno Bank"
+    },
+    {
+      "docId": "DOC_020",
+      "shotId": "SHOT_060",
+      "timestampSec": 509.492,
+      "category": "chart_data",
+      "framePath": "C:\\Users\\moh15\\propaganda\\projects\\ref_en_001\\analysis\\evidence\\documents\\DOC_020_SHOT_060_509s.png",
+      "ocrText": "6Y7\n08:42\nXsntparaguay\n200\nueno bank\nABIERTOS\n24HORAS\nTodoslos diascon\natencion personalizada\nColdFusion",
+      "ocrLineCount": 10,
+      "ocrWordCount": 13,
+      "avgOcrConfidence": 0.971,
+      "linkedSegmentIds": [
+        "SEG_0094",
+        "SEG_0095"
+      ],
+      "reusePolicy": "recreate_in_brand_style",
+      "verificationStatus": "extracted"
+    },
+    {
+      "docId": "DOC_021",
+      "shotId": "SHOT_061",
+      "timestampSec": 529.912,
+      "category": "document",
+      "framePath": "C:\\Users\\moh15\\propaganda\\projects\\ref_en_001\\analysis\\evidence\\documents\\DOC_021_SHOT_061_529s.png",
+      "ocrText": "By.Javier Mendoza · October 28, 2026 -7min read\n02\nSasol ar\nSave\nShare In short Contents Listen\nAa\nTermin\n03\nNorway\nMuerta\n04\nIran Na\nTerrori\n05\nEurope\nFULL ACCES:\nAll articles, I\nbriefs, and tn\n$8.99\nPhoto: Cmasi / Wikimedia Commons (CC BY-SA 4.0)\nPARAGUAY - BANKING",
+      "ocrLineCount": 21,
+      "ocrWordCount": 48,
+      "avgOcrConfidence": 0.975,
+      "linkedSegmentIds": [
+        "SEG_0098",
+        "SEG_0099"
+      ],
+      "reusePolicy": "recreate_in_brand_style",
+      "verificationStatus": "extracted"
+    },
+    {
+      "docId": "DOC_022",
+      "shotId": "SHOT_062",
+      "timestampSec": 553.37,
+      "category": "chart_data",
+      "framePath": "C:\\Users\\moh15\\propaganda\\projects\\ref_en_001\\analysis\\evidence\\documents\\DOC_022_SHOT_062_553s.png",
+      "ocrText": "uendi\n12:30\nAR\nCAN°1223461\n0.00\nGS.\nGenerarendimientos con tu dinero\nVercuenta\nRequiere tu atencion\nYa podespagar tu extracto\nPago minimo: Gs. 2.300.000\njebed",
+      "ocrLineCount": 12,
+      "ocrWordCount": 23,
+      "avgOcrConfidence": 0.955,
+      "linkedSegmentIds": [
+        "SEG_0103"
+      ],
+      "reusePolicy": "recreate_in_brand_style",
+      "verificationStatus": "extracted"
+    },
+    {
+      "docId": "DOC_023",
+      "shotId": "SHOT_063",
+      "timestampSec": 576.676,
+      "category": "document",
+      "framePath": "C:\\Users\\moh15\\propaganda\\projects\\ref_en_001\\analysis\\evidence\\documents\\DOC_023_SHOT_063_576s.png",
+      "ocrText": "6Y7\nNOV\n12:24\nuenobank\nsntparaguay\n29°\nADTERTOS\nHORAS\niascon\nsonalizada\nENVIVO\nSISTEMAFINANCIERO,ENVILO\nIDM\nCRISIS EN UENO: AHORROS, ANGUSTIA Y DESESPERACION",
+      "ocrLineCount": 14,
+      "ocrWordCount": 20,
+      "avgOcrConfidence": 0.961,
+      "linkedSegmentIds": [
+        "SEG_0107",
+        "SEG_0108"
+      ],
+      "reusePolicy": "recreate_in_brand_style",
+      "verificationStatus": "extracted"
+    },
+    {
+      "docId": "DOC_024",
+      "shotId": "SHOT_064",
+      "timestampSec": 595.562,
+      "category": "document",
+      "framePath": "C:\\Users\\moh15\\propaganda\\projects\\ref_en_001\\analysis\\evidence\\documents\\DOC_024_SHOT_064_595s.png",
+      "ocrText": "三\neuro\nnews.\nLatest\nEUNews Europe\nWorldBusinessNextTravelCultureEarthHeathEuroviews\n> Business > Bvsiness\nMore\nLogin\nParaguay'snewpresidentvowstorecover\npensionfundsatriskinUenoBankcrisis\nTopstories\nLagarde's earlyeit\nwllnotdelaythe\ndigitaleuro,EcB\nsays\nOilpricesriseas\ninvestorsmonitor\nHomuz shipping\ndisuptien\nOpenAlreports\nsteeplosses despite\nquarteyrevenue\nrise\nWhat we knowabout\nAlgiant Anthropic's\nRoN\nHACG\nblockbusterIPO\nKAsO\nplans\nCA\nMarkets fluctuate as\nUSrate worries\ntemper tech bounce\nMostread\nOpenAlreports steep losses\nBy Chriia Thysir\ndespite quarterlyrevenue rise\nPutished on 10 November 2025 - 22:00 GMT+1",
+      "ocrLineCount": 40,
+      "ocrWordCount": 68,
+      "avgOcrConfidence": 0.881,
+      "linkedSegmentIds": [
+        "SEG_0111"
+      ],
+      "reusePolicy": "recreate_in_brand_style",
+      "verificationStatus": "watch_verified",
+      "titleOrSummary": "Euronews (Nov 10, 2026): Paraguay new president vows to recover pension funds at risk in Ueno Bank crisis"
+    },
+    {
+      "docId": "DOC_025",
+      "shotId": "SHOT_068",
+      "timestampSec": 614.163,
+      "category": "document",
+      "framePath": "C:\\Users\\moh15\\propaganda\\projects\\ref_en_001\\analysis\\evidence\\documents\\DOC_025_SHOT_068_614s.png",
+      "ocrText": "SOM\nBASTA DE\nJUBILA\nCORRUPCION\nMUNICII\nCUEREMOSCOBRAR\nFRANCE\nColdFusion",
+      "ocrLineCount": 8,
+      "ocrWordCount": 9,
+      "avgOcrConfidence": 0.963,
+      "linkedSegmentIds": [
+        "SEG_0114",
+        "SEG_0115"
+      ],
+      "reusePolicy": "recreate_in_brand_style",
+      "verificationStatus": "extracted"
+    },
+    {
+      "docId": "DOC_026",
+      "shotId": "SHOT_070",
+      "timestampSec": 626.292,
+      "category": "document",
+      "framePath": "C:\\Users\\moh15\\propaganda\\projects\\ref_en_001\\analysis\\evidence\\documents\\DOC_026_SHOT_070_626s.png",
+      "ocrText": "Viory\nPRESIDENTE\nAPT\nSANTIAGOPENA\nPARAGUAY,ASUNCION\n500.000\nEMPLEOS\nNOLAFSTAFAA\nMILLONES DE\nPARAGUAYOS\ntnoestamosmejor\nIt's a\nColdFusion",
+      "ocrLineCount": 13,
+      "ocrWordCount": 15,
+      "avgOcrConfidence": 0.961,
+      "linkedSegmentIds": [
+        "SEG_0116",
+        "SEG_0117"
+      ],
+      "reusePolicy": "recreate_in_brand_style",
+      "verificationStatus": "extracted"
+    },
+    {
+      "docId": "DOC_027",
+      "shotId": "SHOT_071",
+      "timestampSec": 630.997,
+      "category": "document",
+      "framePath": "C:\\Users\\moh15\\propaganda\\projects\\ref_en_001\\analysis\\evidence\\documents\\DOC_027_SHOT_071_630s.png",
+      "ocrText": "Viory\nAPT\nPARAGUAY,ASUNCION\nSUS INTERNAS\nNOS ON\nPARA TIMBEAR\nON NUESTRA PLATA\nldFusion",
+      "ocrLineCount": 8,
+      "ocrWordCount": 13,
+      "avgOcrConfidence": 0.955,
+      "linkedSegmentIds": [
+        "SEG_0117",
+        "SEG_0118"
+      ],
+      "reusePolicy": "recreate_in_brand_style",
+      "verificationStatus": "extracted"
+    },
+    {
+      "docId": "DOC_028",
+      "shotId": "SHOT_078",
+      "timestampSec": 641.107,
+      "category": "document",
+      "framePath": "C:\\Users\\moh15\\propaganda\\projects\\ref_en_001\\analysis\\evidence\\documents\\DOC_028_SHOT_078_641s.png",
+      "ocrText": "DOLO\nSANTIP.\ncarTa\nUENO PARA\nooasTe\nSAMI\nNADA\nBASURA\nPueblo!\nVEND6\nELDEMONIO\nLADRON\nPAIKIA\nPADO\nES\nCOLORADO\nSANTI\nPOEVA\nThatthiscould happeninthehandsofsomeone\nnos\nColdFusioka",
+      "ocrLineCount": 21,
+      "ocrWordCount": 23,
+      "avgOcrConfidence": 0.879,
+      "linkedSegmentIds": [
+        "SEG_0119",
+        "SEG_0120"
+      ],
+      "reusePolicy": "recreate_in_brand_style",
+      "verificationStatus": "extracted"
+    },
+    {
+      "docId": "DOC_029",
+      "shotId": "SHOT_080",
+      "timestampSec": 660.36,
+      "category": "news_headline",
+      "framePath": "C:\\Users\\moh15\\propaganda\\projects\\ref_en_001\\analysis\\evidence\\documents\\DOC_029_SHOT_080_660s.png",
+      "ocrText": "08:57\nNPY\n28.4°\n04-NOV\n2026\nENVIVO\nBUENOSDIAS\nDIRECTIVOS DE UENO BANK EN LA FISCALiA\nPARAGUAY\nColdFusion",
+      "ocrLineCount": 10,
+      "ocrWordCount": 16,
+      "avgOcrConfidence": 0.978,
+      "linkedSegmentIds": [
+        "SEG_0122"
+      ],
+      "reusePolicy": "reuse_raw",
+      "verificationStatus": "watch_verified",
+      "titleOrSummary": "NPY En Vivo (Nov 4, 2026): Ueno Bank executives summoned to prosecutor office"
+    },
+    {
+      "docId": "DOC_030",
+      "shotId": "SHOT_082",
+      "timestampSec": 676.342,
+      "category": "chart_data",
+      "framePath": "C:\\Users\\moh15\\propaganda\\projects\\ref_en_001\\analysis\\evidence\\documents\\DOC_030_SHOT_082_676s.png",
+      "ocrText": "20:06\n26°2\nwww.snt.ca\nenooank\nANTEPERSPECTIVASNEGATIVAS\n24\nBONOS DE ueno bank SE DEPRECIAN\nDE 99 CENTIMOS POR DOLAR CAYO RAPIDAMENTE A 87 CENTIMOS\nHORAS",
+      "ocrLineCount": 9,
+      "ocrWordCount": 23,
+      "avgOcrConfidence": 0.95,
+      "linkedSegmentIds": [
+        "SEG_0124",
+        "SEG_0125"
+      ],
+      "reusePolicy": "recreate_in_brand_style",
+      "verificationStatus": "watch_verified",
+      "titleOrSummary": "SNT 24 Horas: Ueno Bank bonds drop rapidly from 99 cents to 87 cents on the dollar"
+    },
+    {
+      "docId": "DOC_031",
+      "shotId": "SHOT_083",
+      "timestampSec": 682.582,
+      "category": "document",
+      "framePath": "C:\\Users\\moh15\\propaganda\\projects\\ref_en_001\\analysis\\evidence\\documents\\DOC_031_SHOT_083_682s.png",
+      "ocrText": "Reuters\nWorldvBusinessvMarketsvSustainabilityLegatCommentaryTechnologyInvestigations\nSpecial Report: The billion-dollar fall of\nthehouse of EspiritoSanto\nBy Sergio Goncalves, Laura Noonan and Andrei Khalip\nAa\nAugust 29, 2014 2:58 PM CMT+6 - Updated August 29, 2014",
+      "ocrLineCount": 7,
+      "ocrWordCount": 31,
+      "avgOcrConfidence": 0.974,
+      "linkedSegmentIds": [
+        "SEG_0125",
+        "SEG_0126"
+      ],
+      "reusePolicy": "recreate_in_brand_style",
+      "verificationStatus": "watch_verified",
+      "titleOrSummary": "Reuters (Aug 29, 2014): The billion-dollar fall of the house of Espirito Santo"
+    },
+    {
+      "docId": "DOC_032",
+      "shotId": "SHOT_084",
+      "timestampSec": 693.059,
+      "category": "document",
+      "framePath": "C:\\Users\\moh15\\propaganda\\projects\\ref_en_001\\analysis\\evidence\\documents\\DOC_032_SHOT_084_693s.png",
+      "ocrText": "PMC\nBANK\nSCAM\nR.\nREPUBLIC.\nED WIDENS PROBE INTO PMC SCAM\nNEWSBREAK\nVICTIMOFSCAM\nPMCSCAM:EDCONTINUESCRACKDOWN\nColdFusion",
+      "ocrLineCount": 10,
+      "ocrWordCount": 15,
+      "avgOcrConfidence": 0.983,
+      "linkedSegmentIds": [
+        "SEG_0127",
+        "SEG_0128"
+      ],
+      "reusePolicy": "recreate_in_brand_style",
+      "verificationStatus": "extracted"
+    },
+    {
+      "docId": "DOC_033",
+      "shotId": "SHOT_093",
+      "timestampSec": 725.024,
+      "category": "document",
+      "framePath": "C:\\Users\\moh15\\propaganda\\projects\\ref_en_001\\analysis\\evidence\\documents\\DOC_033_SHOT_093_725s.png",
+      "ocrText": "INSIDER\nIt collapsed on March 1o,becoming the\nsecond-largest bank failure in Us history.\nPARKING\nONLY\nDNE$250\ndiyBank\nColdFusio",
+      "ocrLineCount": 8,
+      "ocrWordCount": 18,
+      "avgOcrConfidence": 0.885,
+      "linkedSegmentIds": [
+        "SEG_0133"
+      ],
+      "reusePolicy": "recreate_in_brand_style",
+      "verificationStatus": "watch_verified",
+      "titleOrSummary": "Business Insider: Silicon Valley Bank collapse (2nd largest US bank failure)"
+    },
+    {
+      "docId": "DOC_034",
+      "shotId": "SHOT_097",
+      "timestampSec": 752.685,
+      "category": "chart_data",
+      "framePath": "C:\\Users\\moh15\\propaganda\\projects\\ref_en_001\\analysis\\evidence\\documents\\DOC_034_SHOT_097_752s.png",
+      "ocrText": "CIEN\nGUA\n00000\n100\nCIEN MILGUAR\nBANCO CENT\nDELPARAG\n100000\nCIEN MIL GUARA\nANON\nFO\nNIES\n100\nNCOCEN\nDELPARAG\n00000000\n00000\n10000#\n29D6JUNIO DE1928\n00000000\n1995\nColdFusion",
+      "ocrLineCount": 22,
+      "ocrWordCount": 27,
+      "avgOcrConfidence": 0.899,
+      "linkedSegmentIds": [
+        "SEG_0138",
+        "SEG_0139"
+      ],
+      "reusePolicy": "recreate_in_brand_style",
+      "verificationStatus": "extracted"
+    },
+    {
+      "docId": "DOC_035",
+      "shotId": "SHOT_100",
+      "timestampSec": 777.01,
+      "category": "document",
+      "framePath": "C:\\Users\\moh15\\propaganda\\projects\\ref_en_001\\analysis\\evidence\\documents\\DOC_035_SHOT_100_777s.png",
+      "ocrText": "TIMES\nNoW\nTIMESNOW.IN\nPUEBLO PARAGUAYO\nTERE COMO PRESIDENTE\nOLITICO YA!\nGUAY PONELA\nColaFuslom",
+      "ocrLineCount": 8,
+      "ocrWordCount": 13,
+      "avgOcrConfidence": 0.906,
+      "linkedSegmentIds": [
+        "SEG_0143"
+      ],
+      "reusePolicy": "recreate_in_brand_style",
+      "verificationStatus": "extracted"
+    },
+    {
+      "docId": "DOC_036",
+      "shotId": "SHOT_107",
+      "timestampSec": 842.308,
+      "category": "document",
+      "framePath": "C:\\Users\\moh15\\propaganda\\projects\\ref_en_001\\analysis\\evidence\\documents\\DOC_036_SHOT_107_842s.png",
+      "ocrText": "ELDINERONO ESTAALCANZANDO\nCGNARSINNAAO\nFEDETRALTUENEIVENOTE\nOFMERICA\nKB46279860I\nYPT\nB2\nPARTIDO DELOS\nTRABAJADORES\nKB46279860I\nOD\nEHLONYDREDDOLARS\nPORQUESELOESTAROBANDO\nColdFusion",
+      "ocrLineCount": 14,
+      "ocrWordCount": 16,
+      "avgOcrConfidence": 0.88,
+      "linkedSegmentIds": [
+        "SEG_0154"
+      ],
+      "reusePolicy": "recreate_in_brand_style",
+      "verificationStatus": "extracted"
+    },
+    {
+      "docId": "DOC_037",
+      "shotId": "SHOT_108",
+      "timestampSec": 864.814,
+      "category": "news_headline",
+      "framePath": "C:\\Users\\moh15\\propaganda\\projects\\ref_en_001\\analysis\\evidence\\documents\\DOC_037_SHOT_108_864s.png",
+      "ocrText": "08:11\nNPY\nST22.2°\nENVIVO\n11-SEPT\nWe support the impeachment of the\npresident of the republic, Santiago Pena,\nBIENOSDiAS\n139 AN0S DE LA ANR\nPARAGUAY\nCOLORADOS HOMENAJEAN A SU FUNDADOR\nColdFusion",
+      "ocrLineCount": 12,
+      "ocrWordCount": 30,
+      "avgOcrConfidence": 0.95,
+      "linkedSegmentIds": [
+        "SEG_0158",
+        "SEG_0159"
+      ],
+      "reusePolicy": "quote_only",
+      "verificationStatus": "watch_verified",
+      "titleOrSummary": "NPY Quote: We support the impeachment of president Santiago Pena"
+    },
+    {
+      "docId": "DOC_038",
+      "shotId": "SHOT_112",
+      "timestampSec": 910.159,
+      "category": "document",
+      "framePath": "C:\\Users\\moh15\\propaganda\\projects\\ref_en_001\\analysis\\evidence\\documents\\DOC_038_SHOT_112_910s.png",
+      "ocrText": "mar\nM\nT. T. P\nJOIN\nTaxThePoor\n696173\n3\n2.4\nConstanza Pena,daughter of former Paraguay\nTrur",
+      "ocrLineCount": 10,
+      "ocrWordCount": 16,
+      "avgOcrConfidence": 0.896,
+      "linkedSegmentIds": [
+        "SEG_0167",
+        "SEG_0168"
+      ],
+      "reusePolicy": "recreate_in_brand_style",
+      "verificationStatus": "extracted"
+    },
+    {
+      "docId": "DOC_039",
+      "shotId": "SHOT_114",
+      "timestampSec": 919.753,
+      "category": "document",
+      "framePath": "C:\\Users\\moh15\\propaganda\\projects\\ref_en_001\\analysis\\evidence\\documents\\DOC_039_SHOT_114_919s.png",
+      "ocrText": "Jero\nealcambiou\nPorgue ueno es\nmucho mas\nque una billetera dig\nColdFusion",
+      "ocrLineCount": 6,
+      "ocrWordCount": 12,
+      "avgOcrConfidence": 0.917,
+      "linkedSegmentIds": [
+        "SEG_0168",
+        "SEG_0169"
+      ],
+      "reusePolicy": "recreate_in_brand_style",
+      "verificationStatus": "extracted"
+    },
+    {
+      "docId": "DOC_040",
+      "shotId": "SHOT_124",
+      "timestampSec": 972.805,
+      "category": "other",
+      "framePath": "C:\\Users\\moh15\\propaganda\\projects\\ref_en_001\\analysis\\evidence\\documents\\DOC_040_SHOT_124_972s.png",
+      "ocrText": "Patreonand 4morelinks\nSubscribe\nHome\nVideos\nShorts\nPlaylists\nPosts\nLatest\nPopular\nOldest\nColdFusion\nColdFusion\nTHEFATHER\nOFWWW.\nWe're\nconfused\n25:40\nHe Built theWebforFree.Then BigTechRuined It.\nWhyAppleSeemsConfused\n271K 13h ago\n1M9dago\nColdFusion",
+      "ocrLineCount": 22,
+      "ocrWordCount": 29,
+      "avgOcrConfidence": 0.981,
+      "linkedSegmentIds": [
+        "SEG_0179",
+        "SEG_0180"
+      ],
+      "reusePolicy": "reference_only",
+      "verificationStatus": "watch_verified",
+      "titleOrSummary": "EXCLUDED: ColdFusion YouTube channel outro"
+    }
+  ],
+  "summaryStats": {
+    "totalSpeakers": 6,
+    "audioEvidenceCount": 4,
+    "deicticCueCount": 1,
+    "visualDocumentCount": 40
+  },
+  "meta": {
+    "schemaVersion": "1.0.0",
+    "version": 2,
+    "parentVersion": 1,
+    "updatedAt": "2026-12-31T12:42:55.212213+00:00",
+    "updatedBy": "propaganda-watch-analyst"
+  }
+}

@@ -1,0 +1,227 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=1920, height=1080" />
+<title>PROPAGANDA — split-text-stagger</title>
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html, body {
+    width: 1920px; height: 1080px; overflow: hidden;
+    background: #07080A; color: #F4F4F5;
+    font-family: "Space Grotesk", "Inter", "Cairo", sans-serif;
+  }
+  #root {
+    position: relative; width: 1920px; height: 1080px; overflow: hidden;
+    display: flex; align-items: center; justify-content: center;
+    background:
+      radial-gradient(54% 48% at 42% 30%, rgba(220,38,38,0.11) 0%, rgba(220,38,38,0) 70%),
+      linear-gradient(180deg, #090B0E 0%, #07080A 100%);
+  }
+  #vignette {
+    position: absolute; inset: 0; pointer-events: none;
+    background: radial-gradient(75% 75% at 50% 50%, rgba(0,0,0,0) 48%, rgba(0,0,0,0.6) 100%);
+  }
+  #grain {
+    position: absolute; inset: 0; pointer-events: none; opacity: 0.04;
+    background-image: radial-gradient(rgba(255,255,255,0.65) 0.6px, transparent 0.6px);
+    background-size: 5px 5px;
+  }
+  #block {
+    position: relative; z-index: 2;
+    display: inline-flex; flex-direction: column; align-items: stretch;
+  }
+  #chars-row {
+    display: flex;
+  }
+  .char-mask {
+    overflow: hidden;
+    height: 174px;
+    display: flex; align-items: flex-end;
+  }
+  .char-glyph {
+    display: inline-block;
+    font-family: "Space Grotesk", "Inter", "Cairo", sans-serif;
+    font-weight: 800; font-size: 128px; line-height: 1.05;
+    color: #F4F4F5; letter-spacing: -0.015em;
+  }
+  #baseline-wrap {
+    margin-top: 14px; height: 4px; display: flex;
+  }
+  #baseline {
+    height: 4px; width: 0%; border-radius: 2px;
+    background: linear-gradient(90deg, #DC2626, #F59E0B);
+  }
+  #kicker {
+    margin-top: 26px;
+    font-family: "JetBrains Mono", "IBM Plex Mono", ui-monospace, monospace;
+    font-size: 24px; font-weight: 500; letter-spacing: 0.22em;
+    color: #A1A1AA; text-transform: uppercase;
+  }
+</style>
+</head>
+<body>
+<div id="root" data-composition-id="split-text-stagger" data-width="1920" data-height="1080" data-fps="30" data-duration="4.3">
+  <svg id="blur-defs" width="0" height="0" style="position:absolute" aria-hidden="true"></svg>
+  <div id="block">
+    <div id="chars-row"></div>
+    <div id="baseline-wrap"><div id="baseline"></div></div>
+    <div id="kicker"></div>
+  </div>
+  <div id="vignette"></div>
+  <div id="grain"></div>
+</div>
+<script>
+/*__PROPAGANDA_CONFIG__*/
+(function () {
+  const cfg = Object.assign({
+    headline: "FOLLOW THE MONEY.",
+    kicker: "FINANCIAL CRIME INVESTIGATION",
+    accentColor: "#DC2626",
+    durationSec: 4.3
+  }, window.__PROPAGANDA_CONFIG__ || {});
+
+  const root = document.getElementById("root");
+  const durTotal = Math.max(2.0, Number(cfg.durationSec) || 4.3);
+  root.setAttribute("data-duration", String(durTotal));
+
+  const blurDefs = document.getElementById("blur-defs");
+  const charsRow = document.getElementById("chars-row");
+  const baselineEl = document.getElementById("baseline");
+  const kickerEl = document.getElementById("kicker");
+
+  baselineEl.style.background = `linear-gradient(90deg, ${cfg.accentColor}, #F59E0B)`;
+  kickerEl.textContent = cfg.kicker || "";
+  if (!cfg.kicker) kickerEl.style.display = "none";
+
+  const text = String(cfg.headline || "FOLLOW THE MONEY.");
+  const fontSize = text.length > 16 ? 112 : 128;
+  const lineH = 1.05;
+  const SVG_NS = "http://www.w3.org/2000/svg";
+
+  const charNodes = text.split("").map((ch, i) => {
+    const filter = document.createElementNS(SVG_NS, "filter");
+    const fid = `sts-vb-${i}`;
+    filter.setAttribute("id", fid);
+    filter.setAttribute("x", "-10%");
+    filter.setAttribute("y", "-50%");
+    filter.setAttribute("width", "120%");
+    filter.setAttribute("height", "200%");
+    const fe = document.createElementNS(SVG_NS, "feGaussianBlur");
+    fe.setAttribute("stdDeviation", "0 0");
+    filter.appendChild(fe);
+    blurDefs.appendChild(filter);
+
+    const mask = document.createElement("div");
+    mask.className = "char-mask";
+    mask.style.height = Math.round(fontSize * 1.35) + "px";
+
+    const span = document.createElement("span");
+    span.className = "char-glyph";
+    span.style.fontSize = fontSize + "px";
+    span.textContent = ch === " " ? "\u00a0" : ch;
+    mask.appendChild(span);
+    charsRow.appendChild(mask);
+
+    return { span, fe, fid };
+  });
+
+  function cubicBezier(p1x, p1y, p2x, p2y) {
+    return function (t) {
+      if (t <= 0) return 0;
+      if (t >= 1) return 1;
+      let u = t;
+      for (let i = 0; i < 6; i++) {
+        const inv = 1 - u;
+        const x = 3 * inv * inv * u * p1x + 3 * inv * u * u * p2x + u * u * u;
+        const dx = 3 * inv * inv * p1x + 6 * inv * u * (p2x - p1x) + 3 * u * u * (1 - p2x);
+        if (Math.abs(dx) < 1e-5) break;
+        u = Math.max(0, Math.min(1, u - (x - t) / dx));
+      }
+      const inv = 1 - u;
+      return 3 * inv * inv * u * p1y + 3 * inv * u * u * p2y + u * u * u;
+    };
+  }
+  const easeOut = cubicBezier(0.16, 1, 0.3, 1);
+  const easeIn = cubicBezier(0.55, 0.05, 0.85, 0.15);
+  const easeInOut = cubicBezier(0.65, 0, 0.35, 1);
+  const easeOutIn = cubicBezier(0.15, 0.85, 0.85, 0.15);
+  const easeOutCubic = (t) => 1 - Math.pow(1 - t, 3);
+  const easeOutQuad = (t) => 1 - (1 - t) * (1 - t);
+
+  function solveSpring(tSec, stiffness, damping, mass) {
+    if (tSec <= 0) return 0;
+    const w0 = Math.sqrt(stiffness / mass);
+    const zeta = damping / (2 * Math.sqrt(stiffness * mass));
+    if (zeta < 1) {
+      const wd = w0 * Math.sqrt(1 - zeta * zeta);
+      return 1 - Math.exp(-zeta * w0 * tSec) * (Math.cos(wd * tSec) + (zeta * w0 / wd) * Math.sin(wd * tSec));
+    }
+    return 1 - Math.exp(-w0 * tSec) * (1 + w0 * tSec);
+  }
+
+  function clamp01(v) { return Math.max(0, Math.min(1, v)); }
+  function interp(val, a, b, o0, o1, fn) {
+    const p = clamp01((val - a) / (b - a));
+    const e = fn ? fn(p) : p;
+    return o0 + (o1 - o0) * e;
+  }
+
+  const START = 4;
+  const RISE = 14;
+  const SETTLE = 6;
+  const OVERSHOOT = -10;
+  const BASE_FRAMES = 130;
+
+  function charY(f, idx) {
+    const t0 = START + idx * 2;
+    if (f < t0 + RISE) {
+      return interp(f, t0, t0 + RISE, 115, OVERSHOOT, easeOutCubic);
+    }
+    return interp(f, t0 + RISE, t0 + RISE + SETTLE, OVERSHOOT, 0, easeOutQuad);
+  }
+
+  function seek(tSec) {
+    const t = Math.max(0, Math.min(durTotal, tSec));
+    const frame = (t / durTotal) * BASE_FRAMES;
+
+    const lineW = interp(frame, START, START + 32, 0, 100, easeOut);
+    baselineEl.style.width = lineW.toFixed(3) + "%";
+
+    for (let i = 0; i < charNodes.length; i++) {
+      const y = charY(frame, i);
+      const vy = Math.abs(charY(frame + 0.5, i) - charY(frame - 0.5, i)) * fontSize * lineH * 0.01;
+      const blur = Math.min(10, vy * 0.32);
+      const { span, fe, fid } = charNodes[i];
+      span.style.transform = `translateY(${y.toFixed(3)}%)`;
+      if (blur > 0.3) {
+        fe.setAttribute("stdDeviation", `0 ${blur.toFixed(2)}`);
+        span.style.filter = `url(#${fid})`;
+      } else {
+        span.style.filter = "none";
+      }
+    }
+
+    const kickP = interp(frame, START + 24, START + 42, 0, 1, easeOut);
+    kickerEl.style.opacity = kickP.toFixed(4);
+    kickerEl.style.transform = `translateY(${((1 - kickP) * 14).toFixed(2)}px)`;
+  }
+
+  const tl = {
+    _t: 0,
+    seek(t) { this._t = t; seek(t); return this; },
+    time(t) { if (t === undefined) return this._t; this._t = t; seek(t); return this; },
+    progress(p) { if (p === undefined) return this._t / durTotal; return this.seek(p * durTotal); },
+    duration() { return durTotal; },
+    totalDuration() { return durTotal; },
+    pause() { return this; },
+    paused() { return true; },
+  };
+  window.__timelines = window.__timelines || {};
+  window.__timelines["split-text-stagger"] = tl;
+  window.__hf = { seek };
+  seek(0);
+})();
+</script>
+</body>
+</html>

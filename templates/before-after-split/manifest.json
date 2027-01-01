@@ -1,0 +1,23 @@
+{
+  "id": "before-after-split",
+  "name": "Before / After Split",
+  "version": "1.0.0",
+  "category": "charts_infographics",
+  "engine": "hyperframes",
+  "entryFile": "template.html",
+  "schemaFile": "schema.json",
+  "defaultConfigFile": "default.config.json",
+  "contactSheetPath": "preview/contact-sheet.png",
+  "supportsDynamicDuration": true,
+  "description": "High-impact split-screen metric and entity comparison with a slicing vertical razor divider, animated numeric counters on both sides, cold cyan vs. investigative crimson contrast, and a center delta pill.",
+  "tags": [
+    "comparison",
+    "split-screen",
+    "before-after",
+    "metrics",
+    "counter",
+    "infographic",
+    "investigative",
+    "noir"
+  ]
+}

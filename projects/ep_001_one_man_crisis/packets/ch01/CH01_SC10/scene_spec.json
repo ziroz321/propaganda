@@ -1,0 +1,123 @@
+{
+  "schemaVersion": "propaganda.scene-spec.v1",
+  "sceneId": "CH01_SC10",
+  "chapterId": "CH01",
+  "orderIndex": 9,
+  "isHook": false,
+  "startSec": 74.62,
+  "endSec": 82.74,
+  "durationSec": 8.12,
+  "narrationText": "No flashy headquarters, no public website. The firm was called Archegos Capital Management. The man running it was Bill Hwang.",
+  "clauses": [
+    {
+      "clauseIndex": 12,
+      "text": "No flashy headquarters, no public website.",
+      "startSec": 74.62,
+      "endSec": 77.1,
+      "wordCount": 6
+    },
+    {
+      "clauseIndex": 13,
+      "text": "The firm was called Archegos Capital Management.",
+      "startSec": 77.58,
+      "endSec": 80.42,
+      "wordCount": 7
+    },
+    {
+      "clauseIndex": 14,
+      "text": "The man running it was Bill Hwang.",
+      "startSec": 80.42,
+      "endSec": 82.74,
+      "wordCount": 7
+    }
+  ],
+  "entities": [
+    {
+      "text": "Archegos Capital Management",
+      "label": "ORG",
+      "startSec": 78.54,
+      "endSec": 80.42
+    },
+    {
+      "text": "Bill Hwang",
+      "label": "PERSON",
+      "startSec": 81.54,
+      "endSec": 82.74
+    }
+  ],
+  "rawTriggers": [
+    {
+      "triggerId": "CH01_SC10_TR03",
+      "timeSec": 77.58,
+      "localTimeSec": 2.96,
+      "word": "The",
+      "source": "clause_boundary",
+      "weight": 0.65
+    },
+    {
+      "triggerId": "CH01_SC10_TR01",
+      "timeSec": 78.54,
+      "localTimeSec": 3.92,
+      "word": "Archegos Capital Management",
+      "source": "entity_mention",
+      "weight": 0.8,
+      "entityLabel": "ORG"
+    },
+    {
+      "triggerId": "CH01_SC10_TR04",
+      "timeSec": 80.42,
+      "localTimeSec": 5.8,
+      "word": "The",
+      "source": "clause_boundary",
+      "weight": 0.65
+    },
+    {
+      "triggerId": "CH01_SC10_TR02",
+      "timeSec": 81.54,
+      "localTimeSec": 6.92,
+      "word": "Bill Hwang",
+      "source": "entity_mention",
+      "weight": 0.8,
+      "entityLabel": "PERSON"
+    }
+  ],
+  "activeTriggers": [
+    {
+      "triggerId": "CH01_SC10_TR03",
+      "timeSec": 77.58,
+      "localTimeSec": 2.96,
+      "word": "The",
+      "source": "clause_boundary",
+      "weight": 0.65,
+      "kind": "in_scene_motion",
+      "motionHint": "camera_push_or_callout_highlight"
+    },
+    {
+      "triggerId": "CH01_SC10_TR01",
+      "timeSec": 78.54,
+      "localTimeSec": 3.92,
+      "word": "Archegos Capital Management",
+      "source": "entity_mention",
+      "weight": 0.8,
+      "entityLabel": "ORG",
+      "kind": "shot_cut",
+      "motionHint": "switch_angle_or_broll"
+    },
+    {
+      "triggerId": "CH01_SC10_TR02",
+      "timeSec": 81.54,
+      "localTimeSec": 6.92,
+      "word": "Bill Hwang",
+      "source": "entity_mention",
+      "weight": 0.8,
+      "entityLabel": "PERSON",
+      "kind": "shot_cut",
+      "motionHint": "switch_angle_or_broll"
+    }
+  ],
+  "pauseAfterMs": 0,
+  "sceneType": "cinematic_broll",
+  "buildMode": "custom",
+  "activationRatio": 0.7,
+  "cutRatio": 0.6
+}

@@ -1,0 +1,94 @@
+{
+  "schemaVersion": "propaganda.scene-module.v1",
+  "sceneId": "CH02_SC13",
+  "mode": "template",
+  "templateId": "kinetic-quote-statement",
+  "templateConfig": {
+    "beats": [
+      {
+        "text": "Hwang, a senior political operative, faced scrutiny over his ties to the administration.",
+        "emphasize": false,
+        "appearAtMs": 0
+      },
+      {
+        "text": "Getting Wall Street's doors back open",
+        "emphasize": false,
+        "appearAtMs": 150
+      },
+      {
+        "text": "was only half the trick.",
+        "emphasize": false,
+        "appearAtMs": 2080
+      },
+      {
+        "text": "To grow unchecked, Hwang needed to disappear completely",
+        "emphasize": false,
+        "appearAtMs": 4880
+      },
+      {
+        "text": "from Washington's radar.",
+        "emphasize": false,
+        "appearAtMs": 7040
+      }
+    ],
+    "accentColor": "#DC2626",
+    "durationSec": 8.66
+  },
+  "templateOffsetSec": 0.15,
+  "templateSpeed": 1,
+  "overlayTitle": "Political Maneuvering Context",
+  "shots": [
+    {
+      "shotIndex": 0,
+      "startLocalSec": 0,
+      "endLocalSec": 2.08,
+      "mode": "template",
+      "templateId": "kinetic-quote-statement",
+      "templateOffsetSec": 0.15,
+      "templateSpeed": 1,
+      "framing": "wide",
+      "cutTransition": "hard_cut"
+    },
+    {
+      "shotIndex": 1,
+      "startLocalSec": 2.08,
+      "endLocalSec": 4.88,
+      "mode": "template",
+      "templateId": "kinetic-quote-statement",
+      "templateOffsetSec": 0.15,
+      "templateSpeed": 1,
+      "framing": "punch_in",
+      "cutTransition": "cut_zoom"
+    },
+    {
+      "shotIndex": 2,
+      "startLocalSec": 4.88,
+      "endLocalSec": 7.04,
+      "mode": "template",
+      "templateId": "kinetic-quote-statement",
+      "templateOffsetSec": 0.15,
+      "templateSpeed": 1,
+      "framing": "medium",
+      "cutTransition": "hard_cut"
+    },
+    {
+      "shotIndex": 3,
+      "startLocalSec": 7.04,
+      "endLocalSec": 8.66,
+      "mode": "template",
+      "templateId": "kinetic-quote-statement",
+      "templateOffsetSec": 0.15,
+      "templateSpeed": 1,
+      "framing": "punch_in",
+      "cutTransition": "flash_cut"
+    }
+  ],
+  "cameraPreset": "wide_push",
+  "openingVisual": "Wall Street stock exchange doors opening (ticker displayed)",
+  "closingVisual": "Washington radar screen showing data points fading",
+  "appliedTriggerIds": [
+    "CH02_SC13_TR01",
+    "CH02_SC13_TR02",
+    "CH02_SC13_TR03"
+  ]
+}

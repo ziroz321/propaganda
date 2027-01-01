@@ -1,0 +1,14 @@
+{
+  "schemaVersion": "propaganda.scene-module.v1",
+  "sceneId": "CH01_SC16",
+  "mode": "custom",
+  "cameraPreset": "studio_breath",
+  "openingVisual": "But Bill Hwang didn't have a spotless pedigree.",
+  "closingVisual": "He was a convicted insider trader, banned from Hong Kong markets and sit",
+  "appliedTriggerIds": [
+    "CH01_SC16_TR04",
+    "CH01_SC16_TR08",
+    "CH01_SC16_TR06",
+    "CH01_SC16_TR03"
+  ]
+}

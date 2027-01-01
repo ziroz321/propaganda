@@ -1,0 +1,73 @@
+{
+  "schemaVersion": "propaganda.scene-spec.v1",
+  "sceneId": "CH02_SC20",
+  "chapterId": "CH02",
+  "orderIndex": 19,
+  "isHook": false,
+  "startSec": 161.72,
+  "endSec": 168.89,
+  "durationSec": 7.17,
+  "narrationText": "How do you multiply your market firepower by more than a hundred in 12 months without regulators seeing a single public filing?",
+  "clauses": [
+    {
+      "clauseIndex": 30,
+      "text": "How do you multiply your market firepower by more than a hundred in 12 months without regulators seeing a single public filing?",
+      "startSec": 161.72,
+      "endSec": 168.6,
+      "wordCount": 22
+    }
+  ],
+  "entities": [
+    {
+      "text": "more than a hundred",
+      "label": "CARDINAL",
+      "startSec": 164.12,
+      "endSec": 165.12
+    },
+    {
+      "text": "12 months",
+      "label": "DATE",
+      "startSec": 165.36,
+      "endSec": 166.4
+    }
+  ],
+  "rawTriggers": [
+    {
+      "triggerId": "CH02_SC20_TR01",
+      "timeSec": 164.12,
+      "localTimeSec": 2.4,
+      "word": "more than a hundred",
+      "source": "numeric_fact",
+      "weight": 0.8,
+      "entityLabel": "CARDINAL"
+    },
+    {
+      "triggerId": "CH02_SC20_TR02",
+      "timeSec": 165.36,
+      "localTimeSec": 3.64,
+      "word": "12 months",
+      "source": "entity_mention",
+      "weight": 0.8,
+      "entityLabel": "DATE"
+    }
+  ],
+  "activeTriggers": [
+    {
+      "triggerId": "CH02_SC20_TR01",
+      "timeSec": 164.12,
+      "localTimeSec": 2.4,
+      "word": "more than a hundred",
+      "source": "numeric_fact",
+      "weight": 0.8,
+      "entityLabel": "CARDINAL",
+      "kind": "in_scene_motion",
+      "motionHint": "camera_push_or_callout_highlight"
+    }
+  ],
+  "pauseAfterMs": 290,
+  "sceneType": "aroll_studio",
+  "selectedTemplateId": "a-roll-tv-presenter",
+  "buildMode": "template",
+  "activationRatio": 0.45,
+  "cutRatio": 0.15
+}

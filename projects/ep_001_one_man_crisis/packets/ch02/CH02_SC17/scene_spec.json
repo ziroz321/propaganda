@@ -1,0 +1,57 @@
+{
+  "schemaVersion": "propaganda.scene-spec.v1",
+  "sceneId": "CH02_SC17",
+  "chapterId": "CH02",
+  "orderIndex": 16,
+  "isHook": false,
+  "startSec": 135.08,
+  "endSec": 144.4,
+  "durationSec": 9.32,
+  "narrationText": "Yet, even with Wall Street's prime brokers eager to lend and federal regulators completely blind, one massive puzzle still remained.",
+  "clauses": [
+    {
+      "clauseIndex": 27,
+      "text": "Yet, even with Wall Street's prime brokers eager to lend and federal regulators completely blind, one massive puzzle still remained.",
+      "startSec": 135.08,
+      "endSec": 143.5,
+      "wordCount": 20
+    }
+  ],
+  "entities": [],
+  "rawTriggers": [
+    {
+      "triggerId": "CH02_SC17_TR01",
+      "timeSec": 135.08,
+      "localTimeSec": 0,
+      "word": "Yet,",
+      "source": "contrast_pivot",
+      "weight": 0.85
+    },
+    {
+      "triggerId": "CH02_SC17_TR02",
+      "timeSec": 143.49,
+      "localTimeSec": 8.41,
+      "word": "[PAUSE]",
+      "source": "dramatic_pause",
+      "weight": 0.88
+    }
+  ],
+  "activeTriggers": [
+    {
+      "triggerId": "CH02_SC17_TR02",
+      "timeSec": 143.49,
+      "localTimeSec": 8.41,
+      "word": "[PAUSE]",
+      "source": "dramatic_pause",
+      "weight": 0.88,
+      "kind": "shot_cut",
+      "motionHint": "switch_angle_or_broll"
+    }
+  ],
+  "pauseAfterMs": 900,
+  "sceneType": "cinematic_broll",
+  "selectedTemplateId": "orbit-ring-title-open",
+  "buildMode": "template",
+  "activationRatio": 0.7,
+  "cutRatio": 0.6
+}

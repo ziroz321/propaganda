@@ -1,0 +1,41 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "type": "object",
+  "required": ["durationSec", "brandName", "headerTitle", "dateLabel", "searchPlaceholder", "accentColor", "secondaryAccent"],
+  "properties": {
+    "durationSec": {
+      "type": "number",
+      "minimum": 2.5,
+      "maximum": 12,
+      "default": 4.67
+    },
+    "brandName": {
+      "type": "string",
+      "default": "MERIDIAN"
+    },
+    "headerTitle": {
+      "type": "string",
+      "default": "Compliance Desk"
+    },
+    "dateLabel": {
+      "type": "string",
+      "default": "Tuesday, Oct 14"
+    },
+    "searchPlaceholder": {
+      "type": "string",
+      "default": "Search filings, shell entities, and offshore wires..."
+    },
+    "accentColor": {
+      "type": "string",
+      "default": "#DC2626"
+    },
+    "secondaryAccent": {
+      "type": "string",
+      "default": "#22D3EE"
+    },
+    "bgColor": {
+      "type": "string",
+      "default": "#07080A"
+    }
+  }
+}

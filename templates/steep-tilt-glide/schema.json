@@ -1,0 +1,19 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "type": "object",
+  "required": ["durationSec", "brandTitle", "brandShort", "sectionHeading", "accentColor", "metricValue", "rightHeading", "rightBadge", "rightRows"],
+  "properties": {
+    "durationSec": { "type": "number", "minimum": 2.5, "maximum": 10, "default": 4.0 },
+    "brandTitle": { "type": "string", "default": "sovereign-ledger" },
+    "brandShort": { "type": "string", "default": "LEDGER" },
+    "sectionHeading": { "type": "string", "default": "Audit Index" },
+    "accentColor": { "type": "string", "default": "#DC2626" },
+    "metricValue": { "type": "string", "default": "78%" },
+    "rightHeading": { "type": "string", "default": "Global Exposure Filings" },
+    "rightBadge": { "type": "string", "default": "UNDER REVIEW" },
+    "rightRows": {
+      "type": "array",
+      "items": { "type": "string" }
+    }
+  }
+}

@@ -1,0 +1,61 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Text as Mask Configuration",
+  "type": "object",
+  "required": [
+    "durationSec",
+    "maskWord",
+    "eyebrow",
+    "subtitlePrefix",
+    "subtitleHighlight",
+    "dashboardTitle"
+  ],
+  "properties": {
+    "durationSec": {
+      "type": "number",
+      "minimum": 3,
+      "maximum": 10,
+      "default": 5.5
+    },
+    "maskWord": {
+      "type": "string",
+      "default": "GREED"
+    },
+    "originX": {
+      "type": "number",
+      "default": 924
+    },
+    "originY": {
+      "type": "number",
+      "default": 546
+    },
+    "eyebrow": {
+      "type": "string",
+      "default": "PROPAGANDA · FINANCIAL ARCHIVE"
+    },
+    "subtitlePrefix": {
+      "type": "string",
+      "default": "Inside the machinery of"
+    },
+    "subtitleHighlight": {
+      "type": "string",
+      "default": "global sovereign leverage."
+    },
+    "dashboardTitle": {
+      "type": "string",
+      "default": "Global Debt Index"
+    },
+    "stageBgColor": {
+      "type": "string",
+      "default": "#F4F4F5"
+    },
+    "accentColor": {
+      "type": "string",
+      "default": "#DC2626"
+    },
+    "secondaryColor": {
+      "type": "string",
+      "default": "#F59E0B"
+    }
+  }
+}

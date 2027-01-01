@@ -1,0 +1,37 @@
+{
+  "schemaVersion": "propaganda.scene-module.v1",
+  "sceneId": "CH01_SC14",
+  "mode": "template",
+  "templateId": "bezier-source-converge-merge",
+  "templateConfig": {
+    "durationSec": 5.6,
+    "caption": "Pause and think about what that kind of trust requires.",
+    "hubLabel": "INVESTIGATION",
+    "accentColor": "#DC2626",
+    "bgColor": "#07080A",
+    "sources": [
+      {
+        "label": "CAYMAN TRUST",
+        "icon": "bank"
+      },
+      {
+        "label": "DELAWARE LLC",
+        "icon": "shell"
+      },
+      {
+        "label": "ZURICH VAULT",
+        "icon": "ledger"
+      },
+      {
+        "label": "CYPRUS WIRE",
+        "icon": "wire"
+      }
+    ]
+  },
+  "cameraPreset": "wide_push",
+  "openingVisual": "Pause and think about what that kind of trust requires.",
+  "closingVisual": "The world's biggest investment banks are supposed to be Fort Knox for ri",
+  "appliedTriggerIds": [
+    "CH01_SC14_TR01"
+  ]
+}

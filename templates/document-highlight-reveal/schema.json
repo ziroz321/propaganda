@@ -1,0 +1,23 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "type": "object",
+  "required": ["sourceLabel", "lines", "durationSec"],
+  "properties": {
+    "backgroundPath": { "type": "string", "default": "@brand-kit/backgrounds/landscape-16x9/slate-scratched-concrete-1080p.jpg" },
+    "sourceLabel": { "type": "string", "description": "مصدر الوثيقة بالعربية (مثال: تقرير التدقيق المالي — 2023)" },
+    "lines": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["text", "highlight"],
+        "properties": {
+          "text": { "type": "string" },
+          "highlight": { "type": "boolean" },
+          "appearAtMs": { "type": "number" }
+        }
+      }
+    },
+    "highlightColor": { "type": "string", "default": "#DC2626" },
+    "durationSec": { "type": "number", "minimum": 3, "maximum": 14, "default": 7 }
+  }
+}

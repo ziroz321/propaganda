@@ -1,0 +1,821 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=640, height=360" />
+  <title>PROPAGANDA — 3D &amp; 2.5D Hybrid Rules Proof (24s)</title>
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html, body {
+      width: 640px;
+      height: 360px;
+      overflow: hidden;
+      background: #07080A;
+      color: #F4F4F5;
+      font-family: "Space Grotesk", "Inter", "Segoe UI", sans-serif;
+    }
+    .viewport {
+      position: relative;
+      width: 640px;
+      height: 360px;
+      overflow: hidden;
+      background: #07080A;
+    }
+    #three-canvas {
+      position: absolute;
+      inset: 0;
+      width: 640px;
+      height: 360px;
+      display: block;
+    }
+
+    /* Law 6: Crisp 2D Projected Labels over 3D WebGL */
+    #hud-2d {
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+    }
+    .proj-label {
+      position: absolute;
+      transform: translate(-50%, -100%);
+      text-align: center;
+      pointer-events: none;
+      opacity: 0;
+    }
+    .proj-val {
+      font-family: "JetBrains Mono", Consolas, monospace;
+      font-size: 20px;
+      font-weight: 800;
+      color: #F4F4F5;
+      text-shadow: 0 4px 18px rgba(0, 0, 0, 0.96);
+      letter-spacing: -0.02em;
+    }
+    .proj-val.amber { color: #F59E0B; }
+    .proj-val.crimson { color: #DC2626; font-size: 24px; }
+    .proj-val.cyan { color: #22D3EE; font-size: 13px; letter-spacing: 0.14em; }
+    .proj-sub {
+      font-family: "JetBrains Mono", Consolas, monospace;
+      font-size: 9px;
+      font-weight: 700;
+      letter-spacing: 0.16em;
+      color: #A1A1AA;
+      text-transform: uppercase;
+      margin-top: 2px;
+      text-shadow: 0 2px 10px rgba(0, 0, 0, 0.95);
+    }
+    .proj-stem {
+      width: 1px;
+      height: 16px;
+      background: rgba(244, 244, 245, 0.55);
+      margin: 4px auto 0;
+    }
+    .proj-stem.crimson { background: #DC2626; height: 20px; }
+
+    /* Beat Headline (Cardless Cinema — floating editorial typography) */
+    .beat-kicker {
+      position: absolute;
+      left: 26px;
+      bottom: 20px;
+      pointer-events: none;
+      text-shadow: 0 4px 20px rgba(0, 0, 0, 0.95);
+    }
+    .beat-kicker .bar {
+      display: inline-block;
+      width: 24px;
+      height: 2px;
+      background: #DC2626;
+      vertical-align: middle;
+      margin-right: 8px;
+    }
+    .beat-kicker .title {
+      font-size: 13px;
+      font-weight: 800;
+      letter-spacing: 0.08em;
+      color: #F4F4F5;
+      text-transform: uppercase;
+    }
+
+    /* Law 7: Beat 3 — Clean CSS 2.5D Evidence Table (Static .stage, Clean preserve-3d .world) */
+    #beat3-scene {
+      position: absolute;
+      inset: 0;
+      overflow: hidden;
+      background: radial-gradient(circle at 50% 42%, #131720 0%, #07080A 82%);
+      opacity: 0;
+      pointer-events: none;
+    }
+    .stage-25d {
+      position: absolute;
+      inset: 0;
+      perspective: 1000px; /* Law 1 & 7: Static lens, never tweened */
+    }
+    .world-25d {
+      position: absolute;
+      inset: 0;
+      transform-style: preserve-3d; /* Law 7: Keep clean — zero filter/opacity/overflow */
+      transform-origin: 50% 50%;
+      will-change: transform;
+    }
+    .desk-surface {
+      position: absolute;
+      left: -260px;
+      top: -160px;
+      width: 1160px;
+      height: 680px;
+      background-image:
+        linear-gradient(rgba(255, 255, 255, 0.035) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(255, 255, 255, 0.035) 1px, transparent 1px);
+      background-size: 44px 44px;
+      transform-style: preserve-3d;
+    }
+    .ev-shadow {
+      position: absolute;
+      background: rgba(0, 0, 0, 0.72);
+      filter: blur(10px);
+      transform: translateZ(2px);
+    }
+    .ev-doc {
+      position: absolute;
+      background: #0F1219;
+      border: 1px solid rgba(255, 255, 255, 0.16);
+      border-top: 3px solid #22D3EE;
+      padding: 16px 18px;
+      transform-style: preserve-3d;
+      --dof: 0px;
+      filter: blur(var(--dof)); /* Law 7: Leaf-only Depth of Field */
+    }
+    .ev-doc.crimson { border-top-color: #DC2626; }
+    .ev-doc.amber { border-top-color: #F59E0B; }
+    .ev-date {
+      font-family: "JetBrains Mono", Consolas, monospace;
+      font-size: 10px;
+      font-weight: 700;
+      letter-spacing: 0.16em;
+      color: #22D3EE;
+      margin-bottom: 8px;
+    }
+    .ev-doc.crimson .ev-date { color: #DC2626; }
+    .ev-doc.amber .ev-date { color: #F59E0B; }
+    .ev-head {
+      font-size: 18px;
+      font-weight: 900;
+      color: #F4F4F5;
+      line-height: 1.15;
+    }
+    .ev-hl {
+      margin-top: 10px;
+      height: 4px;
+      width: 100%;
+      background: rgba(220, 38, 38, 0.85);
+      transform-origin: left center;
+      transform: scaleX(0);
+    }
+    .ev-pin {
+      position: absolute;
+      top: -8px;
+      right: 16px;
+      width: 14px;
+      height: 14px;
+      border-radius: 50%;
+      background: radial-gradient(circle at 35% 35%, #FCA5A5, #DC2626 70%);
+      box-shadow: 0 6px 12px rgba(0, 0, 0, 0.8);
+      transform: translateZ(26px);
+    }
+
+    /* Law 4D: Beat 4 — 2.5D/3D Hybrid A-Roll Compositing (Clean Blank CRT Screen) */
+    #beat4-aroll {
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+      opacity: 0;
+    }
+    .aroll-wrap {
+      position: absolute;
+      inset: 0;
+      transform-origin: center bottom;
+      will-change: transform;
+    }
+    .aroll-media {
+      position: absolute;
+      left: 50%;
+      bottom: 0;
+      width: 640px;
+      height: 360px;
+      transform: translateX(-50%);
+      object-fit: contain;
+      object-position: center bottom;
+      filter: drop-shadow(0 18px 34px rgba(0, 0, 0, 0.88));
+    }
+
+    /* Atmosphere & Cinema Finishing */
+    .vignette {
+      position: absolute;
+      inset: 0;
+      background: radial-gradient(circle at 50% 48%, rgba(7, 8, 10, 0.04) 38%, rgba(7, 8, 10, 0.82) 100%);
+      pointer-events: none;
+    }
+    .grain-canvas {
+      position: absolute;
+      inset: 0;
+      width: 640px;
+      height: 360px;
+      opacity: 0.075;
+      mix-blend-mode: overlay;
+      pointer-events: none;
+    }
+    .flash-veil {
+      position: absolute;
+      inset: 0;
+      background: #DC2626;
+      opacity: 0;
+      mix-blend-mode: screen;
+      pointer-events: none;
+    }
+    .black-veil {
+      position: absolute;
+      inset: 0;
+      background: #07080A;
+      opacity: 0;
+      pointer-events: none;
+    }
+  </style>
+</head>
+<body>
+  <div id="composition" class="viewport" data-composition-id="test-3d-hybrid-rules" data-duration="24.0" data-width="640" data-height="360" data-fps="24">
+    <!-- Unified Three.js WebGL Layer (Beats 1, 2, 4) -->
+    <canvas id="three-canvas" width="640" height="360"></canvas>
+
+    <!-- Beat 3: Clean CSS 2.5D Evidence Table Flight -->
+    <div id="beat3-scene">
+      <div id="stage-25d" class="stage-25d">
+        <div id="world-25d" class="world-25d" data-layout-allow-overflow>
+          <div class="desk-surface">
+            <div id="sh-1" class="ev-shadow" style="left:168px; top:208px; width:236px; height:118px;"></div>
+            <div id="doc-1" class="ev-doc" style="left:160px; top:200px; width:236px; height:118px;">
+              <div id="pin-1" class="ev-pin"></div>
+              <div class="ev-date">DEC 24 · 23:41 UTC</div>
+              <div class="ev-head">SANDBOX BREACH</div>
+              <div id="hl-1" class="ev-hl" style="background:#22D3EE;"></div>
+            </div>
+
+            <div id="sh-2" class="ev-shadow" style="left:478px; top:268px; width:256px; height:122px;"></div>
+            <div id="doc-2" class="ev-doc crimson" style="left:470px; top:260px; width:256px; height:122px;">
+              <div id="pin-2" class="ev-pin"></div>
+              <div class="ev-date">SEC FORM 8-K · ITEM 1.05</div>
+              <div class="ev-head">MATERIAL INCIDENT</div>
+              <div id="hl-2" class="ev-hl"></div>
+            </div>
+
+            <div id="sh-3" class="ev-shadow" style="left:808px; top:198px; width:244px; height:118px;"></div>
+            <div id="doc-3" class="ev-doc amber" style="left:800px; top:190px; width:244px; height:118px;">
+              <div id="pin-3" class="ev-pin"></div>
+              <div class="ev-date">INTERNAL AUDIT</div>
+              <div class="ev-head">TWO MODELS COPIED</div>
+              <div id="hl-3" class="ev-hl" style="background:#F59E0B;"></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Beat 4: Hybrid A-Roll Compositing over Live 3D Vault (Chained Unique Gestures + Clean CRT) -->
+    <div id="beat4-aroll">
+      <div id="aroll-wrap" class="aroll-wrap">
+        <video id="vid-sit04" class="clip aroll-media" src="./brand-assets/tv-head/animated/SIT_04.webm" muted playsinline data-start="18.0" data-duration="2.2"></video>
+        <video id="vid-sit05" class="clip aroll-media" src="./brand-assets/tv-head/animated/SIT_05.webm" muted playsinline data-start="20.2" data-duration="2.0"></video>
+        <img id="img-stand07" class="aroll-media" style="opacity:0;" src="./brand-assets/tv-head/standing/STAND_07.png" alt="" />
+      </div>
+    </div>
+
+    <!-- Law 6: Crisp 2D Projected Labels & Editorial Kicker -->
+    <div id="hud-2d">
+      <div id="lbl-node" class="proj-label">
+        <div class="proj-val cyan">NODE 07 · EXFILTRATED</div>
+        <div class="proj-stem crimson"></div>
+      </div>
+
+      <div id="lbl-bar1" class="proj-label">
+        <div class="proj-val">$48M</div>
+        <div class="proj-sub">INCIDENT COST</div>
+        <div class="proj-stem"></div>
+      </div>
+      <div id="lbl-bar2" class="proj-label">
+        <div class="proj-val amber">$1.4B</div>
+        <div class="proj-sub">AI R&amp;D SPEND</div>
+        <div class="proj-stem"></div>
+      </div>
+      <div id="lbl-bar3" class="proj-label">
+        <div class="proj-val crimson">$32B</div>
+        <div class="proj-sub">SECURITY BUDGET</div>
+        <div class="proj-stem crimson"></div>
+      </div>
+
+      <div class="beat-kicker">
+        <span class="bar"></span><span id="kicker-text" class="title">SERVER VAULT · 35MM TELEPHOTO</span>
+      </div>
+    </div>
+
+    <div class="vignette"></div>
+    <canvas id="grain" class="grain-canvas" width="320" height="180"></canvas>
+    <div id="flash" class="flash-veil"></div>
+    <div id="black" class="black-veil"></div>
+  </div>
+
+  <!-- SVG Velocity Motion Blur Filter (Law 7: Applied to .stage-25d ONLY, never .world-25d) -->
+  <svg width="0" height="0" style="position:absolute;pointer-events:none;">
+    <defs>
+      <filter id="vblur-25d" x="-15%" y="-15%" width="130%" height="130%">
+        <feGaussianBlur id="vblur-25d-fe" in="SourceGraphic" stdDeviation="0 0" />
+      </filter>
+    </defs>
+  </svg>
+
+  <script type="module">
+    import * as THREE from "./vendor/three/three.module.js";
+    import {
+      SmoothEasing,
+      anim,
+      lerpLogZoom,
+      SPRING_PRESETS,
+      springAnim,
+      microDrift,
+      evaluateCameraTrack,
+      computeCameraVelocityBlur,
+      drawDeterministicGrain,
+    } from "./vendor/motion-engine/index.js";
+
+    const W = 640;
+    const H = 360;
+    const DURATION = 24.0;
+
+    // Law 8: Single Cut Constants (used for BOTH camera shot selector AND mesh visibility!)
+    const CUT_1 = 6.0;
+    const CUT_2 = 12.0;
+    const CUT_3 = 18.0;
+    const CUT_1_PUNCH = 3.6;
+    const CUT_4_PUNCH = 22.2;
+
+    // Seeded deterministic PRNG (Law 5: zero Math.random())
+    function mulberry32(seed) {
+      let a = seed >>> 0;
+      return function () {
+        a |= 0;
+        a = (a + 0x6d2b79f5) | 0;
+        let t = Math.imul(a ^ (a >>> 15), 1 | a);
+        t = (t + Math.imul(t ^ (t >>> 7), 61 | t)) ^ t;
+        return ((t ^ (t >>> 14)) >>> 0) / 4294967296;
+      };
+    }
+
+    // Law 5: Mandatory HyperFrames WebGL Determinism Contract
+    const canvas = document.getElementById("three-canvas");
+    const renderer = new THREE.WebGLRenderer({
+      canvas,
+      antialias: true,
+      alpha: true,
+      preserveDrawingBuffer: true,
+      powerPreference: "high-performance",
+    });
+    renderer.setSize(W, H, false);
+    renderer.setPixelRatio(1);
+    renderer.toneMapping = THREE.ACESFilmicToneMapping;
+    renderer.toneMappingExposure = 1.08;
+    renderer.outputColorSpace = THREE.SRGBColorSpace;
+
+    const scene = new THREE.Scene();
+    scene.background = new THREE.Color(0x07080a);
+    // Law 2: Volumetric Obsidian Fog
+    scene.fog = new THREE.FogExp2(0x07080a, 0.068);
+
+    // Law 1: Documentary Telephoto Lens (35 deg FOV, never wide-angle fisheye!)
+    const camera = new THREE.PerspectiveCamera(35, W / H, 0.1, 80);
+
+    // Law 2: CRT Noir 3-Point Lighting + Mandatory Hemisphere Bounce Fill
+    const hemiLight = new THREE.HemisphereLight(0x2d4e63, 0x0b080c, 0.95);
+    scene.add(hemiLight);
+
+    const cyanRim = new THREE.DirectionalLight(0x22d3ee, 2.2);
+    cyanRim.position.set(-7, 5, 4);
+    scene.add(cyanRim);
+
+    const crimsonRim = new THREE.DirectionalLight(0xdc2626, 2.4);
+    crimsonRim.position.set(7, 4, 2);
+    scene.add(crimsonRim);
+
+    const amberKey = new THREE.PointLight(0xf59e0b, 1.8, 22, 1.5);
+    amberKey.position.set(0, 6.5, 4.5);
+    scene.add(amberKey);
+
+    // Law 2: Grounded Matte/Satin Obsidian Floor (zero floating void!)
+    const floorMat = new THREE.MeshStandardMaterial({
+      color: 0x0b0d12,
+      roughness: 0.72,
+      metalness: 0.28,
+    });
+    const floorMesh = new THREE.Mesh(new THREE.PlaneGeometry(44, 60), floorMat);
+    floorMesh.rotation.x = -Math.PI / 2;
+    floorMesh.position.y = 0;
+    scene.add(floorMesh);
+
+    const floorGrid = new THREE.GridHelper(36, 36, 0x1e293b, 0x11151f);
+    floorGrid.position.y = 0.005;
+    scene.add(floorGrid);
+
+    // Shared Atmospheric Dust Motes (Law 1 & 5: Seeded Z-depth particles breaking stagnation)
+    const rng = mulberry32(20261231);
+    const dustCount = 120;
+    const dustBase = new Float32Array(dustCount * 3);
+    const dustPos = new Float32Array(dustCount * 3);
+    for (let i = 0; i < dustCount; i++) {
+      dustBase[i * 3] = (rng() - 0.5) * 14;
+      dustBase[i * 3 + 1] = 0.3 + rng() * 5.2;
+      dustBase[i * 3 + 2] = (rng() - 0.5) * 18;
+    }
+    const dustGeo = new THREE.BufferGeometry();
+    dustGeo.setAttribute("position", new THREE.BufferAttribute(dustPos, 3));
+    const dustMat = new THREE.PointsMaterial({
+      color: 0x94a3b8,
+      size: 0.055,
+      transparent: true,
+      opacity: 0.45,
+      depthWrite: false,
+    });
+    const dustPoints = new THREE.Points(dustGeo, dustMat);
+    scene.add(dustPoints);
+
+    // =========================================================================
+    // BEAT 1 GROUP (0.0 – 6.0s): Archetype C — 3D Noir Server Vault Corridor
+    // =========================================================================
+    const groupBeat1 = new THREE.Group();
+    scene.add(groupBeat1);
+
+    const rackBodyMat = new THREE.MeshStandardMaterial({
+      color: 0x131720,
+      roughness: 0.68,
+      metalness: 0.38,
+    });
+    const rackTrimMat = new THREE.MeshStandardMaterial({
+      color: 0x1e2433,
+      roughness: 0.58,
+      metalness: 0.45,
+    });
+
+    const ledEntries = [];
+    const rackGeo = new THREE.BoxGeometry(1.15, 3.6, 1.35);
+    const ledGeo = new THREE.BoxGeometry(0.16, 0.045, 0.04);
+
+    for (let row = 0; row < 7; row++) {
+      const z = 3.0 - row * 2.2;
+      for (const side of [-1, 1]) {
+        const rack = new THREE.Mesh(rackGeo, rackBodyMat);
+        rack.position.set(side * 2.25, 1.8, z);
+        groupBeat1.add(rack);
+
+        const cap = new THREE.Mesh(new THREE.BoxGeometry(1.22, 0.08, 1.42), rackTrimMat);
+        cap.position.set(side * 2.25, 3.62, z);
+        groupBeat1.add(cap);
+
+        const isBreachRack = row === 4 && side === 1;
+        for (let k = 0; k < 4; k++) {
+          const isCrimson = isBreachRack || (row === 3 && k === 2);
+          const mat = new THREE.MeshStandardMaterial({
+            color: isCrimson ? 0xdc2626 : 0x22d3ee,
+            emissive: isCrimson ? 0xdc2626 : 0x22d3ee,
+            emissiveIntensity: 1.5,
+            roughness: 0.4,
+          });
+          const led = new THREE.Mesh(ledGeo, mat);
+          led.position.set(side * 1.66, 0.8 + k * 0.72, z + 0.12);
+          groupBeat1.add(led);
+          ledEntries.push({
+            mat,
+            phase: rng() * Math.PI * 2,
+            speed: isBreachRack ? 9.5 : 2.2 + rng() * 2.8,
+            isBreach: isBreachRack,
+          });
+        }
+      }
+    }
+    const breachAnchor = new THREE.Vector3(1.65, 2.55, 3.0 - 4 * 2.2);
+
+    // =========================================================================
+    // BEAT 2 GROUP (6.0 – 12.0s): Archetype B — 3D Extruded Financial Monoliths
+    // =========================================================================
+    const groupBeat2 = new THREE.Group();
+    scene.add(groupBeat2);
+
+    const monolithSpecs = [
+      { x: -2.6, targetH: 0.75, color: 0x334155, emissive: 0x0f172a, start: 6.25 },
+      { x: 0.0, targetH: 2.05, color: 0xb45309, emissive: 0x451a03, start: 6.75 },
+      { x: 2.6, targetH: 3.55, color: 0xb91c1c, emissive: 0x450a0a, start: 7.45 },
+    ];
+    const monolithMeshes = monolithSpecs.map((spec) => {
+      const mat = new THREE.MeshStandardMaterial({
+        color: spec.color,
+        emissive: spec.emissive,
+        emissiveIntensity: 0.55,
+        roughness: 0.62,
+        metalness: 0.32,
+      });
+      const mesh = new THREE.Mesh(new THREE.BoxGeometry(1.35, 1.0, 1.35), mat);
+      mesh.position.set(spec.x, 0.01, 0);
+      groupBeat2.add(mesh);
+
+      const rim = new THREE.Mesh(
+        new THREE.BoxGeometry(1.38, 0.04, 1.38),
+        new THREE.MeshStandardMaterial({
+          color: 0xf4f4f5,
+          emissive: spec.color,
+          emissiveIntensity: 1.3,
+          roughness: 0.4,
+        })
+      );
+      rim.position.set(spec.x, 0.02, 0);
+      groupBeat2.add(rim);
+      return { mesh, rim, spec };
+    });
+
+    // =========================================================================
+    // BEAT 4 GROUP (18.0 – 24.0s): Archetype D — Live 3D Vault Behind Alpha A-Roll
+    // =========================================================================
+    const groupBeat4 = new THREE.Group();
+    scene.add(groupBeat4);
+
+    const archMat = new THREE.MeshStandardMaterial({
+      color: 0x11151f,
+      roughness: 0.72,
+      metalness: 0.35,
+    });
+    for (let i = 0; i < 6; i++) {
+      const z = -2.2 - i * 2.4;
+      const leftCol = new THREE.Mesh(new THREE.BoxGeometry(0.42, 6.2, 0.42), archMat);
+      leftCol.position.set(-3.4, 3.1, z);
+      groupBeat4.add(leftCol);
+
+      const rightCol = new THREE.Mesh(new THREE.BoxGeometry(0.42, 6.2, 0.42), archMat);
+      rightCol.position.set(3.4, 3.1, z);
+      groupBeat4.add(rightCol);
+
+      const beam = new THREE.Mesh(new THREE.BoxGeometry(7.24, 0.32, 0.42), archMat);
+      beam.position.set(0, 6.05, z);
+      groupBeat4.add(beam);
+    }
+
+    const slabMatCyan = new THREE.MeshStandardMaterial({
+      color: 0x22d3ee,
+      emissive: 0x083344,
+      emissiveIntensity: 0.9,
+      roughness: 0.48,
+      metalness: 0.35,
+      transparent: true,
+      opacity: 0.78,
+    });
+    const slabMatCrimson = new THREE.MeshStandardMaterial({
+      color: 0xdc2626,
+      emissive: 0x450a0a,
+      emissiveIntensity: 1.0,
+      roughness: 0.48,
+      metalness: 0.35,
+      transparent: true,
+      opacity: 0.82,
+    });
+    const slabLeft = new THREE.Mesh(new THREE.BoxGeometry(1.4, 2.2, 0.08), slabMatCyan);
+    slabLeft.position.set(-2.65, 2.45, -3.4);
+    groupBeat4.add(slabLeft);
+
+    const slabRight = new THREE.Mesh(new THREE.BoxGeometry(1.4, 2.2, 0.08), slabMatCrimson);
+    slabRight.position.set(2.65, 2.45, -3.4);
+    groupBeat4.add(slabRight);
+
+    // =========================================================================
+    // Beat 3 Camera Track — Exact Card-Center Coordinates (World Origin = Viewport Center 320,180)
+    // desk-surface offset is (-260, -160):
+    //   doc-1: left=160, top=200, w=236, h=118 -> screenCenter = (18, 99)  -> relCenter = (-302, -81)
+    //   doc-2: left=470, top=260, w=256, h=122 -> screenCenter = (338, 161) -> relCenter = (+18, -19)
+    //   doc-3: left=800, top=190, w=244, h=118 -> screenCenter = (662, 89)  -> relCenter = (+342, -91)
+    // =========================================================================
+    const cardWorldCenters = [
+      { x: -302, y: -81 },
+      { x: 18, y: -19 },
+      { x: 342, y: -91 },
+    ];
+    const deskTrack = [
+      { t: 12.0, cx: -120, cy: -45, zoom: 0.86, rotX: 30, rotY: -5 },
+      { t: 12.85, cx: -302, cy: -81, zoom: 1.32, rotX: 14, rotY: -2, mode: "easeOut" },
+      { t: 13.95, cx: -302, cy: -81, zoom: 1.32, rotX: 14, rotY: -2, mode: "hold" },
+      { t: 15.15, cx: 18, cy: -19, zoom: 1.30, rotX: 12, rotY: 1, mode: "spline" },
+      { t: 16.45, cx: 342, cy: -91, zoom: 1.32, rotX: 10, rotY: 3, mode: "arc" },
+      { t: 18.0, cx: 342, cy: -91, zoom: 1.32, rotX: 10, rotY: 3, mode: "hold" },
+    ];
+
+    // DOM Elements
+    const beat3Scene = document.getElementById("beat3-scene");
+    const stage25d = document.getElementById("stage-25d");
+    const world25d = document.getElementById("world-25d");
+    const vblurFe = document.getElementById("vblur-25d-fe");
+    const docs = [1, 2, 3].map((i) => document.getElementById(`doc-${i}`));
+    const pins = [1, 2, 3].map((i) => document.getElementById(`pin-${i}`));
+    const shadows = [1, 2, 3].map((i) => document.getElementById(`sh-${i}`));
+    const hls = [1, 2, 3].map((i) => document.getElementById(`hl-${i}`));
+    const beat4Aroll = document.getElementById("beat4-aroll");
+    const arollWrap = document.getElementById("aroll-wrap");
+    const imgStand07 = document.getElementById("img-stand07");
+    const lblNode = document.getElementById("lbl-node");
+    const lblBars = [1, 2, 3].map((i) => document.getElementById(`lbl-bar${i}`));
+    const kickerText = document.getElementById("kicker-text");
+    const grainCanvas = document.getElementById("grain");
+    const flash = document.getElementById("flash");
+    const black = document.getElementById("black");
+
+    const projVec = new THREE.Vector3();
+    function projectToDom(worldVec, el, opacity) {
+      if (opacity <= 0.01) {
+        el.style.opacity = "0";
+        return;
+      }
+      projVec.copy(worldVec).project(camera);
+      const sx = (projVec.x * 0.5 + 0.5) * W;
+      const sy = (-projVec.y * 0.5 + 0.5) * H;
+      el.style.left = `${sx.toFixed(1)}px`;
+      el.style.top = `${sy.toFixed(1)}px`;
+      el.style.opacity = opacity.toFixed(3);
+    }
+
+    let lastGrainStep = -1;
+
+    function renderAt(tRaw) {
+      const t = Math.max(0, Math.min(DURATION, Number(tRaw) || 0));
+
+      // Stepped 10fps tactile film grain
+      const step = Math.floor(t * 10);
+      if (step !== lastGrainStep) {
+        lastGrainStep = step;
+        drawDeterministicGrain(grainCanvas, step);
+      }
+
+      // Deterministic dust drift
+      const posAttr = dustGeo.attributes.position;
+      for (let i = 0; i < dustCount; i++) {
+        posAttr.array[i * 3] = dustBase[i * 3] + Math.sin(t * 0.45 + i) * 0.25;
+        posAttr.array[i * 3 + 1] = ((dustBase[i * 3 + 1] + t * 0.14) % 5.4) + 0.2;
+        posAttr.array[i * 3 + 2] = dustBase[i * 3 + 2];
+      }
+      posAttr.needsUpdate = true;
+
+      // Law 8: Single Cut-Constant visibility
+      const inB1 = t < CUT_1;
+      const inB2 = t >= CUT_1 && t < CUT_2;
+      const inB3 = t >= CUT_2 && t < CUT_3;
+      const inB4 = t >= CUT_3;
+
+      groupBeat1.visible = inB1;
+      groupBeat2.visible = inB2;
+      groupBeat4.visible = inB4;
+      beat3Scene.style.opacity = inB3 ? "1" : "0";
+      beat4Aroll.style.opacity = inB4 ? "1" : "0";
+      canvas.style.opacity = inB3 ? "0" : "1";
+
+      // Reset 2D projected labels
+      lblNode.style.opacity = "0";
+      for (const el of lblBars) el.style.opacity = "0";
+
+      if (inB1) {
+        kickerText.textContent = "SERVER VAULT · 35MM TELEPHOTO";
+        for (const entry of ledEntries) {
+          const pulse = 0.55 + 0.45 * Math.sin(t * entry.speed + entry.phase);
+          entry.mat.emissiveIntensity = entry.isBreach ? 1.2 + pulse * 2.2 : 0.4 + pulse * 1.4;
+        }
+        const d = microDrift(t, { ampX: 0.06, ampY: 0.04, ampRotZ: 0, freq: 0.4 });
+        if (t < CUT_1_PUNCH) {
+          const p = SmoothEasing.easeInOut(t / CUT_1_PUNCH);
+          const z = 8.4 - 4.8 * p;
+          camera.position.set(d.dx, 2.05 + d.dy, z);
+          camera.lookAt(0.25 * p, 1.85, -7.0);
+        } else {
+          // Law 3: Intentional 1-frame Cut Zoom-In on breached server node
+          const dt = t - CUT_1_PUNCH;
+          const p = SmoothEasing.easeOut(Math.min(1, dt / 0.85));
+          camera.position.set(0.35 + d.dx * 0.5, 2.25 + d.dy * 0.5, -1.6 - 0.65 * p);
+          camera.lookAt(1.65, 2.15, -5.8);
+          projectToDom(breachAnchor, lblNode, SmoothEasing.easeOut(Math.min(1, dt / 0.45)));
+        }
+        renderer.render(scene, camera);
+      } else if (inB2) {
+        kickerText.textContent = "3D FINANCIAL MONOLITHS · PROJECTED 2D TYPE";
+        const dt = t - CUT_1;
+        const pCam = SmoothEasing.easeInOut(Math.min(1, dt / 5.5));
+        const zoomFactor = lerpLogZoom(1.18, 0.90, pCam);
+        const camZ = 12.0 / zoomFactor;
+        const camY = 2.7 + 1.8 * pCam;
+        const camX = -1.5 + 2.4 * pCam;
+        camera.position.set(camX, camY, camZ);
+        camera.lookAt(0.25, 2.05 + 0.35 * pCam, 0);
+
+        monolithMeshes.forEach(({ mesh, rim, spec }, idx) => {
+          const h = Math.max(0.02, springAnim(t, spec.start, [0.02, spec.targetH], SPRING_PRESETS.cardSettle));
+          mesh.scale.y = h;
+          mesh.position.y = h * 0.5;
+          rim.position.y = h + 0.02;
+          const labelAlpha = anim(t, [spec.start + 0.25, spec.start + 0.65], [0, 1], SmoothEasing.easeOut);
+          projectToDom(new THREE.Vector3(spec.x, h + 0.22, 0), lblBars[idx], labelAlpha);
+        });
+        renderer.render(scene, camera);
+      } else if (inB3) {
+        kickerText.textContent = "2.5D EVIDENCE DESK · OPTICAL DOF + FLOAT";
+        const cam = evaluateCameraTrack(deskTrack, t, { viewWidth: W, holdMicroDrift: true });
+        // Continuous 3D orbital camera float so the evidence desk never feels frozen
+        const fl = microDrift(t, { ampX: 5.5, ampY: 4.0, ampRotZ: 0.42, freq: 0.55, seed: 91 });
+        const floatRx = Math.sin(t * 0.85) * 1.35;
+        const floatRy = Math.cos(t * 0.72) * 1.65;
+        // Law 7: Fixed transform order (translate3d OUTSIDE rotations)
+        const tz = (cam.zoom - 1.0) * 380;
+        world25d.style.transform =
+          `translate3d(${(-cam.cx + fl.dx).toFixed(2)}px, ${(-cam.cy + fl.dy).toFixed(2)}px, ${tz.toFixed(1)}px) ` +
+          `rotateX(${(cam.rotX + floatRx).toFixed(2)}deg) rotateY(${(cam.rotY + floatRy).toFixed(2)}deg) rotateZ(${fl.dRotZ.toFixed(2)}deg)`;
+
+        // Law 7: Velocity blur ONLY on static .stage-25d (never .world-25d!)
+        const vb = computeCameraVelocityBlur(deskTrack, t, { fps: 24, viewWidth: W, minBlurPx: 1.4, maxBlurPx: 7 });
+        if (vb.active) {
+          vblurFe.setAttribute("stdDeviation", `${vb.blurX} ${vb.blurY}`);
+          stage25d.style.filter = "url(#vblur-25d)";
+        } else {
+          stage25d.style.filter = "";
+        }
+
+        // Continuous Distance-Based Optical Depth-of-Field (zero binary snap!)
+        const smoothstep = (e0, e1, v) => {
+          const x = Math.max(0, Math.min(1, (v - e0) / Math.max(1e-5, e1 - e0)));
+          return x * x * (3 - 2 * x);
+        };
+        const pinStarts = [12.35, 14.75, 15.95];
+        for (let i = 0; i < 3; i++) {
+          const dist = Math.hypot(cardWorldCenters[i].x - cam.cx, cardWorldCenters[i].y - cam.cy);
+          const blurPx = smoothstep(95, 290, dist) * 4.2;
+          docs[i].style.setProperty("--dof", `${blurPx.toFixed(2)}px`);
+          const pinS = springAnim(t, pinStarts[i], [0.2, 1.0], SPRING_PRESETS.pinBounce);
+          pins[i].style.transform = `translateZ(26px) scale(${Math.max(0, pinS).toFixed(3)})`;
+          const shY = springAnim(t, pinStarts[i], [18, 0], SPRING_PRESETS.shadowLag);
+          shadows[i].style.transform = `translate3d(0, ${shY.toFixed(1)}px, 2px)`;
+          const hlP = anim(t, [pinStarts[i] + 0.15, pinStarts[i] + 0.75], [0, 1], SmoothEasing.easeOut);
+          hls[i].style.transform = `scaleX(${hlP.toFixed(3)})`;
+        }
+      } else if (inB4) {
+        kickerText.textContent = "3D HYBRID A-ROLL · CHAINED GESTURES";
+        const dt = t - CUT_3;
+        const isPunch = t >= CUT_4_PUNCH;
+        imgStand07.style.opacity = isPunch ? "1" : "0";
+
+        const d = microDrift(t, { ampX: 0.08, ampY: 0.05, ampRotZ: 0, freq: 0.35 });
+        const p = SmoothEasing.easeInOut(Math.min(1, dt / 6.0));
+        const camZ = isPunch ? 5.6 - 0.35 * SmoothEasing.easeOut(Math.min(1, (t - CUT_4_PUNCH) / 1.2)) : 7.2 - 0.65 * p;
+        camera.position.set(d.dx + (isPunch ? 0.15 : -0.25 + 0.5 * p), 2.35 + d.dy, camZ);
+        camera.lookAt(0, 2.2, -5.5);
+
+        slabLeft.rotation.y = 0.28 + Math.sin(dt * 0.7) * 0.16;
+        slabRight.rotation.y = -0.28 - Math.sin(dt * 0.7 + 1.0) * 0.16;
+        slabLeft.position.y = 2.45 + Math.sin(dt * 1.1) * 0.12;
+        slabRight.position.y = 2.45 + Math.cos(dt * 1.1) * 0.12;
+
+        // Matched A-Roll parallax scale (Cut Zoom-In at 21.2s)
+        const aScale = isPunch
+          ? lerpLogZoom(1.10, 1.06, SmoothEasing.easeOut(Math.min(1, (t - CUT_4_PUNCH) / 2.2)))
+          : lerpLogZoom(1.0, 1.04, SmoothEasing.easeInOut(Math.min(1, dt / 3.2)));
+        arollWrap.style.transform = `translate3d(${(-d.dx * 16).toFixed(1)}px, 0, 0) scale(${aScale.toFixed(4)})`;
+
+        renderer.render(scene, camera);
+      }
+
+      // Restrained crimson flash on the two intentional Cut Zoom-In punches
+      const f1 = Math.max(0, 1 - Math.abs(t - CUT_1_PUNCH) / 0.12) * 0.26;
+      const f2 = Math.max(0, 1 - Math.abs(t - CUT_4_PUNCH) / 0.12) * 0.28;
+      flash.style.opacity = Math.max(f1, f2).toFixed(3);
+
+      const fadeIn = t < 0.35 ? 1 - SmoothEasing.easeOut(t / 0.35) : 0;
+      const fadeOut = t > DURATION - 0.55 ? SmoothEasing.easeIn((t - (DURATION - 0.55)) / 0.55) : 0;
+      black.style.opacity = Math.max(fadeIn, fadeOut).toFixed(3);
+    }
+
+    // Bind HyperFrames Three.js hf-seek + window.__timelines contract
+    let curTime = 0;
+    const timeline = {
+      duration: () => DURATION,
+      totalDuration: () => DURATION,
+      time: (v) => { if (typeof v === "number") { curTime = v; renderAt(v); } return curTime; },
+      progress: (p) => { if (typeof p === "number") { curTime = p * DURATION; renderAt(curTime); } return curTime / DURATION; },
+      seek: (t) => { curTime = t; renderAt(t); return timeline; },
+      pause: () => timeline,
+      paused: () => true,
+    };
+    window.__timelines = window.__timelines || {};
+    window.__timelines["test-3d-hybrid-rules"] = timeline;
+    window.__hf = window.__hf || {};
+    window.__hf.seek = (t) => timeline.seek(t);
+
+    window.addEventListener("hf-seek", (event) => {
+      renderAt(event.detail?.time ?? 0);
+    });
+
+    renderAt(window.__hfThreeTime || 0);
+  </script>
+</body>
+</html>

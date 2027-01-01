@@ -1,0 +1,2366 @@
+{
+  "projectId": "ep_001_one_man_crisis",
+  "chapters": [
+    {
+      "chapterId": "CH01",
+      "mode": "automatic_tts",
+      "rawAudioPath": "C:\\Users\\moh15\\propaganda\\projects\\ep_001_one_man_crisis\\audio\\chapters\\ch01_vo_raw.wav",
+      "processedAudioPath": "C:\\Users\\moh15\\propaganda\\projects\\ep_001_one_man_crisis\\audio\\chapters\\ch01_vo.wav",
+      "audioSha256": "4aa07cfccec40580a334fb680a535ce81c02dfd8366c8ee9cae74e575b4c25a6",
+      "actualDurationMs": 146080,
+      "silences": [
+        {
+          "startMs": 3660,
+          "endMs": 4020,
+          "classification": "natural_pause",
+          "removed": false
+        },
+        {
+          "startMs": 6480,
+          "endMs": 6980,
+          "classification": "natural_pause",
+          "removed": false
+        },
+        {
+          "startMs": 7620,
+          "endMs": 7910,
+          "classification": "natural_pause",
+          "removed": false
+        },
+        {
+          "startMs": 11530,
+          "endMs": 12100,
+          "classification": "natural_pause",
+          "removed": false
+        },
+        {
+          "startMs": 15480,
+          "endMs": 16000,
+          "classification": "natural_pause",
+          "removed": false
+        },
+        {
+          "startMs": 21480,
+          "endMs": 21990,
+          "classification": "natural_pause",
+          "removed": false
+        },
+        {
+          "startMs": 26800,
+          "endMs": 27160,
+          "classification": "natural_pause",
+          "removed": false
+        },
+        {
+          "startMs": 29860,
+          "endMs": 30430,
+          "classification": "natural_pause",
+          "removed": false
+        },
+        {
+          "startMs": 34380,
+          "endMs": 34990,
+          "classification": "natural_pause",
+          "removed": false
+        },
+        {
+          "startMs": 35130,
+          "endMs": 35490,
+          "classification": "natural_pause",
+          "removed": false
+        },
+        {
+          "startMs": 37160,
+          "endMs": 37460,
+          "classification": "natural_pause",
+          "removed": false
+        },
+        {
+          "startMs": 38620,
+          "endMs": 39070,
+          "classification": "natural_pause",
+          "removed": false
+        },
+        {
+          "startMs": 41580,
+          "endMs": 42180,
+          "classification": "natural_pause",
+          "removed": false
+        },
+        {
+          "startMs": 45960,
+          "endMs": 46540,
+          "classification": "natural_pause",
+          "removed": false
+        },
+        {
+          "startMs": 49740,
+          "endMs": 50380,
+          "classification": "natural_pause",
+          "removed": false
+        },
+        {
+          "startMs": 54400,
+          "endMs": 55090,
+          "classification": "dramatic_pause",
+          "removed": false
+        },
+        {
+          "startMs": 56240,
+          "endMs": 56770,
+          "classification": "natural_pause",
+          "removed": false
+        },
+        {
+          "startMs": 61160,
+          "endMs": 61520,
+          "classification": "natural_pause",
+          "removed": false
+        },
+        {
+          "startMs": 63830,
+          "endMs": 64390,
+          "classification": "natural_pause",
+          "removed": false
+        },
+        {
+          "startMs": 69050,
+          "endMs": 69560,
+          "classification": "natural_pause",
+          "removed": false
+        },
+        {
+          "startMs": 74070,
+          "endMs": 74650,
+          "classification": "natural_pause",
+          "removed": false
+        },
+        {
+          "startMs": 77100,
+          "endMs": 77600,
+          "classification": "natural_pause",
+          "removed": false
+        },
+        {
+          "startMs": 80040,
+          "endMs": 80480,
+          "classification": "natural_pause",
+          "removed": false
+        },
+        {
+          "startMs": 82140,
+          "endMs": 82750,
+          "classification": "natural_pause",
+          "removed": false
+        },
+        {
+          "startMs": 86200,
+          "endMs": 86810,
+          "classification": "natural_pause",
+          "removed": false
+        },
+        {
+          "startMs": 86910,
+          "endMs": 87200,
+          "classification": "natural_pause",
+          "removed": false
+        },
+        {
+          "startMs": 87810,
+          "endMs": 88160,
+          "classification": "natural_pause",
+          "removed": false
+        },
+        {
+          "startMs": 89740,
+          "endMs": 90090,
+          "classification": "natural_pause",
+          "removed": false
+        },
+        {
+          "startMs": 95200,
+          "endMs": 96060,
+          "classification": "dramatic_pause",
+          "removed": false
+        },
+        {
+          "startMs": 102280,
+          "endMs": 102780,
+          "classification": "natural_pause",
+          "removed": false
+        },
+        {
+          "startMs": 104100,
+          "endMs": 104470,
+          "classification": "natural_pause",
+          "removed": false
+        },
+        {
+          "startMs": 107520,
+          "endMs": 107980,
+          "classification": "natural_pause",
+          "removed": false
+        },
+        {
+          "startMs": 111600,
+          "endMs": 112140,
+          "classification": "natural_pause",
+          "removed": false
+        },
+        {
+          "startMs": 114960,
+          "endMs": 115320,
+          "classification": "natural_pause",
+          "removed": false
+        },
+        {
+          "startMs": 119230,
+          "endMs": 119510,
+          "classification": "natural_pause",
+          "removed": false
+        },
+        {
+          "startMs": 124070,
+          "endMs": 124540,
+          "classification": "natural_pause",
+          "removed": false
+        },
+        {
+          "startMs": 128220,
+          "endMs": 128770,
+          "classification": "natural_pause",
+          "removed": false
+        },
+        {
+          "startMs": 131530,
+          "endMs": 132040,
+          "classification": "natural_pause",
+          "removed": false
+        },
+        {
+          "startMs": 134360,
+          "endMs": 134800,
+          "classification": "natural_pause",
+          "removed": false
+        },
+        {
+          "startMs": 135860,
+          "endMs": 136360,
+          "classification": "natural_pause",
+          "removed": false
+        },
+        {
+          "startMs": 138800,
+          "endMs": 139470,
+          "classification": "dramatic_pause",
+          "removed": false
+        },
+        {
+          "startMs": 143080,
+          "endMs": 143350,
+          "classification": "natural_pause",
+          "removed": false
+        }
+      ],
+      "segments": [
+        {
+          "segmentId": "CH01_SEG001",
+          "text": "At 9:30 in the morning on Friday, March 26th, 2021, the opening bell rang at the New York",
+          "startMs": 80,
+          "endMs": 5720,
+          "linkedSceneIds": [],
+          "words": [
+            {
+              "word": "At",
+              "startMs": 80,
+              "endMs": 120
+            },
+            {
+              "word": "9:30",
+              "startMs": 120,
+              "endMs": 720
+            },
+            {
+              "word": "in",
+              "startMs": 720,
+              "endMs": 800
+            },
+            {
+              "word": "the",
+              "startMs": 800,
+              "endMs": 920
+            },
+            {
+              "word": "morning",
+              "startMs": 920,
+              "endMs": 1280
+            },
+            {
+              "word": "on",
+              "startMs": 1280,
+              "endMs": 1520
+            },
+            {
+              "word": "Friday,",
+              "startMs": 1520,
+              "endMs": 1920
+            },
+            {
+              "word": "March",
+              "startMs": 1920,
+              "endMs": 2160
+            },
+            {
+              "word": "26th,",
+              "startMs": 2160,
+              "endMs": 2880
+            },
+            {
+              "word": "2021,",
+              "startMs": 2880,
+              "endMs": 3960
+            },
+            {
+              "word": "the",
+              "startMs": 3960,
+              "endMs": 4120
+            },
+            {
+              "word": "opening",
+              "startMs": 4120,
+              "endMs": 4520
+            },
+            {
+              "word": "bell",
+              "startMs": 4520,
+              "endMs": 4720
+            },
+            {
+              "word": "rang",
+              "startMs": 4720,
+              "endMs": 5040
+            },
+            {
+              "word": "at",
+              "startMs": 5040,
+              "endMs": 5120
+            },
+            {
+              "word": "the",
+              "startMs": 5120,
+              "endMs": 5240
+            },
+            {
+              "word": "New",
+              "startMs": 5240,
+              "endMs": 5440
+            },
+            {
+              "word": "York",
+              "startMs": 5440,
+              "endMs": 5720
+            }
+          ]
+        },
+        {
+          "segmentId": "CH01_SEG002",
+          "text": "Stock Exchange, and $20 billion began evaporating before anyone even ordered lunch.",
+          "startMs": 5720,
+          "endMs": 11480,
+          "linkedSceneIds": [],
+          "words": [
+            {
+              "word": "Stock",
+              "startMs": 5720,
+              "endMs": 6000
+            },
+            {
+              "word": "Exchange,",
+              "startMs": 6000,
+              "endMs": 6920
+            },
+            {
+              "word": "and",
+              "startMs": 6920,
+              "endMs": 7120
+            },
+            {
+              "word": "$20",
+              "startMs": 7120,
+              "endMs": 8000
+            },
+            {
+              "word": "billion",
+              "startMs": 8000,
+              "endMs": 8920
+            },
+            {
+              "word": "began",
+              "startMs": 8920,
+              "endMs": 9200
+            },
+            {
+              "word": "evaporating",
+              "startMs": 9200,
+              "endMs": 9880
+            },
+            {
+              "word": "before",
+              "startMs": 9880,
+              "endMs": 10200
+            },
+            {
+              "word": "anyone",
+              "startMs": 10200,
+              "endMs": 10560
+            },
+            {
+              "word": "even",
+              "startMs": 10560,
+              "endMs": 10800
+            },
+            {
+              "word": "ordered",
+              "startMs": 10800,
+              "endMs": 11280
+            },
+            {
+              "word": "lunch.",
+              "startMs": 11280,
+              "endMs": 11480
+            }
+          ]
+        },
+        {
+          "segmentId": "CH01_SEG003",
+          "text": "Massive, frantic blocks of stock hit the tape all at once.",
+          "startMs": 12280,
+          "endMs": 16080,
+          "linkedSceneIds": [],
+          "words": [
+            {
+              "word": "Massive,",
+              "startMs": 12280,
+              "endMs": 12920
+            },
+            {
+              "word": "frantic",
+              "startMs": 12920,
+              "endMs": 13400
+            },
+            {
+              "word": "blocks",
+              "startMs": 13400,
+              "endMs": 13720
+            },
+            {
+              "word": "of",
+              "startMs": 13720,
+              "endMs": 13840
+            },
+            {
+              "word": "stock",
+              "startMs": 13840,
+              "endMs": 14160
+            },
+            {
+              "word": "hit",
+              "startMs": 14160,
+              "endMs": 14400
+            },
+            {
+              "word": "the",
+              "startMs": 14400,
+              "endMs": 14520
+            },
+            {
+              "word": "tape",
+              "startMs": 14520,
+              "endMs": 14880
+            },
+            {
+              "word": "all",
+              "startMs": 14880,
+              "endMs": 15040
+            },
+            {
+              "word": "at",
+              "startMs": 15040,
+              "endMs": 15240
+            },
+            {
+              "word": "once.",
+              "startMs": 15240,
+              "endMs": 16080
+            }
+          ]
+        },
+        {
+          "segmentId": "CH01_SEG004",
+          "text": "20 billion climbing toward $30 billion dumped at steep discounts with zero mercy.",
+          "startMs": 16080,
+          "endMs": 22000,
+          "linkedSceneIds": [],
+          "words": [
+            {
+              "word": "20",
+              "startMs": 16080,
+              "endMs": 16400
+            },
+            {
+              "word": "billion",
+              "startMs": 16400,
+              "endMs": 16840
+            },
+            {
+              "word": "climbing",
+              "startMs": 16840,
+              "endMs": 17240
+            },
+            {
+              "word": "toward",
+              "startMs": 17240,
+              "endMs": 17520
+            },
+            {
+              "word": "$30",
+              "startMs": 17520,
+              "endMs": 17960
+            },
+            {
+              "word": "billion",
+              "startMs": 17960,
+              "endMs": 18800
+            },
+            {
+              "word": "dumped",
+              "startMs": 18800,
+              "endMs": 19200
+            },
+            {
+              "word": "at",
+              "startMs": 19200,
+              "endMs": 19360
+            },
+            {
+              "word": "steep",
+              "startMs": 19360,
+              "endMs": 19840
+            },
+            {
+              "word": "discounts",
+              "startMs": 19840,
+              "endMs": 20480
+            },
+            {
+              "word": "with",
+              "startMs": 20480,
+              "endMs": 20800
+            },
+            {
+              "word": "zero",
+              "startMs": 20800,
+              "endMs": 21200
+            },
+            {
+              "word": "mercy.",
+              "startMs": 21200,
+              "endMs": 22000
+            }
+          ]
+        },
+        {
+          "segmentId": "CH01_SEG005",
+          "text": "Household media giants Viacom, CBS, and Discovery went into vertical freefall, losing more than half their value inside",
+          "startMs": 22000,
+          "endMs": 29000,
+          "linkedSceneIds": [],
+          "words": [
+            {
+              "word": "Household",
+              "startMs": 22000,
+              "endMs": 22520
+            },
+            {
+              "word": "media",
+              "startMs": 22520,
+              "endMs": 22920
+            },
+            {
+              "word": "giants",
+              "startMs": 22920,
+              "endMs": 23320
+            },
+            {
+              "word": "Viacom,",
+              "startMs": 23320,
+              "endMs": 24000
+            },
+            {
+              "word": "CBS,",
+              "startMs": 24000,
+              "endMs": 24440
+            },
+            {
+              "word": "and",
+              "startMs": 24440,
+              "endMs": 24680
+            },
+            {
+              "word": "Discovery",
+              "startMs": 24680,
+              "endMs": 25280
+            },
+            {
+              "word": "went",
+              "startMs": 25280,
+              "endMs": 25480
+            },
+            {
+              "word": "into",
+              "startMs": 25480,
+              "endMs": 25840
+            },
+            {
+              "word": "vertical",
+              "startMs": 25840,
+              "endMs": 26360
+            },
+            {
+              "word": "freefall,",
+              "startMs": 26360,
+              "endMs": 27120
+            },
+            {
+              "word": "losing",
+              "startMs": 27120,
+              "endMs": 27480
+            },
+            {
+              "word": "more",
+              "startMs": 27480,
+              "endMs": 27600
+            },
+            {
+              "word": "than",
+              "startMs": 27600,
+              "endMs": 27800
+            },
+            {
+              "word": "half",
+              "startMs": 27800,
+              "endMs": 28040
+            },
+            {
+              "word": "their",
+              "startMs": 28040,
+              "endMs": 28240
+            },
+            {
+              "word": "value",
+              "startMs": 28240,
+              "endMs": 28600
+            },
+            {
+              "word": "inside",
+              "startMs": 28600,
+              "endMs": 29000
+            }
+          ]
+        },
+        {
+          "segmentId": "CH01_SEG006",
+          "text": "a single week.",
+          "startMs": 29000,
+          "endMs": 29720,
+          "linkedSceneIds": [],
+          "words": [
+            {
+              "word": "a",
+              "startMs": 29000,
+              "endMs": 29280
+            },
+            {
+              "word": "single",
+              "startMs": 29280,
+              "endMs": 29560
+            },
+            {
+              "word": "week.",
+              "startMs": 29560,
+              "endMs": 29720
+            }
+          ]
+        },
+        {
+          "segmentId": "CH01_SEG007",
+          "text": "Roughly $100 billion in market value simply vanished into thin air.",
+          "startMs": 30360,
+          "endMs": 34960,
+          "linkedSceneIds": [],
+          "words": [
+            {
+              "word": "Roughly",
+              "startMs": 30360,
+              "endMs": 30720
+            },
+            {
+              "word": "$100",
+              "startMs": 30720,
+              "endMs": 31440
+            },
+            {
+              "word": "billion",
+              "startMs": 31440,
+              "endMs": 32200
+            },
+            {
+              "word": "in",
+              "startMs": 32200,
+              "endMs": 32320
+            },
+            {
+              "word": "market",
+              "startMs": 32320,
+              "endMs": 32600
+            },
+            {
+              "word": "value",
+              "startMs": 32600,
+              "endMs": 32920
+            },
+            {
+              "word": "simply",
+              "startMs": 32920,
+              "endMs": 33320
+            },
+            {
+              "word": "vanished",
+              "startMs": 33320,
+              "endMs": 33760
+            },
+            {
+              "word": "into",
+              "startMs": 33760,
+              "endMs": 34000
+            },
+            {
+              "word": "thin",
+              "startMs": 34000,
+              "endMs": 34240
+            },
+            {
+              "word": "air.",
+              "startMs": 34240,
+              "endMs": 34960
+            }
+          ]
+        },
+        {
+          "segmentId": "CH01_SEG008",
+          "text": "Yet, there was no disastrous earnings report, no accounting scandal, no war, no sudden shock in the broader",
+          "startMs": 34960,
+          "endMs": 41200,
+          "linkedSceneIds": [],
+          "words": [
+            {
+              "word": "Yet,",
+              "startMs": 34960,
+              "endMs": 35400
+            },
+            {
+              "word": "there",
+              "startMs": 35400,
+              "endMs": 35600
+            },
+            {
+              "word": "was",
+              "startMs": 35600,
+              "endMs": 35720
+            },
+            {
+              "word": "no",
+              "startMs": 35720,
+              "endMs": 35960
+            },
+            {
+              "word": "disastrous",
+              "startMs": 35960,
+              "endMs": 36520
+            },
+            {
+              "word": "earnings",
+              "startMs": 36520,
+              "endMs": 36880
+            },
+            {
+              "word": "report,",
+              "startMs": 36880,
+              "endMs": 37440
+            },
+            {
+              "word": "no",
+              "startMs": 37440,
+              "endMs": 37640
+            },
+            {
+              "word": "accounting",
+              "startMs": 37640,
+              "endMs": 38200
+            },
+            {
+              "word": "scandal,",
+              "startMs": 38200,
+              "endMs": 39080
+            },
+            {
+              "word": "no",
+              "startMs": 39080,
+              "endMs": 39360
+            },
+            {
+              "word": "war,",
+              "startMs": 39360,
+              "endMs": 39840
+            },
+            {
+              "word": "no",
+              "startMs": 39840,
+              "endMs": 40040
+            },
+            {
+              "word": "sudden",
+              "startMs": 40040,
+              "endMs": 40440
+            },
+            {
+              "word": "shock",
+              "startMs": 40440,
+              "endMs": 40720
+            },
+            {
+              "word": "in",
+              "startMs": 40720,
+              "endMs": 40800
+            },
+            {
+              "word": "the",
+              "startMs": 40800,
+              "endMs": 40920
+            },
+            {
+              "word": "broader",
+              "startMs": 40920,
+              "endMs": 41200
+            }
+          ]
+        },
+        {
+          "segmentId": "CH01_SEG009",
+          "text": "economy.",
+          "startMs": 41200,
+          "endMs": 41560,
+          "linkedSceneIds": [],
+          "words": [
+            {
+              "word": "economy.",
+              "startMs": 41200,
+              "endMs": 41560
+            }
+          ]
+        },
+        {
+          "segmentId": "CH01_SEG010",
+          "text": "By midday, seasoned brokers were staring at their screens in total disbelief.",
+          "startMs": 42220,
+          "endMs": 46540,
+          "linkedSceneIds": [],
+          "words": [
+            {
+              "word": "By",
+              "startMs": 42220,
+              "endMs": 42380
+            },
+            {
+              "word": "midday,",
+              "startMs": 42380,
+              "endMs": 42940
+            },
+            {
+              "word": "seasoned",
+              "startMs": 42940,
+              "endMs": 43340
+            },
+            {
+              "word": "brokers",
+              "startMs": 43340,
+              "endMs": 43700
+            },
+            {
+              "word": "were",
+              "startMs": 43700,
+              "endMs": 43780
+            },
+            {
+              "word": "staring",
+              "startMs": 43780,
+              "endMs": 44180
+            },
+            {
+              "word": "at",
+              "startMs": 44180,
+              "endMs": 44260
+            },
+            {
+              "word": "their",
+              "startMs": 44260,
+              "endMs": 44460
+            },
+            {
+              "word": "screens",
+              "startMs": 44460,
+              "endMs": 44860
+            },
+            {
+              "word": "in",
+              "startMs": 44860,
+              "endMs": 45140
+            },
+            {
+              "word": "total",
+              "startMs": 45140,
+              "endMs": 45500
+            },
+            {
+              "word": "disbelief.",
+              "startMs": 45500,
+              "endMs": 46540
+            }
+          ]
+        },
+        {
+          "segmentId": "CH01_SEG011",
+          "text": "Trading desks across Manhattan scrambled for answers.",
+          "startMs": 46540,
+          "endMs": 50300,
+          "linkedSceneIds": [],
+          "words": [
+            {
+              "word": "Trading",
+              "startMs": 46540,
+              "endMs": 46980
+            },
+            {
+              "word": "desks",
+              "startMs": 46980,
+              "endMs": 47460
+            },
+            {
+              "word": "across",
+              "startMs": 47460,
+              "endMs": 47980
+            },
+            {
+              "word": "Manhattan",
+              "startMs": 47980,
+              "endMs": 48620
+            },
+            {
+              "word": "scrambled",
+              "startMs": 48620,
+              "endMs": 49140
+            },
+            {
+              "word": "for",
+              "startMs": 49140,
+              "endMs": 49300
+            },
+            {
+              "word": "answers.",
+              "startMs": 49300,
+              "endMs": 50300
+            }
+          ]
+        },
+        {
+          "segmentId": "CH01_SEG012",
+          "text": "Everyone assumed a giant sovereign wealth fund was imploding behind closed doors.",
+          "startMs": 50300,
+          "endMs": 54260,
+          "linkedSceneIds": [],
+          "words": [
+            {
+              "word": "Everyone",
+              "startMs": 50300,
+              "endMs": 50700
+            },
+            {
+              "word": "assumed",
+              "startMs": 50700,
+              "endMs": 51100
+            },
+            {
+              "word": "a",
+              "startMs": 51100,
+              "endMs": 51260
+            },
+            {
+              "word": "giant",
+              "startMs": 51260,
+              "endMs": 51700
+            },
+            {
+              "word": "sovereign",
+              "startMs": 51700,
+              "endMs": 52180
+            },
+            {
+              "word": "wealth",
+              "startMs": 52180,
+              "endMs": 52460
+            },
+            {
+              "word": "fund",
+              "startMs": 52460,
+              "endMs": 52740
+            },
+            {
+              "word": "was",
+              "startMs": 52740,
+              "endMs": 52900
+            },
+            {
+              "word": "imploding",
+              "startMs": 52900,
+              "endMs": 53420
+            },
+            {
+              "word": "behind",
+              "startMs": 53420,
+              "endMs": 53700
+            },
+            {
+              "word": "closed",
+              "startMs": 53700,
+              "endMs": 54100
+            },
+            {
+              "word": "doors.",
+              "startMs": 54100,
+              "endMs": 54260
+            }
+          ]
+        },
+        {
+          "segmentId": "CH01_SEG013",
+          "text": "They were completely wrong.",
+          "startMs": 55060,
+          "endMs": 56740,
+          "linkedSceneIds": [],
+          "words": [
+            {
+              "word": "They",
+              "startMs": 55060,
+              "endMs": 55260
+            },
+            {
+              "word": "were",
+              "startMs": 55260,
+              "endMs": 55460
+            },
+            {
+              "word": "completely",
+              "startMs": 55460,
+              "endMs": 56020
+            },
+            {
+              "word": "wrong.",
+              "startMs": 56020,
+              "endMs": 56740
+            }
+          ]
+        },
+        {
+          "segmentId": "CH01_SEG014",
+          "text": "The entire financial earthquake didn't come from a sprawling Wall Street bank, a panicked pension, or a foreign",
+          "startMs": 56740,
+          "endMs": 63460,
+          "linkedSceneIds": [],
+          "words": [
+            {
+              "word": "The",
+              "startMs": 56740,
+              "endMs": 56900
+            },
+            {
+              "word": "entire",
+              "startMs": 56900,
+              "endMs": 57540
+            },
+            {
+              "word": "financial",
+              "startMs": 57540,
+              "endMs": 58100
+            },
+            {
+              "word": "earthquake",
+              "startMs": 58100,
+              "endMs": 58820
+            },
+            {
+              "word": "didn't",
+              "startMs": 58820,
+              "endMs": 59100
+            },
+            {
+              "word": "come",
+              "startMs": 59100,
+              "endMs": 59300
+            },
+            {
+              "word": "from",
+              "startMs": 59300,
+              "endMs": 59460
+            },
+            {
+              "word": "a",
+              "startMs": 59460,
+              "endMs": 59660
+            },
+            {
+              "word": "sprawling",
+              "startMs": 59660,
+              "endMs": 60220
+            },
+            {
+              "word": "Wall",
+              "startMs": 60220,
+              "endMs": 60460
+            },
+            {
+              "word": "Street",
+              "startMs": 60460,
+              "endMs": 60900
+            },
+            {
+              "word": "bank,",
+              "startMs": 60900,
+              "endMs": 61420
+            },
+            {
+              "word": "a",
+              "startMs": 61420,
+              "endMs": 61660
+            },
+            {
+              "word": "panicked",
+              "startMs": 61660,
+              "endMs": 62140
+            },
+            {
+              "word": "pension,",
+              "startMs": 62140,
+              "endMs": 62700
+            },
+            {
+              "word": "or",
+              "startMs": 62700,
+              "endMs": 62860
+            },
+            {
+              "word": "a",
+              "startMs": 62860,
+              "endMs": 63060
+            },
+            {
+              "word": "foreign",
+              "startMs": 63060,
+              "endMs": 63460
+            }
+          ]
+        },
+        {
+          "segmentId": "CH01_SEG015",
+          "text": "government.",
+          "startMs": 63460,
+          "endMs": 63740,
+          "linkedSceneIds": [],
+          "words": [
+            {
+              "word": "government.",
+              "startMs": 63460,
+              "endMs": 63740
+            }
+          ]
+        },
+        {
+          "segmentId": "CH01_SEG016",
+          "text": "It radiated out of one quiet, unmarked midtown Manhattan office, a tiny operation that wasn't even registered with",
+          "startMs": 64340,
+          "endMs": 72220,
+          "linkedSceneIds": [],
+          "words": [
+            {
+              "word": "It",
+              "startMs": 64340,
+              "endMs": 64620
+            },
+            {
+              "word": "radiated",
+              "startMs": 64620,
+              "endMs": 65260
+            },
+            {
+              "word": "out",
+              "startMs": 65260,
+              "endMs": 65420
+            },
+            {
+              "word": "of",
+              "startMs": 65420,
+              "endMs": 65740
+            },
+            {
+              "word": "one",
+              "startMs": 65740,
+              "endMs": 66300
+            },
+            {
+              "word": "quiet,",
+              "startMs": 66300,
+              "endMs": 66900
+            },
+            {
+              "word": "unmarked",
+              "startMs": 66900,
+              "endMs": 67460
+            },
+            {
+              "word": "midtown",
+              "startMs": 67460,
+              "endMs": 68100
+            },
+            {
+              "word": "Manhattan",
+              "startMs": 68100,
+              "endMs": 68700
+            },
+            {
+              "word": "office,",
+              "startMs": 68700,
+              "endMs": 69460
+            },
+            {
+              "word": "a",
+              "startMs": 69460,
+              "endMs": 69700
+            },
+            {
+              "word": "tiny",
+              "startMs": 69700,
+              "endMs": 70020
+            },
+            {
+              "word": "operation",
+              "startMs": 70020,
+              "endMs": 70700
+            },
+            {
+              "word": "that",
+              "startMs": 70700,
+              "endMs": 70900
+            },
+            {
+              "word": "wasn't",
+              "startMs": 70900,
+              "endMs": 71140
+            },
+            {
+              "word": "even",
+              "startMs": 71140,
+              "endMs": 71460
+            },
+            {
+              "word": "registered",
+              "startMs": 71460,
+              "endMs": 72020
+            },
+            {
+              "word": "with",
+              "startMs": 72020,
+              "endMs": 72220
+            }
+          ]
+        },
+        {
+          "segmentId": "CH01_SEG017",
+          "text": "federal regulators as a hedge fund.",
+          "startMs": 72220,
+          "endMs": 74620,
+          "linkedSceneIds": [],
+          "words": [
+            {
+              "word": "federal",
+              "startMs": 72220,
+              "endMs": 72620
+            },
+            {
+              "word": "regulators",
+              "startMs": 72620,
+              "endMs": 73260
+            },
+            {
+              "word": "as",
+              "startMs": 73260,
+              "endMs": 73380
+            },
+            {
+              "word": "a",
+              "startMs": 73380,
+              "endMs": 73500
+            },
+            {
+              "word": "hedge",
+              "startMs": 73500,
+              "endMs": 73860
+            },
+            {
+              "word": "fund.",
+              "startMs": 73860,
+              "endMs": 74620
+            }
+          ]
+        },
+        {
+          "segmentId": "CH01_SEG018",
+          "text": "No flashy headquarters, no public website.",
+          "startMs": 74620,
+          "endMs": 77100,
+          "linkedSceneIds": [],
+          "words": [
+            {
+              "word": "No",
+              "startMs": 74620,
+              "endMs": 74860
+            },
+            {
+              "word": "flashy",
+              "startMs": 74860,
+              "endMs": 75300
+            },
+            {
+              "word": "headquarters,",
+              "startMs": 75300,
+              "endMs": 76140
+            },
+            {
+              "word": "no",
+              "startMs": 76140,
+              "endMs": 76340
+            },
+            {
+              "word": "public",
+              "startMs": 76340,
+              "endMs": 76740
+            },
+            {
+              "word": "website.",
+              "startMs": 76740,
+              "endMs": 77100
+            }
+          ]
+        },
+        {
+          "segmentId": "CH01_SEG019",
+          "text": "The firm was called Archegos Capital Management.",
+          "startMs": 77580,
+          "endMs": 80420,
+          "linkedSceneIds": [],
+          "words": [
+            {
+              "word": "The",
+              "startMs": 77580,
+              "endMs": 77780
+            },
+            {
+              "word": "firm",
+              "startMs": 77780,
+              "endMs": 78060
+            },
+            {
+              "word": "was",
+              "startMs": 78060,
+              "endMs": 78220
+            },
+            {
+              "word": "called",
+              "startMs": 78220,
+              "endMs": 78540
+            },
+            {
+              "word": "Archegos",
+              "startMs": 78540,
+              "endMs": 79260
+            },
+            {
+              "word": "Capital",
+              "startMs": 79260,
+              "endMs": 79660
+            },
+            {
+              "word": "Management.",
+              "startMs": 79660,
+              "endMs": 80420
+            }
+          ]
+        },
+        {
+          "segmentId": "CH01_SEG020",
+          "text": "The man running it was Bill Hwang.",
+          "startMs": 80420,
+          "endMs": 82740,
+          "linkedSceneIds": [],
+          "words": [
+            {
+              "word": "The",
+              "startMs": 80420,
+              "endMs": 80620
+            },
+            {
+              "word": "man",
+              "startMs": 80620,
+              "endMs": 80780
+            },
+            {
+              "word": "running",
+              "startMs": 80780,
+              "endMs": 81140
+            },
+            {
+              "word": "it",
+              "startMs": 81140,
+              "endMs": 81340
+            },
+            {
+              "word": "was",
+              "startMs": 81340,
+              "endMs": 81540
+            },
+            {
+              "word": "Bill",
+              "startMs": 81540,
+              "endMs": 81740
+            },
+            {
+              "word": "Hwang.",
+              "startMs": 81740,
+              "endMs": 82740
+            }
+          ]
+        },
+        {
+          "segmentId": "CH01_SEG021",
+          "text": "Almost nobody outside a tight circle of bankers had ever heard his name.",
+          "startMs": 82740,
+          "endMs": 86100,
+          "linkedSceneIds": [],
+          "words": [
+            {
+              "word": "Almost",
+              "startMs": 82740,
+              "endMs": 83140
+            },
+            {
+              "word": "nobody",
+              "startMs": 83140,
+              "endMs": 83540
+            },
+            {
+              "word": "outside",
+              "startMs": 83540,
+              "endMs": 83860
+            },
+            {
+              "word": "a",
+              "startMs": 83860,
+              "endMs": 83980
+            },
+            {
+              "word": "tight",
+              "startMs": 83980,
+              "endMs": 84220
+            },
+            {
+              "word": "circle",
+              "startMs": 84220,
+              "endMs": 84580
+            },
+            {
+              "word": "of",
+              "startMs": 84580,
+              "endMs": 84700
+            },
+            {
+              "word": "bankers",
+              "startMs": 84700,
+              "endMs": 85100
+            },
+            {
+              "word": "had",
+              "startMs": 85100,
+              "endMs": 85340
+            },
+            {
+              "word": "ever",
+              "startMs": 85340,
+              "endMs": 85660
+            },
+            {
+              "word": "heard",
+              "startMs": 85660,
+              "endMs": 85900
+            },
+            {
+              "word": "his",
+              "startMs": 85900,
+              "endMs": 85980
+            },
+            {
+              "word": "name.",
+              "startMs": 85980,
+              "endMs": 86100
+            }
+          ]
+        },
+        {
+          "segmentId": "CH01_SEG022",
+          "text": "Yet somehow, this one private trader had quietly built more than $160 billion in stock market exposure.",
+          "startMs": 86880,
+          "endMs": 96000,
+          "linkedSceneIds": [],
+          "words": [
+            {
+              "word": "Yet",
+              "startMs": 86880,
+              "endMs": 87320
+            },
+            {
+              "word": "somehow,",
+              "startMs": 87320,
+              "endMs": 88160
+            },
+            {
+              "word": "this",
+              "startMs": 88160,
+              "endMs": 88480
+            },
+            {
+              "word": "one",
+              "startMs": 88480,
+              "endMs": 89000
+            },
+            {
+              "word": "private",
+              "startMs": 89000,
+              "endMs": 89400
+            },
+            {
+              "word": "trader",
+              "startMs": 89400,
+              "endMs": 90040
+            },
+            {
+              "word": "had",
+              "startMs": 90040,
+              "endMs": 90440
+            },
+            {
+              "word": "quietly",
+              "startMs": 90440,
+              "endMs": 90920
+            },
+            {
+              "word": "built",
+              "startMs": 90920,
+              "endMs": 91360
+            },
+            {
+              "word": "more",
+              "startMs": 91360,
+              "endMs": 91520
+            },
+            {
+              "word": "than",
+              "startMs": 91520,
+              "endMs": 91640
+            },
+            {
+              "word": "$160",
+              "startMs": 91640,
+              "endMs": 93120
+            },
+            {
+              "word": "billion",
+              "startMs": 93120,
+              "endMs": 94040
+            },
+            {
+              "word": "in",
+              "startMs": 94040,
+              "endMs": 94240
+            },
+            {
+              "word": "stock",
+              "startMs": 94240,
+              "endMs": 94520
+            },
+            {
+              "word": "market",
+              "startMs": 94520,
+              "endMs": 94800
+            },
+            {
+              "word": "exposure.",
+              "startMs": 94800,
+              "endMs": 96000
+            }
+          ]
+        },
+        {
+          "segmentId": "CH01_SEG023",
+          "text": "That's a single individual swinging a portfolio bigger than the annual economic output of most nations.",
+          "startMs": 96000,
+          "endMs": 101800,
+          "linkedSceneIds": [],
+          "words": [
+            {
+              "word": "That's",
+              "startMs": 96000,
+              "endMs": 96240
+            },
+            {
+              "word": "a",
+              "startMs": 96240,
+              "endMs": 96360
+            },
+            {
+              "word": "single",
+              "startMs": 96360,
+              "endMs": 96680
+            },
+            {
+              "word": "individual",
+              "startMs": 96680,
+              "endMs": 97760
+            },
+            {
+              "word": "swinging",
+              "startMs": 97760,
+              "endMs": 98160
+            },
+            {
+              "word": "a",
+              "startMs": 98160,
+              "endMs": 98280
+            },
+            {
+              "word": "portfolio",
+              "startMs": 98280,
+              "endMs": 98880
+            },
+            {
+              "word": "bigger",
+              "startMs": 98880,
+              "endMs": 99200
+            },
+            {
+              "word": "than",
+              "startMs": 99200,
+              "endMs": 99320
+            },
+            {
+              "word": "the",
+              "startMs": 99320,
+              "endMs": 99480
+            },
+            {
+              "word": "annual",
+              "startMs": 99480,
+              "endMs": 99880
+            },
+            {
+              "word": "economic",
+              "startMs": 99880,
+              "endMs": 100400
+            },
+            {
+              "word": "output",
+              "startMs": 100400,
+              "endMs": 100800
+            },
+            {
+              "word": "of",
+              "startMs": 100800,
+              "endMs": 101080
+            },
+            {
+              "word": "most",
+              "startMs": 101080,
+              "endMs": 101600
+            },
+            {
+              "word": "nations.",
+              "startMs": 101600,
+              "endMs": 101800
+            }
+          ]
+        },
+        {
+          "segmentId": "CH01_SEG024",
+          "text": "When his trades snapped, the blast tore from New York to Tokyo to Zurich, leaving over $10 billion",
+          "startMs": 102720,
+          "endMs": 109840,
+          "linkedSceneIds": [],
+          "words": [
+            {
+              "word": "When",
+              "startMs": 102720,
+              "endMs": 103000
+            },
+            {
+              "word": "his",
+              "startMs": 103000,
+              "endMs": 103200
+            },
+            {
+              "word": "trades",
+              "startMs": 103200,
+              "endMs": 103640
+            },
+            {
+              "word": "snapped,",
+              "startMs": 103640,
+              "endMs": 104400
+            },
+            {
+              "word": "the",
+              "startMs": 104400,
+              "endMs": 104560
+            },
+            {
+              "word": "blast",
+              "startMs": 104560,
+              "endMs": 105040
+            },
+            {
+              "word": "tore",
+              "startMs": 105040,
+              "endMs": 105360
+            },
+            {
+              "word": "from",
+              "startMs": 105360,
+              "endMs": 105560
+            },
+            {
+              "word": "New",
+              "startMs": 105560,
+              "endMs": 105800
+            },
+            {
+              "word": "York",
+              "startMs": 105800,
+              "endMs": 106200
+            },
+            {
+              "word": "to",
+              "startMs": 106200,
+              "endMs": 106400
+            },
+            {
+              "word": "Tokyo",
+              "startMs": 106400,
+              "endMs": 106960
+            },
+            {
+              "word": "to",
+              "startMs": 106960,
+              "endMs": 107160
+            },
+            {
+              "word": "Zurich,",
+              "startMs": 107160,
+              "endMs": 107920
+            },
+            {
+              "word": "leaving",
+              "startMs": 107920,
+              "endMs": 108320
+            },
+            {
+              "word": "over",
+              "startMs": 108320,
+              "endMs": 108480
+            },
+            {
+              "word": "$10",
+              "startMs": 108480,
+              "endMs": 109000
+            },
+            {
+              "word": "billion",
+              "startMs": 109000,
+              "endMs": 109840
+            }
+          ]
+        },
+        {
+          "segmentId": "CH01_SEG025",
+          "text": "in global bank losses behind.",
+          "startMs": 109840,
+          "endMs": 111480,
+          "linkedSceneIds": [],
+          "words": [
+            {
+              "word": "in",
+              "startMs": 109840,
+              "endMs": 109960
+            },
+            {
+              "word": "global",
+              "startMs": 109960,
+              "endMs": 110360
+            },
+            {
+              "word": "bank",
+              "startMs": 110360,
+              "endMs": 110600
+            },
+            {
+              "word": "losses",
+              "startMs": 110600,
+              "endMs": 111120
+            },
+            {
+              "word": "behind.",
+              "startMs": 111120,
+              "endMs": 111480
+            }
+          ]
+        },
+        {
+          "segmentId": "CH01_SEG026",
+          "text": "Pause and think about what that kind of trust requires.",
+          "startMs": 112160,
+          "endMs": 115240,
+          "linkedSceneIds": [],
+          "words": [
+            {
+              "word": "Pause",
+              "startMs": 112160,
+              "endMs": 112520
+            },
+            {
+              "word": "and",
+              "startMs": 112520,
+              "endMs": 112640
+            },
+            {
+              "word": "think",
+              "startMs": 112640,
+              "endMs": 112880
+            },
+            {
+              "word": "about",
+              "startMs": 112880,
+              "endMs": 113080
+            },
+            {
+              "word": "what",
+              "startMs": 113080,
+              "endMs": 113240
+            },
+            {
+              "word": "that",
+              "startMs": 113240,
+              "endMs": 113440
+            },
+            {
+              "word": "kind",
+              "startMs": 113440,
+              "endMs": 113600
+            },
+            {
+              "word": "of",
+              "startMs": 113600,
+              "endMs": 113800
+            },
+            {
+              "word": "trust",
+              "startMs": 113800,
+              "endMs": 114200
+            },
+            {
+              "word": "requires.",
+              "startMs": 114200,
+              "endMs": 115240
+            }
+          ]
+        },
+        {
+          "segmentId": "CH01_SEG027",
+          "text": "The world's biggest investment banks are supposed to be Fort Knox for risk management.",
+          "startMs": 115240,
+          "endMs": 119680,
+          "linkedSceneIds": [],
+          "words": [
+            {
+              "word": "The",
+              "startMs": 115240,
+              "endMs": 115400
+            },
+            {
+              "word": "world's",
+              "startMs": 115400,
+              "endMs": 115760
+            },
+            {
+              "word": "biggest",
+              "startMs": 115760,
+              "endMs": 116160
+            },
+            {
+              "word": "investment",
+              "startMs": 116160,
+              "endMs": 116680
+            },
+            {
+              "word": "banks",
+              "startMs": 116680,
+              "endMs": 116960
+            },
+            {
+              "word": "are",
+              "startMs": 116960,
+              "endMs": 117080
+            },
+            {
+              "word": "supposed",
+              "startMs": 117080,
+              "endMs": 117440
+            },
+            {
+              "word": "to",
+              "startMs": 117440,
+              "endMs": 117480
+            },
+            {
+              "word": "be",
+              "startMs": 117480,
+              "endMs": 117680
+            },
+            {
+              "word": "Fort",
+              "startMs": 117680,
+              "endMs": 117880
+            },
+            {
+              "word": "Knox",
+              "startMs": 117880,
+              "endMs": 118360
+            },
+            {
+              "word": "for",
+              "startMs": 118360,
+              "endMs": 118480
+            },
+            {
+              "word": "risk",
+              "startMs": 118480,
+              "endMs": 118880
+            },
+            {
+              "word": "management.",
+              "startMs": 118880,
+              "endMs": 119680
+            }
+          ]
+        },
+        {
+          "segmentId": "CH01_SEG028",
+          "text": "They employ armies of compliance officers, lawyers, and quantitative risk analysts.",
+          "startMs": 119680,
+          "endMs": 123840,
+          "linkedSceneIds": [],
+          "words": [
+            {
+              "word": "They",
+              "startMs": 119680,
+              "endMs": 119840
+            },
+            {
+              "word": "employ",
+              "startMs": 119840,
+              "endMs": 120200
+            },
+            {
+              "word": "armies",
+              "startMs": 120200,
+              "endMs": 120600
+            },
+            {
+              "word": "of",
+              "startMs": 120600,
+              "endMs": 120720
+            },
+            {
+              "word": "compliance",
+              "startMs": 120720,
+              "endMs": 121320
+            },
+            {
+              "word": "officers,",
+              "startMs": 121320,
+              "endMs": 121960
+            },
+            {
+              "word": "lawyers,",
+              "startMs": 121960,
+              "endMs": 122480
+            },
+            {
+              "word": "and",
+              "startMs": 122480,
+              "endMs": 122720
+            },
+            {
+              "word": "quantitative",
+              "startMs": 122720,
+              "endMs": 123280
+            },
+            {
+              "word": "risk",
+              "startMs": 123280,
+              "endMs": 123520
+            },
+            {
+              "word": "analysts.",
+              "startMs": 123520,
+              "endMs": 123840
+            }
+          ]
+        },
+        {
+          "segmentId": "CH01_SEG029",
+          "text": "To convince Wall Street's most ruthless institutions to hand one man $160 billion in market firepower, you'd assume",
+          "startMs": 124760,
+          "endMs": 132600,
+          "linkedSceneIds": [],
+          "words": [
+            {
+              "word": "To",
+              "startMs": 124760,
+              "endMs": 124880
+            },
+            {
+              "word": "convince",
+              "startMs": 124880,
+              "endMs": 125280
+            },
+            {
+              "word": "Wall",
+              "startMs": 125280,
+              "endMs": 125440
+            },
+            {
+              "word": "Street's",
+              "startMs": 125440,
+              "endMs": 125840
+            },
+            {
+              "word": "most",
+              "startMs": 125840,
+              "endMs": 126120
+            },
+            {
+              "word": "ruthless",
+              "startMs": 126120,
+              "endMs": 126640
+            },
+            {
+              "word": "institutions",
+              "startMs": 126640,
+              "endMs": 127320
+            },
+            {
+              "word": "to",
+              "startMs": 127320,
+              "endMs": 127440
+            },
+            {
+              "word": "hand",
+              "startMs": 127440,
+              "endMs": 127800
+            },
+            {
+              "word": "one",
+              "startMs": 127800,
+              "endMs": 128040
+            },
+            {
+              "word": "man",
+              "startMs": 128040,
+              "endMs": 128680
+            },
+            {
+              "word": "$160",
+              "startMs": 128680,
+              "endMs": 129880
+            },
+            {
+              "word": "billion",
+              "startMs": 129880,
+              "endMs": 130600
+            },
+            {
+              "word": "in",
+              "startMs": 130600,
+              "endMs": 130720
+            },
+            {
+              "word": "market",
+              "startMs": 130720,
+              "endMs": 131040
+            },
+            {
+              "word": "firepower,",
+              "startMs": 131040,
+              "endMs": 132000
+            },
+            {
+              "word": "you'd",
+              "startMs": 132000,
+              "endMs": 132240
+            },
+            {
+              "word": "assume",
+              "startMs": 132240,
+              "endMs": 132600
+            }
+          ]
+        },
+        {
+          "segmentId": "CH01_SEG030",
+          "text": "he had an untouchable track record, a spotless pedigree.",
+          "startMs": 132600,
+          "endMs": 135840,
+          "linkedSceneIds": [],
+          "words": [
+            {
+              "word": "he",
+              "startMs": 132600,
+              "endMs": 132760
+            },
+            {
+              "word": "had",
+              "startMs": 132760,
+              "endMs": 132960
+            },
+            {
+              "word": "an",
+              "startMs": 132960,
+              "endMs": 133160
+            },
+            {
+              "word": "untouchable",
+              "startMs": 133160,
+              "endMs": 133840
+            },
+            {
+              "word": "track",
+              "startMs": 133840,
+              "endMs": 134160
+            },
+            {
+              "word": "record,",
+              "startMs": 134160,
+              "endMs": 134800
+            },
+            {
+              "word": "a",
+              "startMs": 134800,
+              "endMs": 135000
+            },
+            {
+              "word": "spotless",
+              "startMs": 135000,
+              "endMs": 135480
+            },
+            {
+              "word": "pedigree.",
+              "startMs": 135480,
+              "endMs": 135840
+            }
+          ]
+        },
+        {
+          "segmentId": "CH01_SEG031",
+          "text": "But Bill Hwang didn't have a spotless pedigree.",
+          "startMs": 136320,
+          "endMs": 139400,
+          "linkedSceneIds": [],
+          "words": [
+            {
+              "word": "But",
+              "startMs": 136320,
+              "endMs": 136520
+            },
+            {
+              "word": "Bill",
+              "startMs": 136520,
+              "endMs": 136680
+            },
+            {
+              "word": "Hwang",
+              "startMs": 136680,
+              "endMs": 137200
+            },
+            {
+              "word": "didn't",
+              "startMs": 137200,
+              "endMs": 137520
+            },
+            {
+              "word": "have",
+              "startMs": 137520,
+              "endMs": 137720
+            },
+            {
+              "word": "a",
+              "startMs": 137720,
+              "endMs": 137880
+            },
+            {
+              "word": "spotless",
+              "startMs": 137880,
+              "endMs": 138360
+            },
+            {
+              "word": "pedigree.",
+              "startMs": 138360,
+              "endMs": 139400
+            }
+          ]
+        },
+        {
+          "segmentId": "CH01_SEG032",
+          "text": "He was a convicted insider trader, banned from Hong Kong markets and sitting on Goldman Sachs's own blacklist.",
+          "startMs": 139400,
+          "endMs": 145920,
+          "linkedSceneIds": [],
+          "words": [
+            {
+              "word": "He",
+              "startMs": 139400,
+              "endMs": 139560
+            },
+            {
+              "word": "was",
+              "startMs": 139560,
+              "endMs": 139720
+            },
+            {
+              "word": "a",
+              "startMs": 139720,
+              "endMs": 139840
+            },
+            {
+              "word": "convicted",
+              "startMs": 139840,
+              "endMs": 140400
+            },
+            {
+              "word": "insider",
+              "startMs": 140400,
+              "endMs": 140920
+            },
+            {
+              "word": "trader,",
+              "startMs": 140920,
+              "endMs": 141600
+            },
+            {
+              "word": "banned",
+              "startMs": 141600,
+              "endMs": 142000
+            },
+            {
+              "word": "from",
+              "startMs": 142000,
+              "endMs": 142200
+            },
+            {
+              "word": "Hong",
+              "startMs": 142200,
+              "endMs": 142320
+            },
+            {
+              "word": "Kong",
+              "startMs": 142320,
+              "endMs": 142680
+            },
+            {
+              "word": "markets",
+              "startMs": 142680,
+              "endMs": 143360
+            },
+            {
+              "word": "and",
+              "startMs": 143360,
+              "endMs": 143520
+            },
+            {
+              "word": "sitting",
+              "startMs": 143520,
+              "endMs": 143800
+            },
+            {
+              "word": "on",
+              "startMs": 143800,
+              "endMs": 143960
+            },
+            {
+              "word": "Goldman",
+              "startMs": 143960,
+              "endMs": 144400
+            },
+            {
+              "word": "Sachs's",
+              "startMs": 144400,
+              "endMs": 145080
+            },
+            {
+              "word": "own",
+              "startMs": 145080,
+              "endMs": 145440
+            },
+            {
+              "word": "blacklist.",
+              "startMs": 145440,
+              "endMs": 145920
+            }
+          ]
+        }
+      ],
+      "status": "completed"
+    }
+  ],
+  "totalActualDurationMs": 146080,
+  "meta": {
+    "schemaVersion": "1.0.0",
+    "version": 1,
+    "parentVersion": null,
+    "updatedAt": "2026-12-31T14:33:35.932889+00:00",
+    "updatedBy": "process_audio.py"
+  }
+}

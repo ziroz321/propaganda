@@ -1,0 +1,48 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "type": "object",
+  "required": ["durationSec", "eyebrow", "headline", "subline", "accentColor", "cards"],
+  "properties": {
+    "durationSec": {
+      "type": "number",
+      "minimum": 2.5,
+      "maximum": 15,
+      "default": 5.0
+    },
+    "eyebrow": {
+      "type": "string",
+      "default": "ARCHIVE · CASE DOSSIERS"
+    },
+    "headline": {
+      "type": "string",
+      "default": "Nine leaked dossiers."
+    },
+    "subline": {
+      "type": "string",
+      "default": "Every trail leads back to the same holding company."
+    },
+    "accentColor": {
+      "type": "string",
+      "default": "#DC2626"
+    },
+    "bgColor": {
+      "type": "string",
+      "default": "#07080A"
+    },
+    "cards": {
+      "type": "array",
+      "minItems": 5,
+      "maxItems": 9,
+      "items": {
+        "type": "object",
+        "required": ["title", "meta", "kind"],
+        "properties": {
+          "title": { "type": "string" },
+          "meta": { "type": "string" },
+          "kind": { "type": "string", "enum": ["gantt", "bars", "line", "rings", "hero", "table", "calendar", "kanban", "metric"] },
+          "footer": { "type": "string" }
+        }
+      }
+    }
+  }
+}

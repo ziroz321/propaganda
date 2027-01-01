@@ -1,0 +1,128 @@
+{
+  "projectId": "ep_001_one_man_crisis",
+  "topic": "How One Man Can Trigger a Global Financial Crisis",
+  "narrativeAngle": "Financial crises are rarely caused by rogue geniuses breaking the law in secret; they happen when Wall Street builds an invisible leverage loophole and competes blindly to finance one person until a single margin call turns rival banks into a global stampede.",
+  "coreMessage": "A modern financial system doesn't need a war or a pandemic to crack — it only needs invisible leverage, split visibility across competing banks, and one crowded exit.",
+  "packaging": {
+    "titleCandidates": [
+      "How One Man Can Trigger a Global Financial Crisis",
+      "How One Trader Detonated a $160 Billion Crisis",
+      "The $160 Billion Ghost: How One Man Destroyed a 167-Year-Old Bank",
+      "The Wall Street Loophole That Lets One Man Crash the Market"
+    ],
+    "thumbnailConcepts": [
+      "Concept 1: Dark neo-noir silhouette of a single man standing behind a glowing crimson fracture splitting six monumental glass bank towers; bold 3-word white/amber text: ONE MAN. $160B.",
+      "Concept 2: Vintage CRT television glowing crimson over an obsidian trading desk covered in shattered dominoes labeled $100B WIPED; bold text: ONE PHONE CALL."
+    ],
+    "hookStrategy": "Mystery / Anomaly — 0:00-0:03 opens directly on Wall Street Friday morning March 26, 2021, crimson market tickers plunging as $20 billion disappears before lunch, immediately matching the thumbnail promise."
+  },
+  "hook": "At 9:30 AM on Friday, March 26, 2021, twenty billion dollars vanished from the New York Stock Exchange before lunch. Stocks of household media giants collapsed by fifty percent in hours — with zero bad news, zero scandal, and zero economic crash. Wall Street assumed a sovereign fund was liquidating. They were wrong. The entire $160 billion earthquake came from one quiet man working out of a Midtown office that wasn't even registered as a hedge fund.",
+  "chapters": [
+    {
+      "chapterId": "CH01",
+      "order": 1,
+      "title": "Twenty Billion Before Lunch",
+      "narrativeGoal": "Open inside the Friday morning March 26, 2021 anomaly; establish the paradox that $100B in market value evaporated with no news, BUT the trigger was one single unregistered trader — THEREFORE we must ask how Wall Street ever trusted him with $160 billion.",
+      "keyEvents": [
+        "March 26, 2021 9:30 AM: $20B-$30B forced block trades hit NYSE",
+        "ViacomCBS and Discovery plunge over 50% with zero negative earnings news",
+        "Reveal of Bill Hwang and Archegos Capital Management ($160B peak exposure)"
+      ],
+      "turningPoint": "Everyone assumes a man trusted with $160B must have a spotless reputation — BUT Bill Hwang was actually a convicted insider trader banned from Hong Kong and blacklisted by Goldman Sachs.",
+      "estimatedDurationSec": 145
+    },
+    {
+      "chapterId": "CH02",
+      "order": 2,
+      "title": "The Blacklisted Ghost",
+      "narrativeGoal": "Expose how Bill Hwang went from a 2012 insider trading conviction and Goldman Sachs blacklist to being courted by Wall Street's biggest prime brokers — THEREFORE revealing why banks ignore red flags when trading commissions hit hundreds of millions.",
+      "keyEvents": [
+        "2012 Tiger Asia guilty plea, $44M SEC settlement, 4-year Hong Kong ban",
+        "Goldman Sachs compliance blacklist for years until 2018-2020 commission FOMO broke it",
+        "Rebranding as a Family Office (Archegos) to bypass SEC hedge fund registration"
+      ],
+      "turningPoint": "Even with Wall Street's doors reopened, Hwang only had $1.5 billion in March 2020 — BUT by March 2021 he controlled $160 billion. How do you multiply money by 100x in 12 months without regulators seeing a single filing?",
+      "estimatedDurationSec": 175
+    },
+    {
+      "chapterId": "CH03",
+      "order": 3,
+      "title": "The Invisible Leverage Machine",
+      "narrativeGoal": "Explain the exact financial weapon — Total Return Swaps (TRSs) and the Family Office exemption — showing how one person legally owns 50%+ of public companies invisibly while borrowing 5x to 10x.",
+      "keyEvents": [
+        "Regulation T 50% margin cap bypassed completely via Total Return Swaps",
+        "Prime broker holds legal title to the shares; client takes 100% of gain/loss on 15-20% collateral",
+        "Zero SEC Form 13F or 13D public disclosure required for swap positions",
+        "Capital swells from $1.5B to $36B equity and $160B+ gross exposure"
+      ],
+      "turningPoint": "A single bank would never let one man borrow $160 billion against 8 stocks — THEREFORE Hwang used an even simpler trick: he split the exact same bet across six rival banks who weren't allowed to talk to each other.",
+      "estimatedDurationSec": 200
+    },
+    {
+      "chapterId": "CH04",
+      "order": 4,
+      "title": "Six Blindfolded Giants",
+      "narrativeGoal": "Demonstrate the reflexivity feedback loop and the Prime Broker Blindfold — buying the same concentrated stocks across Credit Suisse, Nomura, Morgan Stanley, Goldman, UBS, and Deutsche artificially inflated prices, generating fake paper equity that unlocked even more debt.",
+      "keyEvents": [
+        "Concentrated positions in ViacomCBS, Discovery, GSX Techedu, Baidu, Tencent Music",
+        "Secretly holding over 50% of ViacomCBS's float across multiple swap desks",
+        "Self-feeding loop: buying drives price up -> equity rises -> banks lend more -> more buying",
+        "Every bank thought it held a modest 10% slice; none saw the 50%+ monopoly"
+      ],
+      "turningPoint": "The machine works forever as long as the stock price never drops — BUT on Monday, March 22, 2021, ViacomCBS's own CEO accidentally pulled the pin on the grenade.",
+      "estimatedDurationSec": 180
+    },
+    {
+      "chapterId": "CH05",
+      "order": 5,
+      "title": "The 48-Hour Prisoner's Dilemma",
+      "narrativeGoal": "Reconstruct the hour-by-hour collapse from March 22 to March 26, 2021 — the $3B share offering, the cascading margin calls, the fateful Thursday night call, and the classic Prisoner's Dilemma stampede on Friday morning.",
+      "keyEvents": [
+        "Monday March 22: ViacomCBS announces $3B secondary stock offering; shares tumble",
+        "Tuesday-Thursday: Margin calls surge into the billions; Archegos runs out of cash",
+        "Thursday night March 25: Emergency bank call where rivals realize they hold identical collateral",
+        "Friday morning March 26: Goldman & Morgan Stanley break ranks first, dumping $20B-$30B"
+      ],
+      "turningPoint": "The fire sale lasted 48 hours and wiped out Bill Hwang's $36 billion fortune — BUT the real shockwave didn't stop at his apartment. It ripped straight through the vaults of Tokyo and Zurich.",
+      "estimatedDurationSec": 185
+    },
+    {
+      "chapterId": "CH06",
+      "order": 6,
+      "title": "How a 167-Year Bank Died",
+      "narrativeGoal": "Trace the global contagion from Archegos's $10B+ bank losses directly to the death of 167-year-old Credit Suisse in March 2023 and Hwang's 18-year prison sentence in November 2024.",
+      "keyEvents": [
+        "Exact global losses: Credit Suisse $5.5B, Nomura $2.85B, Morgan Stanley $911M, UBS $861M, MUFG $300M",
+        "Goldman Sachs and Deutsche Bank escape nearly unscathed by bolting first",
+        "March 2023: The wounded 167-year-old Credit Suisse collapses -> UBS rescue for $3.2B, $17.2B AT1 bonds wiped, $104B Swiss backstop",
+        "July & November 2024: Bill Hwang convicted on 10 counts and sentenced to 18 years in prison"
+      ],
+      "turningPoint": "Wall Street called Bill Hwang a once-in-a-generation freak accident — BUT history proves this exact single-man bomb has detonated every decade for thirty years.",
+      "estimatedDurationSec": 180
+    },
+    {
+      "chapterId": "CH07",
+      "order": 7,
+      "title": "The Next One Man",
+      "narrativeGoal": "Zoom out to the universal systemic pattern (Nick Leeson 1995 £827M / Barings sold for £1; Jérôme Kerviel 2008 €4.9B / Société Générale; Bill Hwang 2021 $160B) and reframe the opening question: the names change, the incentives and shadow leverage remain.",
+      "keyEvents": [
+        "1995: Nick Leeson hides £827M in Account 88888; destroys 233-year-old Barings Bank (sold for £1)",
+        "2008: Jérôme Kerviel builds €50B hidden bets on Delta One desk; €4.9B loss at Société Générale",
+        "The 3-part formula for a one-man global crisis: Asymmetric Incentive + Shadow Leverage + Blinded Counterparties",
+        "Closing reframe: return to the quiet New York office — the loophole is still open"
+      ],
+      "turningPoint": "Final reframe — leaves the viewer questioning where the next hidden $160B trade is sitting right now.",
+      "estimatedDurationSec": 145
+    }
+  ],
+  "climax": "Friday morning March 26, 2021 breaks the Prisoner's Dilemma: Goldman and Morgan Stanley dump $20B+ first, leaving Credit Suisse holding a $5.5B fatal wound that two years later kills a 167-year-old global bank and requires a $104 billion Swiss state backstop.",
+  "conclusion": "Returns to the opening image of one quiet man in an office: it was never about a supervillain outsmarting the system — it was about a financial system structurally wired to reward invisible risk until the exit doors jam.",
+  "status": "approved",
+  "meta": {
+    "schemaVersion": "1.0.0",
+    "version": 1,
+    "parentVersion": null,
+    "updatedAt": "2026-12-31T15:18:00Z",
+    "updatedBy": "propaganda-story-architect"
+  }
+}

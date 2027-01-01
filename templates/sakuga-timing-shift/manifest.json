@@ -1,0 +1,14 @@
+{
+  "id": "sakuga-timing-shift",
+  "name": "Sakuga Timing Shift",
+  "version": "1.0.0",
+  "category": "camera_motion",
+  "engine": "hyperframes",
+  "entryFile": "template.html",
+  "schemaFile": "schema.json",
+  "defaultConfigFile": "default.config.json",
+  "contactSheetPath": "preview/contact-sheet.png",
+  "supportsDynamicDuration": true,
+  "description": "Japanese sakuga frame-rate shift animation that steps a cel-shaded investigative metric card on 3s (10fps) with alternating hand-drawn postures, triggers a 2-frame inverted impact flash with radial focus lines, then dashes on 1s (30fps) with motion stretch, speed lines, and a live 30-cell exposure sheet.",
+  "tags": ["shotcraft", "sakuga", "timing-shift", "on-3s", "on-1s", "impact-frame", "cel-card", "rhythm"]
+}

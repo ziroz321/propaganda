@@ -1,0 +1,14 @@
+{
+  "id": "kinetic-quote-statement",
+  "name": "Kinetic Quote Statement",
+  "version": "1.0.0",
+  "category": "kinetic_typography",
+  "engine": "hyperframes",
+  "entryFile": "template.html",
+  "schemaFile": "schema.json",
+  "defaultConfigFile": "default.config.json",
+  "contactSheetPath": "preview/contact-sheet.png",
+  "supportsDynamicDuration": true,
+  "description": "تيبوغرافيا عربية حركية نقية (Cardless) متزامنة مع توقيت الكلمات والجمل للهوك ونقاط التحول.",
+  "tags": ["typography", "arabic", "quote", "hook", "cardless"]
+}

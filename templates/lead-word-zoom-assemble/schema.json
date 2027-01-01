@@ -1,0 +1,30 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Lead Word Zoom Assemble Config",
+  "type": "object",
+  "required": ["headline", "subline", "durationSec"],
+  "properties": {
+    "headline": {
+      "type": "string",
+      "description": "Short 2-4 word headline starting with a punchy lead word."
+    },
+    "highlightWord": {
+      "type": "string",
+      "description": "Exact word in headline to render in accent color."
+    },
+    "subline": {
+      "type": "string",
+      "description": "Supporting documentary subline revealed as the headline lifts."
+    },
+    "accentColor": {
+      "type": "string",
+      "description": "Accent color for the highlighted word (default crimson #DC2626)."
+    },
+    "durationSec": {
+      "type": "number",
+      "minimum": 1.8,
+      "maximum": 8.0,
+      "description": "Total duration in seconds (default 2.8s)."
+    }
+  }
+}

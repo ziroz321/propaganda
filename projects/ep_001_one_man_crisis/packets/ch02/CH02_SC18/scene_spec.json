@@ -1,0 +1,119 @@
+{
+  "schemaVersion": "propaganda.scene-spec.v1",
+  "sceneId": "CH02_SC18",
+  "chapterId": "CH02",
+  "orderIndex": 17,
+  "isHook": false,
+  "startSec": 144.4,
+  "endSec": 150.32,
+  "durationSec": 5.92,
+  "narrationText": "In March 2020, Bill Hwang started with $1.5 billion of his own capital.",
+  "clauses": [
+    {
+      "clauseIndex": 28,
+      "text": "In March 2020, Bill Hwang started with $1.5 billion of his own capital.",
+      "startSec": 144.4,
+      "endSec": 150.32,
+      "wordCount": 13
+    }
+  ],
+  "entities": [
+    {
+      "text": "March 2020",
+      "label": "DATE",
+      "startSec": 144.6,
+      "endSec": 145.76
+    },
+    {
+      "text": "Bill Hwang",
+      "label": "PERSON",
+      "startSec": 145.76,
+      "endSec": 146.28
+    },
+    {
+      "text": "$1.5 billion",
+      "label": "MONEY",
+      "startSec": 146.8,
+      "endSec": 148.72
+    }
+  ],
+  "rawTriggers": [
+    {
+      "triggerId": "CH02_SC18_TR01",
+      "timeSec": 144.6,
+      "localTimeSec": 0.2,
+      "word": "March 2020",
+      "source": "entity_mention",
+      "weight": 0.8,
+      "entityLabel": "DATE"
+    },
+    {
+      "triggerId": "CH02_SC18_TR04",
+      "timeSec": 144.88,
+      "localTimeSec": 0.48,
+      "word": "2020,",
+      "source": "numeric_fact",
+      "weight": 0.92,
+      "entityLabel": "NUMBER"
+    },
+    {
+      "triggerId": "CH02_SC18_TR02",
+      "timeSec": 145.76,
+      "localTimeSec": 1.36,
+      "word": "Bill Hwang",
+      "source": "entity_mention",
+      "weight": 0.8,
+      "entityLabel": "PERSON"
+    },
+    {
+      "triggerId": "CH02_SC18_TR03",
+      "timeSec": 146.8,
+      "localTimeSec": 2.4,
+      "word": "$1.5 billion",
+      "source": "numeric_fact",
+      "weight": 0.95,
+      "entityLabel": "MONEY"
+    }
+  ],
+  "activeTriggers": [
+    {
+      "triggerId": "CH02_SC18_TR01",
+      "timeSec": 144.6,
+      "localTimeSec": 0.2,
+      "word": "March 2020",
+      "source": "entity_mention",
+      "weight": 0.8,
+      "entityLabel": "DATE",
+      "kind": "in_scene_motion",
+      "motionHint": "camera_push_or_callout_highlight"
+    },
+    {
+      "triggerId": "CH02_SC18_TR04",
+      "timeSec": 144.88,
+      "localTimeSec": 0.48,
+      "word": "2020,",
+      "source": "numeric_fact",
+      "weight": 0.92,
+      "entityLabel": "NUMBER",
+      "kind": "in_scene_motion",
+      "motionHint": "camera_push_or_callout_highlight"
+    },
+    {
+      "triggerId": "CH02_SC18_TR03",
+      "timeSec": 146.8,
+      "localTimeSec": 2.4,
+      "word": "$1.5 billion",
+      "source": "numeric_fact",
+      "weight": 0.95,
+      "entityLabel": "MONEY",
+      "kind": "shot_cut",
+      "motionHint": "switch_angle_or_broll"
+    }
+  ],
+  "pauseAfterMs": 0,
+  "sceneType": "data_chart_crash",
+  "selectedTemplateId": "financial-chart-animated",
+  "buildMode": "template",
+  "activationRatio": 0.75,
+  "cutRatio": 0.35
+}

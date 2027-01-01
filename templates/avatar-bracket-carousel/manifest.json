@@ -1,0 +1,14 @@
+{
+  "id": "avatar-bracket-carousel",
+  "name": "Avatar Bracket Carousel",
+  "version": "1.0.0",
+  "category": "research",
+  "engine": "hyperframes",
+  "entryFile": "template.html",
+  "schemaFile": "schema.json",
+  "defaultConfigFile": "default.config.json",
+  "contactSheetPath": "preview/contact-sheet.png",
+  "supportsDynamicDuration": true,
+  "description": "Fill-in-the-blank documentary headline with a locked four-corner crimson focus bracket; a vertical queue of shaded icon medallions springs through the slot with distance-driven scale, blur, velocity smear, and synchronized role chip.",
+  "tags": ["shotcraft", "ui-entrance", "carousel", "bracket", "roles", "research"]
+}

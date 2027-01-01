@@ -1,0 +1,14 @@
+{
+  "id": "spotlight-sweep",
+  "name": "Spotlight Sweep Reveal",
+  "version": "1.0.0",
+  "category": "transitions_effects",
+  "engine": "hyperframes",
+  "entryFile": "template.html",
+  "schemaFile": "schema.json",
+  "defaultConfigFile": "default.config.json",
+  "contactSheetPath": "preview/contact-sheet.png",
+  "supportsDynamicDuration": true,
+  "description": "Theatrical dark-stage title reveal where a tungsten overhead spotlight flickers on, sweeps across a dimly visible headline along a damped pendulum arc with volumetric dust motes, then expands its iris to fully illuminate the title.",
+  "tags": ["shotcraft", "spotlight", "typography", "light-play", "reveal", "pendulum", "noir"]
+}

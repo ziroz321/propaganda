@@ -1,0 +1,14 @@
+{
+  "id": "a-roll-tv-presenter",
+  "name": "A-Roll TV-Head Presenter",
+  "version": "1.0.0",
+  "category": "camera_motion",
+  "engine": "hyperframes",
+  "entryFile": "template.html",
+  "schemaFile": "schema.json",
+  "defaultConfigFile": "default.config.json",
+  "contactSheetPath": "preview/contact-sheet.png",
+  "supportsDynamicDuration": true,
+  "description": "شخصية مقدم PROPAGANDA ذات رأس التلفاز (16:9) مع شاشة CRT ديناميكية وكاميرا ثلاثية الأبعاد هادئة وخروج حركي.",
+  "tags": ["a-roll", "tv-head", "crt", "presenter", "cardless"]
+}

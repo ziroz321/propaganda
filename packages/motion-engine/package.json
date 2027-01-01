@@ -1,0 +1,20 @@
+{
+  "name": "@propaganda/motion-engine",
+  "version": "2.0.0",
+  "private": true,
+  "type": "module",
+  "main": "./src/index.js",
+  "exports": {
+    ".": "./src/index.js",
+    "./easing": "./src/easing.js",
+    "./scene-runtime": "./src/scene-runtime.js",
+    "./camera-rig": "./src/camera-rig.js"
+  },
+  "scripts": {
+    "build": "node -e \"import('./src/index.js').then(() => console.log('motion-engine v2.0 ready'))\"",
+    "typecheck": "node -e \"import('./src/index.js').then(() => console.log('motion-engine v2.0 ok'))\""
+  },
+  "dependencies": {
+    "three": "^0.188.0"
+  }
+}

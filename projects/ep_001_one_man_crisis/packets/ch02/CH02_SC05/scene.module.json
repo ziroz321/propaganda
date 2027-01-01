@@ -1,0 +1,30 @@
+{
+  "schemaVersion": "propaganda.scene-module.v1",
+  "sceneId": "CH02_SC05",
+  "mode": "template",
+  "templateId": "document-highlight-reveal",
+  "templateConfig": {
+    "backgroundPath": "@brand-kit/backgrounds/landscape-16x9/slate-scratched-concrete-1080p.jpg",
+    "sourceLabel": "Goldman Sachs internal compliance blacklist",
+    "lines": [
+      {
+        "text": "Goldman Sachs slammed its doors shut",
+        "highlight": false,
+        "appearAtMs": 0
+      },
+      {
+        "text": "put him on an internal compliance blacklist",
+        "highlight": true,
+        "appearAtMs": 2000
+      }
+    ],
+    "highlightColor": "#DC2626",
+    "durationSec": 5
+  },
+  "cameraPreset": "wide_push",
+  "openingVisual": "opening_visual.png",
+  "closingVisual": "closing_visual.png",
+  "appliedTriggerIds": [
+    "CH02_SC05_TR01"
+  ]
+}

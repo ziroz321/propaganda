@@ -1,0 +1,22 @@
+{
+  "id": "neon-triple-marquee",
+  "name": "Neon Triple Marquee",
+  "version": "1.0.0",
+  "category": "kinetic_typography",
+  "engine": "hyperframes",
+  "entryFile": "template.html",
+  "schemaFile": "schema.json",
+  "defaultConfigFile": "default.config.json",
+  "contactSheetPath": "preview/contact-sheet.png",
+  "supportsDynamicDuration": true,
+  "description": "Three-row counter-scrolling hollow neon marquee mounted on a 3D angled dark brick wall with wet-floor reflection, staggered ignition flicker, 42-frame round-robin spotlight cycling, brick-wall light spill, and top-to-bottom power-down.",
+  "tags": [
+    "shotcraft",
+    "outro",
+    "neon",
+    "marquee",
+    "typography",
+    "3d",
+    "noir"
+  ]
+}

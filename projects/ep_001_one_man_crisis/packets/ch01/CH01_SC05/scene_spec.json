@@ -1,0 +1,111 @@
+{
+  "schemaVersion": "propaganda.scene-spec.v1",
+  "sceneId": "CH01_SC05",
+  "chapterId": "CH01",
+  "orderIndex": 4,
+  "isHook": false,
+  "startSec": 30.36,
+  "endSec": 42.22,
+  "durationSec": 11.86,
+  "narrationText": "Roughly $100 billion in market value simply vanished into thin air. Yet, there was no disastrous earnings report, no accounting scandal, no war, no sudden shock in the broader economy.",
+  "clauses": [
+    {
+      "clauseIndex": 4,
+      "text": "Roughly $100 billion in market value simply vanished into thin air.",
+      "startSec": 30.36,
+      "endSec": 34.96,
+      "wordCount": 11
+    },
+    {
+      "clauseIndex": 5,
+      "text": "Yet, there was no disastrous earnings report, no accounting scandal, no war, no sudden shock in the broader economy.",
+      "startSec": 34.96,
+      "endSec": 41.56,
+      "wordCount": 19
+    }
+  ],
+  "entities": [
+    {
+      "text": "Roughly $100 billion",
+      "label": "MONEY",
+      "startSec": 30.36,
+      "endSec": 32.2
+    }
+  ],
+  "rawTriggers": [
+    {
+      "triggerId": "CH01_SC05_TR01",
+      "timeSec": 30.36,
+      "localTimeSec": 0,
+      "word": "Roughly $100 billion",
+      "source": "numeric_fact",
+      "weight": 0.95,
+      "entityLabel": "MONEY"
+    },
+    {
+      "triggerId": "CH01_SC05_TR02",
+      "timeSec": 30.72,
+      "localTimeSec": 0.36,
+      "word": "$100",
+      "source": "numeric_fact",
+      "weight": 0.92,
+      "entityLabel": "NUMBER"
+    },
+    {
+      "triggerId": "CH01_SC05_TR03",
+      "timeSec": 33.32,
+      "localTimeSec": 2.96,
+      "word": "vanished",
+      "source": "contrast_pivot",
+      "weight": 0.85
+    },
+    {
+      "triggerId": "CH01_SC05_TR04",
+      "timeSec": 34.96,
+      "localTimeSec": 4.6,
+      "word": "Yet,",
+      "source": "contrast_pivot",
+      "weight": 0.85
+    }
+  ],
+  "activeTriggers": [
+    {
+      "triggerId": "CH01_SC05_TR01",
+      "timeSec": 30.36,
+      "localTimeSec": 0,
+      "word": "Roughly $100 billion",
+      "source": "numeric_fact",
+      "weight": 0.95,
+      "entityLabel": "MONEY",
+      "kind": "shot_cut",
+      "motionHint": "switch_angle_or_broll"
+    },
+    {
+      "triggerId": "CH01_SC05_TR02",
+      "timeSec": 30.72,
+      "localTimeSec": 0.36,
+      "word": "$100",
+      "source": "numeric_fact",
+      "weight": 0.92,
+      "entityLabel": "NUMBER",
+      "kind": "in_scene_motion",
+      "motionHint": "camera_push_or_callout_highlight"
+    },
+    {
+      "triggerId": "CH01_SC05_TR04",
+      "timeSec": 34.96,
+      "localTimeSec": 4.6,
+      "word": "Yet,",
+      "source": "contrast_pivot",
+      "weight": 0.85,
+      "kind": "in_scene_motion",
+      "motionHint": "camera_push_or_callout_highlight"
+    }
+  ],
+  "pauseAfterMs": 660,
+  "sceneType": "data_chart_crash",
+  "selectedTemplateId": "financial-chart-animated",
+  "buildMode": "template",
+  "activationRatio": 0.75,
+  "cutRatio": 0.35
+}

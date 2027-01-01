@@ -1,0 +1,57 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "title": "Newspaper Headline Cutout Configuration",
+  "type": "object",
+  "required": [
+    "durationSec",
+    "publication",
+    "date",
+    "headline"
+  ],
+  "properties": {
+    "durationSec": {
+      "type": "number",
+      "minimum": 2.0,
+      "maximum": 30.0,
+      "default": 4.5,
+      "description": "Total composition duration in seconds."
+    },
+    "publication": {
+      "type": "string",
+      "default": "THE FINANCIAL CHRONICLE",
+      "description": "Newspaper masthead name."
+    },
+    "date": {
+      "type": "string",
+      "default": "MARCH 26, 2021",
+      "description": "Publication issue date."
+    },
+    "headline": {
+      "type": "string",
+      "default": "$20 Billion Erased Before Lunch in Mysterious Block-Trade Collapse",
+      "description": "Main newspaper headline."
+    },
+    "highlightPhrase": {
+      "type": "string",
+      "default": "$20 Billion Erased",
+      "description": "Exact substring within headline to sweep with the highlighter marker."
+    },
+    "subhead": {
+      "type": "string",
+      "default": "Wall Street desks scramble as ViacomCBS and Discovery plunge without a single news catalyst.",
+      "description": "Secondary deck / subheadline."
+    },
+    "marginNote": {
+      "type": "string",
+      "default": "ZERO PUBLIC FILINGS",
+      "description": "Forensic marginalia callout tag sliding in beside the clipping."
+    },
+    "accentColor": {
+      "type": "string",
+      "pattern": "^#([A-Fa-f0-9]{6}|[A-Fa-f0-9]{3})$",
+      "default": "#DC2626",
+      "description": "Highlighter and forensic annotation color."
+    }
+  },
+  "additionalProperties": true
+}

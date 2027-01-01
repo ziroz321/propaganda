@@ -1,0 +1,58 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "type": "object",
+  "required": ["durationSec", "eyebrow", "versionTag", "title", "heroStat", "description", "chartTitle", "footerTitle", "footerMeta", "accentColor"],
+  "properties": {
+    "durationSec": {
+      "type": "number",
+      "minimum": 2.5,
+      "maximum": 12,
+      "default": 4.4
+    },
+    "eyebrow": {
+      "type": "string",
+      "default": "FORENSIC AUDIT · SUMMARY"
+    },
+    "versionTag": {
+      "type": "string",
+      "default": "EX-04 · 2024"
+    },
+    "title": {
+      "type": "string",
+      "default": "Offshore exposure"
+    },
+    "heroStat": {
+      "type": "string",
+      "default": "87%"
+    },
+    "description": {
+      "type": "string",
+      "default": "Share of holding assets routed through non-disclosing shell entities."
+    },
+    "chartTitle": {
+      "type": "string",
+      "default": "OUTFLOW · BY QUARTER"
+    },
+    "footerTitle": {
+      "type": "string",
+      "default": "MERIDIAN HOLDINGS"
+    },
+    "footerMeta": {
+      "type": "string",
+      "default": "Verified against Cayman registry"
+    },
+    "accentColor": {
+      "type": "string",
+      "default": "#DC2626"
+    },
+    "bgColor": {
+      "type": "string",
+      "default": "#07080A"
+    },
+    "bars": {
+      "type": "array",
+      "items": { "type": "number" },
+      "default": [28, 34, 31, 42, 39, 49, 55, 52, 64, 76, 84, 96]
+    }
+  }
+}

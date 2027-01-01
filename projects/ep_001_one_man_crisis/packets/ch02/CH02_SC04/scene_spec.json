@@ -1,0 +1,143 @@
+{
+  "schemaVersion": "propaganda.scene-spec.v1",
+  "sceneId": "CH02_SC04",
+  "chapterId": "CH02",
+  "orderIndex": 3,
+  "isHook": true,
+  "startSec": 17.2,
+  "endSec": 26.28,
+  "durationSec": 9.08,
+  "narrationText": "Federal regulators hit him with a $44 million settlement with the Securities and Exchange Commission, and Hong Kong slapped him with a four-year trading ban.",
+  "clauses": [
+    {
+      "clauseIndex": 3,
+      "text": "Federal regulators hit him with a $44 million settlement with the Securities and Exchange Commission, and Hong Kong slapped him with a four-year trading ban.",
+      "startSec": 17.2,
+      "endSec": 26.28,
+      "wordCount": 25
+    }
+  ],
+  "entities": [
+    {
+      "text": "$44 million",
+      "label": "MONEY",
+      "startSec": 18.64,
+      "endSec": 20
+    },
+    {
+      "text": "the Securities and Exchange Commission",
+      "label": "ORG",
+      "startSec": 20.6,
+      "endSec": 22.76
+    },
+    {
+      "text": "Hong Kong",
+      "label": "GPE",
+      "startSec": 22.96,
+      "endSec": 23.72
+    },
+    {
+      "text": "four-year",
+      "label": "DATE",
+      "startSec": 24.48,
+      "endSec": 25.04
+    }
+  ],
+  "rawTriggers": [
+    {
+      "triggerId": "CH02_SC04_TR01",
+      "timeSec": 18.64,
+      "localTimeSec": 1.44,
+      "word": "$44 million",
+      "source": "numeric_fact",
+      "weight": 0.95,
+      "entityLabel": "MONEY"
+    },
+    {
+      "triggerId": "CH02_SC04_TR02",
+      "timeSec": 20.6,
+      "localTimeSec": 3.4,
+      "word": "the Securities and Exchange Commission",
+      "source": "entity_mention",
+      "weight": 0.8,
+      "entityLabel": "ORG"
+    },
+    {
+      "triggerId": "CH02_SC04_TR03",
+      "timeSec": 22.96,
+      "localTimeSec": 5.76,
+      "word": "Hong Kong",
+      "source": "entity_mention",
+      "weight": 0.8,
+      "entityLabel": "GPE"
+    },
+    {
+      "triggerId": "CH02_SC04_TR04",
+      "timeSec": 24.48,
+      "localTimeSec": 7.28,
+      "word": "four-year",
+      "source": "entity_mention",
+      "weight": 0.8,
+      "entityLabel": "DATE"
+    },
+    {
+      "triggerId": "CH02_SC04_TR05",
+      "timeSec": 25.59,
+      "localTimeSec": 8.39,
+      "word": "[PAUSE]",
+      "source": "dramatic_pause",
+      "weight": 0.88
+    }
+  ],
+  "activeTriggers": [
+    {
+      "triggerId": "CH02_SC04_TR01",
+      "timeSec": 18.64,
+      "localTimeSec": 1.44,
+      "word": "$44 million",
+      "source": "numeric_fact",
+      "weight": 0.95,
+      "entityLabel": "MONEY",
+      "kind": "shot_cut",
+      "motionHint": "switch_angle_or_broll"
+    },
+    {
+      "triggerId": "CH02_SC04_TR02",
+      "timeSec": 20.6,
+      "localTimeSec": 3.4,
+      "word": "the Securities and Exchange Commission",
+      "source": "entity_mention",
+      "weight": 0.8,
+      "entityLabel": "ORG",
+      "kind": "in_scene_motion",
+      "motionHint": "camera_push_or_callout_highlight"
+    },
+    {
+      "triggerId": "CH02_SC04_TR03",
+      "timeSec": 22.96,
+      "localTimeSec": 5.76,
+      "word": "Hong Kong",
+      "source": "entity_mention",
+      "weight": 0.8,
+      "entityLabel": "GPE",
+      "kind": "in_scene_motion",
+      "motionHint": "camera_push_or_callout_highlight"
+    },
+    {
+      "triggerId": "CH02_SC04_TR05",
+      "timeSec": 25.59,
+      "localTimeSec": 8.39,
+      "word": "[PAUSE]",
+      "source": "dramatic_pause",
+      "weight": 0.88,
+      "kind": "in_scene_motion",
+      "motionHint": "camera_push_or_callout_highlight"
+    }
+  ],
+  "pauseAfterMs": 0,
+  "sceneType": "data_chart_crash",
+  "selectedTemplateId": "stat-counter-impact",
+  "buildMode": "template",
+  "activationRatio": 0.75,
+  "cutRatio": 0.35
+}

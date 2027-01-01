@@ -1,0 +1,103 @@
+{
+  "schemaVersion": "propaganda.transitions-manifest.v1",
+  "chapterId": "CH01",
+  "supervisorSummary": "Auto-directed 16 scene transitions with Hook whip/flash pacing and A-Roll cross-dissolve continuity.",
+  "transitions": [
+    {
+      "sceneId": "CH01_SC01",
+      "transitionIn": "fade",
+      "durationMs": 180,
+      "audioBridge": "j_cut"
+    },
+    {
+      "sceneId": "CH01_SC02",
+      "transitionIn": "cut_zoom",
+      "durationMs": 180,
+      "audioBridge": "none"
+    },
+    {
+      "sceneId": "CH01_SC03",
+      "transitionIn": "whip",
+      "durationMs": 180,
+      "audioBridge": "none"
+    },
+    {
+      "sceneId": "CH01_SC04",
+      "transitionIn": "cut_zoom",
+      "durationMs": 180,
+      "audioBridge": "j_cut"
+    },
+    {
+      "sceneId": "CH01_SC05",
+      "transitionIn": "hard_cut",
+      "durationMs": 120,
+      "audioBridge": "j_cut"
+    },
+    {
+      "sceneId": "CH01_SC06",
+      "transitionIn": "hard_cut",
+      "durationMs": 120,
+      "audioBridge": "none"
+    },
+    {
+      "sceneId": "CH01_SC07",
+      "transitionIn": "hard_cut",
+      "durationMs": 120,
+      "audioBridge": "none"
+    },
+    {
+      "sceneId": "CH01_SC08",
+      "transitionIn": "cross_dissolve",
+      "durationMs": 320,
+      "audioBridge": "j_cut"
+    },
+    {
+      "sceneId": "CH01_SC09",
+      "transitionIn": "hard_cut",
+      "durationMs": 120,
+      "audioBridge": "none"
+    },
+    {
+      "sceneId": "CH01_SC10",
+      "transitionIn": "hard_cut",
+      "durationMs": 120,
+      "audioBridge": "none"
+    },
+    {
+      "sceneId": "CH01_SC11",
+      "transitionIn": "hard_cut",
+      "durationMs": 120,
+      "audioBridge": "none"
+    },
+    {
+      "sceneId": "CH01_SC12",
+      "transitionIn": "cross_dissolve",
+      "durationMs": 320,
+      "audioBridge": "j_cut"
+    },
+    {
+      "sceneId": "CH01_SC13",
+      "transitionIn": "hard_cut",
+      "durationMs": 120,
+      "audioBridge": "j_cut"
+    },
+    {
+      "sceneId": "CH01_SC14",
+      "transitionIn": "hard_cut",
+      "durationMs": 120,
+      "audioBridge": "none"
+    },
+    {
+      "sceneId": "CH01_SC15",
+      "transitionIn": "hard_cut",
+      "durationMs": 120,
+      "audioBridge": "j_cut"
+    },
+    {
+      "sceneId": "CH01_SC16",
+      "transitionIn": "cross_dissolve",
+      "durationMs": 320,
+      "audioBridge": "none"
+    }
+  ]
+}

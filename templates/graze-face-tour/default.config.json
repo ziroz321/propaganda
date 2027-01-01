@@ -1,0 +1,33 @@
+{
+  "durationSec": 5.0,
+  "workspaceTitle": "Capital Ledger",
+  "accentColor": "#DC2626",
+  "secondaryGlow": "#22D3EE",
+  "treeItems": [
+    { "label": "Offshore Registry", "depth": 0 },
+    { "label": "Shell Holdings", "depth": 0 },
+    { "label": "Wire Audits", "depth": 0 },
+    { "label": "Sealed Exhibits", "depth": 0 },
+    { "label": "Cayman Trusts", "depth": 0 },
+    { "label": "Shadow Credit", "depth": 0 },
+    { "label": "Corporate Filings", "depth": 0 },
+    { "label": "Quarterly Ledgers", "depth": 1 },
+    { "label": "Interbank Repos", "depth": 1 },
+    { "label": "Debt Covenants", "depth": 1 },
+    { "label": "Beneficial Owners", "depth": 2 },
+    { "label": "Flagged Accounts", "depth": 2, "count": "56" },
+    { "label": "Subpoenas", "depth": 2, "count": "14" },
+    { "label": "Transfers", "depth": 2, "count": "256" }
+  ],
+  "recentDocs": [
+    { "title": "Meridian Liquidity Audit", "sub": "Balance Sheet Review", "meta": "Updated 2h ago" },
+    { "title": "Sovereign Debt Exposure", "sub": "Credit Committee", "meta": "Yesterday" }
+  ],
+  "navTabs": ["Asset Ledger", "Shadow Banking", "Compute Capex", "Sovereign Debt"],
+  "flaggedRows": [
+    { "name": "Cayman SPV-04 Liquidity Line", "progress": 0.84, "due": "Q4 Review" },
+    { "name": "Synthetic Tranche B Repricing", "progress": 0.62, "due": "Immediate" },
+    { "name": "Unhedged Overnight Repo Pool", "progress": 0.45, "due": "Pending" },
+    { "name": "Off-Balance AI Cluster Lease", "progress": 0.91, "due": "Flagged" }
+  ]
+}

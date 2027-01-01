@@ -1,0 +1,10 @@
+{
+  "prefix": "$",
+  "targetValue": 64.8,
+  "decimals": 1,
+  "suffix": "B",
+  "label": "تبخّرت من القيمة السوقية في أقل من أسبوعين",
+  "sublabel": "أكبر انهيار مالي مسجّل في القطاع خلال عقد كامل",
+  "accentColor": "#DC2626",
+  "durationSec": 5
+}

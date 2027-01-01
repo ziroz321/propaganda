@@ -1,0 +1,9 @@
+{
+  "durationSec": 5,
+  "bgColor": "#07080A",
+  "rows": [
+    { "word": "CREDIT", "color": "#22D3EE", "core": "#ECFEFF", "dir": 1, "speed": 9 },
+    { "word": "BUBBLE", "color": "#FF2E4C", "core": "#FFF1F2", "dir": -1, "speed": 11 },
+    { "word": "CRASH", "color": "#F59E0B", "core": "#FEF3C7", "dir": 1, "speed": 9 }
+  ]
+}

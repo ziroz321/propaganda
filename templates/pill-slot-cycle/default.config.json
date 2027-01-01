@@ -1,0 +1,14 @@
+{
+  "stem": "One algorithm to",
+  "pills": [
+    { "label": "Price the rent", "icon": "chart" },
+    { "label": "Screen the loan", "icon": "shield" },
+    { "label": "Route the trade", "icon": "globe" },
+    { "label": "Flag the claim", "icon": "alert" },
+    { "label": "Rank the news", "icon": "feed" },
+    { "label": "Shape the vote", "icon": "scale" }
+  ],
+  "finale": "own the market.",
+  "accentColor": "#DC2626",
+  "durationSec": 6.7
+}

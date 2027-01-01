@@ -1,0 +1,596 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=640, height=360, initial-scale=1.0" />
+  <title>PROPAGANDA — Track 2 Blind 01:00–02:00 (360p Draft)</title>
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html, body {
+      width: 640px;
+      height: 360px;
+      overflow: hidden;
+      background: #07080A;
+      color: #F4F4F5;
+      font-family: 'Segoe UI', system-ui, sans-serif;
+      -webkit-font-smoothing: antialiased;
+    }
+    .viewport {
+      position: relative;
+      width: 640px;
+      height: 360px;
+      overflow: hidden;
+      background: #07080A;
+      perspective: 960px;
+    }
+    /* Hierarchical 4-Layer 3D Camera Rig */
+    .rig-orbit, .rig-pan, .rig-depth {
+      position: absolute;
+      inset: 0;
+      transform-style: preserve-3d;
+      transform-origin: center center;
+      will-change: transform;
+    }
+    .scene {
+      position: absolute;
+      inset: 0;
+      transform-style: preserve-3d;
+      opacity: 0;
+    }
+    .plane-bg {
+      position: absolute;
+      inset: -12%;
+      width: 124%;
+      height: 124%;
+      transform: translateZ(-140px) scale(1.16);
+      transform-style: preserve-3d;
+    }
+    .plane-bg img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      filter: brightness(0.36) blur(5px) contrast(1.12);
+    }
+    .plane-mid {
+      position: absolute;
+      inset: 0;
+      transform: translateZ(-45px) scale(1.05);
+      transform-style: preserve-3d;
+      pointer-events: none;
+    }
+    .plane-fg {
+      position: absolute;
+      inset: 0;
+      transform: translateZ(18px);
+      transform-style: preserve-3d;
+      pointer-events: none;
+    }
+    .aroll-media {
+      position: absolute;
+      left: 50%;
+      bottom: 0;
+      width: 640px;
+      height: 360px;
+      transform: translateX(-50%);
+      object-fit: contain;
+      object-position: center bottom;
+      filter: drop-shadow(0 18px 36px rgba(0, 0, 0, 0.85));
+    }
+    .mid-big {
+      position: absolute;
+      font-family: Consolas, 'JetBrains Mono', monospace;
+      font-weight: 800;
+      text-shadow: 0 8px 30px rgba(0, 0, 0, 0.92);
+    }
+    /* Pass-through Inverted S-Curve Banner (Shot 2: One Missing Word) */
+    .pass-card {
+      position: absolute;
+      left: 50%;
+      top: 50%;
+      width: 340px;
+      height: 120px;
+      background: rgba(11, 13, 18, 0.92);
+      border: 1px solid rgba(220, 38, 38, 0.85);
+      border-radius: 10px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      box-shadow: 0 22px 54px rgba(220, 38, 38, 0.24);
+      transform: translate(-50%, -50%);
+    }
+    .pass-card h1 {
+      font-size: 30px;
+      font-weight: 900;
+      color: #F4F4F5;
+      letter-spacing: 0.04em;
+    }
+    .pass-q {
+      font-size: 38px;
+      font-weight: 900;
+      color: #DC2626;
+      line-height: 1;
+    }
+    /* Chapter 2 Card */
+    .chapter-wrap {
+      position: absolute;
+      inset: 0;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 12px;
+    }
+    .chapter-num {
+      font-family: Consolas, monospace;
+      font-size: 13px;
+      font-weight: 700;
+      letter-spacing: 0.30em;
+      color: #DC2626;
+    }
+    .chapter-title {
+      font-size: 38px;
+      font-weight: 900;
+      letter-spacing: 0.06em;
+      color: #F4F4F5;
+    }
+    .chapter-bar {
+      width: 72px;
+      height: 3px;
+      background: #DC2626;
+    }
+    /* Virtual Canvas Board (Leaders: Heather Adkins -> Chris Betz) */
+    .canvas-board {
+      position: absolute;
+      left: 0;
+      top: 0;
+      width: 1400px;
+      height: 360px;
+      transform-style: preserve-3d;
+    }
+    .leader-card {
+      position: absolute;
+      top: 86px;
+      width: 280px;
+      height: 184px;
+      background: rgba(11, 13, 18, 0.93);
+      border: 1px solid rgba(255, 255, 255, 0.16);
+      border-top: 3px solid #22D3EE;
+      border-radius: 10px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      box-shadow: 0 24px 54px rgba(0, 0, 0, 0.85);
+      text-align: center;
+      padding: 18px;
+    }
+    .leader-card.crimson { border-top-color: #DC2626; }
+    .leader-name {
+      font-size: 24px;
+      font-weight: 900;
+      color: #F4F4F5;
+      letter-spacing: 0.02em;
+    }
+    .leader-role {
+      font-family: Consolas, monospace;
+      font-size: 12px;
+      font-weight: 700;
+      letter-spacing: 0.14em;
+      color: #22D3EE;
+      text-transform: uppercase;
+    }
+    .leader-card.crimson .leader-role { color: #DC2626; }
+    /* Editorial Statement & SEC Form 8-K Sheet */
+    .doc-sheet {
+      position: absolute;
+      left: 50%;
+      top: 50%;
+      width: 460px;
+      padding: 26px 30px;
+      background: rgba(13, 15, 21, 0.95);
+      border: 1px solid rgba(255, 255, 255, 0.16);
+      border-top: 3px solid #DC2626;
+      border-radius: 8px;
+      box-shadow: 0 28px 66px rgba(0, 0, 0, 0.88);
+      transform: translate(-50%, -50%);
+    }
+    .doc-head {
+      font-family: Consolas, monospace;
+      font-size: 15px;
+      font-weight: 800;
+      letter-spacing: 0.12em;
+      color: #A1A1AA;
+      margin-bottom: 14px;
+    }
+    .hl-wrap {
+      position: relative;
+      display: inline-block;
+      padding: 6px 10px;
+      font-size: 22px;
+      font-weight: 900;
+      color: #F4F4F5;
+      overflow: hidden;
+    }
+    .hl-bg {
+      position: absolute;
+      inset: 0;
+      background: rgba(220, 38, 38, 0.86);
+      transform-origin: left center;
+      transform: scaleX(0);
+      z-index: 0;
+    }
+    .hl-text { position: relative; z-index: 1; }
+    .doc-bars { margin-top: 16px; display: flex; flex-direction: column; gap: 7px; }
+    .doc-bar { height: 6px; background: rgba(244, 244, 245, 0.12); border-radius: 2px; }
+
+    .vignette {
+      position: absolute;
+      inset: 0;
+      background: radial-gradient(circle at 50% 48%, rgba(7,8,10,0.05) 36%, rgba(7,8,10,0.84) 100%);
+      pointer-events: none;
+    }
+    .grain-canvas {
+      position: absolute;
+      inset: 0;
+      width: 640px;
+      height: 360px;
+      opacity: 0.08;
+      pointer-events: none;
+      mix-blend-mode: overlay;
+    }
+    .flash-veil {
+      position: absolute;
+      inset: 0;
+      background: #DC2626;
+      opacity: 0;
+      mix-blend-mode: screen;
+      pointer-events: none;
+    }
+    .black-veil {
+      position: absolute;
+      inset: 0;
+      background: #000000;
+      opacity: 0;
+      pointer-events: none;
+    }
+  </style>
+</head>
+<body>
+  <div id="composition" class="viewport" data-composition-id="train-r1-blind-60-120" data-duration="60.0" data-width="640" data-height="360" data-fps="24">
+    <div id="rig-orbit" class="rig-orbit">
+      <div id="rig-pan" class="rig-pan">
+        <div id="rig-depth" class="rig-depth">
+
+          <!-- BEAT 1 (0.0 - 10.88s): Billions Spent vs Christmas Gap (3-Layer Parallax + Cut Zoom-In) -->
+          <div id="sc-1" class="scene">
+            <div class="plane-bg"><img src="./plates/plate_03_server_breach.jpg" alt="" /></div>
+            <div class="plane-mid">
+              <div id="b1-stat" class="mid-big" style="left:50%; top:48%; transform:translate(-50%,-50%); font-size:74px; color:#F59E0B;">$32B+</div>
+            </div>
+            <div class="plane-fg">
+              <div id="b1-cap" class="mid-big" style="left:50%; top:68%; transform:translate(-50%,-50%); font-size:18px; color:#F4F4F5; letter-spacing:0.18em;">SECURITY BUDGET</div>
+            </div>
+          </div>
+
+          <!-- BEAT 2 (10.88 - 14.74s): Inverted S-Curve (easeOutIn) Pass-Through — The One Missing Word -->
+          <div id="sc-2" class="scene">
+            <div class="plane-bg"><img src="./plates/plate_01_empty_office.jpg" style="filter:brightness(0.24) blur(7px);" alt="" /></div>
+            <div id="pass-card" class="pass-card">
+              <div class="pass-q">?</div>
+              <h1>ONE MISSING WORD</h1>
+            </div>
+          </div>
+
+          <!-- BEAT 3 (14.74 - 28.62s): Host Direct Address — Animated Alpha SIT_07 -> SIT_05 (Breathing Space) -->
+          <div id="sc-3" class="scene">
+            <div class="plane-bg"><img src="./plates/plate_01_empty_office.jpg" style="filter:brightness(0.32) blur(4px);" alt="" /></div>
+            <div class="plane-mid">
+              <div class="mid-big" style="left:36px; top:84px; font-size:36px; color:#F4F4F5; opacity:0.14;">PROPAGANDA</div>
+            </div>
+            <div class="plane-fg">
+              <video id="vid-sit07" class="clip aroll-media" src="./brand-assets/tv-head/animated/SIT_07.webm" muted playsinline loop data-start="14.74" data-duration="7.08"></video>
+              <video id="vid-sit05" class="clip aroll-media" src="./brand-assets/tv-head/animated/SIT_05.webm" muted playsinline loop data-start="21.82" data-duration="6.80"></video>
+            </div>
+          </div>
+
+          <!-- BEAT 4 (28.62 - 31.20s): Chapter 2 Card — THE OFFICIAL PAPERS -->
+          <div id="sc-4" class="scene">
+            <div class="plane-bg"><img src="./brand-assets/backgrounds/landscape-16x9/slate-scratched-concrete-1080p.jpg" style="filter:brightness(0.22) blur(4px);" alt="" /></div>
+            <div class="chapter-wrap">
+              <div class="chapter-num">CHAPTER 02</div>
+              <div class="chapter-title">THE OFFICIAL PAPERS</div>
+              <div class="chapter-bar"></div>
+            </div>
+          </div>
+
+          <!-- BEAT 5 (31.20 - 37.62s): Dec 29 Google Security Blog Statement -->
+          <div id="sc-5" class="scene">
+            <div class="plane-bg"><img src="./plates/plate_06_locked_vault.jpg" style="filter:brightness(0.28) blur(7px);" alt="" /></div>
+            <div id="blog-doc" class="doc-sheet">
+              <div class="doc-head">DEC 29, 2026 · GOOGLE BLOG</div>
+              <div class="hl-wrap">
+                <div id="blog-hl" class="hl-bg" style="background:rgba(34,211,238,0.35);"></div>
+                <div class="hl-text">SECURITY STATEMENT</div>
+              </div>
+              <div class="doc-bars">
+                <div class="doc-bar" style="width:92%;"></div>
+                <div class="doc-bar" style="width:76%;"></div>
+              </div>
+            </div>
+          </div>
+
+          <!-- BEAT 6 (37.62 - 44.32s): Virtual Canvas Element-to-Element Pan (Heather Adkins -> Chris Betz) -->
+          <div id="sc-6" class="scene">
+            <div class="plane-bg"><img src="./plates/plate_03_server_breach.jpg" style="filter:brightness(0.24) blur(8px);" alt="" /></div>
+            <div id="leaders-board" class="canvas-board">
+              <div id="ld-1" class="leader-card" style="left: 180px;">
+                <div class="leader-role">VP SECURITY ENGINEERING</div>
+                <div class="leader-name">HEATHER ADKINS</div>
+              </div>
+              <div id="ld-2" class="leader-card crimson" style="left: 720px;">
+                <div class="leader-role">CISO · GOOGLE CLOUD</div>
+                <div class="leader-name">CHRIS BETZ</div>
+              </div>
+            </div>
+          </div>
+
+          <!-- BEAT 7 (44.32 - 49.88s): Diplomatic Headline + Animated Crimson Highlighter Sweep -->
+          <div id="sc-7" class="scene">
+            <div class="plane-bg"><img src="./plates/plate_06_locked_vault.jpg" style="filter:brightness(0.24) blur(8px);" alt="" /></div>
+            <div id="dip-doc" class="doc-sheet">
+              <div class="doc-head">OFFICIAL HEADLINE</div>
+              <div class="hl-wrap" style="font-size:19px;">
+                <div id="dip-hl" class="hl-bg"></div>
+                <div class="hl-text">UNAUTHORIZED TEST DATA EXTRACTION</div>
+              </div>
+              <div class="doc-bars">
+                <div class="doc-bar" style="width:88%;"></div>
+                <div class="doc-bar" style="width:62%;"></div>
+              </div>
+            </div>
+          </div>
+
+          <!-- BEAT 8 (49.88 - 55.14s): Anti-Faceless Return — Alpha STAND_07 in front of Vault + SEC Context -->
+          <div id="sc-8" class="scene">
+            <div class="plane-bg"><img src="./plates/plate_06_locked_vault.jpg" style="filter:brightness(0.46) blur(3px);" alt="" /></div>
+            <div class="plane-mid">
+              <div class="mid-big" style="left:36px; top:104px; font-size:44px; color:#F4F4F5; opacity:0.20;">ALPHABET</div>
+              <div class="mid-big" style="right:36px; top:104px; font-size:44px; color:#DC2626; opacity:0.26;">U.S. SEC</div>
+            </div>
+            <div class="plane-fg">
+              <img class="aroll-media" src="./brand-assets/tv-head/standing/STAND_07.png" alt="" />
+            </div>
+          </div>
+
+          <!-- BEAT 9 (55.14 - 60.00s): Cut Zoom-In Climax -> FORM 8-K · ITEM 1.05 -->
+          <div id="sc-9" class="scene">
+            <div class="plane-bg"><img src="./brand-assets/backgrounds/landscape-16x9/slate-scratched-concrete-1080p.jpg" style="filter:brightness(0.24) blur(6px);" alt="" /></div>
+            <div id="sec-doc" class="doc-sheet" style="border-top-width: 4px;">
+              <div class="doc-head" style="color:#DC2626;">U.S. SECURITIES &amp; EXCHANGE COMMISSION</div>
+              <div class="hl-wrap" style="font-size:24px;">
+                <div id="sec-hl" class="hl-bg"></div>
+                <div class="hl-text">FORM 8-K · ITEM 1.05</div>
+              </div>
+              <div class="doc-bars">
+                <div class="doc-bar" style="width:94%;"></div>
+                <div class="doc-bar" style="width:80%;"></div>
+              </div>
+            </div>
+          </div>
+
+        </div>
+      </div>
+    </div>
+
+    <div class="vignette"></div>
+    <canvas id="grain" class="grain-canvas" width="320" height="180"></canvas>
+    <div id="flash" class="flash-veil"></div>
+    <div id="black" class="black-veil"></div>
+  </div>
+
+  <script>
+    (function () {
+      const DURATION = 60.0;
+
+      // Authoritative 4 Approved Cubic Bezier Curves (docs/motion-easing-guide.md)
+      function bezier(p1x, p1y, p2x, p2y) {
+        return function (t) {
+          const u = Math.max(0, Math.min(1, t));
+          if (u === 0 || u === 1) return u;
+          let x = u;
+          for (let i = 0; i < 6; i++) {
+            const cx = 3 * p1x * x * (1 - x) * (1 - x) + 3 * p2x * x * x * (1 - x) + x * x * x - u;
+            const dx = 3 * p1x * (1 - x) * (1 - 3 * x) + 3 * p2x * x * (2 - 3 * x) + 3 * x * x;
+            if (Math.abs(dx) < 1e-6) break;
+            x = Math.max(0, Math.min(1, x - cx / dx));
+          }
+          return 3 * p1y * x * (1 - x) * (1 - x) + 3 * p2y * x * x * (1 - x) + x * x * x;
+        };
+      }
+      const easeIn = bezier(0.55, 0.05, 0.85, 0.15);
+      const easeOut = bezier(0.16, 1.0, 0.3, 1.0);
+      const easeInOut = bezier(0.65, 0.0, 0.35, 1.0);
+      const easeOutIn = bezier(0.15, 0.85, 0.85, 0.15);
+      const clamp01 = (v) => Math.max(0, Math.min(1, v));
+      const lerpLogZoom = (z0, z1, p) => Math.exp(Math.log(z0) + (Math.log(z1) - Math.log(z0)) * p);
+      function solveSpring(tSec, stiffness = 320, damping = 15, mass = 0.85) {
+        if (tSec <= 0) return 0;
+        const w0 = Math.sqrt(stiffness / mass);
+        const z = damping / (2 * Math.sqrt(stiffness * mass));
+        const wd = w0 * Math.sqrt(Math.max(1e-6, 1 - z * z));
+        return 1 - Math.exp(-z * w0 * tSec) * (Math.cos(wd * tSec) + ((z * w0) / wd) * Math.sin(wd * tSec));
+      }
+
+      const rigOrbit = document.getElementById("rig-orbit");
+      const rigPan = document.getElementById("rig-pan");
+      const rigDepth = document.getElementById("rig-depth");
+      const scenes = [1,2,3,4,5,6,7,8,9].map((i) => document.getElementById("sc-" + i));
+      const b1Stat = document.getElementById("b1-stat");
+      const b1Cap = document.getElementById("b1-cap");
+      const passCard = document.getElementById("pass-card");
+      const blogHl = document.getElementById("blog-hl");
+      const leadersBoard = document.getElementById("leaders-board");
+      const ld1 = document.getElementById("ld-1");
+      const ld2 = document.getElementById("ld-2");
+      const dipHl = document.getElementById("dip-hl");
+      const secHl = document.getElementById("sec-hl");
+      const flash = document.getElementById("flash");
+      const black = document.getElementById("black");
+      const gCtx = document.getElementById("grain").getContext("2d");
+
+      // Deterministic 10fps film grain boil (Frame-Rate Separation)
+      let lastStep = -1;
+      function drawGrain(t) {
+        const step = Math.floor(t * 10);
+        if (step === lastStep) return;
+        lastStep = step;
+        const img = gCtx.createImageData(320, 180);
+        let s = (step * 2654435761) >>> 0;
+        for (let i = 0; i < img.data.length; i += 4) {
+          s = (Math.imul(s ^ (s >>> 15), 1 | s) + 0x6D2B79F5) >>> 0;
+          const v = (s >>> 24) & 255;
+          img.data[i] = img.data[i+1] = img.data[i+2] = v;
+          img.data[i+3] = 255;
+        }
+        gCtx.putImageData(img, 0, 0);
+      }
+
+      const windows = [
+        [0.0, 10.88],
+        [10.88, 14.74],
+        [14.74, 28.62],
+        [28.62, 31.20],
+        [31.20, 37.62],
+        [37.62, 44.32],
+        [44.32, 49.88],
+        [49.88, 55.14],
+        [55.14, 60.0],
+      ];
+
+      function renderAt(tRaw) {
+        const t = Math.max(0, Math.min(DURATION, Number(tRaw) || 0));
+        drawGrain(t);
+
+        for (let i = 0; i < windows.length; i++) {
+          const [s, e] = windows[i];
+          scenes[i].style.opacity = (t >= s && t < e) || (i === 8 && t >= s) ? 1 : 0;
+        }
+
+        let rotY = 0, rotX = 0, zoom = 1.0;
+
+        if (t < 10.88) {
+          // Beat 1: Calm -> Intentional Cut Zoom-In at 6.5s on $32B+ gap
+          const isCut = t >= 6.5;
+          if (!isCut) {
+            const p = easeInOut(clamp01(t / 6.5));
+            rotY = -2.2 + 4.4 * p;
+            zoom = lerpLogZoom(1.0, 1.05, p);
+            b1Stat.textContent = "$32B+";
+            b1Stat.style.color = "#F59E0B";
+            b1Cap.textContent = "SECURITY BUDGET";
+          } else {
+            const dt = t - 6.5;
+            const p = easeOut(clamp01(dt / 0.55));
+            rotY = 1.2 - 2.4 * easeInOut(clamp01(dt / 4.38));
+            zoom = 1.15; // Intentional Cut Zoom-In
+            b1Stat.textContent = "BREACHED";
+            b1Stat.style.color = "#DC2626";
+            b1Cap.textContent = "CHRISTMAS NIGHT";
+            b1Stat.style.transform = `translate(-50%,-50%) scale(${(0.92 + 0.08 * p).toFixed(3)})`;
+          }
+        } else if (t < 14.74) {
+          // Beat 2: Inverted S-Curve (easeOutIn) Pass-Through — sweeps in fast, lingers center, whips out!
+          const p = easeOutIn(clamp01((t - 10.88) / 3.86));
+          const xOff = -460 + 920 * p;
+          passCard.style.transform = `translate(calc(-50% + ${xOff.toFixed(1)}px), -50%)`;
+          rotY = -1.5 + 3.0 * p;
+          zoom = 1.02;
+        } else if (t < 28.62) {
+          // Beat 3: Host Direct Address (SIT_07 sincere -> SIT_05 framing story) — Tactical Breathing Space
+          const dt = t - 14.74;
+          const isSecond = t >= 21.82;
+          const p = easeInOut(clamp01(dt / 13.88));
+          rotY = -2.4 + 4.8 * p;
+          rotX = 0.8 - 1.4 * p;
+          zoom = isSecond
+            ? lerpLogZoom(1.06, 1.02, easeInOut(clamp01((t - 21.82) / 6.8)))
+            : lerpLogZoom(1.0, 1.05, easeInOut(clamp01(dt / 7.08)));
+        } else if (t < 31.20) {
+          // Beat 4: Chapter 2 Card (Cut Zoom-Out clean reset)
+          const p = easeOut(clamp01((t - 28.62) / 0.6));
+          zoom = 0.98 + 0.04 * p;
+          rotY = 0;
+        } else if (t < 37.62) {
+          // Beat 5: Dec 29 Google Blog Statement
+          const dt = t - 31.20;
+          const p = easeOut(clamp01(dt / 0.55));
+          blogHl.style.transform = `scaleX(${easeOut(clamp01((dt - 0.45) / 0.85)).toFixed(3)})`;
+          zoom = 1.0 + 0.06 * easeInOut(clamp01(dt / 6.42));
+          rotY = -1.8 + 3.6 * easeInOut(clamp01(dt / 6.42));
+        } else if (t < 44.32) {
+          // Beat 6: Continuous Virtual Canvas Pan (easeInOut) — Heather Adkins -> Chris Betz + Spring Follow-Through
+          const dt = t - 37.62;
+          zoom = 1.12; // Locked zoom continuity during element-to-element travel!
+          rotY = 1.4 - 2.8 * easeInOut(clamp01(dt / 6.70));
+          const panP = easeInOut(clamp01((dt - 2.3) / 1.9));
+          leadersBoard.style.transform = `translate3d(${(-540 * panP).toFixed(2)}px, 0, 0)`;
+          const sp1 = (1 - solveSpring(dt)) * -4.2;
+          const sp2 = (1 - solveSpring(Math.max(0, dt - 3.85))) * 4.2;
+          ld1.style.transform = `rotateZ(${sp1.toFixed(2)}deg)`;
+          ld2.style.transform = `rotateZ(${sp2.toFixed(2)}deg)`;
+        } else if (t < 49.88) {
+          // Beat 7: Diplomatic Headline + Crimson Highlighter Sweep (easeOut)
+          const dt = t - 44.32;
+          dipHl.style.transform = `scaleX(${easeOut(clamp01((dt - 0.4) / 0.95)).toFixed(3)})`;
+          zoom = 1.02 + 0.06 * easeInOut(clamp01(dt / 5.56));
+          rotY = -1.4 + 2.8 * easeInOut(clamp01(dt / 5.56));
+        } else if (t < 55.14) {
+          // Beat 8: Anti-Faceless Return — Alpha STAND_07 in front of Vault + SEC Context
+          const dt = t - 49.88;
+          const p = easeInOut(clamp01(dt / 5.26));
+          rotY = 3.0 - 6.0 * p;
+          rotX = -0.8 + 1.4 * p;
+          zoom = 1.01 + 0.06 * p;
+        } else {
+          // Beat 9: Intentional Cut Zoom-In Climax -> FORM 8-K · ITEM 1.05
+          const dt = t - 55.14;
+          secHl.style.transform = `scaleX(${easeOut(clamp01((dt - 0.3) / 0.85)).toFixed(3)})`;
+          zoom = 1.14 - 0.04 * easeInOut(clamp01(dt / 4.86));
+          rotY = -1.2 + 2.4 * easeInOut(clamp01(dt / 4.86));
+        }
+
+        rigOrbit.style.transform = `rotateY(${rotY.toFixed(3)}deg) rotateX(${rotX.toFixed(3)}deg)`;
+        rigPan.style.transform = `translate3d(0, 0, 0)`;
+        rigDepth.style.transform = `scale(${zoom.toFixed(4)}) translateZ(0)`;
+
+        // Restrained crimson flash on Cut Zoom-In beats (6.5s and 55.14s)
+        const f1 = Math.max(0, 1 - Math.abs(t - 6.5) / 0.12) * 0.28;
+        const f2 = Math.max(0, 1 - Math.abs(t - 55.14) / 0.12) * 0.32;
+        flash.style.opacity = Math.max(f1, f2).toFixed(4);
+
+        const fadeIn = t < 0.30 ? 1 - easeOut(t / 0.30) : 0;
+        const fadeOut = t > DURATION - 0.65 ? easeIn(clamp01((t - (DURATION - 0.65)) / 0.65)) : 0;
+        black.style.opacity = Math.max(fadeIn, fadeOut).toFixed(4);
+      }
+
+      let curTime = 0;
+      const timeline = {
+        duration: () => DURATION,
+        totalDuration: () => DURATION,
+        time: (v) => { if (typeof v === "number") { curTime = v; renderAt(v); } return curTime; },
+        progress: (p) => { if (typeof p === "number") { curTime = p * DURATION; renderAt(curTime); } return curTime / DURATION; },
+        seek: (t) => { curTime = t; renderAt(t); return timeline; },
+        pause: () => timeline,
+        paused: () => true,
+      };
+      window.__timelines = window.__timelines || {};
+      window.__timelines["train-r1-blind-60-120"] = timeline;
+      window.__hf = { seek: (t) => timeline.seek(t) };
+      renderAt(0);
+    })();
+  </script>
+</body>
+</html>

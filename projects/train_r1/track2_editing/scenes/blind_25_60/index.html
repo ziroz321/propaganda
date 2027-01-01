@@ -1,0 +1,596 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=640, height=360, initial-scale=1.0" />
+  <title>PROPAGANDA — Track 2 Blind 25s–60s Continuation (360p Draft)</title>
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html, body {
+      width: 640px;
+      height: 360px;
+      overflow: hidden;
+      background: #07080A;
+      color: #F4F4F5;
+      font-family: 'Segoe UI', system-ui, sans-serif;
+      -webkit-font-smoothing: antialiased;
+    }
+    .stage {
+      position: relative;
+      width: 640px;
+      height: 360px;
+      overflow: hidden;
+      background: #07080A;
+    }
+    .layer {
+      position: absolute;
+      inset: 0;
+      opacity: 0;
+      overflow: hidden;
+    }
+    .photo {
+      position: absolute;
+      inset: 0;
+      width: 640px;
+      height: 360px;
+      object-fit: cover;
+      transform-origin: center center;
+      backface-visibility: hidden;
+      will-change: transform;
+    }
+    .vignette {
+      position: absolute;
+      inset: 0;
+      background: radial-gradient(circle at 50% 48%, rgba(7,8,10,0.05) 36%, rgba(7,8,10,0.82) 100%);
+      pointer-events: none;
+    }
+    .scrim {
+      position: absolute;
+      inset: 0;
+      background: radial-gradient(circle at 50% 46%, rgba(7,8,10,0.45) 0%, rgba(7,8,10,0.88) 100%);
+      opacity: 0;
+      pointer-events: none;
+    }
+    .fx-canvas {
+      position: absolute;
+      inset: 0;
+      width: 640px;
+      height: 360px;
+      pointer-events: none;
+    }
+    /* Minimal Primary Headline Only (Zero Secondary Clutter, Safe Zone) */
+    .primary-label {
+      position: absolute;
+      left: 32px;
+      bottom: 44px;
+      font-size: 26px;
+      font-weight: 800;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+      color: #F4F4F5;
+      text-shadow: 0 4px 20px rgba(0, 0, 0, 0.95);
+    }
+    .primary-bar {
+      position: absolute;
+      left: 32px;
+      bottom: 78px;
+      width: 44px;
+      height: 3px;
+      background: #DC2626;
+    }
+    /* Centered Minimal Vault Lock / Calendar */
+    .center-stage {
+      position: absolute;
+      inset: 0;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 14px;
+    }
+    .big-date {
+      font-family: Consolas, 'JetBrains Mono', monospace;
+      font-size: 64px;
+      font-weight: 800;
+      letter-spacing: 0.04em;
+      color: #F4F4F5;
+      text-shadow: 0 6px 28px rgba(0, 0, 0, 0.95);
+    }
+    .day-dots {
+      display: flex;
+      gap: 12px;
+      align-items: center;
+    }
+    .day-dot {
+      width: 10px;
+      height: 10px;
+      border-radius: 50%;
+      background: rgba(244, 244, 245, 0.2);
+    }
+    .day-dot.active {
+      background: #DC2626;
+      box-shadow: 0 0 14px rgba(220, 38, 38, 0.85);
+    }
+    /* TV-Head Live CRT Box */
+    .crt-box {
+      position: absolute;
+      left: 50%;
+      top: 24.5%;
+      width: 118px;
+      height: 70px;
+      transform: translate(-50%, -50%);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 5px;
+      pointer-events: none;
+    }
+    .crt-label {
+      font-family: Consolas, monospace;
+      font-size: 10px;
+      font-weight: 700;
+      letter-spacing: 0.14em;
+      color: #DC2626;
+      text-shadow: 0 0 10px rgba(220, 38, 38, 0.9);
+    }
+    .crt-bars {
+      display: flex;
+      align-items: flex-end;
+      gap: 3px;
+      height: 16px;
+    }
+    .crt-bar {
+      width: 3px;
+      background: #22D3EE;
+      box-shadow: 0 0 6px rgba(34, 211, 238, 0.8);
+    }
+    /* Editorial SEC / Official Statement Document Sheet */
+    .doc-sheet {
+      position: absolute;
+      left: 50%;
+      top: 48%;
+      width: 440px;
+      padding: 26px 30px;
+      background: rgba(16, 18, 24, 0.94);
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      border-top: 3px solid #DC2626;
+      border-radius: 6px;
+      box-shadow: 0 26px 64px rgba(0, 0, 0, 0.88);
+      transform: translate(-50%, -50%);
+    }
+    .doc-head {
+      font-family: Consolas, monospace;
+      font-size: 18px;
+      font-weight: 800;
+      letter-spacing: 0.08em;
+      color: #F4F4F5;
+      margin-bottom: 14px;
+    }
+    .doc-highlight-wrap {
+      position: relative;
+      display: inline-block;
+      padding: 4px 8px;
+      font-size: 22px;
+      font-weight: 800;
+      color: #F4F4F5;
+      overflow: hidden;
+    }
+    .doc-highlight-bg {
+      position: absolute;
+      inset: 0;
+      background: rgba(220, 38, 38, 0.82);
+      transform-origin: left center;
+      transform: scaleX(0);
+      z-index: 0;
+    }
+    .doc-highlight-text {
+      position: relative;
+      z-index: 1;
+    }
+    .doc-lines {
+      margin-top: 16px;
+      display: flex;
+      flex-direction: column;
+      gap: 7px;
+    }
+    .doc-redacted {
+      height: 6px;
+      background: rgba(244, 244, 245, 0.12);
+      border-radius: 2px;
+    }
+    /* 3 Clean News Masthead Cards (Primary Masthead ONLY) */
+    .press-row {
+      position: absolute;
+      inset: 0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 18px;
+      padding: 0 32px;
+    }
+    .press-card {
+      flex: 1;
+      height: 112px;
+      background: rgba(11, 13, 18, 0.92);
+      border: 1px solid rgba(255, 255, 255, 0.15);
+      border-radius: 10px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      box-shadow: 0 18px 44px rgba(0, 0, 0, 0.82);
+      opacity: 0;
+    }
+    .press-card.accent {
+      border-color: rgba(220, 38, 38, 0.85);
+    }
+    .press-name {
+      font-size: 20px;
+      font-weight: 900;
+      letter-spacing: 0.06em;
+      color: #F4F4F5;
+      text-transform: uppercase;
+    }
+    .flash-veil {
+      position: absolute;
+      inset: 0;
+      background: #DC2626;
+      opacity: 0;
+      mix-blend-mode: screen;
+      pointer-events: none;
+    }
+    .black-veil {
+      position: absolute;
+      inset: 0;
+      background: #000000;
+      opacity: 0;
+      pointer-events: none;
+    }
+  </style>
+</head>
+<body>
+  <div id="composition" class="stage" data-composition-id="train-r1-blind-25-60" data-duration="35.0" data-width="640" data-height="360" data-fps="24">
+    <!-- Beats 1 & 2 (rel 0.00 - 7.50): Cyber Shield Wide -> Vulnerability Crack Punch-In -->
+    <div id="L_shield" class="layer">
+      <img id="img_shield" class="photo" src="./plates/plate_05_cyber_shield.jpg" alt="" />
+      <canvas id="cv_shield" class="fx-canvas" width="640" height="360"></canvas>
+      <div class="vignette"></div>
+      <div class="primary-bar"></div>
+      <div id="shield_label" class="primary-label">CYBER DEFENSE</div>
+    </div>
+
+    <!-- Beats 3 & 4 (rel 7.50 - 12.14): Locked Vault Wide -> Rack-Focus Lock Seal -->
+    <div id="L_vault" class="layer">
+      <img id="img_vault" class="photo" src="./plates/plate_06_locked_vault.jpg" alt="" />
+      <div id="vault_scrim" class="scrim"></div>
+      <canvas id="cv_vault" class="fx-canvas" width="640" height="360"></canvas>
+      <div id="vault_lock_ui" class="center-stage" style="opacity:0;">
+        <svg width="68" height="68" viewBox="0 0 64 64" fill="none">
+          <rect x="14" y="28" width="36" height="26" rx="4" stroke="#DC2626" stroke-width="3" fill="rgba(10,12,17,0.85)" />
+          <path d="M22 28V20C22 14.5 26.5 10 32 10C37.5 10 42 14.5 42 20V28" stroke="#F4F4F5" stroke-width="3" />
+          <circle cx="32" cy="41" r="3.5" fill="#DC2626" />
+        </svg>
+        <div style="font-size:22px;font-weight:800;letter-spacing:0.14em;color:#F4F4F5;">RESTRICTED ACCESS</div>
+      </div>
+      <div class="vignette"></div>
+    </div>
+
+    <!-- Beat 5 (rel 12.14 - 15.40): 4 Days Later Calendar Flip (DEC 25 -> DEC 29) -->
+    <div id="L_cal" class="layer">
+      <img class="photo" style="filter: brightness(0.24) blur(6px); transform: scale(1.06);" src="./brand-assets/backgrounds/landscape-16x9/slate-scratched-concrete-1080p.jpg" alt="" />
+      <div class="vignette"></div>
+      <div class="center-stage">
+        <div id="cal_date" class="big-date">DEC 25</div>
+        <div class="day-dots">
+          <div id="d1" class="day-dot active"></div>
+          <div id="d2" class="day-dot"></div>
+          <div id="d3" class="day-dot"></div>
+          <div id="d4" class="day-dot"></div>
+          <div id="d5" class="day-dot"></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Beat 6 (rel 15.40 - 18.68): TV-Head STAND_05 (Not a Social Media Rumor) -->
+    <div id="L_tv1" class="layer">
+      <img id="img_tv1" class="photo" style="object-position: center 22%;" src="./brand-assets/tv-head/standing/STAND_05.png" alt="" />
+      <div id="crt1" class="crt-box" style="top: 23.5%;">
+        <div class="crt-label">NOT A RUMOR</div>
+        <div class="crt-bars">
+          <div class="crt-bar b1"></div><div class="crt-bar b1"></div><div class="crt-bar b1"></div>
+          <div class="crt-bar b1"></div><div class="crt-bar b1"></div><div class="crt-bar b1"></div>
+        </div>
+      </div>
+      <div class="vignette"></div>
+    </div>
+
+    <!-- Beats 7 & 8 (rel 18.68 - 26.46): Official Statement -> Alphabet SEC Form 8-K -->
+    <div id="L_doc" class="layer">
+      <img id="img_doc_bg" class="photo" style="filter: brightness(0.26) blur(5px);" src="./brand-assets/backgrounds/landscape-16x9/slate-scratched-concrete-1080p.jpg" alt="" />
+      <div class="scrim" style="opacity:0.85;"></div>
+      <div id="doc_sheet" class="doc-sheet">
+        <div id="doc_head" class="doc-head">GOOGLE · OFFICIAL STATEMENT</div>
+        <div class="doc-highlight-wrap">
+          <div id="doc_hl" class="doc-highlight-bg"></div>
+          <div id="doc_hl_text" class="doc-highlight-text">CONFIRMED BREACH</div>
+        </div>
+        <div class="doc-lines">
+          <div class="doc-redacted" style="width:94%;"></div>
+          <div class="doc-redacted" style="width:82%;"></div>
+          <div class="doc-redacted" style="width:68%;"></div>
+        </div>
+      </div>
+      <div class="vignette"></div>
+    </div>
+
+    <!-- Beat 9 (rel 26.46 - 30.22): 3 Clean Editorial News Mastheads -->
+    <div id="L_press" class="layer">
+      <img class="photo" style="filter: brightness(0.22) blur(6px); transform: scale(1.06);" src="./brand-assets/backgrounds/landscape-16x9/slate-scratched-concrete-1080p.jpg" alt="" />
+      <div class="scrim" style="opacity:0.85;"></div>
+      <div class="press-row">
+        <div id="p_guard" class="press-card"><div class="press-name">THE GUARDIAN</div></div>
+        <div id="p_bloom" class="press-card accent"><div class="press-name">BLOOMBERG</div></div>
+        <div id="p_cnbc" class="press-card"><div class="press-name">CNBC</div></div>
+      </div>
+      <div class="vignette"></div>
+    </div>
+
+    <!-- Beat 10 (rel 30.22 - 35.00): TV-Head STAND_10 Executive Climax + Punch-In -->
+    <div id="L_tv2" class="layer">
+      <img id="img_tv2" class="photo" style="object-position: center 22%;" src="./brand-assets/tv-head/standing/STAND_10.png" alt="" />
+      <div id="crt2" class="crt-box" style="top: 23.5%;">
+        <div class="crt-label" style="color:#22D3EE;">SEC FORM 8-K</div>
+        <div class="crt-bars">
+          <div class="crt-bar b2"></div><div class="crt-bar b2"></div><div class="crt-bar b2"></div>
+          <div class="crt-bar b2"></div><div class="crt-bar b2"></div><div class="crt-bar b2"></div>
+        </div>
+      </div>
+      <div class="vignette"></div>
+    </div>
+
+    <div id="flash" class="flash-veil"></div>
+    <div id="black" class="black-veil"></div>
+  </div>
+
+  <script>
+    (function () {
+      const DURATION = 35.0;
+      function cubicBezier(p1x, p1y, p2x, p2y) {
+        return function (t) {
+          const u = Math.max(0, Math.min(1, t));
+          let x = u;
+          for (let i = 0; i < 6; i++) {
+            const cx = 3 * p1x * x * (1 - x) * (1 - x) + 3 * p2x * x * x * (1 - x) + x * x * x - u;
+            const dx = 3 * p1x * (1 - x) * (1 - 3 * x) + 3 * p2x * x * (2 - 3 * x) + 3 * x * x;
+            if (Math.abs(dx) < 1e-6) break;
+            x = Math.max(0, Math.min(1, x - cx / dx));
+          }
+          return 3 * p1y * x * (1 - x) * (1 - x) + 3 * p2y * x * x * (1 - x) + x * x * x;
+        };
+      }
+      const ease = cubicBezier(0.1, 0.7, 0.5, 1.0);
+      const easeOut = cubicBezier(0.5, 0.0, 0.9, 0.3);
+      const clamp01 = (v) => Math.max(0, Math.min(1, v));
+
+      function rng(seed) {
+        let a = seed >>> 0;
+        return function () {
+          a |= 0; a = (a + 0x6D2B79F5) | 0;
+          let t = Math.imul(a ^ (a >>> 15), 1 | a);
+          t = (t + Math.imul(t ^ (t >>> 7), 61 | t)) ^ t;
+          return ((t ^ (t >>> 14)) >>> 0) / 4294967296;
+        };
+      }
+      const rv = rng(505);
+      const vaultDust = Array.from({ length: 24 }, () => ({ x: rv() * 640, y: rv() * 360, r: 0.9 + rv() * 1.5, vy: 5 + rv() * 8, a: 0.16 + rv() * 0.28 }));
+
+      const L = {
+        shield: document.getElementById("L_shield"),
+        vault: document.getElementById("L_vault"),
+        cal: document.getElementById("L_cal"),
+        tv1: document.getElementById("L_tv1"),
+        doc: document.getElementById("L_doc"),
+        press: document.getElementById("L_press"),
+        tv2: document.getElementById("L_tv2"),
+      };
+      const imgShield = document.getElementById("img_shield");
+      const shieldLabel = document.getElementById("shield_label");
+      const imgVault = document.getElementById("img_vault");
+      const vaultScrim = document.getElementById("vault_scrim");
+      const vaultLockUi = document.getElementById("vault_lock_ui");
+      const calDate = document.getElementById("cal_date");
+      const dots = [1, 2, 3, 4, 5].map((i) => document.getElementById("d" + i));
+      const imgTv1 = document.getElementById("img_tv1");
+      const bars1 = Array.from(document.querySelectorAll(".b1"));
+      const docSheet = document.getElementById("doc_sheet");
+      const docHead = document.getElementById("doc_head");
+      const docHl = document.getElementById("doc_hl");
+      const docHlText = document.getElementById("doc_hl_text");
+      const pGuard = document.getElementById("p_guard");
+      const pBloom = document.getElementById("p_bloom");
+      const pCnbc = document.getElementById("p_cnbc");
+      const imgTv2 = document.getElementById("img_tv2");
+      const crt2 = document.getElementById("crt2");
+      const bars2 = Array.from(document.querySelectorAll(".b2"));
+      const flash = document.getElementById("flash");
+      const black = document.getElementById("black");
+
+      const ctxShield = document.getElementById("cv_shield").getContext("2d");
+      const ctxVault = document.getElementById("cv_vault").getContext("2d");
+
+      function renderAt(tRaw) {
+        const t = Math.max(0, Math.min(DURATION, Number(tRaw) || 0));
+
+        L.shield.style.opacity = (t < 7.50) ? 1 : 0;
+        L.vault.style.opacity = (t >= 7.50 && t < 12.14) ? 1 : 0;
+        L.cal.style.opacity = (t >= 12.14 && t < 15.40) ? 1 : 0;
+        L.tv1.style.opacity = (t >= 15.40 && t < 18.68) ? 1 : 0;
+        L.doc.style.opacity = (t >= 18.68 && t < 26.46) ? 1 : 0;
+        L.press.style.opacity = (t >= 26.46 && t < 30.22) ? 1 : 0;
+        L.tv2.style.opacity = (t >= 30.22) ? 1 : 0;
+
+        // BEATS 1 & 2 (0.00 - 7.50): Cyber Shield -> Vulnerability Crack Target Lock
+        if (t < 7.50) {
+          ctxShield.clearRect(0, 0, 640, 360);
+          if (t < 3.26) {
+            const p = ease(clamp01(t / 3.26));
+            imgShield.style.transformOrigin = "50% 50%";
+            imgShield.style.transform = `scale(${(1.0 + 0.06 * p).toFixed(4)}) translateZ(0)`;
+            shieldLabel.textContent = "CYBER GUARD";
+            // Sweeping cyan defense scanline
+            const sx = -80 + p * 780;
+            const sg = ctxShield.createLinearGradient(sx - 50, 0, sx + 50, 0);
+            sg.addColorStop(0, "rgba(34,211,238,0)");
+            sg.addColorStop(0.5, "rgba(34,211,238,0.22)");
+            sg.addColorStop(1, "rgba(34,211,238,0)");
+            ctxShield.fillStyle = sg;
+            ctxShield.fillRect(0, 0, 640, 360);
+          } else {
+            const dt = t - 3.26;
+            const p = ease(clamp01(dt / 4.24));
+            imgShield.style.transformOrigin = "52% 48%";
+            imgShield.style.transform = `scale(${(1.18 + 0.08 * p).toFixed(4)}) translateZ(0)`;
+            shieldLabel.textContent = "VULNERABILITY HUNTER";
+            // Animated targeting rings locking onto 3 micro-flaws
+            const pts = [[268, 162, 0.2], [352, 188, 0.9], [312, 134, 1.6]];
+            for (const [x, y, d0] of pts) {
+              const lp = ease(clamp01((dt - d0) / 0.45));
+              if (lp > 0) {
+                ctxShield.strokeStyle = `rgba(220,38,38,${(0.85 * lp).toFixed(2)})`;
+                ctxShield.lineWidth = 1.6;
+                ctxShield.beginPath();
+                ctxShield.arc(x, y, 12 + (1 - lp) * 18, 0, 6.283);
+                ctxShield.stroke();
+                ctxShield.fillStyle = "#DC2626";
+                ctxShield.beginPath();
+                ctxShield.arc(x, y, 2.5, 0, 6.283);
+                ctxShield.fill();
+              }
+            }
+          }
+        }
+
+        // BEATS 3 & 4 (7.50 - 12.14): Locked Vault -> Rack-Focus Lock Seal
+        if (t >= 7.50 && t < 12.14) {
+          const dt = t - 7.50;
+          ctxVault.clearRect(0, 0, 640, 360);
+          const p = ease(clamp01(dt / 4.64));
+          imgVault.style.transform = `scale(${(1.0 + 0.07 * p).toFixed(4)}) translateZ(0)`;
+          for (const d of vaultDust) {
+            const y = (d.y + d.vy * dt) % 360;
+            ctxVault.fillStyle = `rgba(180,220,255,${d.a.toFixed(2)})`;
+            ctxVault.beginPath();
+            ctxVault.arc(d.x, y, d.r, 0, 6.283);
+            ctxVault.fill();
+          }
+          if (dt < 2.50) {
+            imgVault.style.filter = "brightness(0.95) blur(0px)";
+            vaultScrim.style.opacity = "0";
+            vaultLockUi.style.opacity = "0";
+          } else {
+            const rp = ease(clamp01((dt - 2.50) / 0.45));
+            imgVault.style.filter = `brightness(${(0.95 - 0.60 * rp).toFixed(2)}) blur(${(7.0 * rp).toFixed(1)}px)`;
+            vaultScrim.style.opacity = (0.90 * rp).toFixed(3);
+            vaultLockUi.style.opacity = rp.toFixed(3);
+            vaultLockUi.style.transform = `scale(${(0.92 + 0.08 * rp).toFixed(3)})`;
+          }
+        }
+
+        // BEAT 5 (12.14 - 15.40): 4 Days Later Calendar Flip (DEC 25 -> DEC 29)
+        if (t >= 12.14 && t < 15.40) {
+          const dt = t - 12.14;
+          const step = Math.min(4, Math.floor(dt / 0.52));
+          const days = ["DEC 25", "DEC 26", "DEC 27", "DEC 28", "DEC 29"];
+          calDate.textContent = days[step];
+          calDate.style.color = step === 4 ? "#DC2626" : "#F4F4F5";
+          dots.forEach((dot, idx) => {
+            dot.className = idx <= step ? "day-dot active" : "day-dot";
+          });
+        }
+
+        // BEAT 6 (15.40 - 18.68): TV-Head STAND_05 (Not a Rumor)
+        if (t >= 15.40 && t < 18.68) {
+          const p = ease(clamp01((t - 15.40) / 3.28));
+          imgTv1.style.transform = `scale(${(1.0 + 0.05 * p).toFixed(4)}) translateZ(0)`;
+          bars1.forEach((b, i) => {
+            b.style.height = (4 + Math.round(12 * Math.abs(Math.sin(t * 9.2 + i * 0.85)))) + "px";
+          });
+        }
+
+        // BEATS 7 & 8 (18.68 - 26.46): Official Statement -> SEC Form 8-K Filing
+        if (t >= 18.68 && t < 26.46) {
+          const isSec = t >= 21.14;
+          if (!isSec) {
+            const dt = t - 18.68;
+            const p = ease(clamp01(dt / 0.45));
+            docHead.textContent = "GOOGLE · OFFICIAL STATEMENT";
+            docHlText.textContent = "CONFIRMED BREACH";
+            docHl.style.transform = `scaleX(${ease(clamp01((dt - 0.35) / 0.65)).toFixed(3)})`;
+            docSheet.style.transform = `translate(-50%, -50%) translate3d(0, ${(18 * (1 - p)).toFixed(1)}px, 0) scale(${(0.96 + 0.04 * p).toFixed(3)})`;
+          } else {
+            const dt = t - 21.14;
+            const p = ease(clamp01(dt / 0.45));
+            docHead.textContent = "U.S. SEC · FORM 8-K";
+            docHlText.textContent = "ALPHABET INC. · ITEM 1.05";
+            docHl.style.transform = `scaleX(${ease(clamp01((dt - 0.35) / 0.70)).toFixed(3)})`;
+            docSheet.style.transform = `translate(-50%, -50%) scale(${(0.98 + 0.05 * ease(clamp01(dt / 5.3))).toFixed(4)})`;
+          }
+        }
+
+        // BEAT 9 (26.46 - 30.22): 3 Clean News Masthead Cards
+        if (t >= 26.46 && t < 30.22) {
+          const dt = t - 26.46;
+          const cards = [[pGuard, 0.05], [pBloom, 0.65], [pCnbc, 1.30]];
+          for (const [el, delay] of cards) {
+            const cp = ease(clamp01((dt - delay) / 0.38));
+            el.style.opacity = cp.toFixed(3);
+            el.style.transform = `translate3d(0, ${(20 * (1 - cp)).toFixed(1)}px, 0) scale(${(0.94 + 0.06 * cp).toFixed(3)})`;
+          }
+        }
+
+        // BEAT 10 (30.22 - 35.00): TV-Head STAND_10 + Executive Punch-In
+        if (t >= 30.22) {
+          const dt = t - 30.22;
+          const isPunch = dt >= 2.10;
+          if (!isPunch) {
+            const p = ease(clamp01(dt / 2.10));
+            imgTv2.style.transformOrigin = "50% 34%";
+            imgTv2.style.transform = `scale(${(1.0 + 0.04 * p).toFixed(4)}) translateZ(0)`;
+            crt2.style.transform = "translate(-50%, -50%) scale(1)";
+          } else {
+            const p = ease(clamp01((dt - 2.10) / 2.68));
+            imgTv2.style.transformOrigin = "50% 34%";
+            imgTv2.style.transform = `scale(${(1.14 + 0.04 * p).toFixed(4)}) translateZ(0)`;
+            crt2.style.transform = "translate(-50%, -50%) scale(1.14)";
+          }
+          bars2.forEach((b, i) => {
+            b.style.height = (4 + Math.round(12 * Math.abs(Math.sin(t * 8.8 + i * 0.9)))) + "px";
+          });
+        }
+
+        // Single tight crimson flash accent at SEC Form 8-K reveal (21.14s)
+        flash.style.opacity = (Math.max(0, 1 - Math.abs(t - 21.14) / 0.12) * 0.34).toFixed(4);
+
+        const fadeIn = t < 0.25 ? 1 - ease(t / 0.25) : 0;
+        const fadeOut = t > DURATION - 0.70 ? easeOut(clamp01((t - (DURATION - 0.70)) / 0.70)) : 0;
+        black.style.opacity = Math.max(fadeIn, fadeOut).toFixed(4);
+      }
+
+      let curTime = 0;
+      const timeline = {
+        duration: () => DURATION,
+        totalDuration: () => DURATION,
+        time: (v) => { if (typeof v === "number") { curTime = v; renderAt(v); } return curTime; },
+        progress: (p) => { if (typeof p === "number") { curTime = p * DURATION; renderAt(curTime); } return curTime / DURATION; },
+        seek: (t) => { curTime = t; renderAt(t); return timeline; },
+        pause: () => timeline,
+        paused: () => true,
+      };
+      window.__timelines = window.__timelines || {};
+      window.__timelines["train-r1-blind-25-60"] = timeline;
+      window.__hf = { seek: (t) => timeline.seek(t) };
+      renderAt(0);
+    })();
+  </script>
+</body>
+</html>

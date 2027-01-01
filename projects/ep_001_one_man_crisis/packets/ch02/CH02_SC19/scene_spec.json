@@ -1,0 +1,174 @@
+{
+  "schemaVersion": "propaganda.scene-spec.v1",
+  "sceneId": "CH02_SC19",
+  "chapterId": "CH02",
+  "orderIndex": 18,
+  "isHook": false,
+  "startSec": 150.32,
+  "endSec": 161.72,
+  "durationSec": 11.4,
+  "narrationText": "Just 12 months later, by March 2021, he controlled more than $160 billion in stock market exposure, a hundredfold explosion in a single year.",
+  "clauses": [
+    {
+      "clauseIndex": 29,
+      "text": "Just 12 months later, by March 2021, he controlled more than $160 billion in stock market exposure, a hundredfold explosion in a single year.",
+      "startSec": 150.32,
+      "endSec": 161.2,
+      "wordCount": 24
+    }
+  ],
+  "entities": [
+    {
+      "text": "Just 12 months later",
+      "label": "DATE",
+      "startSec": 150.32,
+      "endSec": 151.6
+    },
+    {
+      "text": "March 2021",
+      "label": "DATE",
+      "startSec": 151.84,
+      "endSec": 153.28
+    },
+    {
+      "text": "more than $160 billion",
+      "label": "MONEY",
+      "startSec": 154,
+      "endSec": 156.56
+    },
+    {
+      "text": "a single year",
+      "label": "DATE",
+      "startSec": 160.36,
+      "endSec": 161.2
+    }
+  ],
+  "rawTriggers": [
+    {
+      "triggerId": "CH02_SC19_TR01",
+      "timeSec": 150.32,
+      "localTimeSec": 0,
+      "word": "Just 12 months later",
+      "source": "entity_mention",
+      "weight": 0.8,
+      "entityLabel": "DATE"
+    },
+    {
+      "triggerId": "CH02_SC19_TR05",
+      "timeSec": 150.56,
+      "localTimeSec": 0.24,
+      "word": "12",
+      "source": "numeric_fact",
+      "weight": 0.92,
+      "entityLabel": "NUMBER"
+    },
+    {
+      "triggerId": "CH02_SC19_TR02",
+      "timeSec": 151.84,
+      "localTimeSec": 1.52,
+      "word": "March 2021",
+      "source": "entity_mention",
+      "weight": 0.8,
+      "entityLabel": "DATE"
+    },
+    {
+      "triggerId": "CH02_SC19_TR06",
+      "timeSec": 152.16,
+      "localTimeSec": 1.84,
+      "word": "2021,",
+      "source": "numeric_fact",
+      "weight": 0.92,
+      "entityLabel": "NUMBER"
+    },
+    {
+      "triggerId": "CH02_SC19_TR03",
+      "timeSec": 154,
+      "localTimeSec": 3.68,
+      "word": "more than $160 billion",
+      "source": "numeric_fact",
+      "weight": 0.95,
+      "entityLabel": "MONEY"
+    },
+    {
+      "triggerId": "CH02_SC19_TR07",
+      "timeSec": 154.32,
+      "localTimeSec": 4,
+      "word": "$160",
+      "source": "numeric_fact",
+      "weight": 0.92,
+      "entityLabel": "NUMBER"
+    },
+    {
+      "triggerId": "CH02_SC19_TR04",
+      "timeSec": 160.36,
+      "localTimeSec": 10.04,
+      "word": "a single year",
+      "source": "entity_mention",
+      "weight": 0.8,
+      "entityLabel": "DATE"
+    }
+  ],
+  "activeTriggers": [
+    {
+      "triggerId": "CH02_SC19_TR05",
+      "timeSec": 150.56,
+      "localTimeSec": 0.24,
+      "word": "12",
+      "source": "numeric_fact",
+      "weight": 0.92,
+      "entityLabel": "NUMBER",
+      "kind": "shot_cut",
+      "motionHint": "switch_angle_or_broll"
+    },
+    {
+      "triggerId": "CH02_SC19_TR06",
+      "timeSec": 152.16,
+      "localTimeSec": 1.84,
+      "word": "2021,",
+      "source": "numeric_fact",
+      "weight": 0.92,
+      "entityLabel": "NUMBER",
+      "kind": "in_scene_motion",
+      "motionHint": "camera_push_or_callout_highlight"
+    },
+    {
+      "triggerId": "CH02_SC19_TR03",
+      "timeSec": 154,
+      "localTimeSec": 3.68,
+      "word": "more than $160 billion",
+      "source": "numeric_fact",
+      "weight": 0.95,
+      "entityLabel": "MONEY",
+      "kind": "shot_cut",
+      "motionHint": "switch_angle_or_broll"
+    },
+    {
+      "triggerId": "CH02_SC19_TR07",
+      "timeSec": 154.32,
+      "localTimeSec": 4,
+      "word": "$160",
+      "source": "numeric_fact",
+      "weight": 0.92,
+      "entityLabel": "NUMBER",
+      "kind": "in_scene_motion",
+      "motionHint": "camera_push_or_callout_highlight"
+    },
+    {
+      "triggerId": "CH02_SC19_TR04",
+      "timeSec": 160.36,
+      "localTimeSec": 10.04,
+      "word": "a single year",
+      "source": "entity_mention",
+      "weight": 0.8,
+      "entityLabel": "DATE",
+      "kind": "in_scene_motion",
+      "motionHint": "camera_push_or_callout_highlight"
+    }
+  ],
+  "pauseAfterMs": 520,
+  "sceneType": "data_chart_crash",
+  "selectedTemplateId": "stat-counter-impact",
+  "buildMode": "template",
+  "activationRatio": 0.75,
+  "cutRatio": 0.35
+}

@@ -1,0 +1,159 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "type": "object",
+  "properties": {
+    "projectId": {
+      "type": "string",
+      "minLength": 1
+    },
+    "items": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "assetId": {
+            "type": "string",
+            "minLength": 1
+          },
+          "type": {
+            "type": "string",
+            "enum": [
+              "image",
+              "video",
+              "background",
+              "png_element",
+              "icon",
+              "model_3d",
+              "map",
+              "audio",
+              "sfx",
+              "a_roll_pose"
+            ]
+          },
+          "sourceProvider": {
+            "type": "string",
+            "enum": [
+              "brand_kit",
+              "pixabay_mcp",
+              "local_upload",
+              "reference_extract",
+              "nano_banana",
+              "google_flow",
+              "elevenlabs",
+              "custom"
+            ]
+          },
+          "localPath": {
+            "type": "string",
+            "minLength": 1
+          },
+          "sha256": {
+            "type": "string"
+          },
+          "linkedSceneIds": {
+            "default": [],
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "licenseNote": {
+            "type": "string"
+          },
+          "tags": {
+            "default": [],
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "status": {
+            "type": "string",
+            "enum": [
+              "pending",
+              "in_progress",
+              "awaiting_approval",
+              "approved",
+              "rejected",
+              "stale",
+              "completed",
+              "failed"
+            ]
+          }
+        },
+        "required": [
+          "assetId",
+          "type",
+          "sourceProvider",
+          "localPath",
+          "linkedSceneIds",
+          "tags",
+          "status"
+        ],
+        "additionalProperties": false
+      }
+    },
+    "meta": {
+      "type": "object",
+      "properties": {
+        "schemaVersion": {
+          "default": "1.0.0",
+          "type": "string"
+        },
+        "version": {
+          "default": 1,
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 9007199254740991
+        },
+        "parentVersion": {
+          "default": null,
+          "anyOf": [
+            {
+              "type": "integer",
+              "minimum": 1,
+              "maximum": 9007199254740991
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "inputHash": {
+          "type": "string"
+        },
+        "updatedAt": {
+          "anyOf": [
+            {
+              "type": "string",
+              "format": "date-time",
+              "pattern": "^(?:(?:\\d\\d[2468][048]|\\d\\d[13579][26]|\\d\\d0[48]|[02468][048]00|[13579][26]00)-02-29|\\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\\d|30)|(?:02)-(?:0[1-9]|1\\d|2[0-8])))T(?:(?:[01]\\d|2[0-3]):[0-5]\\d:[0-5]\\d(?:\\.\\d+)?(?:Z|([+-](?:[01]\\d|2[0-3]):[0-5]\\d)))$"
+            },
+            {
+              "type": "string",
+              "minLength": 10
+            }
+          ]
+        },
+        "updatedBy": {
+          "default": "system",
+          "type": "string"
+        }
+      },
+      "required": [
+        "schemaVersion",
+        "version",
+        "parentVersion",
+        "updatedAt",
+        "updatedBy"
+      ],
+      "additionalProperties": false
+    }
+  },
+  "required": [
+    "projectId",
+    "items",
+    "meta"
+  ],
+  "additionalProperties": false
+}

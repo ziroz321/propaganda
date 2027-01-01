@@ -1,0 +1,14 @@
+{
+  "schemaVersion": "propaganda.media-requests.v1",
+  "sceneId": "CH01_SC04",
+  "chapterId": "CH01",
+  "requests": [
+    {
+      "requestId": "CH01_SC04_BG",
+      "slotRole": "background_video",
+      "assetType": "stock_video",
+      "query": "Viacom CBS more than half",
+      "rationale": "Contextual visual backing for system_diagram (CH01_SC04)."
+    }
+  ]
+}

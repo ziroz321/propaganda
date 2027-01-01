@@ -1,0 +1,98 @@
+{
+  "schemaVersion": "propaganda.scene-spec.v1",
+  "sceneId": "CH01_SC03",
+  "chapterId": "CH01",
+  "orderIndex": 2,
+  "isHook": true,
+  "startSec": 16.08,
+  "endSec": 22,
+  "durationSec": 5.92,
+  "narrationText": "20 billion climbing toward $30 billion dumped at steep discounts with zero mercy.",
+  "clauses": [
+    {
+      "clauseIndex": 2,
+      "text": "20 billion climbing toward $30 billion dumped at steep discounts with zero mercy.",
+      "startSec": 16.08,
+      "endSec": 22,
+      "wordCount": 13
+    }
+  ],
+  "entities": [
+    {
+      "text": "20 billion",
+      "label": "CARDINAL",
+      "startSec": 16.08,
+      "endSec": 16.84
+    },
+    {
+      "text": "$30 billion",
+      "label": "MONEY",
+      "startSec": 17.52,
+      "endSec": 18.8
+    },
+    {
+      "text": "zero",
+      "label": "CARDINAL",
+      "startSec": 20.8,
+      "endSec": 21.2
+    }
+  ],
+  "rawTriggers": [
+    {
+      "triggerId": "CH01_SC03_TR01",
+      "timeSec": 16.08,
+      "localTimeSec": 0,
+      "word": "20 billion",
+      "source": "numeric_fact",
+      "weight": 0.8,
+      "entityLabel": "CARDINAL"
+    },
+    {
+      "triggerId": "CH01_SC03_TR02",
+      "timeSec": 17.52,
+      "localTimeSec": 1.44,
+      "word": "$30 billion",
+      "source": "numeric_fact",
+      "weight": 0.95,
+      "entityLabel": "MONEY"
+    },
+    {
+      "triggerId": "CH01_SC03_TR03",
+      "timeSec": 20.8,
+      "localTimeSec": 4.72,
+      "word": "zero",
+      "source": "numeric_fact",
+      "weight": 0.8,
+      "entityLabel": "CARDINAL"
+    }
+  ],
+  "activeTriggers": [
+    {
+      "triggerId": "CH01_SC03_TR02",
+      "timeSec": 17.52,
+      "localTimeSec": 1.44,
+      "word": "$30 billion",
+      "source": "numeric_fact",
+      "weight": 0.95,
+      "entityLabel": "MONEY",
+      "kind": "shot_cut",
+      "motionHint": "switch_angle_or_broll"
+    },
+    {
+      "triggerId": "CH01_SC03_TR03",
+      "timeSec": 20.8,
+      "localTimeSec": 4.72,
+      "word": "zero",
+      "source": "numeric_fact",
+      "weight": 0.8,
+      "entityLabel": "CARDINAL",
+      "kind": "in_scene_motion",
+      "motionHint": "camera_push_or_callout_highlight"
+    }
+  ],
+  "pauseAfterMs": 0,
+  "sceneType": "cinematic_broll",
+  "buildMode": "custom",
+  "activationRatio": 0.7,
+  "cutRatio": 0.6
+}

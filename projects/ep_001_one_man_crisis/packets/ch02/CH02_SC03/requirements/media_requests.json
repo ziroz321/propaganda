@@ -1,0 +1,14 @@
+{
+  "schemaVersion": "propaganda.media-requests.v1",
+  "sceneId": "CH02_SC03",
+  "chapterId": "CH02",
+  "requests": [
+    {
+      "requestId": "CH02_SC03_BG",
+      "slotRole": "background_video",
+      "assetType": "stock_video",
+      "query": "2012 Bill Hwang's Tiger Asia Management",
+      "rationale": "Contextual visual backing for evidence_dossier (CH02_SC03)."
+    }
+  ]
+}

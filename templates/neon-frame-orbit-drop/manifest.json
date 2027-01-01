@@ -1,0 +1,14 @@
+{
+  "id": "neon-frame-orbit-drop",
+  "name": "Neon Frame Orbit Drop",
+  "version": "1.0.0",
+  "category": "software_ui_simulation",
+  "engine": "hyperframes",
+  "entryFile": "template.html",
+  "schemaFile": "schema.json",
+  "defaultConfigFile": "default.config.json",
+  "contactSheetPath": "preview/contact-sheet.png",
+  "supportsDynamicDuration": true,
+  "description": "A glowing neon perimeter traces rapidly while the camera arcs continuously from left (+38 deg) to right (-26 deg); every UI component and label drops simultaneously on the exact same frame with synchronized soft shadows.",
+  "tags": ["shotcraft", "ui-entrance", "neon-frame", "orbit", "simultaneous-drop", "software_ui_simulation"]
+}

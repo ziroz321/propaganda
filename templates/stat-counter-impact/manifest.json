@@ -1,0 +1,14 @@
+{
+  "id": "stat-counter-impact",
+  "name": "Stat Counter Impact",
+  "version": "1.0.0",
+  "category": "charts_infographics",
+  "engine": "hyperframes",
+  "entryFile": "template.html",
+  "schemaFile": "schema.json",
+  "defaultConfigFile": "default.config.json",
+  "contactSheetPath": "preview/contact-sheet.png",
+  "supportsDynamicDuration": true,
+  "description": "إبراز رقم مالي أو إحصائي ضخم بتصاعد عدّاد حتمي على خلفية سوداء نقية بلا بطاقات.",
+  "tags": ["stat", "counter", "finance", "impact", "cardless"]
+}

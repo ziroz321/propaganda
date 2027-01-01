@@ -1,0 +1,575 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=1920, height=1080, initial-scale=1.0" />
+<title>Comic Panel Split</title>
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+  html, body, #root {
+    width: 1920px;
+    height: 1080px;
+    overflow: hidden;
+    background: #07080A;
+    font-family: "Inter", "Space Grotesk", "IBM Plex Sans Arabic", sans-serif;
+    -webkit-font-smoothing: antialiased;
+  }
+  .layer-abs { position: absolute; inset: 0; overflow: hidden; }
+  .caption-box {
+    position: absolute;
+    background: #F3EADB;
+    border: 4px solid #0B0607;
+    box-shadow: 7px 7px 0 #0B0607;
+    padding: 14px 22px 16px;
+  }
+  .grain {
+    position: absolute; inset: 0; pointer-events: none; z-index: 9;
+    opacity: 0.08; mix-blend-mode: soft-light;
+    background-image: radial-gradient(rgba(255,255,255,0.22) 1px, transparent 0);
+    background-size: 4px 4px;
+  }
+</style>
+</head>
+<body>
+<div id="root" data-composition-id="panel-grid-moves" data-width="1920" data-height="1080" data-fps="30" data-duration="5.2"></div>
+<script>
+/*__PROPAGANDA_CONFIG__*/
+(function () {
+  const DEFAULT_CFG = {
+    durationSec: 5.2,
+    lensEngraving: "OPTICS 35mm 1:1.2 · SURVEILLANCE ARCHIVE · EVERY FRAME RECORDED",
+    accentColor: "#DC2626",
+    caption1Kicker: "ANGLE 01 · WIDE",
+    caption1Text: "Under watch.",
+    caption2Kicker: "ANGLE 02 · FOCUS",
+    caption2Text: "0.3 m → ∞",
+    caption3Kicker: "ANGLE 03 · MACRO",
+    caption3Text: "f/1.2",
+    posterKicker: "INVESTIGATIVE DOSSIER",
+    posterLine1: "Behind",
+    posterLine2: "the lens.",
+    posterSubtitle: "Three angles on the corporate surveillance economy."
+  };
+
+  const cfg = Object.assign({}, DEFAULT_CFG, window.__PROPAGANDA_CONFIG__ || {});
+  const DURATION = Math.max(3.0, Number(cfg.durationSec) || 5.2);
+  const root = document.getElementById("root");
+  root.setAttribute("data-duration", String(DURATION));
+
+  function cubicBezier(x1, y1, x2, y2) {
+    return function (x) {
+      if (x <= 0) return 0;
+      if (x >= 1) return 1;
+      let t = x;
+      for (let i = 0; i < 6; i++) {
+        const mt = 1 - t;
+        const bx = 3 * mt * mt * t * x1 + 3 * mt * t * t * x2 + t * t * t;
+        const dx = 3 * mt * mt * x1 + 6 * mt * t * (x2 - x1) + 3 * t * t * (1 - x2);
+        if (Math.abs(dx) < 1e-6) break;
+        t = Math.max(0, Math.min(1, t - (bx - x) / dx));
+      }
+      const mt = 1 - t;
+      return 3 * mt * mt * t * y1 + 3 * mt * t * t * y2 + t * t * t;
+    };
+  }
+  const EASE = {
+    easeOut: cubicBezier(0.16, 1, 0.3, 1),
+    easeIn: cubicBezier(0.55, 0.05, 0.85, 0.15),
+    easeInOut: cubicBezier(0.65, 0, 0.35, 1),
+    easeOutIn: cubicBezier(0.15, 0.85, 0.85, 0.15),
+    overshoot: cubicBezier(0.22, 1.35, 0.36, 1)
+  };
+  function solveSpring(tSec, stiffness, damping, mass) {
+    if (tSec <= 0) return 0;
+    const m = mass || 1, k = stiffness || 180, c = damping || 18;
+    const w0 = Math.sqrt(k / m), zeta = c / (2 * Math.sqrt(k * m));
+    if (zeta < 1) {
+      const wd = w0 * Math.sqrt(1 - zeta * zeta);
+      return 1 - Math.exp(-zeta * w0 * tSec) * (Math.cos(wd * tSec) + (zeta * w0 / wd) * Math.sin(wd * tSec));
+    }
+    return 1 - Math.exp(-w0 * tSec) * (1 + w0 * tSec);
+  }
+  function clamp(v, lo, hi) { return Math.max(lo, Math.min(hi, v)); }
+  function mix(a, b, t) { return a + (b - a) * t; }
+  function ramp(f, start, dur, easeFn) {
+    const p = clamp((f - start) / dur, 0, 1);
+    return easeFn ? easeFn(p) : p;
+  }
+
+  const C = {
+    ink: "#0B0607",
+    bg0: "#1C0C0F",
+    bg1: "#0E0708",
+    bg2: "#07080A",
+    cream: "#F3EADB",
+    cream2: "#B9AB9A",
+    red: cfg.accentColor || "#DC2626",
+    metal0: "#09090B",
+    metal1: "#1B1B1F"
+  };
+
+  const SPLIT = 20;
+  const BEAT = 4;
+  const POP = 5;
+  const CAP = 7;
+  const HOLD0 = SPLIT + 2 * BEAT + POP + 2; // 35
+  const EXP0 = 64;
+  const EXP_DUR = 16;
+  const EXP1 = EXP0 + EXP_DUR; // 80
+  const TITLE = 82;
+
+  const SLANT = 230;
+  const B1 = 750;
+  const B2 = 1405;
+  const HALF = 9;
+  const R = 300;
+  const DIST = ["0.3", "0.5", "0.7", "1", "2", "5", "∞"];
+
+  function panelBgHtml(lx, ly) {
+    return '<div class="layer-abs" style="background:linear-gradient(180deg,' + C.bg0 + ' 0%,' + C.bg1 + ' 55%,' + C.bg2 + ' 100%);">' +
+      '<div class="layer-abs" style="background:radial-gradient(ellipse 46% 56% at ' + lx + 'px ' + ly + 'px, rgba(220,38,38,0.34) 0%, rgba(220,38,38,0.08) 45%, rgba(220,38,38,0) 75%);"></div>' +
+      '<div class="layer-abs" style="background-image:radial-gradient(circle, rgba(220,38,38,0.5) 1.7px, transparent 2.3px);background-size:13px 13px;-webkit-mask-image:radial-gradient(ellipse 60% 70% at ' + lx + 'px ' + ly + 'px, rgba(0,0,0,0) 20%, rgba(0,0,0,0.55) 60%, rgba(0,0,0,0) 100%);mask-image:radial-gradient(ellipse 60% 70% at ' + lx + 'px ' + ly + 'px, rgba(0,0,0,0) 20%, rgba(0,0,0,0.55) 60%, rgba(0,0,0,0) 100%);opacity:0.6;"></div>' +
+    '</div>';
+  }
+
+  function buildLensSvg(id, tilt) {
+    const th = (tilt * Math.PI) / 180;
+    const cs = Math.cos(th);
+    const len = 400 * Math.sin(th);
+    const g = function (n) { return n + "_" + id; };
+
+    let barrelHtml = "";
+    if (tilt > 0) {
+      let ridges = "";
+      for (let k = -84; k <= 84; k += 5) {
+        const ph = (k * Math.PI) / 180;
+        const y = R * Math.sin(ph);
+        const xo = -R * cs * Math.cos(ph);
+        ridges += '<line x1="' + (xo - len * 0.32).toFixed(1) + '" y1="' + y.toFixed(1) + '" x2="' + (xo - len * 0.7).toFixed(1) + '" y2="' + y.toFixed(1) + '" stroke="' + (k % 10 === 0 ? 'rgba(255,255,255,0.10)' : 'rgba(0,0,0,0.55)') + '" stroke-width="2.2"/>';
+      }
+      const arc = function (x) { return "M" + x.toFixed(1) + "," + (-R) + " A" + (R * cs).toFixed(1) + "," + R + " 0 0 0 " + x.toFixed(1) + "," + R; };
+      barrelHtml = '<g>' +
+        '<ellipse cx="' + (-len).toFixed(1) + '" cy="0" rx="' + (R * cs).toFixed(1) + '" ry="' + R + '" fill="url(#' + g("side") + ')"/>' +
+        '<rect x="' + (-len).toFixed(1) + '" y="' + (-R) + '" width="' + len.toFixed(1) + '" height="' + (2 * R) + '" fill="url(#' + g("side") + ')"/>' +
+        '<ellipse cx="' + (-len).toFixed(1) + '" cy="0" rx="' + (R * cs * 0.9).toFixed(1) + '" ry="' + (R * 0.9) + '" fill="none" stroke="rgba(0,0,0,0.6)" stroke-width="6"/>' +
+        ridges +
+        '<path d="' + arc(-len * 0.3) + '" fill="none" stroke="rgba(0,0,0,0.7)" stroke-width="4"/>' +
+        '<path d="' + arc(-len * 0.72) + '" fill="none" stroke="rgba(0,0,0,0.7)" stroke-width="4"/>' +
+        '<path d="' + arc(-len * 0.84) + '" fill="none" stroke="rgba(0,0,0,0.7)" stroke-width="4"/>' +
+        '<path d="' + arc(-len * 0.88) + '" fill="none" stroke="' + C.red + '" stroke-width="5"/>' +
+      '</g>';
+    }
+
+    let knurl = "";
+    for (let i = 0; i < 120; i++) {
+      knurl += '<line x1="0" y1="-288" x2="0" y2="-263" stroke="' + (i % 2 ? 'rgba(0,0,0,0.75)' : 'rgba(255,255,255,0.08)') + '" stroke-width="3" transform="rotate(' + (i * 3) + ')"/>';
+    }
+    let distMarks = "";
+    DIST.forEach(function (d, i) {
+      const a = -66 + i * 22;
+      distMarks += '<g transform="rotate(' + a + ')"><line x1="0" y1="-259" x2="0" y2="-251" stroke="' + C.cream + '" stroke-width="2.4"/><text x="0" y="-240" text-anchor="middle" dominant-baseline="central" fill="' + (d === "∞" ? C.red : C.cream) + '" font-size="' + (d === "∞" ? 24 : 18) + '" font-weight="700" font-family="JetBrains Mono, monospace">' + d + '</text></g>';
+    });
+    for (let i = 0; i < 13; i++) {
+      distMarks += '<line x1="0" y1="-259" x2="0" y2="-254" stroke="' + C.cream2 + '" stroke-width="1.4" transform="rotate(' + (-66 + i * 11 + 5.5) + ')"/>';
+    }
+
+    let bladePlaceholders = "";
+    for (let i = 0; i < 11; i++) {
+      bladePlaceholders += '<path class="blade-' + i + '" d="" fill="#141418" stroke="rgba(255,255,255,0.10)" stroke-width="1.4"/>';
+    }
+
+    return '<svg id="svg-' + id + '" width="1920" height="1080" viewBox="0 0 1920 1080" style="position:absolute;inset:0;">' +
+      '<defs>' +
+        '<linearGradient id="' + g("side") + '" x1="0" y1="' + (-R) + '" x2="0" y2="' + R + '" gradientUnits="userSpaceOnUse">' +
+          '<stop offset="0" stop-color="' + C.metal0 + '"/><stop offset="0.16" stop-color="#4A464E"/><stop offset="0.3" stop-color="' + C.metal1 + '"/><stop offset="0.72" stop-color="' + C.metal0 + '"/><stop offset="0.9" stop-color="#3A1A1E"/><stop offset="1" stop-color="' + C.metal0 + '"/>' +
+        '</linearGradient>' +
+        '<radialGradient id="' + g("lip") + '" cx="-0.25" cy="-0.35" r="1.2"><stop offset="0" stop-color="#4B4950"/><stop offset="0.5" stop-color="' + C.metal1 + '"/><stop offset="1" stop-color="' + C.metal0 + '"/></radialGradient>' +
+        '<radialGradient id="' + g("glass") + '" cx="0.42" cy="0.4" r="0.7"><stop offset="0" stop-color="#1A1430"/><stop offset="0.55" stop-color="#0A0A18"/><stop offset="1" stop-color="#020206"/></radialGradient>' +
+        '<radialGradient id="' + g("deep") + '" cx="0.5" cy="0.5" r="0.5"><stop offset="0" stop-color="#2A0C1C"/><stop offset="0.6" stop-color="#0C0612"/><stop offset="1" stop-color="#040306"/></radialGradient>' +
+        '<filter id="' + g("soft") + '" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="5"/></filter>' +
+        '<clipPath id="' + g("iris") + '"><circle r="152"/></clipPath>' +
+        '<path id="' + g("name") + '" d="M -186,0 A 186,186 0 1 1 186,0 A 186,186 0 1 1 -186,0"/>' +
+      '</defs>' +
+      '<g class="cam-g">' +
+        '<ellipse cx="' + (tilt ? -120 : 0) + '" cy="' + (R + 40) + '" rx="' + (R * 1.3) + '" ry="50" fill="rgba(0,0,0,0.6)" filter="url(#' + g("soft") + ')"/>' +
+        barrelHtml +
+        '<g transform="scale(' + cs.toFixed(4) + ' 1)">' +
+          '<circle r="' + R + '" fill="url(#' + g("lip") + ')"/>' +
+          '<circle r="' + (R - 1) + '" fill="none" stroke="rgba(255,255,255,0.14)" stroke-width="2"/>' +
+          '<g class="focus-ring">' +
+            '<circle r="275" fill="none" stroke="#141417" stroke-width="28"/>' +
+            knurl +
+            '<circle r="260" fill="#101013"/>' +
+            '<circle r="260" fill="none" stroke="rgba(255,255,255,0.1)" stroke-width="1.5"/>' +
+            distMarks +
+          '</g>' +
+          '<path d="M -9,-300 L 9,-300 L 0,-287 Z" fill="' + C.red + '"/>' +
+          '<circle r="226" fill="#0D0D10"/>' +
+          '<circle r="223" fill="none" stroke="' + C.red + '" stroke-width="5"/>' +
+          '<circle r="219" fill="#111014"/>' +
+          '<text fill="' + C.cream2 + '" font-size="14" font-weight="600" letter-spacing="0.24em" font-family="JetBrains Mono, monospace"><textPath href="#' + g("name") + '" startOffset="2%">' + cfg.lensEngraving + '</textPath></text>' +
+          '<circle r="170" fill="#060508"/>' +
+          '<circle r="164" fill="url(#' + g("glass") + ')"/>' +
+          '<g clip-path="url(#' + g("iris") + ')"><circle r="152" fill="#0B0A0E"/>' + bladePlaceholders + '</g>' +
+          '<path class="iris-hole" d="" fill="url(#' + g("deep") + ')"/>' +
+          '<circle class="ring-1" r="70" fill="none" stroke="rgba(220,38,38,0.24)" stroke-width="3"/>' +
+          '<circle class="ring-2" r="38" fill="none" stroke="rgba(34,211,238,0.18)" stroke-width="2"/>' +
+          '<g filter="url(#' + g("soft") + ')">' +
+            '<path d="M -120,-60 A 135,135 0 0 1 20,-132" fill="none" stroke="rgba(220,38,38,0.52)" stroke-width="10" stroke-linecap="round"/>' +
+            '<path d="M 70,110 A 130,130 0 0 0 128,20" fill="none" stroke="rgba(34,211,238,0.42)" stroke-width="8" stroke-linecap="round"/>' +
+          '</g>' +
+          '<path d="M -98,-88 A 132,132 0 0 1 -30,-124" fill="none" stroke="rgba(255,255,255,0.75)" stroke-width="5" stroke-linecap="round"/>' +
+          '<rect x="-40" y="-150" width="120" height="46" rx="20" fill="rgba(255,255,255,0.07)" transform="rotate(28)" filter="url(#' + g("soft") + ')"/>' +
+          '<circle cx="-62" cy="-60" r="9" fill="rgba(255,255,255,0.7)" filter="url(#' + g("soft") + ')"/>' +
+          '<circle r="164" fill="none" stroke="rgba(255,255,255,0.12)" stroke-width="2"/>' +
+        '</g>' +
+      '</g>' +
+    '</svg>';
+  }
+
+  // Speed lines SVG for Panel 3 burst
+  let speedLinesHtml = "";
+  for (let i = 0; i < 40; i++) {
+    speedLinesHtml += '<line id="sl-' + i + '" x1="0" y1="0" x2="0" y2="0" stroke="' + (i % 3 ? C.cream : C.red) + '" stroke-width="3" stroke-opacity="0.52"/>';
+  }
+
+  root.innerHTML =
+    '<div class="layer-abs" style="background:' + C.ink + ';">' +
+      // Opening / Underlay layer
+      '<div id="open-layer" class="layer-abs">' +
+        panelBgHtml(1100, 520) +
+        buildLensSvg("open", 38) +
+        '<div id="open-dim" class="layer-abs" style="background:' + C.ink + ';opacity:0;"></div>' +
+      '</div>' +
+      // Panel 1 (Wide 3/4)
+      '<div id="p1" class="layer-abs" style="z-index:1;display:none;">' +
+        panelBgHtml(380, 560) +
+        buildLensSvg("p1", 38) +
+        '<div id="flash-1" class="layer-abs" style="background:' + C.cream + ';opacity:0;"></div>' +
+        '<div id="cap-1" class="caption-box" style="top:96px;left:88px;transform-origin:0% 0%;display:none;">' +
+          '<div style="font-family:\'JetBrains Mono\',monospace;font-size:20px;font-weight:800;color:' + C.red + ';letter-spacing:0.16em;">' + cfg.caption1Kicker + '</div>' +
+          '<div style="font-family:\'Space Grotesk\',sans-serif;font-size:40px;font-weight:800;color:' + C.ink + ';margin-top:4px;white-space:nowrap;">' + cfg.caption1Text + '</div>' +
+        '</div>' +
+      '</div>' +
+      // Panel 2 (Focus ring close-up)
+      '<div id="p2" class="layer-abs" style="z-index:2;display:none;">' +
+        panelBgHtml(1000, 900) +
+        buildLensSvg("p2", 0) +
+        '<div id="flash-2" class="layer-abs" style="background:' + C.cream + ';opacity:0;"></div>' +
+        '<div id="cap-2" class="caption-box" style="top:810px;left:800px;transform-origin:0% 0%;display:none;">' +
+          '<div style="font-family:\'JetBrains Mono\',monospace;font-size:20px;font-weight:800;color:' + C.red + ';letter-spacing:0.16em;">' + cfg.caption2Kicker + '</div>' +
+          '<div style="font-family:\'Space Grotesk\',sans-serif;font-size:40px;font-weight:800;color:' + C.ink + ';margin-top:4px;white-space:nowrap;">' + cfg.caption2Text + '</div>' +
+        '</div>' +
+      '</div>' +
+      // Panel 3 (Macro optics -> eats screen into poster)
+      '<div id="p3" class="layer-abs" style="z-index:3;display:none;">' +
+        panelBgHtml(1500, 540) +
+        buildLensSvg("p3", 0) +
+        '<svg id="speed-lines" width="1920" height="1080" style="position:absolute;inset:0;display:none;">' + speedLinesHtml + '</svg>' +
+        '<div id="flash-3" class="layer-abs" style="background:' + C.cream + ';opacity:0;"></div>' +
+        '<div id="cap-3-wrap" class="layer-abs">' +
+          '<div id="cap-3" class="caption-box" style="top:96px;right:92px;transform-origin:100% 0%;display:none;">' +
+            '<div style="font-family:\'JetBrains Mono\',monospace;font-size:20px;font-weight:800;color:' + C.red + ';letter-spacing:0.16em;">' + cfg.caption3Kicker + '</div>' +
+            '<div style="font-family:\'Space Grotesk\',sans-serif;font-size:40px;font-weight:800;color:' + C.ink + ';margin-top:4px;white-space:nowrap;">' + cfg.caption3Text + '</div>' +
+          '</div>' +
+        '</div>' +
+        // Poster dark scrim + headline (appears after EXP1)
+        '<div id="poster-scrim" class="layer-abs" style="background:linear-gradient(90deg, rgba(7,8,10,0.92) 0%, rgba(7,8,10,0.62) 34%, rgba(7,8,10,0) 54%);opacity:0;"></div>' +
+        '<div id="poster-headline" style="position:absolute;left:120px;top:290px;color:' + C.cream + ';display:none;">' +
+          '<div id="ph-kicker" style="display:flex;align-items:center;gap:14px;font-family:\'JetBrains Mono\',monospace;font-size:22px;font-weight:700;letter-spacing:0.22em;color:' + C.red + ';">' +
+            '<span style="width:12px;height:12px;background:' + C.red + ';display:inline-block;"></span>' +
+            '<span>' + cfg.posterKicker + '</span>' +
+          '</div>' +
+          '<div style="font-family:\'Space Grotesk\',sans-serif;font-size:150px;font-weight:850;margin-top:24px;line-height:0.96;letter-spacing:-0.04em;">' +
+            '<div style="overflow:hidden;"><div id="ph-l1">' + cfg.posterLine1 + '</div></div>' +
+            '<div style="overflow:hidden;"><div id="ph-l2" style="color:' + C.cream + ';">' + cfg.posterLine2 + '</div></div>' +
+          '</div>' +
+          '<div id="ph-sub" style="font-size:36px;font-weight:450;color:' + C.cream2 + ';margin-top:34px;max-width:640px;line-height:1.35;">' + cfg.posterSubtitle + '</div>' +
+        '</div>' +
+      '</div>' +
+      // Diagonal comic seams SVG
+      '<svg id="seams-svg" width="1920" height="1080" style="position:absolute;inset:0;z-index:5;pointer-events:none;">' +
+        '<defs><filter id="seamSoft" x="-50%" y="-10%" width="200%" height="120%"><feGaussianBlur stdDeviation="8"/></filter></defs>' +
+        '<g id="seam-1" style="display:none;">' +
+          '<line class="s-sh" stroke="rgba(0,0,0,0.55)" stroke-width="34" filter="url(#seamSoft)"/>' +
+          '<line class="s-ink" stroke="' + C.ink + '" stroke-width="20"/>' +
+          '<line class="s-core" stroke="' + C.cream + '" stroke-width="11"/>' +
+        '</g>' +
+        '<g id="seam-2" style="display:none;">' +
+          '<line class="s-sh" stroke="rgba(0,0,0,0.55)" stroke-width="34" filter="url(#seamSoft)"/>' +
+          '<line class="s-ink" stroke="' + C.ink + '" stroke-width="20"/>' +
+          '<line class="s-core" stroke="' + C.cream + '" stroke-width="11"/>' +
+        '</g>' +
+      '</svg>' +
+      '<div class="layer-abs" style="background:radial-gradient(ellipse 100% 100% at 50% 50%, transparent 45%, rgba(5,1,2,0.52) 100%);z-index:7;pointer-events:none;"></div>' +
+      '<div class="grain"></div>' +
+    '</div>';
+
+  // Cache lens SVG handles
+  function getLensHandles(id) {
+    const svg = document.getElementById("svg-" + id);
+    const blades = [];
+    for (let i = 0; i < 11; i++) blades.push(svg.querySelector(".blade-" + i));
+    return {
+      camG: svg.querySelector(".cam-g"),
+      focusRing: svg.querySelector(".focus-ring"),
+      blades: blades,
+      hole: svg.querySelector(".iris-hole"),
+      r1: svg.querySelector(".ring-1"),
+      r2: svg.querySelector(".ring-2")
+    };
+  }
+  const lenses = {
+    open: getLensHandles("open"),
+    p1: getLensHandles("p1"),
+    p2: getLensHandles("p2"),
+    p3: getLensHandles("p3")
+  };
+
+  function updateLens(h, cam, focus, aperture) {
+    h.camG.setAttribute("transform", "translate(" + (cam.cx - cam.s * cam.fx).toFixed(2) + " " + (cam.cy - cam.s * cam.fy).toFixed(2) + ") scale(" + cam.s.toFixed(4) + ")");
+    h.focusRing.setAttribute("transform", "rotate(" + focus.toFixed(2) + ")");
+    const open = mix(128, 74, aperture);
+    const rot = aperture * 18;
+    const poly = [];
+    for (let i = 0; i < 11; i++) {
+      const a = ((i / 11) * 360 + rot) * (Math.PI / 180);
+      poly.push([open * Math.cos(a), open * Math.sin(a)]);
+    }
+    let holeD = "";
+    for (let i = 0; i < 11; i++) {
+      holeD += (i ? "L" : "M") + poly[i][0].toFixed(1) + "," + poly[i][1].toFixed(1);
+      const p = poly[i], q = poly[(i + 1) % 11];
+      const a0 = Math.atan2(p[1], p[0]) + 1.05, a1 = Math.atan2(q[1], q[0]) + 1.05;
+      const mid = (a0 + a1) / 2;
+      const lit = 0.5 + 0.5 * Math.cos(mid + 2.3);
+      const v = Math.round(10 + lit * 30);
+      h.blades[i].setAttribute("d", "M" + p[0].toFixed(1) + "," + p[1].toFixed(1) + " L" + q[0].toFixed(1) + "," + q[1].toFixed(1) + " L" + (200 * Math.cos(a1)).toFixed(1) + "," + (200 * Math.sin(a1)).toFixed(1) + " L" + (200 * Math.cos(a0)).toFixed(1) + "," + (200 * Math.sin(a0)).toFixed(1) + " Z");
+      h.blades[i].setAttribute("fill", "rgb(" + v + "," + (v - 2) + "," + (v + 4) + ")");
+    }
+    h.hole.setAttribute("d", holeD + "Z");
+    h.r1.setAttribute("r", (open * 0.55).toFixed(1));
+    h.r2.setAttribute("r", (open * 0.30).toFixed(1));
+  }
+
+  const openLayer = document.getElementById("open-layer");
+  const openDim = document.getElementById("open-dim");
+  const p1 = document.getElementById("p1");
+  const p2 = document.getElementById("p2");
+  const p3 = document.getElementById("p3");
+  const flash1 = document.getElementById("flash-1");
+  const flash2 = document.getElementById("flash-2");
+  const flash3 = document.getElementById("flash-3");
+  const cap1 = document.getElementById("cap-1");
+  const cap2 = document.getElementById("cap-2");
+  const cap3 = document.getElementById("cap-3");
+  const cap3Wrap = document.getElementById("cap-3-wrap");
+  const speedLinesSvg = document.getElementById("speed-lines");
+  const slLines = [];
+  for (let i = 0; i < 40; i++) slLines.push(document.getElementById("sl-" + i));
+  const seam1 = document.getElementById("seam-1");
+  const seam2 = document.getElementById("seam-2");
+  const posterScrim = document.getElementById("poster-scrim");
+  const posterHeadline = document.getElementById("poster-headline");
+  const phKicker = document.getElementById("ph-kicker");
+  const phL1 = document.getElementById("ph-l1");
+  const phL2 = document.getElementById("ph-l2");
+  const phSub = document.getElementById("ph-sub");
+
+  function setSeam(g, x, d) {
+    if (d <= 0) { g.style.display = "none"; return; }
+    g.style.display = "block";
+    const y2 = -20 + 1120 * d;
+    const x2 = x - SLANT * ((y2 + 20) / 1080);
+    const sh = g.querySelector(".s-sh");
+    const ink = g.querySelector(".s-ink");
+    const core = g.querySelector(".s-core");
+    sh.setAttribute("x1", (x + 4).toFixed(1)); sh.setAttribute("y1", "-20");
+    sh.setAttribute("x2", (x2 + 4).toFixed(1)); sh.setAttribute("y2", y2.toFixed(1));
+    ink.setAttribute("x1", x.toFixed(1)); ink.setAttribute("y1", "-20");
+    ink.setAttribute("x2", x2.toFixed(1)); ink.setAttribute("y2", y2.toFixed(1));
+    core.setAttribute("x1", x.toFixed(1)); core.setAttribute("y1", "-20");
+    core.setAttribute("x2", x2.toFixed(1)); core.setAttribute("y2", y2.toFixed(1));
+  }
+
+  function updateCaption(el, f, at, tilt) {
+    if (f < at) { el.style.display = "none"; return; }
+    el.style.display = "block";
+    const p = ramp(f, at, 9, EASE.overshoot);
+    el.style.transform = "rotate(" + tilt + "deg) scale(" + mix(1.25, 1, p).toFixed(3) + ")";
+    el.style.opacity = clamp(ramp(f, at, 3, null), 0, 1).toFixed(3);
+  }
+
+  function expandAt(f) {
+    if (f < EXP0) return 0;
+    const pre = ramp(f, EXP0, 2, EASE.easeOut);
+    const go = ramp(f, EXP0 + 2, EXP_DUR - 2, EASE.easeOut);
+    return -0.03 * pre * (1 - go) + go;
+  }
+
+  let currentTime = 0;
+  function seek(tSec) {
+    currentTime = clamp(Number(tSec) || 0, 0, DURATION);
+    const f = (currentTime / DURATION) * 156;
+
+    const aperture = ramp(f, HOLD0 - 2, 30, EASE.easeOut) * (1 - 0.55 * ramp(f, 100, 50, EASE.easeInOut));
+    const focus = -18 + 26 * ramp(f, HOLD0 - 4, 30, EASE.easeOut);
+
+    const cut0 = SPLIT;
+    const cut1 = SPLIT + BEAT;
+    const cut2 = SPLIT + 2 * BEAT;
+
+    // Opening fullscreen 3/4 side shot
+    if (f < SPLIT) {
+      openLayer.style.display = "block";
+      openDim.style.opacity = "0";
+      const push = ramp(f, 0, SPLIT, null);
+      updateLens(lenses.open, { fx: -90, fy: 0, cx: 1040, cy: 560, s: 1.12 * (1 + 0.04 * push) }, focus, aperture);
+      p1.style.display = "none";
+      p2.style.display = "none";
+      p3.style.display = "none";
+      seam1.style.display = "none";
+      seam2.style.display = "none";
+      return;
+    }
+
+    const hold = ramp(f, HOLD0, EXP0 - HOLD0, EASE.easeInOut);
+    const exp = expandAt(f);
+    const e = mix(B2 + 5, -SLANT - 40, exp);
+    const isPoster = f >= EXP1;
+
+    // Underlay
+    if (f < cut2 + 2) {
+      openLayer.style.display = "block";
+      openDim.style.opacity = "0.72";
+      updateLens(lenses.open, { fx: -90, fy: 0, cx: 1040, cy: 560, s: 1.12 * 1.04 }, focus, aperture);
+    } else {
+      openLayer.style.display = "none";
+    }
+
+    // Panel 1
+    if (!isPoster && f >= cut0) {
+      p1.style.display = "block";
+      p1.style.clipPath = "polygon(0px 0px, " + (B1 - HALF) + "px 0px, " + (B1 - SLANT - HALF) + "px 1080px, 0px 1080px)";
+      const pop = ramp(f, cut0, POP, EASE.easeOut);
+      p1.style.transformOrigin = "330px 540px";
+      p1.style.transform = "scale(" + mix(1.07, 1, pop).toFixed(4) + ")";
+      flash1.style.opacity = (0.55 * (1 - ramp(f, cut0, 4, EASE.easeOut))).toFixed(3);
+      updateLens(lenses.p1, { fx: -90, fy: 0, cx: 360, cy: 590, s: 0.68 * (1 + 0.035 * hold) }, focus, aperture);
+      updateCaption(cap1, f, cut0 + CAP, -2);
+    } else {
+      p1.style.display = "none";
+    }
+
+    // Panel 2
+    if (!isPoster && f >= cut1) {
+      p2.style.display = "block";
+      p2.style.clipPath = "polygon(" + (B1 + HALF) + "px 0px, " + (B2 - HALF) + "px 0px, " + (B2 - SLANT - HALF) + "px 1080px, " + (B1 - SLANT + HALF) + "px 1080px)";
+      const pop = ramp(f, cut1, POP, EASE.easeOut);
+      p2.style.transformOrigin = "962px 540px";
+      p2.style.transform = "scale(" + mix(1.07, 1, pop).toFixed(4) + ")";
+      flash2.style.opacity = (0.55 * (1 - ramp(f, cut1, 4, EASE.easeOut))).toFixed(3);
+      updateLens(lenses.p2, { fx: 0, fy: -240, cx: 1010, cy: 300, s: 2.3 * (1 + 0.03 * hold) }, focus, aperture);
+      updateCaption(cap2, f, cut1 + CAP, 1.5);
+    } else {
+      p2.style.display = "none";
+    }
+
+    // Panel 3 (and final Poster)
+    if (f >= cut2) {
+      p3.style.display = "block";
+      if (isPoster) {
+        p3.style.clipPath = "none";
+        p3.style.transform = "scale(1)";
+      } else {
+        p3.style.clipPath = "polygon(" + (e + HALF).toFixed(1) + "px 0px, 1920px 0px, 1920px 1080px, " + (e - SLANT + HALF).toFixed(1) + "px 1080px)";
+        const pop = ramp(f, cut2, POP, EASE.easeOut);
+        p3.style.transformOrigin = "1610px 540px";
+        p3.style.transform = "scale(" + mix(1.07, 1, pop).toFixed(4) + ")";
+      }
+      flash3.style.opacity = (0.55 * (1 - ramp(f, cut2, 4, EASE.easeOut))).toFixed(3);
+
+      const ee = Math.max(0, exp);
+      const cam3 = {
+        fx: 0, fy: 0, cy: 540,
+        cx: mix(1640, 1360, ee),
+        s: mix(2.2 + hold * 0.06, 2.45, ee) * (1 + 0.015 * ramp(f, EXP1, 76, EASE.easeInOut))
+      };
+      updateLens(lenses.p3, cam3, focus, aperture);
+
+      // Speed lines burst on Panel 3 entry
+      const slT = (f - cut2) / 12;
+      if (slT >= 0 && slT <= 1) {
+        speedLinesSvg.style.display = "block";
+        speedLinesSvg.style.opacity = (1 - EASE.easeOut(slT)).toFixed(3);
+        for (let i = 0; i < 40; i++) {
+          const hh = Math.sin(i * 91.7) * 43758.5;
+          const r = hh - Math.floor(hh);
+          const a = (i / 40) * Math.PI * 2 + r * 0.1;
+          const r0 = 470 + r * 160 + slT * 120;
+          const ln = slLines[i];
+          ln.setAttribute("x1", (1640 + Math.cos(a) * r0).toFixed(1));
+          ln.setAttribute("y1", (540 + Math.sin(a) * r0).toFixed(1));
+          ln.setAttribute("x2", (1640 + Math.cos(a) * 1300).toFixed(1));
+          ln.setAttribute("y2", (540 + Math.sin(a) * 1300).toFixed(1));
+          ln.setAttribute("stroke-width", (2 + r * 4).toFixed(1));
+        }
+      } else {
+        speedLinesSvg.style.display = "none";
+      }
+
+      // Caption 3 fades out as sweep begins
+      const capOut = 1 - ramp(f, EXP0 + 1, 6, EASE.easeIn);
+      cap3Wrap.style.opacity = capOut.toFixed(3);
+      updateCaption(cap3, f, cut2 + CAP, -1.5);
+
+      // Poster Scrim + Headline
+      if (isPoster) {
+        posterScrim.style.opacity = ramp(f, EXP1, 10, EASE.easeOut).toFixed(3);
+        posterHeadline.style.display = "block";
+        const kP = ramp(f, TITLE - 2, 10, EASE.easeOut);
+        const l1P = ramp(f, TITLE, 18, EASE.easeOut);
+        const l2P = ramp(f, TITLE + 6, 18, EASE.easeOut);
+        const sP = ramp(f, TITLE + 14, 18, EASE.easeOut);
+        phKicker.style.opacity = kP.toFixed(3);
+        phL1.style.transform = "translateY(" + mix(160, 0, l1P).toFixed(1) + "px)";
+        phL2.style.transform = "translateY(" + mix(160, 0, l2P).toFixed(1) + "px)";
+        phSub.style.opacity = sP.toFixed(3);
+        phSub.style.filter = "blur(" + mix(10, 0, sP).toFixed(1) + "px)";
+      } else {
+        posterScrim.style.opacity = "0";
+        posterHeadline.style.display = "none";
+      }
+    } else {
+      p3.style.display = "none";
+    }
+
+    // Seams
+    if (!isPoster) {
+      if (e > B1 + HALF) setSeam(seam1, B1, ramp(f, cut1 - 1, 3, EASE.easeOut));
+      else seam1.style.display = "none";
+      setSeam(seam2, f < EXP0 ? B2 : e, ramp(f, cut2 - 1, 3, EASE.easeOut));
+    } else {
+      seam1.style.display = "none";
+      seam2.style.display = "none";
+    }
+  }
+
+  const tl = {
+    seek: function (t) { seek(t); return tl; },
+    time: function (t) { if (t !== undefined) { seek(t); return tl; } return currentTime; },
+    progress: function (p) { if (p !== undefined) { seek(p * DURATION); return tl; } return currentTime / DURATION; },
+    duration: function () { return DURATION; },
+    totalDuration: function () { return DURATION; },
+    pause: function () { return tl; },
+    paused: function () { return true; }
+  };
+
+  window.__timelines = window.__timelines || {};
+  window.__timelines["panel-grid-moves"] = tl;
+  window.__hf = { seek: seek };
+  seek(0);
+})();
+</script>
+</body>
+</html>

@@ -1,0 +1,14 @@
+{
+  "id": "steep-tilt-glide",
+  "name": "Steep Tilt Glide",
+  "version": "1.0.0",
+  "category": "camera_motion",
+  "engine": "hyperframes",
+  "entryFile": "template.html",
+  "schemaFile": "schema.json",
+  "defaultConfigFile": "default.config.json",
+  "contactSheetPath": "preview/contact-sheet.png",
+  "supportsDynamicDuration": true,
+  "description": "Fixed camera looking at a steep 60-degree 3D wall of financial dossiers that glides horizontally along its own plane with velocity-driven triple motion ghosts, staggered floating typography drop, and darkness-to-light unveil.",
+  "tags": ["shotcraft", "camera", "3d", "steep-tilt", "motion-ghost", "ui-entrance", "dossier"]
+}

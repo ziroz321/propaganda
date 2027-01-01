@@ -1,0 +1,14 @@
+{
+  "id": "brand-ink-open",
+  "name": "Brand Ink Open",
+  "version": "1.0.0",
+  "category": "kinetic_typography",
+  "engine": "hyperframes",
+  "entryFile": "template.html",
+  "schemaFile": "schema.json",
+  "defaultConfigFile": "default.config.json",
+  "contactSheetPath": "preview/contact-sheet.png",
+  "supportsDynamicDuration": true,
+  "description": "Editorial ink opening: SVG crosshair draw-on, glyph-by-glyph letterpress wordmark with crimson under-glint, monospace typewriter kicker with blinking block cursor, 1-second hold, and crisp upward dissolve.",
+  "tags": ["shotcraft", "opening", "letterpress", "crosshair", "typewriter", "editorial"]
+}

@@ -1,0 +1,60 @@
+{
+  "schemaVersion": "propaganda.scene-module.v1",
+  "sceneId": "CH02_SC10",
+  "mode": "template",
+  "templateId": "steep-tilt-glide",
+  "templateConfig": {
+    "durationSec": 9.04,
+    "brandTitle": "Morgan Stanley",
+    "sectionHeading": "Rival banks",
+    "accentColor": "1",
+    "rightHeading": "Morgan Stanley",
+    "rightBadge": "Credit Suisse",
+    "rightRows": [
+      "Morgan Stanley opened its doors",
+      "Credit Suisse welcomed him in"
+    ]
+  },
+  "templateOffsetSec": 0.15,
+  "templateSpeed": 1,
+  "shots": [
+    {
+      "shotIndex": 0,
+      "startLocalSec": 0,
+      "endLocalSec": 4.36,
+      "mode": "template",
+      "templateOffsetSec": 0.15,
+      "templateSpeed": 1,
+      "framing": "wide",
+      "cutTransition": "hard_cut"
+    },
+    {
+      "shotIndex": 1,
+      "startLocalSec": 4.36,
+      "endLocalSec": 7.12,
+      "mode": "broll",
+      "templateOffsetSec": 0.15,
+      "templateSpeed": 1,
+      "framing": "wide",
+      "cutTransition": "hard_cut"
+    },
+    {
+      "shotIndex": 2,
+      "startLocalSec": 7.12,
+      "endLocalSec": 9.04,
+      "mode": "template",
+      "templateOffsetSec": 0.15,
+      "templateSpeed": 1,
+      "framing": "wide",
+      "cutTransition": "hard_cut"
+    }
+  ],
+  "cameraPreset": "wide_push",
+  "openingVisual": "OpeningVisual.png",
+  "closingVisual": "ClosingVisual.png",
+  "appliedTriggerIds": [
+    "CH02_SC10_TR01",
+    "CH02_SC10_TR05",
+    "CH02_SC10_TR04"
+  ]
+}

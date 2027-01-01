@@ -1,0 +1,195 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "type": "object",
+  "properties": {
+    "projectId": {
+      "type": "string",
+      "minLength": 1
+    },
+    "topic": {
+      "type": "string",
+      "minLength": 1
+    },
+    "narrativeAngle": {
+      "type": "string",
+      "minLength": 1
+    },
+    "coreMessage": {
+      "type": "string",
+      "minLength": 1
+    },
+    "packaging": {
+      "type": "object",
+      "properties": {
+        "titleCandidates": {
+          "minItems": 1,
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "thumbnailConcepts": {
+          "minItems": 1,
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "hookStrategy": {
+          "type": "string",
+          "minLength": 1
+        }
+      },
+      "required": [
+        "titleCandidates",
+        "thumbnailConcepts",
+        "hookStrategy"
+      ],
+      "additionalProperties": false
+    },
+    "hook": {
+      "type": "string",
+      "minLength": 1
+    },
+    "chapters": {
+      "minItems": 1,
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "chapterId": {
+            "type": "string",
+            "pattern": "^CH\\d{2}$"
+          },
+          "order": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 9007199254740991
+          },
+          "title": {
+            "type": "string",
+            "minLength": 1
+          },
+          "narrativeGoal": {
+            "type": "string",
+            "minLength": 1
+          },
+          "keyEvents": {
+            "minItems": 1,
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "turningPoint": {
+            "type": "string"
+          },
+          "estimatedDurationSec": {
+            "type": "number",
+            "exclusiveMinimum": 0
+          }
+        },
+        "required": [
+          "chapterId",
+          "order",
+          "title",
+          "narrativeGoal",
+          "keyEvents",
+          "estimatedDurationSec"
+        ],
+        "additionalProperties": false
+      }
+    },
+    "climax": {
+      "type": "string",
+      "minLength": 1
+    },
+    "conclusion": {
+      "type": "string",
+      "minLength": 1
+    },
+    "status": {
+      "type": "string",
+      "enum": [
+        "pending",
+        "in_progress",
+        "awaiting_approval",
+        "approved",
+        "rejected",
+        "stale",
+        "completed",
+        "failed"
+      ]
+    },
+    "meta": {
+      "type": "object",
+      "properties": {
+        "schemaVersion": {
+          "default": "1.0.0",
+          "type": "string"
+        },
+        "version": {
+          "default": 1,
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 9007199254740991
+        },
+        "parentVersion": {
+          "default": null,
+          "anyOf": [
+            {
+              "type": "integer",
+              "minimum": 1,
+              "maximum": 9007199254740991
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "inputHash": {
+          "type": "string"
+        },
+        "updatedAt": {
+          "anyOf": [
+            {
+              "type": "string",
+              "format": "date-time",
+              "pattern": "^(?:(?:\\d\\d[2468][048]|\\d\\d[13579][26]|\\d\\d0[48]|[02468][048]00|[13579][26]00)-02-29|\\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\\d|30)|(?:02)-(?:0[1-9]|1\\d|2[0-8])))T(?:(?:[01]\\d|2[0-3]):[0-5]\\d:[0-5]\\d(?:\\.\\d+)?(?:Z|([+-](?:[01]\\d|2[0-3]):[0-5]\\d)))$"
+            },
+            {
+              "type": "string",
+              "minLength": 10
+            }
+          ]
+        },
+        "updatedBy": {
+          "default": "system",
+          "type": "string"
+        }
+      },
+      "required": [
+        "schemaVersion",
+        "version",
+        "parentVersion",
+        "updatedAt",
+        "updatedBy"
+      ],
+      "additionalProperties": false
+    }
+  },
+  "required": [
+    "projectId",
+    "topic",
+    "narrativeAngle",
+    "coreMessage",
+    "packaging",
+    "hook",
+    "chapters",
+    "climax",
+    "conclusion",
+    "status",
+    "meta"
+  ],
+  "additionalProperties": false
+}

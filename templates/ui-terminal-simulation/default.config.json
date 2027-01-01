@@ -1,0 +1,12 @@
+{
+  "heading": "تحليل تدفقات الذكاء الاصطناعي والعائد الشهري",
+  "accentColor": "#22D3EE",
+  "alertColor": "#DC2626",
+  "entries": [
+    { "label": "عدد المستخدمين النشطين", "value": "1,420,000", "appearAtMs": 300 },
+    { "label": "متوسط العائد لكل عميل", "value": "$19.50", "appearAtMs": 1400 },
+    { "label": "تكلفة الحوسبة الشهرية", "value": "$3,800,000", "alert": true, "appearAtMs": 2600 },
+    { "label": "صافي التدفق النقدي", "value": "+$23,890,000", "appearAtMs": 3900 }
+  ],
+  "durationSec": 7
+}

@@ -1,0 +1,178 @@
+<svg xmlns="http://www.w3.org/2000/svg" height="774" viewBox="0 0 1376 774" width="1376">
+  <defs>
+    
+    <filter color-interpolation-filters="sRGB" filterUnits="userSpaceOnUse" height="140%" id="glow-amber" width="140%" x="-20%" y="-20%">
+      <feGaussianBlur in="SourceGraphic" result="blur" stdDeviation="4.5"/>
+      <feMerge>
+        <feMergeNode in="blur"/>
+        <feMergeNode in="SourceGraphic"/>
+      </feMerge>
+    </filter>
+
+    <filter color-interpolation-filters="sRGB" filterUnits="userSpaceOnUse" height="140%" id="glow-cyan" width="140%" x="-20%" y="-20%">
+      <feGaussianBlur in="SourceGraphic" result="blur" stdDeviation="4.5"/>
+      <feMerge>
+        <feMergeNode in="blur"/>
+        <feMergeNode in="SourceGraphic"/>
+      </feMerge>
+    </filter>
+
+    <filter color-interpolation-filters="sRGB" filterUnits="userSpaceOnUse" height="140%" id="node-glow-amber" width="140%" x="-20%" y="-20%">
+      <feGaussianBlur in="SourceGraphic" result="blurWide" stdDeviation="11"/>
+      <feGaussianBlur in="SourceGraphic" result="blurTight" stdDeviation="4"/>
+      <feMerge>
+        <feMergeNode in="blurWide"/>
+        <feMergeNode in="blurTight"/>
+        <feMergeNode in="SourceGraphic"/>
+      </feMerge>
+    </filter>
+
+    <filter color-interpolation-filters="sRGB" filterUnits="userSpaceOnUse" height="140%" id="node-glow-cyan" width="140%" x="-20%" y="-20%">
+      <feGaussianBlur in="SourceGraphic" result="blurWide" stdDeviation="11"/>
+      <feGaussianBlur in="SourceGraphic" result="blurTight" stdDeviation="4"/>
+      <feMerge>
+        <feMergeNode in="blurWide"/>
+        <feMergeNode in="blurTight"/>
+        <feMergeNode in="SourceGraphic"/>
+      </feMerge>
+    </filter>
+
+    
+    <radialGradient cx="50%" cy="50%" id="halo-amber" r="50%">
+      <stop offset="0%" stop-color="#FFB830" stop-opacity="0.42"/>
+      <stop offset="45%" stop-color="#F5A623" stop-opacity="0.14"/>
+      <stop offset="100%" stop-color="#F5A623" stop-opacity="0"/>
+    </radialGradient>
+
+    <radialGradient cx="50%" cy="50%" id="halo-cyan" r="50%">
+      <stop offset="0%" stop-color="#40EFFF" stop-opacity="0.42"/>
+      <stop offset="45%" stop-color="#00E5FF" stop-opacity="0.14"/>
+      <stop offset="100%" stop-color="#00E5FF" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+
+  
+  <g id="layer-base-map">
+    <rect fill="#0A0B0E" height="774" width="1376" x="0" y="0"/>
+    <image height="774" href="596a1c4f-ffff-5ed6-aa6d-ef4b3aee3106.jpg" preserveAspectRatio="xMidYMid slice" width="1376" x="0" y="0"/>
+  </g>
+
+  
+  <g id="layer-editorial-frame" opacity="0.55" pointer-events="none">
+    
+    <rect fill="none" height="702" stroke="#1E2430" stroke-width="1" width="1304" x="36" y="36"/>
+    
+    <path d="M 36,60 L 36,36 L 60,36" fill="none" stroke="#364054" stroke-width="1.5"/>
+    <path d="M 1316,36 L 1340,36 L 1340,60" fill="none" stroke="#364054" stroke-width="1.5"/>
+    <path d="M 36,714 L 36,738 L 60,738" fill="none" stroke="#364054" stroke-width="1.5"/>
+    <path d="M 1316,738 L 1340,738 L 1340,714" fill="none" stroke="#364054" stroke-width="1.5"/>
+    
+    <line stroke="#2D3546" stroke-width="1.2" x1="36" x2="48" y1="438" y2="438"/>
+    <line stroke="#2D3546" stroke-width="1.2" x1="1328" x2="1340" y1="438" y2="438"/>
+    <line stroke="#2D3546" stroke-width="1.2" x1="664" x2="664" y1="36" y2="48"/>
+    <line stroke="#2D3546" stroke-width="1.2" x1="664" x2="664" y1="726" y2="738"/>
+  </g>
+
+  
+  <g id="layer-flow-arcs">
+    
+    <g id="arc-na-eu">
+      <path d="M 392,308 Q 528,176 664,254" fill="none" filter="url(#glow-amber)" opacity="0.28" stroke="#F5A623" stroke-width="5"/>
+      <path d="M 392,308 Q 528,176 664,254" fill="none" stroke="#F5A623" stroke-linecap="round" stroke-width="2.4"/>
+      <path d="M 392,308 Q 528,176 664,254" fill="none" opacity="0.75" stroke="#FFD875" stroke-dasharray="5 12" stroke-width="1.2"/>
+      
+      <polygon fill="#FFD166" points="-7,-5 8,0 -7,5 -3,0" transform="translate(534, 229) rotate(-11)"/>
+    </g>
+
+    
+    <g id="arc-eu-na">
+      <path d="M 664,254 Q 532,332 392,308" fill="none" filter="url(#glow-cyan)" opacity="0.22" stroke="#00E5FF" stroke-width="4"/>
+      <path d="M 664,254 Q 532,332 392,308" fill="none" opacity="0.88" stroke="#00E5FF" stroke-linecap="round" stroke-width="1.8"/>
+      <polygon fill="#80F3FF" points="-6,-4.5 7,0 -6,4.5 -2.5,0" transform="translate(524, 306) rotate(169)"/>
+    </g>
+
+    
+    <g id="arc-eu-ap">
+      <path d="M 664,254 Q 888,186 1076,396" fill="none" filter="url(#glow-cyan)" opacity="0.28" stroke="#00E5FF" stroke-width="5.5"/>
+      <path d="M 664,254 Q 888,186 1076,396" fill="none" stroke="#00E5FF" stroke-linecap="round" stroke-width="2.5"/>
+      <path d="M 664,254 Q 888,186 1076,396" fill="none" opacity="0.72" stroke="#A6F7FF" stroke-dasharray="6 14" stroke-width="1.2"/>
+      
+      <polygon fill="#80F3FF" points="-7,-5 8,0 -7,5 -3,0" transform="translate(888, 258) rotate(20)"/>
+    </g>
+
+    
+    <g id="arc-ap-eu">
+      <path d="M 1076,396 Q 852,388 664,254" fill="none" filter="url(#glow-amber)" opacity="0.22" stroke="#F5A623" stroke-width="4"/>
+      <path d="M 1076,396 Q 852,388 664,254" fill="none" opacity="0.88" stroke="#F5A623" stroke-linecap="round" stroke-width="1.8"/>
+      <polygon fill="#FFD166" points="-6,-4.5 7,0 -6,4.5 -2.5,0" transform="translate(862, 355) rotate(-160)"/>
+    </g>
+
+    
+    <g id="arc-na-sa">
+      <path d="M 392,308 Q 372,432 472,536" fill="none" filter="url(#glow-cyan)" opacity="0.25" stroke="#00E5FF" stroke-width="4.5"/>
+      <path d="M 392,308 Q 372,432 472,536" fill="none" stroke="#00E5FF" stroke-linecap="round" stroke-width="2.2"/>
+      <polygon fill="#80F3FF" points="-6.5,-4.5 7.5,0 -6.5,4.5 -2.5,0" transform="translate(402, 427) rotate(71)"/>
+    </g>
+
+    
+    <g id="arc-sa-eu">
+      <path d="M 472,536 Q 524,368 664,254" fill="none" filter="url(#glow-amber)" opacity="0.25" stroke="#F5A623" stroke-width="4.5"/>
+      <path d="M 472,536 Q 524,368 664,254" fill="none" stroke="#F5A623" stroke-linecap="round" stroke-width="2.2"/>
+      <path d="M 472,536 Q 524,368 664,254" fill="none" opacity="0.7" stroke="#FFD875" stroke-dasharray="4 10" stroke-width="1.1"/>
+      <polygon fill="#FFD166" points="-6.5,-4.5 7.5,0 -6.5,4.5 -2.5,0" transform="translate(546, 381) rotate(-55)"/>
+    </g>
+
+    
+    <g id="arc-ap-sa">
+      <path d="M 1076,396 Q 782,584 472,536" fill="none" filter="url(#glow-amber)" opacity="0.24" stroke="#F5A623" stroke-width="5"/>
+      <path d="M 1076,396 Q 782,584 472,536" fill="none" opacity="0.92" stroke="#F5A623" stroke-linecap="round" stroke-width="2.1"/>
+      <path d="M 1076,396 Q 782,584 472,536" fill="none" opacity="0.65" stroke="#FFD875" stroke-dasharray="6 14" stroke-width="1.1"/>
+      <polygon fill="#FFD166" points="-7,-5 8,0 -7,5 -3,0" transform="translate(778, 524) rotate(167)"/>
+    </g>
+  </g>
+
+  
+  <g id="layer-hub-nodes">
+    
+    <g id="node-na" transform="translate(392, 308)">
+      <circle cx="0" cy="0" fill="url(#halo-amber)" r="46"/>
+      <circle cx="0" cy="0" fill="none" opacity="0.55" r="32" stroke="#F5A623" stroke-dasharray="3 5" stroke-width="1"/>
+      <circle cx="0" cy="0" fill="#0A0B0E" fill-opacity="0.78" filter="url(#node-glow-amber)" r="20" stroke="#F5A623" stroke-width="1.8"/>
+      <rect fill="none" height="20" stroke="#FFD166" stroke-width="1.5" transform="rotate(45)" width="20" x="-10" y="-10"/>
+      <circle cx="0" cy="0" fill="#FFE082" filter="url(#glow-amber)" r="6"/>
+      <circle cx="0" cy="0" fill="#FFFFFF" r="3"/>
+    </g>
+
+    
+    <g id="node-eu" transform="translate(664, 254)">
+      <circle cx="0" cy="0" fill="url(#halo-cyan)" r="48"/>
+      <circle cx="0" cy="0" fill="none" opacity="0.55" r="34" stroke="#00E5FF" stroke-dasharray="3 5" stroke-width="1"/>
+      <circle cx="0" cy="0" fill="#0A0B0E" fill-opacity="0.78" filter="url(#node-glow-cyan)" r="21" stroke="#00E5FF" stroke-width="1.8"/>
+      
+      <polygon fill="none" points="0,-13 11.25,-6.5 11.25,6.5 0,13 -11.25,6.5 -11.25,-6.5" stroke="#80F3FF" stroke-width="1.5"/>
+      <circle cx="0" cy="0" fill="#80F3FF" filter="url(#glow-cyan)" r="6.5"/>
+      <circle cx="0" cy="0" fill="#FFFFFF" r="3.2"/>
+    </g>
+
+    
+    <g id="node-sa" transform="translate(472, 536)">
+      <circle cx="0" cy="0" fill="url(#halo-cyan)" r="40"/>
+      <circle cx="0" cy="0" fill="none" opacity="0.5" r="28" stroke="#00E5FF" stroke-dasharray="3 5" stroke-width="1"/>
+      <circle cx="0" cy="0" fill="#0A0B0E" fill-opacity="0.78" filter="url(#node-glow-cyan)" r="18" stroke="#00E5FF" stroke-width="1.7"/>
+      <rect fill="none" height="17" stroke="#80F3FF" stroke-width="1.4" transform="rotate(45)" width="17" x="-8.5" y="-8.5"/>
+      <circle cx="0" cy="0" fill="#80F3FF" filter="url(#glow-cyan)" r="5.5"/>
+      <circle cx="0" cy="0" fill="#FFFFFF" r="2.8"/>
+    </g>
+
+    
+    <g id="node-ap" transform="translate(1076, 396)">
+      <circle cx="0" cy="0" fill="url(#halo-amber)" r="46"/>
+      <circle cx="0" cy="0" fill="none" opacity="0.55" r="33" stroke="#F5A623" stroke-dasharray="3 5" stroke-width="1"/>
+      <circle cx="0" cy="0" fill="#0A0B0E" fill-opacity="0.78" filter="url(#node-glow-amber)" r="20.5" stroke="#F5A623" stroke-width="1.8"/>
+      
+      <polygon fill="none" points="0,-12.5 10.8,-6.25 10.8,6.25 0,12.5 -10.8,6.25 -10.8,-6.25" stroke="#FFD166" stroke-width="1.5"/>
+      <circle cx="0" cy="0" fill="#FFE082" filter="url(#glow-amber)" r="6"/>
+      <circle cx="0" cy="0" fill="#FFFFFF" r="3"/>
+    </g>
+  </g>
+</svg>

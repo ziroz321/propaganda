@@ -1,0 +1,10 @@
+{
+  "beats": [
+    { "text": "الثروة الحقيقية لا تُصنع حين يشتري الجميع", "emphasize": false, "appearAtMs": 150 },
+    { "text": "بل في اللحظة التي ينهار فيها السوق", "emphasize": true, "appearAtMs": 1700 },
+    { "text": "ويختفي المنافسون من المشهد.", "emphasize": false, "appearAtMs": 3400 }
+  ],
+  "attribution": "قاعدة الأزمات الاقتصادية",
+  "accentColor": "#DC2626",
+  "durationSec": 6
+}

@@ -1,0 +1,205 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "type": "object",
+  "properties": {
+    "projectId": {
+      "type": "string",
+      "minLength": 1
+    },
+    "slug": {
+      "type": "string",
+      "pattern": "^[a-z0-9-]+$"
+    },
+    "title": {
+      "type": "string",
+      "minLength": 1
+    },
+    "stage": {
+      "type": "string",
+      "enum": [
+        "ingest",
+        "analysis",
+        "story",
+        "script",
+        "assets",
+        "audio",
+        "visual_production",
+        "editing",
+        "review",
+        "ready_to_publish"
+      ]
+    },
+    "status": {
+      "type": "string",
+      "enum": [
+        "pending",
+        "in_progress",
+        "awaiting_approval",
+        "approved",
+        "rejected",
+        "stale",
+        "completed",
+        "failed"
+      ]
+    },
+    "targetDurationMin": {
+      "type": "object",
+      "properties": {
+        "min": {
+          "default": 8,
+          "type": "number",
+          "exclusiveMinimum": 0
+        },
+        "max": {
+          "default": 12,
+          "type": "number",
+          "exclusiveMinimum": 0
+        }
+      },
+      "required": [
+        "min",
+        "max"
+      ],
+      "additionalProperties": false
+    },
+    "videoSettings": {
+      "type": "object",
+      "properties": {
+        "fps": {
+          "default": 30,
+          "type": "integer",
+          "minimum": -9007199254740991,
+          "maximum": 9007199254740991
+        },
+        "previewResolution": {
+          "default": "360p",
+          "type": "string",
+          "enum": [
+            "360p",
+            "480p"
+          ]
+        },
+        "finalResolution": {
+          "default": "1080p",
+          "type": "string",
+          "enum": [
+            "1080p",
+            "4k"
+          ]
+        },
+        "aspectRatio": {
+          "default": "16:9",
+          "type": "string",
+          "enum": [
+            "16:9",
+            "9:16"
+          ]
+        }
+      },
+      "required": [
+        "fps",
+        "previewResolution",
+        "finalResolution",
+        "aspectRatio"
+      ],
+      "additionalProperties": false
+    },
+    "concurrency": {
+      "type": "object",
+      "properties": {
+        "maxRenderWorkers": {
+          "default": 2,
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 8
+        },
+        "maxAnalysisWorkers": {
+          "default": 1,
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 4
+        },
+        "maxAgentCalls": {
+          "default": 4,
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 10
+        }
+      },
+      "required": [
+        "maxRenderWorkers",
+        "maxAnalysisWorkers",
+        "maxAgentCalls"
+      ],
+      "additionalProperties": false
+    },
+    "meta": {
+      "type": "object",
+      "properties": {
+        "schemaVersion": {
+          "default": "1.0.0",
+          "type": "string"
+        },
+        "version": {
+          "default": 1,
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 9007199254740991
+        },
+        "parentVersion": {
+          "default": null,
+          "anyOf": [
+            {
+              "type": "integer",
+              "minimum": 1,
+              "maximum": 9007199254740991
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "inputHash": {
+          "type": "string"
+        },
+        "updatedAt": {
+          "anyOf": [
+            {
+              "type": "string",
+              "format": "date-time",
+              "pattern": "^(?:(?:\\d\\d[2468][048]|\\d\\d[13579][26]|\\d\\d0[48]|[02468][048]00|[13579][26]00)-02-29|\\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\\d|30)|(?:02)-(?:0[1-9]|1\\d|2[0-8])))T(?:(?:[01]\\d|2[0-3]):[0-5]\\d:[0-5]\\d(?:\\.\\d+)?(?:Z|([+-](?:[01]\\d|2[0-3]):[0-5]\\d)))$"
+            },
+            {
+              "type": "string",
+              "minLength": 10
+            }
+          ]
+        },
+        "updatedBy": {
+          "default": "system",
+          "type": "string"
+        }
+      },
+      "required": [
+        "schemaVersion",
+        "version",
+        "parentVersion",
+        "updatedAt",
+        "updatedBy"
+      ],
+      "additionalProperties": false
+    }
+  },
+  "required": [
+    "projectId",
+    "slug",
+    "title",
+    "stage",
+    "status",
+    "targetDurationMin",
+    "videoSettings",
+    "concurrency",
+    "meta"
+  ],
+  "additionalProperties": false
+}

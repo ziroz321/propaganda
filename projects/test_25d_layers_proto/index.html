@@ -1,0 +1,749 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Hero-First 2.5D Layer Pipeline — Vox Prototype</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@600;700;800&family=IBM+Plex+Mono:wght@400;500;600&family=Playfair+Display:ital,wght@0,700;1,600&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg: #0c0d10;
+      --panel: #14161b;
+      --border: rgba(255, 255, 255, 0.1);
+      --text: #f3f1ea;
+      --muted: #9aa0aa;
+      --vox-yellow: #ffd83d;
+      --vox-ink: #141518;
+      --accent: #38bdf8;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      background: radial-gradient(circle at 50% 0%, #1b1e26 0%, var(--bg) 70%);
+      color: var(--text);
+      font-family: "IBM Plex Mono", "Cairo", sans-serif;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+      gap: 14px;
+      overflow-x: hidden;
+    }
+
+    .topbar {
+      width: min(1160px, 100%);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-size: 13px;
+      letter-spacing: 0.04em;
+    }
+
+    .brand-tag {
+      background: var(--vox-yellow);
+      color: var(--vox-ink);
+      font-weight: 700;
+      padding: 3px 9px;
+      border-radius: 3px;
+      font-size: 11px;
+      text-transform: uppercase;
+    }
+
+    .meta-pills {
+      display: flex;
+      gap: 8px;
+      font-size: 11px;
+      color: var(--muted);
+    }
+
+    .meta-pill {
+      padding: 4px 10px;
+      border: 1px solid var(--border);
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.03);
+    }
+
+    /* 16:9 Cinema Stage */
+    .viewport {
+      width: min(1160px, 100%);
+      aspect-ratio: 16 / 9;
+      position: relative;
+      border-radius: 12px;
+      overflow: hidden;
+      background: #090a0c;
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      box-shadow: 0 30px 90px rgba(0, 0, 0, 0.65);
+      perspective: 1400px;
+      user-select: none;
+    }
+
+    .viewport.exploded {
+      overflow: visible;
+      background: radial-gradient(circle at 50% 50%, #1d222d 0%, #090a0d 80%);
+    }
+
+    .camera {
+      position: absolute;
+      inset: 0;
+      transform-style: preserve-3d;
+      will-change: transform;
+    }
+
+    .layer {
+      position: absolute;
+      inset: 0;
+      transform-style: preserve-3d;
+      will-change: transform, opacity, filter;
+      pointer-events: none;
+    }
+
+    .layer img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+      -webkit-user-drag: none;
+    }
+
+    /* Subtle editorial grain overlay */
+    .grain {
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+      opacity: 0.045;
+      background-image: radial-gradient(rgba(255,255,255,0.6) 0.6px, transparent 0.6px);
+      background-size: 4px 4px;
+      mix-blend-mode: overlay;
+      z-index: 30;
+    }
+
+    .vignette {
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+      background: radial-gradient(ellipse at center, transparent 58%, rgba(8, 9, 12, 0.42) 100%);
+      z-index: 28;
+    }
+
+    /* Exploded 3D Layer Frame Indicators */
+    .layer-frame {
+      position: absolute;
+      inset: 0;
+      border: 1.5px solid transparent;
+      border-radius: 6px;
+      transition: border-color 0.45s ease, box-shadow 0.45s ease;
+    }
+
+    .viewport.exploded .layer-frame {
+      border-color: rgba(255, 216, 61, 0.55);
+      box-shadow: 0 18px 45px rgba(0, 0, 0, 0.45);
+    }
+
+    .layer-tag {
+      position: absolute;
+      top: 12px;
+      left: 12px;
+      background: rgba(15, 17, 22, 0.88);
+      border: 1px solid rgba(255, 216, 61, 0.65);
+      color: var(--vox-yellow);
+      font-size: 11px;
+      font-weight: 600;
+      padding: 4px 9px;
+      border-radius: 4px;
+      opacity: 0;
+      transform: translateY(-6px);
+      transition: opacity 0.35s ease, transform 0.35s ease;
+      white-space: nowrap;
+    }
+
+    .viewport.exploded .layer-tag {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    /* Vox-style Editorial Overlay (Code-Driven Typography + SVG Callouts) */
+    .vox-overlay {
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+      z-index: 25;
+      transition: opacity 0.3s ease;
+    }
+
+    .vox-overlay.hidden { opacity: 0 !important; }
+
+    .vox-headline-box {
+      position: absolute;
+      top: 7.5%;
+      left: 4.5%;
+      max-width: 40%;
+      will-change: transform, opacity;
+    }
+
+    .vox-kicker {
+      display: inline-block;
+      background: var(--vox-yellow);
+      color: var(--vox-ink);
+      font-size: clamp(9px, 1vw, 12px);
+      font-weight: 700;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      padding: 4px 10px;
+      margin-bottom: 10px;
+      box-shadow: 0 4px 18px rgba(0, 0, 0, 0.3);
+    }
+
+    .vox-title {
+      font-family: "Cairo", "Playfair Display", sans-serif;
+      font-size: clamp(18px, 2.5vw, 34px);
+      font-weight: 800;
+      line-height: 1.2;
+      color: #ffffff;
+      text-shadow: 0 4px 24px rgba(0, 0, 0, 0.65);
+      direction: rtl;
+      text-align: right;
+    }
+
+    .vox-title mark {
+      background: var(--vox-yellow);
+      color: var(--vox-ink);
+      padding: 0 8px;
+      border-radius: 3px;
+      text-shadow: none;
+    }
+
+    .vox-sub {
+      margin-top: 8px;
+      font-family: "Cairo", sans-serif;
+      font-size: clamp(11px, 1.15vw, 15px);
+      color: rgba(255, 255, 255, 0.92);
+      background: rgba(14, 16, 20, 0.66);
+      backdrop-filter: blur(8px);
+      border-right: 3px solid var(--vox-yellow);
+      padding: 6px 12px;
+      border-radius: 3px;
+      direction: rtl;
+      text-align: right;
+    }
+
+    /* SVG Callout Leader Lines */
+    .callouts-svg {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+    }
+
+    .callout-card {
+      position: absolute;
+      background: rgba(16, 18, 23, 0.86);
+      backdrop-filter: blur(8px);
+      border: 1px solid rgba(255, 216, 61, 0.65);
+      border-left: 3px solid var(--vox-yellow);
+      color: #fff;
+      padding: 6px 10px;
+      border-radius: 4px;
+      font-size: clamp(9px, 0.95vw, 12px);
+      line-height: 1.35;
+      box-shadow: 0 10px 28px rgba(0, 0, 0, 0.45);
+      transform: translate(-50%, -50%);
+      white-space: nowrap;
+      will-change: transform, opacity;
+    }
+
+    .callout-card strong {
+      color: var(--vox-yellow);
+      display: block;
+      font-size: clamp(10px, 1vw, 12.5px);
+    }
+
+    .callout-card span {
+      color: #cbd5e1;
+      font-size: clamp(8.5px, 0.85vw, 10.5px);
+    }
+
+    /* Controls Bar */
+    .controls {
+      width: min(1160px, 100%);
+      background: var(--panel);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 12px 16px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .row {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    button {
+      background: #20242d;
+      color: var(--text);
+      border: 1px solid var(--border);
+      padding: 7px 13px;
+      border-radius: 6px;
+      font-family: inherit;
+      font-size: 12px;
+      cursor: pointer;
+      transition: all 0.18s ease;
+    }
+
+    button:hover { border-color: rgba(255, 255, 255, 0.35); background: #282d38; }
+
+    button.active {
+      background: var(--vox-yellow);
+      color: var(--vox-ink);
+      border-color: var(--vox-yellow);
+      font-weight: 600;
+    }
+
+    .scrubber-wrap {
+      flex: 1;
+      min-width: 200px;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    input[type="range"] {
+      flex: 1;
+      accent-color: var(--vox-yellow);
+      cursor: pointer;
+    }
+
+    .timecode {
+      font-size: 12px;
+      color: var(--vox-yellow);
+      min-width: 96px;
+      text-align: right;
+    }
+
+    .layer-toggles {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      flex-wrap: wrap;
+    }
+
+    .layer-toggles-label {
+      font-size: 11px;
+      color: var(--muted);
+      margin-right: 4px;
+    }
+
+    .layer-btn {
+      font-size: 11px;
+      padding: 4px 9px;
+      border-radius: 999px;
+    }
+
+    .layer-btn.off {
+      opacity: 0.38;
+      text-decoration: line-through;
+    }
+  </style>
+</head>
+<body>
+  <div class="topbar">
+    <div class="brand">
+      <span class="brand-tag">VOX × 2.5D PROTOTYPE</span>
+      <span>Hero-First AI Layer Pipeline (Nano Banana 3 → gflow image layers)</span>
+    </div>
+    <div class="meta-pills">
+      <span class="meta-pill">2720×1530 (2K)</span>
+      <span class="meta-pill">5 Auto-Extracted Layers</span>
+      <span class="meta-pill">0 Veo Credits</span>
+    </div>
+  </div>
+
+  <div class="viewport" id="viewport">
+    <div class="camera" id="camera"></div>
+
+    <div class="vox-overlay" id="voxOverlay">
+      <div class="vox-headline-box" id="headlineBox">
+        <div class="vox-kicker">HERO-FIRST WORKFLOW · 0 CREDITS</div>
+        <div class="vox-title">مشهد واحد في <mark>الذروة</mark>… يتحول لخمس طبقات 2.5D</div>
+        <div class="vox-sub">توليد الصورة + تفكيك تلقائي + تحريك بالكود بدقة بكسلية وإضاءة سينمائية متطابقة</div>
+      </div>
+
+      <svg class="callouts-svg" id="calloutsSvg" viewBox="0 0 1000 562.5" preserveAspectRatio="none"></svg>
+      <div id="calloutCards"></div>
+    </div>
+
+    <div class="vignette"></div>
+    <div class="grain"></div>
+  </div>
+
+  <div class="controls">
+    <div class="row">
+      <button id="btnPlay" class="active">Pause</button>
+      <button id="btnReplay">Replay</button>
+      <div class="scrubber-wrap">
+        <input id="scrubber" type="range" min="0" max="8" step="0.01" value="0" />
+        <span class="timecode" id="timecode">0.00s / 8.00s</span>
+      </div>
+      <button id="btnExplode">3D Exploded Layers</button>
+      <button id="btnVox" class="active">Vox Callouts</button>
+      <button id="btnMouse" class="active">Mouse Parallax</button>
+    </div>
+    <div class="row layer-toggles" id="layerToggles">
+      <span class="layer-toggles-label">Layers:</span>
+    </div>
+  </div>
+
+  <script>
+    const clamp = (v, a, b) => Math.max(a, Math.min(b, v));
+    const lerp = (a, b, t) => a + (b - a) * t;
+    const easeOutCubic = (t) => 1 - Math.pow(1 - t, 3);
+    const easeOutBack = (t) => {
+      const c1 = 1.35;
+      const c3 = c1 + 1;
+      return 1 + c3 * Math.pow(t - 1, 3) + c1 * Math.pow(t - 1, 2);
+    };
+
+    const state = {
+      manifest: null,
+      playing: true,
+      time: 0,
+      duration: 8.0,
+      lastTs: null,
+      exploded: false,
+      explodeBlend: 0,
+      showVox: true,
+      mouseParallax: true,
+      mouseX: 0,
+      mouseY: 0,
+      smoothMouseX: 0,
+      smoothMouseY: 0,
+      hiddenLayers: new Set(),
+      layerEls: [],
+      calloutEls: [],
+    };
+
+    const viewport = document.getElementById("viewport");
+    const camera = document.getElementById("camera");
+    const voxOverlay = document.getElementById("voxOverlay");
+    const headlineBox = document.getElementById("headlineBox");
+    const calloutsSvg = document.getElementById("calloutsSvg");
+    const calloutCards = document.getElementById("calloutCards");
+    const scrubber = document.getElementById("scrubber");
+    const timecode = document.getElementById("timecode");
+    const btnPlay = document.getElementById("btnPlay");
+    const btnReplay = document.getElementById("btnReplay");
+    const btnExplode = document.getElementById("btnExplode");
+    const btnVox = document.getElementById("btnVox");
+    const btnMouse = document.getElementById("btnMouse");
+    const layerToggles = document.getElementById("layerToggles");
+
+    async function init() {
+      const res = await fetch("layers.json");
+      state.manifest = await res.json();
+      state.duration = state.manifest.duration_s || 8.0;
+      scrubber.max = String(state.duration);
+
+      buildLayers();
+      buildCallouts();
+      bindEvents();
+      requestAnimationFrame(tick);
+    }
+
+    function buildLayers() {
+      camera.innerHTML = "";
+      state.layerEls = [];
+
+      state.manifest.layers.forEach((layer) => {
+        const el = document.createElement("div");
+        el.className = "layer";
+        el.style.zIndex = String(layer.z + 1);
+        el.style.transformOrigin = `${layer.centroid_pct.x}% ${layer.centroid_pct.y}%`;
+
+        const img = document.createElement("img");
+        img.src = layer.file;
+        img.alt = layer.label;
+
+        const frame = document.createElement("div");
+        frame.className = "layer-frame";
+
+        const tag = document.createElement("div");
+        tag.className = "layer-tag";
+        tag.textContent = `Z${layer.z} · ${layer.label} (${layer.depth > 0 ? "+" : ""}${layer.depth}px)`;
+
+        el.appendChild(img);
+        el.appendChild(frame);
+        el.appendChild(tag);
+        camera.appendChild(el);
+        state.layerEls.push({ layer, el });
+
+        // Layer visibility toggle pill
+        const btn = document.createElement("button");
+        btn.className = "layer-btn active";
+        btn.textContent = `Z${layer.z}: ${layer.label.split(" ")[0]}`;
+        btn.addEventListener("click", () => {
+          if (state.hiddenLayers.has(layer.id)) {
+            state.hiddenLayers.delete(layer.id);
+            btn.classList.add("active");
+            btn.classList.remove("off");
+          } else {
+            state.hiddenLayers.add(layer.id);
+            btn.classList.remove("active");
+            btn.classList.add("off");
+          }
+        });
+        layerToggles.appendChild(btn);
+      });
+    }
+
+    function buildCallouts() {
+      const byId = Object.fromEntries(state.manifest.layers.map((l) => [l.id, l]));
+      const defs = [
+        {
+          layer: byId["layer_04_fg4"],
+          title: "LAYER 04 · COFFEE CUP",
+          sub: "Isolated PNG · centroid (52.7%, 57.0%)",
+          cardPct: { x: 25, y: 58 },
+          enter: 3.6,
+        },
+        {
+          layer: byId["layer_03_fg3"],
+          title: "LAYER 03 · SAUCER",
+          sub: "Inpainted center · independent Z-plane",
+          cardPct: { x: 27, y: 80 },
+          enter: 4.15,
+        },
+        {
+          layer: byId["layer_02_fg2"],
+          title: "LAYER 02 · NOTEBOOK",
+          sub: "Auto-aligned · zero manual CSS offsets",
+          cardPct: { x: 78, y: 24 },
+          enter: 4.65,
+        },
+      ].filter((d) => d.layer);
+
+      calloutsSvg.innerHTML = "";
+      calloutCards.innerHTML = "";
+      state.calloutEls = [];
+
+      defs.forEach((def) => {
+        const ax = def.layer.centroid_pct.x * 10;
+        const ay = def.layer.centroid_pct.y * 5.625;
+        const cx = def.cardPct.x * 10;
+        const cy = def.cardPct.y * 5.625;
+        const elbowX = lerp(ax, cx, 0.55);
+
+        const path = document.createElementNS("http://www.w3.org/2000/svg", "path");
+        path.setAttribute("d", `M ${ax} ${ay} L ${elbowX} ${cy} L ${cx} ${cy}`);
+        path.setAttribute("fill", "none");
+        path.setAttribute("stroke", "#ffd83d");
+        path.setAttribute("stroke-width", "2.2");
+        path.setAttribute("stroke-linecap", "round");
+        path.setAttribute("stroke-linejoin", "round");
+
+        const dot = document.createElementNS("http://www.w3.org/2000/svg", "circle");
+        dot.setAttribute("cx", String(ax));
+        dot.setAttribute("cy", String(ay));
+        dot.setAttribute("r", "5");
+        dot.setAttribute("fill", "#ffd83d");
+        dot.setAttribute("stroke", "#141518");
+        dot.setAttribute("stroke-width", "2");
+
+        calloutsSvg.appendChild(path);
+        calloutsSvg.appendChild(dot);
+
+        const totalLen = path.getTotalLength();
+        path.style.strokeDasharray = `${totalLen}`;
+        path.style.strokeDashoffset = `${totalLen}`;
+
+        const card = document.createElement("div");
+        card.className = "callout-card";
+        card.style.left = `${def.cardPct.x}%`;
+        card.style.top = `${def.cardPct.y}%`;
+        card.innerHTML = `<strong>${def.title}</strong><span>${def.sub}</span>`;
+        calloutCards.appendChild(card);
+
+        state.calloutEls.push({ def, path, dot, card, totalLen });
+      });
+    }
+
+    function bindEvents() {
+      btnPlay.addEventListener("click", () => {
+        state.playing = !state.playing;
+        btnPlay.textContent = state.playing ? "Pause" : "Play";
+        btnPlay.classList.toggle("active", state.playing);
+      });
+
+      btnReplay.addEventListener("click", () => {
+        state.time = 0;
+        state.playing = true;
+        btnPlay.textContent = "Pause";
+        btnPlay.classList.add("active");
+      });
+
+      scrubber.addEventListener("input", () => {
+        state.time = parseFloat(scrubber.value);
+        state.playing = false;
+        btnPlay.textContent = "Play";
+        btnPlay.classList.remove("active");
+      });
+
+      btnExplode.addEventListener("click", () => {
+        state.exploded = !state.exploded;
+        viewport.classList.toggle("exploded", state.exploded);
+        btnExplode.classList.toggle("active", state.exploded);
+        if (state.exploded && state.time < 3.5) {
+          state.time = 5.5;
+        }
+      });
+
+      btnVox.addEventListener("click", () => {
+        state.showVox = !state.showVox;
+        btnVox.classList.toggle("active", state.showVox);
+        voxOverlay.classList.toggle("hidden", !state.showVox);
+      });
+
+      btnMouse.addEventListener("click", () => {
+        state.mouseParallax = !state.mouseParallax;
+        btnMouse.classList.toggle("active", state.mouseParallax);
+        if (!state.mouseParallax) {
+          state.mouseX = 0;
+          state.mouseY = 0;
+        }
+      });
+
+      viewport.addEventListener("pointermove", (e) => {
+        if (!state.mouseParallax) return;
+        const r = viewport.getBoundingClientRect();
+        state.mouseX = ((e.clientX - r.left) / r.width - 0.5) * 2;
+        state.mouseY = ((e.clientY - r.top) / r.height - 0.5) * 2;
+      });
+
+      viewport.addEventListener("pointerleave", () => {
+        state.mouseX = 0;
+        state.mouseY = 0;
+      });
+    }
+
+    function render(t) {
+      const progress = clamp(t / state.duration, 0, 1);
+
+      // Smoothly blend exploded 3D view & mouse parallax
+      state.explodeBlend += ((state.exploded ? 1 : 0) - state.explodeBlend) * 0.1;
+      state.smoothMouseX += (state.mouseX - state.smoothMouseX) * 0.08;
+      state.smoothMouseY += (state.mouseY - state.smoothMouseY) * 0.08;
+
+      const ex = state.explodeBlend;
+
+      // Cinematic camera motion (slow push-in + gentle orbit) blended with Exploded 3D view
+      const autoRotY = lerp(-2.2, 2.2, easeOutCubic(progress));
+      const autoRotX = lerp(0.9, -0.6, progress);
+      const autoScale = lerp(1.03, 1.09, progress);
+
+      const camRotY = lerp(autoRotY + state.smoothMouseX * 5.0, -30 + state.smoothMouseX * 14, ex);
+      const camRotX = lerp(autoRotX - state.smoothMouseY * 3.0, 14 - state.smoothMouseY * 10, ex);
+      const camScale = lerp(autoScale, 0.72, ex);
+      const camShiftX = lerp(0, 36, ex);
+
+      camera.style.transform = `translate3d(${camShiftX}px, 0, 0) scale(${camScale}) rotateX(${camRotX}deg) rotateY(${camRotY}deg)`;
+
+      // Animate each layer
+      state.layerEls.forEach(({ layer, el }) => {
+        if (state.hiddenLayers.has(layer.id)) {
+          el.style.opacity = "0";
+          return;
+        }
+
+        if (layer.is_background) {
+          const bgIn = easeOutCubic(clamp(t / 0.85, 0, 1));
+          // Counter-scale background slightly for depth compensation so edges never show in normal mode
+          const zDepth = lerp(-60, -170, ex);
+          const bgScale = lerp(1.08, 1.0, ex);
+          el.style.opacity = String(bgIn);
+          el.style.transform = `translate3d(0, 0, ${zDepth}px) scale(${bgScale})`;
+          el.style.filter = "none";
+          return;
+        }
+
+        const local = clamp((t - layer.enter_s) / 0.75, 0, 1);
+        const eased = easeOutBack(local);
+        const opacity = clamp(local * 1.8, 0, 1);
+
+        const dropY = lerp(-28, 0, eased);
+        const popScale = lerp(0.92, 1.0, eased);
+
+        // True 2.5D depth: subtle in cinema mode, dramatic Z-stack in Exploded 3D view
+        const normalZ = layer.depth * 0.45;
+        const explodedZ = -80 + layer.z * 85;
+        const z = lerp(normalZ, explodedZ, ex);
+
+        // Subtle dynamic drop shadow as foreground objects settle
+        const shadowBlur = lerp(24, 10, clamp(local, 0, 1));
+        const shadowY = lerp(18, 6, clamp(local, 0, 1));
+
+        el.style.opacity = String(opacity);
+        el.style.transform = `translate3d(0, ${dropY}px, ${z}px) scale(${popScale})`;
+        el.style.filter = `drop-shadow(0 ${shadowY}px ${shadowBlur}px rgba(0, 0, 0, 0.28))`;
+      });
+
+      // Vox Headline Animation (hides cleanly in exploded mode)
+      const headIn = easeOutCubic(clamp((t - 0.35) / 0.7, 0, 1));
+      const voxFade = 1 - ex;
+      headlineBox.style.opacity = String(headIn * voxFade);
+      headlineBox.style.transform = `translateY(${lerp(18, 0, headIn)}px)`;
+
+      // Vox SVG Callouts
+      state.calloutEls.forEach(({ def, path, dot, card, totalLen }) => {
+        const cLocal = clamp((t - def.enter) / 0.55, 0, 1);
+        const cEase = easeOutCubic(cLocal);
+        path.style.strokeDashoffset = String(totalLen * (1 - cEase));
+        path.style.opacity = String(voxFade);
+        dot.style.opacity = String(clamp(cLocal * 2.5, 0, 1) * voxFade);
+        const cardLocal = clamp((t - (def.enter + 0.22)) / 0.4, 0, 1);
+        const cardEase = easeOutCubic(cardLocal);
+        card.style.opacity = String(cardEase * voxFade);
+        card.style.transform = `translate(-50%, calc(-50% + ${lerp(10, 0, cardEase)}px))`;
+      });
+
+      scrubber.value = t.toFixed(2);
+      timecode.textContent = `${t.toFixed(2)}s / ${state.duration.toFixed(2)}s`;
+    }
+
+    function tick(ts) {
+      if (state.lastTs == null) state.lastTs = ts;
+      const dt = Math.min((ts - state.lastTs) / 1000, 0.05);
+      state.lastTs = ts;
+
+      if (state.playing) {
+        state.time += dt;
+        if (state.time >= state.duration) {
+          state.time = state.duration;
+          state.playing = false;
+          btnPlay.textContent = "Play";
+          btnPlay.classList.remove("active");
+        }
+      }
+
+      render(state.time);
+      requestAnimationFrame(tick);
+    }
+
+    init();
+  </script>
+</body>
+</html>

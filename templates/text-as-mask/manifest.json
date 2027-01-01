@@ -1,0 +1,22 @@
+{
+  "id": "text-as-mask",
+  "name": "Text as Mask",
+  "version": "1.0.0",
+  "category": "transitions_effects",
+  "engine": "hyperframes",
+  "entryFile": "template.html",
+  "schemaFile": "schema.json",
+  "defaultConfigFile": "default.config.json",
+  "contactSheetPath": "preview/contact-sheet.png",
+  "supportsDynamicDuration": true,
+  "description": "Porcelain editorial stage with an ultra-heavy display word acting as a live window into a drifting dark financial terminal; after a brief inhale, the letterform rushes exponentially to 46x with inverse content compensation so the terminal seamlessly takes over full screen.",
+  "tags": [
+    "shotcraft",
+    "opening",
+    "mask",
+    "typography",
+    "transition",
+    "terminal",
+    "porcelain"
+  ]
+}

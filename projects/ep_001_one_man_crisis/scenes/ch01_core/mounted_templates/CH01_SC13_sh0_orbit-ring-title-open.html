@@ -1,0 +1,664 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=1920, height=1080, initial-scale=1.0" />
+<title>Orbit Ring Title Open</title>
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+  html, body, #root {
+    width: 1920px;
+    height: 1080px;
+    overflow: hidden;
+    background: #07080A;
+    font-family: "Inter", "IBM Plex Sans Arabic", -apple-system, BlinkMacSystemFont, sans-serif;
+    -webkit-font-smoothing: antialiased;
+  }
+  #root { position: relative; }
+  .layer { position: absolute; inset: 0; pointer-events: none; }
+  #stage-bg {
+    position: absolute; inset: 0;
+    background: radial-gradient(ellipse 65% 55% at 50% 0%, rgba(245, 158, 11, 0.10) 0%, rgba(7, 8, 10, 0) 68%), #07080A;
+  }
+  #vignette {
+    position: absolute; inset: 0;
+    background: radial-gradient(ellipse 74% 72% at 50% 50%, rgba(7, 8, 10, 0) 35%, rgba(7, 8, 10, 0.72) 100%);
+  }
+  #camera-wrap {
+    position: absolute; inset: 0;
+    transform-origin: 50% 50%;
+  }
+  #orbit-svg { position: absolute; inset: 0; width: 1920px; height: 1080px; }
+  #cards-layer { position: absolute; inset: 0; }
+  .orbit-card {
+    position: absolute;
+    border-radius: 14px;
+    overflow: hidden;
+    will-change: transform, opacity;
+  }
+  .card-inner {
+    position: absolute;
+    left: 0; top: 0;
+    width: 960px;
+    height: 540px;
+    transform-origin: top left;
+  }
+  .card-veil { position: absolute; inset: 0; pointer-events: none; }
+  #title-scrim {
+    position: absolute;
+    left: 240px; top: 240px;
+    width: 1440px; height: 580px;
+    z-index: 25;
+    background: radial-gradient(ellipse 50% 50% at 50% 50%, rgba(7, 8, 10, 0.88) 0%, rgba(7, 8, 10, 0.62) 45%, rgba(7, 8, 10, 0) 74%);
+  }
+  #title-block {
+    position: absolute;
+    left: 0; right: 0;
+    top: 344px;
+    text-align: center;
+    z-index: 30;
+  }
+  #line1-row {
+    font-family: "Space Grotesk", "Inter", "Cairo", sans-serif;
+    font-size: 56px;
+    font-weight: 500;
+    letter-spacing: -0.01em;
+    color: #9CA3AF;
+    white-space: nowrap;
+    line-height: 1.05;
+  }
+  #line2-wrap {
+    margin-top: 28px;
+    display: inline-block;
+    position: relative;
+    font-family: "Space Grotesk", "Inter", "Cairo", sans-serif;
+    font-size: 132px;
+    font-weight: 700;
+    letter-spacing: -0.03em;
+    line-height: 1.08;
+    white-space: nowrap;
+  }
+  #marker-block {
+    position: absolute;
+    left: -0.14em;
+    right: -0.14em;
+    top: 0.08em;
+    bottom: 0.02em;
+    border-radius: 8px;
+    transform-origin: left center;
+    z-index: 0;
+  }
+  #line2-light {
+    position: relative;
+    z-index: 1;
+    display: inline-block;
+  }
+  #line2-dark {
+    position: absolute;
+    left: 0; top: 0;
+    z-index: 2;
+    display: inline-block;
+  }
+  .ch-span { display: inline-block; white-space: pre; transform-origin: 50% 55%; }
+  #kicker-row {
+    margin-top: 40px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 16px;
+    white-space: nowrap;
+  }
+  .kicker-badge {
+    width: 14px;
+    height: 14px;
+    border-radius: 3px;
+    background: #DC2626;
+    box-shadow: 0 0 14px rgba(220, 38, 38, 0.7);
+  }
+  .kicker-brand {
+    font-family: "Space Grotesk", "Inter", sans-serif;
+    font-size: 26px;
+    font-weight: 700;
+    letter-spacing: 0.14em;
+    color: #F4F4F5;
+  }
+  .kicker-sep {
+    font-family: "JetBrains Mono", "IBM Plex Mono", monospace;
+    font-size: 24px;
+    color: #6B7280;
+  }
+  .kicker-text {
+    font-family: "JetBrains Mono", "IBM Plex Mono", monospace;
+    font-size: 24px;
+    font-weight: 600;
+    letter-spacing: 0.2em;
+    color: #9CA3AF;
+  }
+  /* Card internal typography */
+  .c-pad { position: absolute; inset: 0; padding: 56px; font-family: "Inter", sans-serif; }
+  .c-caps { font-family: "JetBrains Mono", monospace; font-size: 22px; font-weight: 600; letter-spacing: 0.16em; color: #9CA3AF; }
+</style>
+</head>
+<body>
+<div id="root" data-composition-id="orbit-ring-title-open" data-width="1920" data-height="1080" data-fps="30" data-duration="5">
+  <div id="stage-bg" class="layer"></div>
+  <div id="camera-wrap">
+    <svg id="orbit-svg" viewBox="0 0 1920 1080">
+      <ellipse id="orbit-track" cx="960" cy="540" rx="720" ry="380" fill="none" stroke-width="1.5" pathLength="1" stroke-dasharray="1" stroke-dashoffset="1" />
+    </svg>
+    <div id="cards-layer"></div>
+    <div id="title-scrim" class="layer"></div>
+    <div id="title-block">
+      <div id="line1-row"></div>
+      <div id="line2-wrap">
+        <span id="marker-block"></span>
+        <span id="line2-light"></span>
+        <span id="line2-dark"></span>
+      </div>
+      <div id="kicker-row">
+        <span class="kicker-badge"></span>
+        <span id="kicker-brand" class="kicker-brand"></span>
+        <span class="kicker-sep">·</span>
+        <span id="kicker-text" class="kicker-text"></span>
+      </div>
+    </div>
+  </div>
+  <div id="vignette" class="layer"></div>
+</div>
+<script>
+(function () {
+  window.__PROPAGANDA_CONFIG__ = {"durationSec":5,"line1":"The blast tore from New York to Tokyo to Zurich","line2":"OVER $10 BILLION IN BANK LOSSES","kicker":"GLOBAL CONTAGION · TRADING DESKS SNAP","brandName":"PROPAGANDA","bgColor":"#07080A","accentColor":"#F59E0B","onAccentColor":"#07080A","inkColor":"#F4F4F5","handoffExit":false};
+  const DEFAULT_CONFIG = {
+    durationSec: 5,
+    line1: "Following the money behind",
+    line2: "SHADOW CAPITAL",
+    kicker: "INVESTIGATIVE DOSSIER · 2026",
+    brandName: "PROPAGANDA",
+    bgColor: "#07080A",
+    accentColor: "#F59E0B",
+    onAccentColor: "#07080A",
+    inkColor: "#F4F4F5",
+    handoffExit: false
+  };
+  const cfg = Object.assign({}, DEFAULT_CONFIG, window.__PROPAGANDA_CONFIG__ || {});
+  const root = document.getElementById("root");
+  const DUR_SEC = Math.max(2, Number(cfg.durationSec) || 5);
+  const REF_FRAMES = 150;
+  root.setAttribute("data-duration", String(DUR_SEC));
+  root.style.background = cfg.bgColor;
+
+  // PROPAGANDA 4-curve Cubic Bezier + Spring
+  function cubicBezier(x1, y1, x2, y2) {
+    function sampleX(t) { return ((1 - 3 * x2 + 3 * x1) * t + (3 * x2 - 6 * x1)) * t * t + 3 * x1 * t; }
+    function sampleY(t) { return ((1 - 3 * y2 + 3 * y1) * t + (3 * y2 - 6 * y1)) * t * t + 3 * y1 * t; }
+    function derivX(t) { return 3 * (1 - 3 * x2 + 3 * x1) * t * t + 2 * (3 * x2 - 6 * x1) * t + 3 * x1; }
+    return function (x) {
+      if (x <= 0) return 0;
+      if (x >= 1) return 1;
+      let t = x;
+      for (let i = 0; i < 6; i++) {
+        const dx = sampleX(t) - x;
+        const d = derivX(t);
+        if (Math.abs(dx) < 1e-5 || Math.abs(d) < 1e-6) break;
+        t -= dx / d;
+      }
+      t = Math.max(0, Math.min(1, t));
+      return sampleY(t);
+    };
+  }
+  const easeOut = cubicBezier(0.16, 1, 0.3, 1);
+  const easeIn = cubicBezier(0.55, 0.05, 0.85, 0.15);
+  const easeInOut = cubicBezier(0.65, 0, 0.35, 1);
+  const easeOutIn = cubicBezier(0.15, 0.85, 0.85, 0.15);
+
+  function solveSpring(tSec, stiffness, damping, mass) {
+    if (tSec <= 0) return 0;
+    const m = mass || 1;
+    const w0 = Math.sqrt(stiffness / m);
+    const zeta = damping / (2 * Math.sqrt(stiffness * m));
+    if (zeta < 1) {
+      const wd = w0 * Math.sqrt(1 - zeta * zeta);
+      return 1 - Math.exp(-zeta * w0 * tSec) * (Math.cos(wd * tSec) + (zeta * w0 / wd) * Math.sin(wd * tSec));
+    }
+    return 1 - Math.exp(-w0 * tSec) * (1 + w0 * tSec);
+  }
+
+  function clamp01(v) { return v < 0 ? 0 : v > 1 ? 1 : v; }
+  function ramp(frame, start, dur, easeFn) {
+    const t = clamp01((frame - start) / Math.max(0.0001, dur));
+    return easeFn ? easeFn(t) : t;
+  }
+  function hexToRgb(hex) {
+    const h = String(hex || "#F59E0B").replace("#", "");
+    const n = parseInt(h.length === 3 ? h.split("").map(c => c + c).join("") : h, 16);
+    return [(n >> 16) & 255, (n >> 8) & 255, n & 255];
+  }
+  function rgba(rgb, a) { return `rgba(${rgb[0]},${rgb[1]},${rgb[2]},${a})`; }
+
+  const ACCENT = cfg.accentColor;
+  const ACCENT_RGB = hexToRgb(ACCENT);
+  const ON_ACCENT = cfg.onAccentColor;
+  const INK = cfg.inkColor;
+  const CRIMSON = "#DC2626";
+  const CYAN = "#22D3EE";
+
+  // Orbit constants
+  const RX = 720, RY = 380, CW = 400, CH = 225, N = 8;
+  const ROT_SPEED = 0.3;
+  const RING_IN = 24, RING_SCALE_FROM = 0.62, PLAY_START = 24, DEPTH_SCALE = 0.12;
+  const MARKER_AT = 50, EXIT_AT = 118;
+
+  const orbitTrack = document.getElementById("orbit-track");
+  orbitTrack.setAttribute("stroke", rgba(ACCENT_RGB, 0.20));
+
+  const markerBlock = document.getElementById("marker-block");
+  markerBlock.style.background = ACCENT;
+
+  document.getElementById("kicker-brand").textContent = cfg.brandName;
+  document.getElementById("kicker-text").textContent = cfg.kicker;
+
+  // Build 2-tier character spans
+  const l1Chars = Array.from(String(cfg.line1 || ""));
+  const l2Chars = Array.from(String(cfg.line2 || ""));
+  const l1Row = document.getElementById("line1-row");
+  const l2Light = document.getElementById("line2-light");
+  const l2Dark = document.getElementById("line2-dark");
+  l2Light.style.color = INK;
+  l2Dark.style.color = ON_ACCENT;
+
+  const l1Spans = l1Chars.map((ch) => {
+    const s = document.createElement("span");
+    s.className = "ch-span";
+    s.textContent = ch;
+    l1Row.appendChild(s);
+    return s;
+  });
+  const l2LightSpans = l2Chars.map((ch) => {
+    const s = document.createElement("span");
+    s.className = "ch-span";
+    s.textContent = ch;
+    l2Light.appendChild(s);
+    return s;
+  });
+  const l2DarkSpans = l2Chars.map((ch) => {
+    const s = document.createElement("span");
+    s.className = "ch-span";
+    s.textContent = ch;
+    l2Dark.appendChild(s);
+    return s;
+  });
+
+  // Measure actual line2 width in ems for exact clip-path alignment
+  const line2Wrap = document.getElementById("line2-wrap");
+  let wordWidthEm = Math.max(4, l2Chars.length * 0.62);
+  if (line2Wrap.offsetWidth > 0) {
+    wordWidthEm = line2Wrap.offsetWidth / 132;
+  }
+
+  // ── 8 Live Investigative Documentary Cards (960x540 internal coordinate space) ──
+  function makeCard0(container) {
+    // Filing excerpt + highlighter sweep
+    container.innerHTML = `
+      <div class="c-pad" style="background:#111318;">
+        <div class="c-caps">SEC FILING · FORM 10-K</div>
+        <div style="position:relative;display:inline-block;margin-top:42px;">
+          <div class="c0-bar" style="position:absolute;left:-12px;right:-12px;top:4px;bottom:0;background:${ACCENT};border-radius:4px;transform-origin:left center;transform:scaleX(0);"></div>
+          <div class="c0-hl" style="position:relative;font-family:'Space Grotesk',sans-serif;font-size:56px;font-weight:700;letter-spacing:-0.03em;color:${INK};">Off-balance-sheet.</div>
+        </div>
+        <div style="margin-top:34px;font-size:30px;color:#9CA3AF;line-height:1.35;">Special purpose entities held outside<br/>consolidated quarterly reporting.</div>
+      </div>`;
+    const bar = container.querySelector(".c0-bar");
+    const hl = container.querySelector(".c0-hl");
+    return (fi) => {
+      const s = ramp(fi, 14, 18, easeOut);
+      bar.style.transform = `scaleX(${s.toFixed(4)})`;
+      hl.style.color = s > 0.6 ? ON_ACCENT : INK;
+    };
+  }
+
+  function makeCard1(container) {
+    // Audit summary shrinking into pill
+    container.innerHTML = `
+      <div class="c-pad" style="background:#181B22;">
+        <div class="c1-box" style="position:absolute;left:56px;top:56px;width:848px;height:428px;border-radius:16px;background:#111318;box-shadow:0 0 0 2px rgba(244,244,245,0.08),0 14px 28px rgba(0,0,0,0.4);overflow:hidden;padding:40px;display:flex;align-items:flex-start;justify-content:flex-start;">
+          <div class="c1-full">
+            <div class="c-caps">AUDIT MEMORANDUM</div>
+            <div style="font-family:'Space Grotesk',sans-serif;font-size:46px;font-weight:700;color:${INK};margin-top:18px;">14 Subsidiaries Flagged</div>
+            <div style="font-size:28px;color:#9CA3AF;margin-top:10px;">3 Cayman · 5 Delaware · 6 Cyprus</div>
+          </div>
+          <div class="c1-pill" style="display:none;font-family:'JetBrains Mono',monospace;font-size:28px;font-weight:700;color:${ACCENT};">FLAGGED</div>
+        </div>
+        <div class="c1-rev" style="position:absolute;left:265px;top:152px;opacity:0;">
+          <div style="font-family:'Space Grotesk',sans-serif;font-size:48px;font-weight:700;color:${INK};">Q4 Liquidity Gap</div>
+          <div style="font-size:28px;color:#9CA3AF;margin-top:14px;">Unhedged exposure · $19.4B</div>
+          <div style="font-size:28px;color:${CRIMSON};margin-top:8px;font-weight:600;">Maturity: Oct 18</div>
+        </div>
+      </div>`;
+    const box = container.querySelector(".c1-box");
+    const full = container.querySelector(".c1-full");
+    const pill = container.querySelector(".c1-pill");
+    const rev = container.querySelector(".c1-rev");
+    return (fi) => {
+      const p = ramp(fi, 16, 28, easeInOut);
+      const cont = ramp(fi, 28, 22, easeOut);
+      box.style.width = (848 - 690 * p).toFixed(1) + "px";
+      box.style.height = (428 - 348 * p).toFixed(1) + "px";
+      box.style.borderRadius = (16 + 28 * p).toFixed(1) + "px";
+      if (p <= 0.6) {
+        box.style.alignItems = "flex-start";
+        box.style.justifyContent = "flex-start";
+        box.style.padding = "40px";
+        full.style.display = "block";
+        full.style.opacity = (1 - p / 0.6).toFixed(3);
+        pill.style.display = "none";
+      } else {
+        box.style.alignItems = "center";
+        box.style.justifyContent = "center";
+        box.style.padding = "0";
+        full.style.display = "none";
+        pill.style.display = "block";
+        pill.style.opacity = ((p - 0.6) / 0.4).toFixed(3);
+      }
+      rev.style.opacity = cont.toFixed(3);
+      rev.style.transform = `translateX(${((1 - cont) * 24).toFixed(1)}px)`;
+    };
+  }
+
+  function makeCard2(container) {
+    // Debt metric + sparkline draw
+    const SPARK = "M8 118 L118 92 L228 104 L338 56 L448 68 L558 20 L632 34";
+    container.innerHTML = `
+      <div class="c-pad" style="background:#111318;">
+        <div style="display:flex;align-items:center;gap:18px;">
+          <div class="c-caps">UNSECURED LEVERAGE</div>
+          <div class="c2-chip" style="font-family:'JetBrains Mono',monospace;font-size:24px;font-weight:700;color:#FFF;background:${CRIMSON};padding:4px 14px;border-radius:999px;opacity:0;">+66.0%</div>
+        </div>
+        <div class="c2-val" style="font-family:'Space Grotesk',sans-serif;font-size:132px;font-weight:700;color:${INK};letter-spacing:-0.045em;font-variant-numeric:tabular-nums;line-height:1.12;margin-top:8px;">$412B</div>
+        <svg width="640" height="140" viewBox="0 0 640 140" style="margin-top:8px;overflow:visible;">
+          <defs>
+            <linearGradient id="c2-area" x1="0" y1="0" x2="0" y2="1">
+              <stop offset="0" stop-color="${CRIMSON}" stop-opacity="0.32"/>
+              <stop offset="1" stop-color="${CRIMSON}" stop-opacity="0"/>
+            </linearGradient>
+          </defs>
+          <path class="c2-fill" d="${SPARK} L632 140 L8 140 Z" fill="url(#c2-area)" opacity="0"/>
+          <path d="${SPARK}" fill="none" stroke="rgba(244,244,245,0.12)" stroke-width="8" stroke-linecap="round" stroke-linejoin="round"/>
+          <path class="c2-line" d="${SPARK}" fill="none" stroke="${CRIMSON}" stroke-width="8" stroke-linecap="round" stroke-linejoin="round" pathLength="1" stroke-dasharray="1" stroke-dashoffset="1"/>
+        </svg>
+      </div>`;
+    const valEl = container.querySelector(".c2-val");
+    const chipEl = container.querySelector(".c2-chip");
+    const fillEl = container.querySelector(".c2-fill");
+    const lineEl = container.querySelector(".c2-line");
+    return (fi) => {
+      const draw = ramp(fi, 10, 36, easeInOut);
+      const val = 412 + Math.round(ramp(fi, 8, 32, easeOut) * 272);
+      const chip = ramp(fi, 34, 12, easeOut);
+      valEl.textContent = "$" + val + "B";
+      chipEl.style.opacity = chip.toFixed(3);
+      chipEl.style.transform = `translateY(${((1 - chip) * 8).toFixed(1)}px)`;
+      fillEl.setAttribute("opacity", draw.toFixed(3));
+      lineEl.setAttribute("stroke-dashoffset", (1 - draw).toFixed(4));
+    };
+  }
+
+  function makeCard3(container) {
+    // Wire transfer route + destination pin
+    const ROUTE = "M40 380 C 200 380 190 210 340 200 C 500 190 500 90 700 70";
+    container.innerHTML = `
+      <div class="c-pad" style="background:#14171F;">
+        <div style="position:absolute;inset:0;background-image:linear-gradient(rgba(34,211,238,0.06) 2px, transparent 2px),linear-gradient(90deg, rgba(34,211,238,0.06) 2px, transparent 2px);background-size:80px 80px;"></div>
+        <svg width="848" height="428" viewBox="0 0 848 428" style="position:relative;overflow:visible;">
+          <path d="${ROUTE}" fill="none" stroke="rgba(34,211,238,0.14)" stroke-width="10" stroke-linecap="round"/>
+          <path class="c3-line" d="${ROUTE}" fill="none" stroke="${CYAN}" stroke-width="10" stroke-linecap="round" pathLength="1" stroke-dasharray="1" stroke-dashoffset="1"/>
+          <circle cx="40" cy="380" r="14" fill="#14171F" stroke="${CYAN}" stroke-width="6"/>
+          <g class="c3-pin" transform="translate(700 70) scale(0)">
+            <circle r="36" fill="rgba(34,211,238,0.22)"/>
+            <circle r="24" fill="${CYAN}"/>
+            <circle r="9" fill="#07080A"/>
+          </g>
+        </svg>
+        <div class="c3-tag" style="position:absolute;left:420px;top:64px;padding:12px 20px;border-radius:12px;background:#181B22;box-shadow:0 0 0 2px rgba(34,211,238,0.18),0 10px 24px rgba(0,0,0,0.45);opacity:0;">
+          <div style="font-family:'JetBrains Mono',monospace;font-size:26px;font-weight:700;color:${INK};">ZURICH → CAYMAN</div>
+        </div>
+      </div>`;
+    const line = container.querySelector(".c3-line");
+    const pin = container.querySelector(".c3-pin");
+    const tag = container.querySelector(".c3-tag");
+    return (fi) => {
+      const draw = ramp(fi, 6, 36, easeInOut);
+      const pinS = Math.max(0, solveSpring((fi - 36) / 30, 220, 14, 1));
+      const tagP = ramp(fi, 42, 12, easeOut);
+      line.setAttribute("stroke-dashoffset", (1 - draw).toFixed(4));
+      pin.setAttribute("transform", `translate(700 70) scale(${pinS.toFixed(4)})`);
+      tag.style.opacity = tagP.toFixed(3);
+      tag.style.transform = `translateY(${((1 - tagP) * 10).toFixed(1)}px)`;
+    };
+  }
+
+  function makeCard4(container) {
+    // Regulatory audit checklist
+    const steps = ["Subpoena bank ledgers", "Trace nominee directors", "Cross-check SWIFT wires", "Publish full dossier"];
+    container.innerHTML = `<div class="c-pad" style="background:#181B22;display:flex;flex-direction:column;gap:32px;justify-content:center;">${steps.map((s, i) => `
+      <div style="display:flex;align-items:center;gap:26px;">
+        <div class="c4-circ" data-i="${i}" style="width:46px;height:46px;border-radius:23px;flex:none;border:3px solid rgba(244,244,245,0.18);display:flex;align-items:center;justify-content:center;">
+          <svg class="c4-tick" width="26" height="26" viewBox="0 0 24 24" style="transform:scale(0);">
+            <path d="M5 12.5 L10 17 L19 7.5" fill="none" stroke="${ON_ACCENT}" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/>
+          </svg>
+        </div>
+        <div class="c4-lbl" style="font-size:38px;font-weight:500;color:#6B7280;">${s}</div>
+      </div>`).join("")}</div>`;
+    const circs = container.querySelectorAll(".c4-circ");
+    const ticks = container.querySelectorAll(".c4-tick");
+    const lbls = container.querySelectorAll(".c4-lbl");
+    return (fi) => {
+      for (let i = 0; i < 4; i++) {
+        const on = ramp(fi, 8 + i * 9, 14, easeOut);
+        const tk = Math.max(0, solveSpring((fi - (12 + i * 9)) / 30, 260, 16, 0.85));
+        const active = on > 0.6;
+        circs[i].style.background = active ? ACCENT : "transparent";
+        circs[i].style.border = active ? "none" : "3px solid rgba(244,244,245,0.18)";
+        ticks[i].style.transform = `scale(${Math.min(1.1, tk).toFixed(3)})`;
+        lbls[i].style.color = active ? INK : "#6B7280";
+        lbls[i].style.fontWeight = active ? "600" : "500";
+      }
+    };
+  }
+
+  function makeCard5(container) {
+    // Ledger query readout
+    const rows = [
+      { t: "QUERY: SHELL_ENTITIES --year=2025", c: INK },
+      { t: "MATCH: 412 offshore holdings", c: ACCENT },
+      { t: "TRACE: beneficial_owner = NULL", c: "#9CA3AF" },
+      { t: "TOTAL: $48.2B unverified assets", c: CRIMSON }
+    ];
+    container.innerHTML = `
+      <div class="c-pad" style="background:#0B0D12;">
+        <div style="display:flex;gap:14px;margin-bottom:34px;">
+          <div style="width:18px;height:18px;border-radius:9px;background:${CRIMSON};opacity:0.75;"></div>
+          <div style="width:18px;height:18px;border-radius:9px;background:${ACCENT};opacity:0.55;"></div>
+          <div style="width:18px;height:18px;border-radius:9px;background:#10B981;opacity:0.45;"></div>
+        </div>
+        <div style="display:flex;flex-direction:column;gap:20px;">
+          <div style="font-family:'JetBrains Mono',monospace;font-size:28px;color:${CYAN};">ledger://archive/cayman</div>
+          ${rows.map((r) => `<div class="c5-row" style="font-family:'JetBrains Mono',monospace;font-size:28px;color:${r.c};height:36px;white-space:nowrap;"></div>`).join("")}
+        </div>
+      </div>`;
+    const els = container.querySelectorAll(".c5-row");
+    return (fi) => {
+      for (let i = 0; i < rows.length; i++) {
+        const p = clamp01((fi - (8 + i * 11)) / 12);
+        els[i].textContent = rows[i].t.slice(0, Math.round(rows[i].t.length * p));
+      }
+    };
+  }
+
+  function makeCard6(container) {
+    // Holding structure schematic
+    const paths = [
+      "M80 380 L768 380",
+      "M140 380 L200 90 L648 90 L708 380",
+      "M280 90 L280 380",
+      "M500 90 L500 380"
+    ];
+    container.innerHTML = `
+      <div class="c-pad" style="background:#111318;">
+        <div style="position:absolute;inset:0;background-image:radial-gradient(circle, rgba(244,244,245,0.14) 2px, transparent 2.5px);background-size:40px 40px;"></div>
+        <svg width="848" height="428" viewBox="0 0 848 428" style="position:relative;">
+          ${paths.map((d) => `<path d="${d}" fill="none" stroke="rgba(244,244,245,0.10)" stroke-width="7" stroke-linecap="round"/>`).join("")}
+          ${paths.map((d, i) => `<path class="c6-p" d="${d}" fill="none" stroke="${i === 1 ? ACCENT : INK}" stroke-width="7" stroke-linecap="round" stroke-linejoin="round" pathLength="1" stroke-dasharray="1" stroke-dashoffset="1"/>`).join("")}
+        </svg>
+      </div>`;
+    const pEls = container.querySelectorAll(".c6-p");
+    return (fi) => {
+      for (let i = 0; i < paths.length; i++) {
+        const p = ramp(fi, 6 + i * 10, 18, easeInOut);
+        pEls[i].setAttribute("stroke-dashoffset", (1 - p).toFixed(4));
+      }
+    };
+  }
+
+  function makeCard7(container) {
+    // Breaking headline impact card
+    container.innerHTML = `
+      <div class="c-pad" style="background:#0B0D12;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:22px;">
+        <div style="font-family:'JetBrains Mono',monospace;font-size:30px;font-weight:700;color:${CRIMSON};letter-spacing:0.38em;">2026 · Q4</div>
+        <div class="c7-word" style="font-family:'Space Grotesk',sans-serif;font-size:144px;font-weight:800;letter-spacing:-0.05em;color:${INK};">DEFAULT</div>
+      </div>`;
+    const word = container.querySelector(".c7-word");
+    return (fi) => {
+      const p = Math.max(0, solveSpring((fi - 8) / 30, 220, 13, 0.7));
+      word.style.transform = `scale(${(0.72 + p * 0.28).toFixed(4)})`;
+      word.style.opacity = Math.min(1, p).toFixed(3);
+    };
+  }
+
+  const builders = [makeCard0, makeCard1, makeCard2, makeCard3, makeCard4, makeCard5, makeCard6, makeCard7];
+  const cardsLayer = document.getElementById("cards-layer");
+  const cards = builders.map((buildFn) => {
+    const outer = document.createElement("div");
+    outer.className = "orbit-card";
+    const inner = document.createElement("div");
+    inner.className = "card-inner";
+    const veil = document.createElement("div");
+    veil.className = "card-veil";
+    outer.appendChild(inner);
+    outer.appendChild(veil);
+    cardsLayer.appendChild(outer);
+    const updateInner = buildFn(inner);
+    return { outer, inner, veil, updateInner };
+  });
+
+  const cameraWrap = document.getElementById("camera-wrap");
+  const titleBlock = document.getElementById("title-block");
+  const kickerRow = document.getElementById("kicker-row");
+  let currentTime = 0;
+
+  function applyCharBlurSlide(span, frame, at, size, dur) {
+    const pMain = ramp(frame, at, dur, easeOut);
+    const pTravel = ramp(frame, at, dur / 3, easeOut);
+    span.style.opacity = pMain.toFixed(4);
+    span.style.filter = pMain < 0.995 ? `blur(${((1 - pMain) * (size / 6)).toFixed(2)}px)` : "none";
+    span.style.transform = `translateY(${((1 - pTravel) * size * 0.22).toFixed(2)}px)`;
+  }
+
+  function seek(tSec) {
+    currentTime = Math.max(0, Math.min(DUR_SEC, Number(tSec) || 0));
+    const norm = currentTime / DUR_SEC;
+    const f = norm * (REF_FRAMES - 1);
+    const tRef = f / 30;
+
+    const ringIn = ramp(f, 0, RING_IN, easeOut);
+    const ringScale = RING_SCALE_FROM + (1 - RING_SCALE_FROM) * ringIn;
+    const rot = tRef * ROT_SPEED;
+    const trackP = ramp(f, 0, 30, easeOut);
+    const push = 1 + 0.025 * ramp(f, 40, 110, easeInOut);
+
+    cameraWrap.style.transform = `scale(${push.toFixed(5)})`;
+
+    orbitTrack.setAttribute("rx", (RX * ringScale).toFixed(2));
+    orbitTrack.setAttribute("ry", (RY * ringScale).toFixed(2));
+    orbitTrack.setAttribute("stroke-dashoffset", (1 - trackP).toFixed(4));
+
+    // Update 8 orbiting cards (frozen until PLAY_START)
+    const innerFrame = Math.max(0, f - PLAY_START);
+    for (let i = 0; i < N; i++) {
+      const card = cards[i];
+      const theta = -Math.PI / 2 + (i * Math.PI * 2) / N + rot;
+      const x = 960 + Math.cos(theta) * RX * ringScale;
+      const y = 540 + Math.sin(theta) * RY * ringScale;
+      const depth = Math.sin(theta);
+      const s = 1 + DEPTH_SCALE * depth;
+      const op = ramp(f, 2 + i * 1.5, 11, easeOut);
+      const grow = 0.9 + 0.1 * op;
+      const far = Math.max(0, -depth);
+      const elev = 14 + 12 * depth;
+      const w = CW * s;
+      const h = CH * s;
+
+      card.outer.style.left = (x - w / 2).toFixed(1) + "px";
+      card.outer.style.top = (y - h / 2).toFixed(1) + "px";
+      card.outer.style.width = w.toFixed(1) + "px";
+      card.outer.style.height = h.toFixed(1) + "px";
+      card.outer.style.opacity = op.toFixed(4);
+      card.outer.style.transform = `scale(${grow.toFixed(4)})`;
+      card.outer.style.zIndex = String(10 + Math.round(depth * 5));
+      card.outer.style.boxShadow = `inset 0 1px 0 rgba(255,255,255,0.09), 0 0 0 1px rgba(244,244,245,0.10), 0 ${(elev * 0.6).toFixed(1)}px ${(elev * 1.6).toFixed(1)}px rgba(0,0,0,${(0.45 + 0.2 * depth).toFixed(2)})`;
+      card.outer.style.filter = far > 0.05 ? `blur(${(far * 1.6).toFixed(2)}px)` : "none";
+
+      card.inner.style.transform = `scale(${(w / 960).toFixed(5)})`;
+      card.veil.style.background = `linear-gradient(180deg, rgba(255,255,255,${(0.04 * Math.max(0, depth)).toFixed(3)}) 0%, rgba(7,8,10,${(0.52 * far).toFixed(3)}) 100%), rgba(7,8,10,${(0.26 * far).toFixed(3)})`;
+
+      card.updateInner(innerFrame);
+    }
+
+    // Two-tier blur-slide title
+    for (let i = 0; i < l1Spans.length; i++) {
+      applyCharBlurSlide(l1Spans[i], f, 10 + i * 0.7, 56, 27);
+    }
+    for (let j = 0; j < l2LightSpans.length; j++) {
+      applyCharBlurSlide(l2LightSpans[j], f, 18 + j * 1.4, 132, 32);
+      applyCharBlurSlide(l2DarkSpans[j], f, 18 + j * 1.4, 132, 32);
+    }
+
+    // Spring highlighter sweep + dual-layer ink inversion
+    const marker = Math.min(1.03, Math.max(0, solveSpring((f - MARKER_AT) / 30, 190, 20, 1)));
+    markerBlock.style.transform = `scaleX(${marker.toFixed(4)})`;
+    markerBlock.style.boxShadow = marker > 0.02 ? `0 0 60px ${rgba(ACCENT_RGB, 0.30)}` : "none";
+
+    const edge = clamp01((Math.min(1, marker) * (wordWidthEm + 0.28) - 0.14) / wordWidthEm);
+    const clipR = ((1 - edge) * 100).toFixed(2);
+    const clipL = (edge * 100).toFixed(2);
+    l2Light.style.clipPath = `inset(-20% 0 -20% ${clipL}%)`;
+    l2Dark.style.clipPath = `inset(-20% ${clipR}% -20% 0)`;
+
+    // Kicker row
+    const kickerIn = ramp(f, 60, 16, easeOut);
+    kickerRow.style.opacity = kickerIn.toFixed(4);
+    kickerRow.style.transform = `translateY(${((1 - kickerIn) * 12).toFixed(2)}px)`;
+
+    // Optional handoff exit
+    const exitQ = cfg.handoffExit ? ramp(f, EXIT_AT, 10, easeIn) : 0;
+    titleBlock.style.opacity = (1 - exitQ).toFixed(4);
+    titleBlock.style.filter = exitQ > 0.01 ? `blur(${(exitQ * 6.5).toFixed(2)}px)` : "none";
+  }
+
+  const tl = {
+    seek(t) { seek(t); return tl; },
+    time(t) { if (t === undefined) return currentTime; seek(t); return tl; },
+    progress(p) { if (p === undefined) return currentTime / DUR_SEC; seek(p * DUR_SEC); return tl; },
+    duration() { return DUR_SEC; },
+    totalDuration() { return DUR_SEC; },
+    pause() { return tl; },
+    paused() { return true; }
+  };
+
+  window.__timelines = window.__timelines || {};
+  window.__timelines["orbit-ring-title-open"] = tl;
+  window.__hf = { seek };
+  seek(0);
+})();
+</script>
+</body>
+</html>

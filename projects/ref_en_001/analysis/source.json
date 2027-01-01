@@ -1,0 +1,28 @@
+{
+  "id": "src_ref_en_001",
+  "projectId": "ref_en_001",
+  "type": "local_file",
+  "url": null,
+  "localPath": "C:\\Users\\moh15\\propaganda\\projects\\ref_en_001\\source\\reference.mp4",
+  "title": "reference",
+  "language": "en",
+  "durationSec": 983.365,
+  "resolution": {
+    "width": 854,
+    "height": 480,
+    "fps": 29.97
+  },
+  "metadata": {
+    "codec": "av1",
+    "pixFmt": "yuv420p",
+    "colorTransfer": "bt709",
+    "colorPrimaries": "bt709"
+  },
+  "meta": {
+    "schemaVersion": "1.0.0",
+    "version": 1,
+    "parentVersion": null,
+    "updatedAt": "2026-12-30T13:45:48.633653+00:00",
+    "updatedBy": "analyze_reference.py"
+  }
+}

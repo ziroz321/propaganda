@@ -1,0 +1,16 @@
+{
+  "schemaVersion": "propaganda.media-requests.v1",
+  "sceneId": "CH02_SC20",
+  "chapterId": "CH02",
+  "requests": [
+    {
+      "requestId": "CH02_SC20_AROLL",
+      "slotRole": "aroll_clip",
+      "assetType": "brand_kit_aroll",
+      "brandKitRef": "assets/tv-head/animated-talking/TVHEAD_TALK_60S_1080P.webm",
+      "arollOffsetSec": 3.97,
+      "arollMirrored": false,
+      "rationale": "Unique non-repeating talking slice [3.97s..11.14s] from 1080p VP9 master."
+    }
+  ]
+}

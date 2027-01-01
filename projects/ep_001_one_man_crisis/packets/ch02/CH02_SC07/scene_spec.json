@@ -1,0 +1,98 @@
+{
+  "schemaVersion": "propaganda.scene-spec.v1",
+  "sceneId": "CH02_SC07",
+  "chapterId": "CH02",
+  "orderIndex": 6,
+  "isHook": false,
+  "startSec": 39.24,
+  "endSec": 47.86,
+  "durationSec": 8.62,
+  "narrationText": "Because Wall Street has a dangerously short memory when a client pays massive trading commissions. Hwang didn't vanish after his 2012 disgrace.",
+  "clauses": [
+    {
+      "clauseIndex": 7,
+      "text": "Because Wall Street has a dangerously short memory when a client pays massive trading commissions.",
+      "startSec": 39.24,
+      "endSec": 44,
+      "wordCount": 15
+    },
+    {
+      "clauseIndex": 8,
+      "text": "Hwang didn't vanish after his 2012 disgrace.",
+      "startSec": 44.94,
+      "endSec": 47.86,
+      "wordCount": 7
+    }
+  ],
+  "entities": [
+    {
+      "text": "Hwang",
+      "label": "GPE",
+      "startSec": 44.94,
+      "endSec": 45.18
+    },
+    {
+      "text": "2012",
+      "label": "DATE",
+      "startSec": 46.26,
+      "endSec": 46.94
+    }
+  ],
+  "rawTriggers": [
+    {
+      "triggerId": "CH02_SC07_TR03",
+      "timeSec": 44.11,
+      "localTimeSec": 4.87,
+      "word": "[PAUSE]",
+      "source": "dramatic_pause",
+      "weight": 0.88
+    },
+    {
+      "triggerId": "CH02_SC07_TR01",
+      "timeSec": 44.94,
+      "localTimeSec": 5.7,
+      "word": "Hwang",
+      "source": "entity_mention",
+      "weight": 0.8,
+      "entityLabel": "GPE"
+    },
+    {
+      "triggerId": "CH02_SC07_TR02",
+      "timeSec": 46.26,
+      "localTimeSec": 7.02,
+      "word": "2012",
+      "source": "entity_mention",
+      "weight": 0.8,
+      "entityLabel": "DATE"
+    }
+  ],
+  "activeTriggers": [
+    {
+      "triggerId": "CH02_SC07_TR03",
+      "timeSec": 44.11,
+      "localTimeSec": 4.87,
+      "word": "[PAUSE]",
+      "source": "dramatic_pause",
+      "weight": 0.88,
+      "kind": "shot_cut",
+      "motionHint": "switch_angle_or_broll"
+    },
+    {
+      "triggerId": "CH02_SC07_TR01",
+      "timeSec": 44.94,
+      "localTimeSec": 5.7,
+      "word": "Hwang",
+      "source": "entity_mention",
+      "weight": 0.8,
+      "entityLabel": "GPE",
+      "kind": "in_scene_motion",
+      "motionHint": "camera_push_or_callout_highlight"
+    }
+  ],
+  "pauseAfterMs": 0,
+  "sceneType": "cinematic_broll",
+  "selectedTemplateId": "spotlight-sweep",
+  "buildMode": "template",
+  "activationRatio": 0.7,
+  "cutRatio": 0.6
+}

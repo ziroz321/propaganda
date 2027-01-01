@@ -1,0 +1,12 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "type": "object",
+  "required": ["chapterNumber", "title", "durationSec"],
+  "properties": {
+    "chapterNumber": { "type": "string", "description": "رقم الفصل (مثال: 01 أو الفصل الأول)" },
+    "title": { "type": "string", "description": "عنوان الفصل بالعربية" },
+    "kicker": { "type": "string", "description": "سطر تمهيدي قصير اختياري بالعربية" },
+    "accentColor": { "type": "string", "default": "#DC2626" },
+    "durationSec": { "type": "number", "minimum": 3, "maximum": 10, "default": 4.5 }
+  }
+}

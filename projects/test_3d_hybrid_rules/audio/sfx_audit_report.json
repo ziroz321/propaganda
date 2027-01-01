@@ -1,0 +1,49 @@
+{
+  "output": "C:\\Users\\moh15\\propaganda\\projects\\test_3d_hybrid_rules\\audio\\master_sfx_24s.wav",
+  "sfx_stem": "C:\\Users\\moh15\\propaganda\\projects\\test_3d_hybrid_rules\\audio\\sfx_stem_24s.wav",
+  "sfx_events_mixed": 11,
+  "align_to_peak": true,
+  "zero_music": true,
+  "loudnorm": {
+    "output_i": "-11.74",
+    "output_tp": "-1.50",
+    "output_lra": "9.30"
+  },
+  "listening_checkpoints_top5": [
+    {
+      "rank": 1,
+      "reason": "loudest_impact_peak",
+      "timestamp_sec": 21.2,
+      "sfx_id": "verdict_thud_01",
+      "note": "Verify punch clarity & no clipping at -5.5 dB (peak-shifted 40ms)"
+    },
+    {
+      "rank": 2,
+      "reason": "densest_sfx_cluster",
+      "timestamp_sec": 3.56,
+      "sfx_id": "verdict_thud_01",
+      "note": "3 SFX cues within a 3.0s window \u2014 check that narration stays clean"
+    },
+    {
+      "rank": 3,
+      "reason": "largest_peak_alignment_shift",
+      "timestamp_sec": 18.0,
+      "sfx_id": "sub_tension_pulse_01",
+      "note": "SFX pre-rolled by -868ms so peak hits visual cut frame"
+    },
+    {
+      "rank": 4,
+      "reason": "opening_sfx_entry",
+      "timestamp_sec": 0.2,
+      "sfx_id": "crt_room_hum_01",
+      "note": "Check clean hook entry & ambient floor transition"
+    },
+    {
+      "rank": 5,
+      "reason": "closing_sfx_tail",
+      "timestamp_sec": 21.2,
+      "sfx_id": "verdict_thud_01",
+      "note": "Verify clean ending tail without abrupt cutoff"
+    }
+  ]
+}

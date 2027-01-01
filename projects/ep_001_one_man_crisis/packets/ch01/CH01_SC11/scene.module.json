@@ -1,0 +1,45 @@
+{
+  "schemaVersion": "propaganda.scene-module.v1",
+  "sceneId": "CH01_SC11",
+  "mode": "template",
+  "templateId": "financial-chart-animated",
+  "templateConfig": {
+    "title": "Almost nobody outside a tight circle of",
+    "unit": "مليار دولار",
+    "lineColor": "#DC2626",
+    "points": [
+      {
+        "label": "2019",
+        "value": 12
+      },
+      {
+        "label": "2020",
+        "value": 28
+      },
+      {
+        "label": "2021",
+        "value": 64,
+        "highlight": true
+      },
+      {
+        "label": "2022",
+        "value": 41
+      },
+      {
+        "label": "2023",
+        "value": 9,
+        "highlight": true
+      }
+    ],
+    "durationSec": 7
+  },
+  "cameraPreset": "wide_push",
+  "openingVisual": "Almost nobody outside a tight circle of bankers had ever heard his name.",
+  "closingVisual": "Yet somehow, this one private trader had quietly built more than $160 bi",
+  "appliedTriggerIds": [
+    "CH01_SC11_TR03",
+    "CH01_SC11_TR04",
+    "CH01_SC11_TR02",
+    "CH01_SC11_TR06"
+  ]
+}

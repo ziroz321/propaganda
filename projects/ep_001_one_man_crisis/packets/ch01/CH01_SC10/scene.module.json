@@ -1,0 +1,13 @@
+{
+  "schemaVersion": "propaganda.scene-module.v1",
+  "sceneId": "CH01_SC10",
+  "mode": "custom",
+  "cameraPreset": "wide_push",
+  "openingVisual": "No flashy headquarters, no public website.",
+  "closingVisual": "The man running it was Bill Hwang.",
+  "appliedTriggerIds": [
+    "CH01_SC10_TR03",
+    "CH01_SC10_TR01",
+    "CH01_SC10_TR02"
+  ]
+}

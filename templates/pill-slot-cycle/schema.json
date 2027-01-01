@@ -1,0 +1,43 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Pill Slot Cycle Config",
+  "type": "object",
+  "required": ["stem", "pills", "finale", "durationSec"],
+  "properties": {
+    "stem": {
+      "type": "string",
+      "description": "Fixed left-anchored opening phrase (e.g. 'One algorithm to')."
+    },
+    "pills": {
+      "type": "array",
+      "minItems": 2,
+      "maxItems": 8,
+      "items": {
+        "type": "object",
+        "required": ["label"],
+        "properties": {
+          "label": { "type": "string" },
+          "icon": {
+            "type": "string",
+            "enum": ["chart", "shield", "globe", "alert", "feed", "scale"]
+          }
+        }
+      },
+      "description": "Ordered list of pill phrases cycled in the slot."
+    },
+    "finale": {
+      "type": "string",
+      "description": "Concluding phrase that replaces the final pill and completes the sentence."
+    },
+    "accentColor": {
+      "type": "string",
+      "description": "Accent color for pill icon badges and finale emphasis (default crimson #DC2626)."
+    },
+    "durationSec": {
+      "type": "number",
+      "minimum": 3.0,
+      "maximum": 12.0,
+      "description": "Total duration in seconds (default 6.7s)."
+    }
+  }
+}

@@ -1,0 +1,15 @@
+The answer was shockingly simple. Bill Hwang never walked into one bank and asked for a hundred and sixty billion dollars. Any risk officer on earth would have laughed him out of the lobby. Instead, he walked into six fierce Wall Street rivals — Credit Suisse, Nomura, Morgan Stanley, Goldman Sachs, UBS, and Deutsche Bank — and placed the exact same bet at every single desk.
+
+Prime brokers guard their client books like nuclear launch codes. None of those six giants could legally call a rival and compare notes.
+
+And Hwang wasn't spreading that borrowed money safely across hundreds of companies in the broader stock market. He concentrated nearly all of his hundred-sixty-billion-dollar firepower into roughly eight stocks — names like Discovery, Baidu, Tencent Music, Chinese tutoring company GSX Techedu, and above all, American media giant ViacomCBS. Piece by hidden piece, across those six rival swap desks, one unregistered trader quietly accumulated control of more than fifty percent of ViacomCBS's entire publicly traded stock.
+
+Here's why that prime broker blindfold was so lethal. Inside Credit Suisse's risk department, or on Nomura's trading floor, their individual slice of ViacomCBS looked completely manageable — a modest, routine stake held by a lucrative private client. Not a single risk committee could see that five competitors down the street were holding the exact same stock, as collateral, for the exact same man. Six blindfolded giants were all leaning against the exact same fragile wall — each convinced it was standing alone.
+
+Worse still, splitting the bet didn't just hide the danger. It turned Bill Hwang's portfolio into a self-feeding financial mirage.
+
+Watch how the loop actually worked. Day after day, Hwang's six prime brokers bought massive blocks of ViacomCBS and Discovery on the open market to hedge his swap contracts. That relentless wall of buying pushed the share prices straight upward. Higher stock prices instantly inflated the value of Archegos's existing holdings on paper. Seeing bigger paper equity on their screens, the banks' automated risk models unlocked billions more in fresh credit. Hwang took that newly borrowed cash and bought even more of the exact same shares — shoving prices even higher.
+
+Economists have a name for this kind of feedback loop: reflexivity — when the sheer force of your own buying manufactures the very rally that convinces lenders to hand you more debt. Bill Hwang wasn't just riding a lucky bull market. His borrowed billions were inflating his own collateral, and six rival banks kept lending against the illusion. By late March 2021, his paper equity topped thirty-six billion dollars, and the machine looked completely unstoppable.
+
+That machine works forever, as long as the stock never drops. But on Monday, March 22, 2021, ViacomCBS's own CEO accidentally pulled the pin.

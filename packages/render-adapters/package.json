@@ -1,0 +1,23 @@
+{
+  "name": "@propaganda/render-adapters",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "main": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "scripts": {
+    "build": "tsc -p tsconfig.json",
+    "typecheck": "tsc -p tsconfig.json --noEmit",
+    "validate:templates": "node dist/cli.js validate",
+    "contact-sheets": "node dist/cli.js contact-sheets",
+    "preview:templates": "node dist/cli.js preview"
+  },
+  "dependencies": {
+    "@propaganda/brand-kit": "workspace:*",
+    "@propaganda/schemas": "workspace:*",
+    "hyperframes": "^0.9.102"
+  },
+  "devDependencies": {
+    "@types/node": "^22.0.0"
+  }
+}

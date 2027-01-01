@@ -1,0 +1,357 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=1920, height=1080, initial-scale=1.0" />
+<title>Steep Tilt Glide</title>
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+  html, body, #root {
+    width: 1920px;
+    height: 1080px;
+    overflow: hidden;
+    background: #07080A;
+    font-family: "Inter", "Space Grotesk", "IBM Plex Sans Arabic", sans-serif;
+    -webkit-font-smoothing: antialiased;
+  }
+  .layer-abs { position: absolute; inset: 0; overflow: hidden; }
+  .persp {
+    position: absolute; inset: 0;
+    perspective: 1100px;
+    perspective-origin: 30% 58%;
+  }
+  .wall-frame {
+    position: absolute;
+    left: 40%;
+    top: 15%;
+    transform: rotateY(-60deg) rotateZ(-2deg);
+    transform-origin: left top;
+  }
+  .wall-glide {
+    transform-origin: left top;
+    will-change: transform;
+  }
+  .float-wrap { position: relative; }
+  .float-shadow { position: absolute; inset: 0; pointer-events: none; }
+  .float-body { position: relative; }
+  .grain {
+    position: absolute; inset: 0;
+    pointer-events: none;
+    opacity: 0.07;
+    mix-blend-mode: soft-light;
+    background-image: radial-gradient(rgba(255,255,255,0.22) 1px, transparent 0);
+    background-size: 4px 4px;
+  }
+</style>
+</head>
+<body>
+<div id="root" data-composition-id="steep-tilt-glide" data-width="1920" data-height="1080" data-fps="30" data-duration="4"></div>
+<script>
+window.__PROPAGANDA_CONFIG__ = {"durationSec":4,"brandTitle":"sovereign-ledger","brandShort":"LEDGER","sectionHeading":"Audit Index","accentColor":"#DC2626","metricValue":"78%","rightHeading":"Global Exposure Filings","rightBadge":"UNDER REVIEW","rightRows":["Cayman Reserve Rehypothecation","Off-Balance Compute Financing","Overnight Repo Liquidity Crunch","Synthetic Sovereign Credit Swaps"]};
+(function () {
+  const DEFAULT_CFG = {
+    durationSec: 4.0,
+    brandTitle: "sovereign-ledger",
+    brandShort: "LEDGER",
+    sectionHeading: "Audit Index",
+    accentColor: "#DC2626",
+    metricValue: "78%",
+    rightHeading: "Global Exposure Filings",
+    rightBadge: "UNDER REVIEW",
+    rightRows: [
+      "Cayman Reserve Rehypothecation",
+      "Off-Balance Compute Financing",
+      "Overnight Repo Liquidity Crunch",
+      "Synthetic Sovereign Credit Swaps"
+    ]
+  };
+
+  const cfg = Object.assign({}, DEFAULT_CFG, window.__PROPAGANDA_CONFIG__ || {});
+  const DURATION = Math.max(2.5, Number(cfg.durationSec) || 4.0);
+  const root = document.getElementById("root");
+  root.setAttribute("data-duration", String(DURATION));
+
+  function cubicBezier(x1, y1, x2, y2) {
+    return function (x) {
+      if (x <= 0) return 0;
+      if (x >= 1) return 1;
+      let t = x;
+      for (let i = 0; i < 6; i++) {
+        const mt = 1 - t;
+        const bx = 3 * mt * mt * t * x1 + 3 * mt * t * t * x2 + t * t * t;
+        const dx = 3 * mt * mt * x1 + 6 * mt * t * (x2 - x1) + 3 * t * t * (1 - x2);
+        if (Math.abs(dx) < 1e-6) break;
+        t = Math.max(0, Math.min(1, t - (bx - x) / dx));
+      }
+      const mt = 1 - t;
+      return 3 * mt * mt * t * y1 + 3 * mt * t * t * y2 + t * t * t;
+    };
+  }
+  const EASE = {
+    easeOut: cubicBezier(0.16, 1, 0.3, 1),
+    easeIn: cubicBezier(0.55, 0.05, 0.85, 0.15),
+    easeInOut: cubicBezier(0.65, 0, 0.35, 1),
+    easeOutIn: cubicBezier(0.15, 0.85, 0.85, 0.15),
+    easeFall: cubicBezier(0.5, 0.05, 0.6, 1),
+    glide: cubicBezier(0.3, 0.12, 0.72, 0.9)
+  };
+  function solveSpring(tSec, stiffness, damping, mass) {
+    if (tSec <= 0) return 0;
+    const m = mass || 1, k = stiffness || 180, c = damping || 18;
+    const w0 = Math.sqrt(k / m), zeta = c / (2 * Math.sqrt(k * m));
+    if (zeta < 1) {
+      const wd = w0 * Math.sqrt(1 - zeta * zeta);
+      return 1 - Math.exp(-zeta * w0 * tSec) * (Math.cos(wd * tSec) + (zeta * w0 / wd) * Math.sin(wd * tSec));
+    }
+    return 1 - Math.exp(-w0 * tSec) * (1 + w0 * tSec);
+  }
+  function clamp(v, lo, hi) { return Math.max(lo, Math.min(hi, v)); }
+
+  const ACC = cfg.accentColor || "#DC2626";
+  const INK = "#181B22";
+  const PW = 6200;
+  const PH = 2400;
+
+  function markSvg(size) {
+    return '<svg width="' + size + '" height="' + size + '" viewBox="0 0 100 100" style="flex-shrink:0;">' +
+      '<rect x="6" y="6" width="88" height="88" rx="18" fill="#111318"/>' +
+      '<rect x="22" y="24" width="56" height="12" rx="4" fill="' + ACC + '"/>' +
+      '<rect x="22" y="45" width="40" height="12" rx="4" fill="#F4F4F5"/>' +
+      '<rect x="22" y="66" width="24" height="10" rx="4" fill="#22D3EE"/>' +
+      '</svg>';
+  }
+
+  function floatWrap(land, H, inner) {
+    return '<div class="float-wrap" data-land="' + land + '" data-h="' + H + '">' +
+      '<div class="float-shadow">' + inner + '</div>' +
+      '<div class="float-body">' + inner + '</div>' +
+      '</div>';
+  }
+
+  function buildPanelHtml() {
+    const rightRows = cfg.rightRows || DEFAULT_CFG.rightRows;
+    const rowCols = ["#181B22", "#3A3E4A", "#686E7D", "#9A9FA8"];
+    let rightRowsHtml = "";
+    rightRows.forEach(function (name, i) {
+      rightRowsHtml += '<div style="position:absolute;left:280px;top:' + (1180 + i * 210) + 'px;display:flex;align-items:center;gap:56px;">' +
+        '<div style="width:42px;height:42px;border-radius:12px;background:' + (i === 0 ? ACC : "#181B22") + ';"></div>' +
+        '<div style="font-size:64px;font-weight:600;color:' + rowCols[i % rowCols.length] + ';white-space:nowrap;">' + name + '</div>' +
+      '</div>';
+    });
+
+    const widget0 =
+      '<div style="color:' + INK + ';">' +
+        '<div style="display:flex;align-items:center;gap:22px;"><div style="width:22px;height:22px;border-radius:7px;background:' + ACC + ';"></div><div style="font-size:46px;font-weight:650;letter-spacing:-0.015em;">Leverage Ratio</div></div>' +
+        '<div style="margin-top:40px;font-family:\'JetBrains Mono\',monospace;font-size:120px;font-weight:750;letter-spacing:-0.04em;line-height:1;">' + cfg.metricValue + '</div>' +
+        '<div style="margin-top:34px;height:22px;border-radius:11px;background:#E6E7EC;"><div style="width:78%;height:100%;border-radius:11px;background:linear-gradient(90deg,' + ACC + ',#F59E0B);"></div></div>' +
+      '</div>';
+
+    const widget1 =
+      '<div style="color:' + INK + ';">' +
+        '<div style="display:flex;align-items:center;gap:22px;"><div style="width:22px;height:22px;border-radius:7px;background:#0891B2;"></div><div style="font-size:46px;font-weight:650;letter-spacing:-0.015em;">Audit Queue</div></div>' +
+        '<div style="margin-top:36px;display:flex;flex-direction:column;gap:30px;">' +
+          '<div style="display:flex;align-items:center;gap:24px;font-size:40px;"><div style="width:30px;height:30px;border-radius:9px;background:' + ACC + ';"></div><span style="color:#8A8F9E;text-decoration:line-through;">Cayman Filing</span><span style="margin-left:auto;color:#8A8F9E;font-size:34px;font-family:\'JetBrains Mono\',monospace;">Q2</span></div>' +
+          '<div style="display:flex;align-items:center;gap:24px;font-size:40px;"><div style="width:30px;height:30px;border-radius:9px;border:4px solid #C5C7D0;"></div><span>Repo Collateral</span><span style="margin-left:auto;color:#8A8F9E;font-size:34px;font-family:\'JetBrains Mono\',monospace;">Q3</span></div>' +
+          '<div style="display:flex;align-items:center;gap:24px;font-size:40px;"><div style="width:30px;height:30px;border-radius:9px;border:4px solid #C5C7D0;"></div><span>Final Subpoena</span><span style="margin-left:auto;color:#8A8F9E;font-size:34px;font-family:\'JetBrains Mono\',monospace;">Q4</span></div>' +
+        '</div>' +
+      '</div>';
+
+    const widget2 =
+      '<div style="color:' + INK + ';">' +
+        '<div style="display:flex;align-items:center;gap:22px;"><div style="width:22px;height:22px;border-radius:7px;background:#D97706;"></div><div style="font-size:46px;font-weight:650;letter-spacing:-0.015em;">Credit Spread</div></div>' +
+        '<svg width="440" height="150" viewBox="0 0 440 150" style="margin-top:34px;display:block;">' +
+          '<path d="M0 120 C 50 110, 70 70, 120 78 S 200 120, 250 72 S 340 30, 440 18" fill="none" stroke="' + ACC + '" stroke-width="8" stroke-linecap="round"/>' +
+          '<path d="M0 120 C 50 110, 70 70, 120 78 S 200 120, 250 72 S 340 30, 440 18 V 150 H 0 Z" fill="rgba(220,38,38,0.14)"/>' +
+        '</svg>' +
+      '</div>';
+
+    return '<div style="width:' + PW + 'px;height:' + PH + 'px;background:#F4F4F5;border-radius:64px;position:relative;overflow:hidden;box-shadow:0 0 220px rgba(220,38,38,0.28);">' +
+      // Top tab bar
+      '<div style="position:absolute;top:0;left:0;width:' + PW + 'px;height:230px;border-bottom:4px solid #D8DAE0;display:flex;align-items:center;padding-left:130px;">' +
+        floatWrap("0.30", 230,
+          '<div style="display:flex;align-items:center;"><svg width="58" height="58" viewBox="0 0 40 40" style="margin-right:34px;"><rect x="4" y="4" width="13" height="13" rx="3" fill="none" stroke="#4A4D57" stroke-width="3.5"/><rect x="23" y="4" width="13" height="13" rx="3" fill="none" stroke="#4A4D57" stroke-width="3.5"/><rect x="4" y="23" width="13" height="13" rx="3" fill="none" stroke="#4A4D57" stroke-width="3.5"/><rect x="23" y="23" width="13" height="13" rx="3" fill="none" stroke="#4A4D57" stroke-width="3.5"/></svg><div style="font-size:66px;color:' + INK + ';font-weight:550;letter-spacing:-0.01em;">' + cfg.sectionHeading + '</div></div>') +
+        floatWrap("0.42", 280,
+          '<div style="display:flex;align-items:center;margin-left:110px;">' + markSvg(146) + '<div style="font-family:\'Space Grotesk\',sans-serif;font-size:160px;color:#111318;font-weight:700;margin-left:70px;letter-spacing:-0.035em;white-space:nowrap;">' + cfg.brandTitle + '</div></div>') +
+        '<div style="position:absolute;left:3050px;top:88px;font-size:58px;color:#828794;">Balance Sheets</div>' +
+        '<div style="position:absolute;left:3900px;top:88px;font-size:58px;color:#828794;">Debt Covenants</div>' +
+        '<div style="position:absolute;left:4650px;top:88px;font-size:58px;color:#828794;">Filings</div>' +
+      '</div>' +
+      // Workspace brand row
+      '<div style="position:absolute;left:120px;top:560px;">' +
+        floatWrap("0.54", 250,
+          '<div style="display:flex;align-items:center;gap:26px;">' + markSvg(104) + '<div style="font-family:\'Space Grotesk\',sans-serif;font-size:92px;font-weight:800;color:#111318;letter-spacing:-0.03em;">' + cfg.brandShort + '</div></div>') +
+      '</div>' +
+      // Main rounded icon brick
+      '<div style="position:absolute;left:1330px;top:440px;">' +
+        floatWrap("0.62", 260,
+          '<div style="width:620px;height:350px;background:#E8E9EE;border-radius:56px;display:flex;align-items:center;justify-content:center;gap:60px;">' +
+            '<div style="width:210px;height:210px;background:#FFFFFF;border-radius:44px;box-shadow:0 6px 60px rgba(17,19,24,0.12);display:flex;align-items:center;justify-content:center;">' +
+              '<svg width="128" height="128" viewBox="0 0 100 100"><rect x="12" y="18" width="76" height="64" rx="8" fill="#111318"/><rect x="22" y="30" width="56" height="8" rx="3" fill="' + ACC + '"/><rect x="22" y="46" width="42" height="8" rx="3" fill="#F4F4F5"/><rect x="22" y="62" width="28" height="8" rx="3" fill="#22D3EE"/></svg>' +
+            '</div>' +
+            '<svg width="90" height="90" viewBox="0 0 40 40"><path d="M 10 15 L 20 26 L 30 15" fill="none" stroke="#5A5F6D" stroke-width="3.6" stroke-linecap="round" stroke-linejoin="round"/></svg>' +
+          '</div>') +
+      '</div>' +
+      // Active pill row
+      '<div style="position:absolute;left:110px;top:830px;width:2900px;">' +
+        floatWrap("0.68", 260,
+          '<div style="width:2900px;height:168px;border-radius:34px;border:3.5px solid rgba(220,38,38,0.7);background:rgba(220,38,38,0.09);display:flex;align-items:center;gap:40px;padding-left:56px;">' +
+            '<svg width="66" height="66" viewBox="0 0 40 40"><path d="M 6 20 L 20 7 L 34 20 M 11 17 V 33 H 29 V 17" fill="none" stroke="' + ACC + '" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"/></svg>' +
+            '<div style="font-size:70px;color:' + ACC + ';font-weight:650;">Overview</div>' +
+          '</div>') +
+      '</div>' +
+      // Sidebar rows
+      '<div style="position:absolute;left:166px;top:1070px;">' +
+        floatWrap("0.80", 240,
+          '<div style="display:flex;align-items:center;gap:40px;"><svg width="64" height="64" viewBox="0 0 40 40"><path d="M 20 5 C 13 5 10 10 10 16 V 24 L 6 30 H 34 L 30 24 V 16 C 30 10 27 5 20 5 Z M 16 33 C 16 36 24 36 24 33" fill="none" stroke="#3A3D47" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg><div style="font-size:70px;color:' + INK + ';">Disclosures</div></div>') +
+      '</div>' +
+      '<div style="position:absolute;left:166px;top:1310px;">' +
+        floatWrap("0.86", 230,
+          '<div style="display:flex;align-items:center;gap:40px;"><div style="width:58px;height:58px;border:6px solid #8A8F9E;border-radius:14px;"></div><div style="font-size:70px;color:' + INK + ';">Filings</div></div>') +
+      '</div>' +
+      '<div style="position:absolute;left:166px;top:1550px;">' +
+        floatWrap("0.92", 230,
+          '<div style="display:flex;align-items:center;gap:40px;"><div style="width:58px;height:58px;border:6px solid #8A8F9E;border-radius:14px;"></div><div style="font-size:70px;color:' + INK + ';">Entities</div></div>') +
+      '</div>' +
+      // Mid arrow & oversized editorial initial
+      '<div style="position:absolute;left:2440px;top:1060px;"><svg width="120" height="120" viewBox="0 0 40 40"><path d="M 26 6 L 12 20 L 26 34" fill="none" stroke="#2C2F38" stroke-width="4.4" stroke-linecap="round" stroke-linejoin="round"/></svg></div>' +
+      '<div style="position:absolute;left:3050px;top:300px;font-family:\'Space Grotesk\',sans-serif;font-size:430px;font-weight:800;color:#181B22;letter-spacing:-0.04em;">§</div>' +
+      // Three white widget cards
+      '<div style="position:absolute;left:2620px;top:620px;width:640px;height:380px;background:linear-gradient(180deg,#FFFFFF,#F9F9FB);border-radius:56px;border:3px solid rgba(24,27,34,0.06);box-shadow:0 40px 90px -30px rgba(24,27,34,0.22);padding:52px 60px;overflow:hidden;">' + widget0 + '</div>' +
+      '<div style="position:absolute;left:2740px;top:1360px;width:720px;height:420px;background:linear-gradient(180deg,#FFFFFF,#F9F9FB);border-radius:56px;border:3px solid rgba(24,27,34,0.06);box-shadow:0 40px 90px -30px rgba(24,27,34,0.22);padding:52px 60px;overflow:hidden;">' + widget1 + '</div>' +
+      '<div style="position:absolute;left:2620px;top:1900px;width:560px;height:330px;background:linear-gradient(180deg,#FFFFFF,#F9F9FB);border-radius:56px;border:3px solid rgba(24,27,34,0.06);box-shadow:0 40px 90px -30px rgba(24,27,34,0.22);padding:52px 60px;overflow:hidden;">' + widget2 + '</div>' +
+      // Right full-page dossier list
+      '<div style="position:absolute;left:3560px;top:230px;width:' + (PW - 3560) + 'px;height:' + (PH - 230) + 'px;background:linear-gradient(180deg,#FFFFFF,#F8F9FB);box-shadow:-3px 0 0 rgba(24,27,34,0.07),-40px 0 90px -20px rgba(24,27,34,0.18);">' +
+        '<div style="position:absolute;left:220px;top:200px;font-family:\'Space Grotesk\',sans-serif;font-size:146px;font-weight:800;color:#111318;letter-spacing:-0.035em;white-space:nowrap;">' + cfg.rightHeading + '</div>' +
+        '<div style="position:absolute;left:240px;top:480px;display:flex;gap:110px;align-items:center;">' +
+          '<div style="display:flex;align-items:center;gap:26px;background:#EAECEF;border-radius:22px;padding:20px 40px;font-size:62px;font-weight:650;color:#181B22;">Ledger</div>' +
+          '<div style="font-size:62px;font-weight:500;color:#686E7D;">Timeline</div>' +
+          '<div style="font-family:\'JetBrains Mono\',monospace;font-size:56px;color:#8A8F9E;margin-left:-40px;">14</div>' +
+        '</div>' +
+        '<div style="position:absolute;left:900px;top:620px;width:1500px;height:3px;background:#E2E4EA;"></div>' +
+        '<div style="position:absolute;left:240px;top:850px;background:rgba(220,38,38,0.12);color:' + ACC + ';font-family:\'JetBrains Mono\',monospace;font-size:44px;font-weight:700;letter-spacing:0.08em;padding:14px 32px;border-radius:14px;">' + cfg.rightBadge + '</div>' +
+        '<div style="position:absolute;left:244px;top:1030px;font-family:\'JetBrains Mono\',monospace;font-size:42px;font-weight:650;color:#8A8F9E;letter-spacing:0.08em;">EXPOSURE RECORD</div>' +
+        rightRowsHtml +
+      '</div>' +
+      // Brightness veil & left-edge shadow
+      '<div class="panel-shade" style="position:absolute;inset:0;background:#07080A;opacity:0.7;"></div>' +
+      '<div class="panel-edge-shade" style="position:absolute;inset:0;background:linear-gradient(90deg,rgba(7,8,10,0.92),rgba(7,8,10,0) 42%);opacity:1;"></div>' +
+    '</div>';
+  }
+
+  const panelMarkup = buildPanelHtml();
+  function buildLayer(id) {
+    return '<div id="' + id + '" class="layer-abs">' +
+      '<div class="persp"><div class="wall-frame"><div class="wall-glide">' + panelMarkup + '</div></div></div>' +
+    '</div>';
+  }
+
+  root.innerHTML =
+    '<div id="ambient-glow" class="layer-abs" style="background:radial-gradient(ellipse 42% 52% at 20% 66%, rgba(220,38,38,0.28), transparent 70%);"></div>' +
+    buildLayer("ghost-3") +
+    buildLayer("ghost-2") +
+    buildLayer("ghost-1") +
+    buildLayer("main-layer") +
+    '<div class="layer-abs" style="background:linear-gradient(100deg, rgba(7,8,10,0.64) 0%, rgba(7,8,10,0.28) 18%, rgba(7,8,10,0) 40%);pointer-events:none;"></div>' +
+    '<div class="layer-abs" style="background:radial-gradient(ellipse 105% 95% at 55% 42%, transparent 60%, rgba(7,8,10,0.26) 85%, rgba(7,8,10,0.55) 100%);pointer-events:none;"></div>' +
+    '<div class="grain"></div>';
+
+  const glowEl = document.getElementById("ambient-glow");
+  const layers = ["ghost-3", "ghost-2", "ghost-1", "main-layer"].map(function (id) {
+    const el = document.getElementById(id);
+    const floats = Array.from(el.querySelectorAll(".float-wrap")).map(function (fw) {
+      return {
+        land: parseFloat(fw.getAttribute("data-land")),
+        H: parseFloat(fw.getAttribute("data-h")),
+        shadow: fw.querySelector(".float-shadow"),
+        body: fw.querySelector(".float-body")
+      };
+    });
+    return {
+      el: el,
+      glide: el.querySelector(".wall-glide"),
+      shade: el.querySelector(".panel-shade"),
+      edgeShade: el.querySelector(".panel-edge-shade"),
+      floats: floats
+    };
+  });
+
+  function lxAt(f) {
+    const p = EASE.glide(clamp(f / 120, 0, 1));
+    return 60 + (-4100 - 60) * p;
+  }
+
+  function liftOf(t, land, H) {
+    const FALL = 0.32;
+    const p = clamp((t - (land - FALL)) / FALL, 0, 1);
+    return (1 - EASE.easeFall(p)) * H;
+  }
+
+  function updateLayer(layer, lx, shade, op, drop) {
+    if (op <= 0.02) {
+      layer.el.style.display = "none";
+      return;
+    }
+    layer.el.style.display = "block";
+    layer.el.style.opacity = op.toFixed(4);
+    layer.glide.style.transform = "scale(0.62) translateX(" + lx.toFixed(2) + "px)";
+    layer.shade.style.opacity = shade.toFixed(4);
+    layer.edgeShade.style.opacity = Math.min(1, shade * 1.6).toFixed(4);
+
+    for (let i = 0; i < layer.floats.length; i++) {
+      const fl = layer.floats[i];
+      const h = liftOf(drop, fl.land, fl.H);
+      fl.body.style.transform = "translate(" + (-h * 0.34).toFixed(2) + "px, " + (-h * 0.80).toFixed(2) + "px)";
+      if (h > 2) {
+        fl.shadow.style.display = "block";
+        fl.shadow.style.transform = "translate(" + (h * 0.24).toFixed(2) + "px, " + (h * 0.46).toFixed(2) + "px) scale(" + (1 + h * 0.0012).toFixed(4) + ")";
+        fl.shadow.style.filter = "blur(" + (9 + h * 0.13).toFixed(2) + "px) brightness(0.2) saturate(0)";
+        fl.shadow.style.opacity = Math.min(0.26, 0.1 + h * 0.0011).toFixed(3);
+      } else {
+        fl.shadow.style.display = "none";
+      }
+    }
+  }
+
+  let currentTime = 0;
+  function seek(tSec) {
+    currentTime = clamp(Number(tSec) || 0, 0, DURATION);
+    const frame = (currentTime / DURATION) * 120;
+
+    const lx = lxAt(frame);
+    let shade = 0;
+    if (frame <= 18) shade = 0.7 - (0.3 * frame / 18);
+    else if (frame <= 44) shade = 0.4 * (1 - (frame - 18) / 26);
+    else shade = 0;
+
+    const speed = Math.abs(lxAt(frame - 1) - lxAt(frame + 1)) / 2;
+    const g1 = Math.min(0.30, speed * 0.021);
+    const g2 = Math.min(0.20, speed * 0.014);
+    const g3 = Math.min(0.11, speed * 0.008);
+    const drop = clamp((frame - 4) / 96, 0, 1);
+    const glow = 0.15 + 0.85 * clamp((frame - 14) / 56, 0, 1);
+
+    glowEl.style.opacity = glow.toFixed(4);
+    updateLayer(layers[0], lxAt(frame - 4.8), shade, g3, drop);
+    updateLayer(layers[1], lxAt(frame - 3.2), shade, g2, drop);
+    updateLayer(layers[2], lxAt(frame - 1.6), shade, g1, drop);
+    updateLayer(layers[3], lx, shade, 1, drop);
+  }
+
+  const tl = {
+    seek: function (t) { seek(t); return tl; },
+    time: function (t) { if (t !== undefined) { seek(t); return tl; } return currentTime; },
+    progress: function (p) { if (p !== undefined) { seek(p * DURATION); return tl; } return currentTime / DURATION; },
+    duration: function () { return DURATION; },
+    totalDuration: function () { return DURATION; },
+    pause: function () { return tl; },
+    paused: function () { return true; }
+  };
+
+  window.__timelines = window.__timelines || {};
+  window.__timelines["steep-tilt-glide"] = tl;
+  window.__hf = { seek: seek };
+  seek(0);
+})();
+</script>
+</body>
+</html>

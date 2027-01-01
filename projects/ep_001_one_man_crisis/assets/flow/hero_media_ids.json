@@ -1,0 +1,13 @@
+﻿{
+    "heroes":  {
+                   "hero_thumbnail.jpg":  "79bdf9ba-2d7a-470c-aeb4-b5460ea66bb3",
+                   "hero_06_credit_suisse_pillar.jpg":  "d5ce865d-de9e-4d9f-9967-820a0a025a29",
+                   "hero_07_quiet_office_ending.jpg":  "c1530435-e08a-4293-a052-dc6801e7d8cd",
+                   "hero_04_margin_spark.jpg":  "ce90a0b0-e57d-4c2a-ab5e-dab65b7aeb51",
+                   "hero_03_invisible_machine.jpg":  "20929d58-5a1c-4edd-9fc8-4423e84d93ac",
+                   "hero_05_prisoners_dilemma.jpg":  "d8916a42-c6cd-4421-8110-42d9b12916f4",
+                   "hero_02_blacklisted_dossier.jpg":  "8599c761-f7d4-486b-ba2a-32e9a9c8c145",
+                   "hero_01_wallstreet_crash.jpg":  "c347daa3-16c6-42ef-8467-0333b50b42b8"
+               },
+    "project_id":  "022878f1-a3a6-4754-bdd3-2af61796c1bc"
+}

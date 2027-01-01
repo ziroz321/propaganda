@@ -1,0 +1,86 @@
+[
+  {
+    "sfx_id": "amb_window_rain_dsp_01",
+    "at_ms": 150,
+    "gain_db": -20.0,
+    "align_to_peak": false,
+    "note": "CH06 subtle room/weather ambience bed"
+  },
+  {
+    "sfx_id": "drama_sub_hit_dsp_01",
+    "at_ms": 180,
+    "gain_db": -7.0,
+    "align_to_peak": true,
+    "note": "CH06_SC01 opening tension drop"
+  },
+  {
+    "sfx_id": "ui_soft_lock_dsp_01",
+    "at_ms": 28920,
+    "gain_db": -10.0,
+    "align_to_peak": true,
+    "note": "CH06_SC02 data chart lock"
+  },
+  {
+    "sfx_id": "cam_whoosh_soft_ov_01",
+    "at_ms": 88060,
+    "gain_db": -11.5,
+    "align_to_peak": true,
+    "note": "CH06_SC03 presenter return"
+  },
+  {
+    "sfx_id": "paper_turn_real_ov_01",
+    "at_ms": 98420,
+    "gain_db": -9.5,
+    "align_to_peak": true,
+    "note": "CH06_SC04 document reveal"
+  },
+  {
+    "sfx_id": "ui_marker_sweep_dsp_01",
+    "at_ms": 102020,
+    "gain_db": -10.5,
+    "align_to_peak": true,
+    "note": "CH06_SC04 highlighter sweep"
+  },
+  {
+    "sfx_id": "ui_soft_lock_dsp_01",
+    "at_ms": 141300,
+    "gain_db": -10.0,
+    "align_to_peak": true,
+    "note": "CH06_SC05 data chart lock"
+  },
+  {
+    "sfx_id": "cam_whoosh_soft_ov_01",
+    "at_ms": 164460,
+    "gain_db": -11.5,
+    "align_to_peak": true,
+    "note": "CH06_SC06 presenter return"
+  },
+  {
+    "sfx_id": "paper_turn_real_ov_01",
+    "at_ms": 175540,
+    "gain_db": -9.5,
+    "align_to_peak": true,
+    "note": "CH06_SC07 document reveal"
+  },
+  {
+    "sfx_id": "ui_marker_sweep_dsp_01",
+    "at_ms": 179140,
+    "gain_db": -10.5,
+    "align_to_peak": true,
+    "note": "CH06_SC07 highlighter sweep"
+  },
+  {
+    "sfx_id": "cam_whoosh_soft_ov_01",
+    "at_ms": 204540,
+    "gain_db": -11.5,
+    "align_to_peak": true,
+    "note": "CH06_SC08 presenter return"
+  },
+  {
+    "sfx_id": "drama_verdict_thud_dsp_01",
+    "at_ms": 212940,
+    "gain_db": -8.0,
+    "align_to_peak": true,
+    "note": "CH06 closing turning-point punctuation"
+  }
+]

@@ -1,0 +1,13 @@
+[
+  { "sfx_id": "crt_room_hum_01", "at_ms": 200, "gain_db": -16.0, "align_to_peak": false },
+  { "sfx_id": "verdict_thud_01", "at_ms": 3600, "gain_db": -6.0, "align_to_peak": true },
+  { "sfx_id": "whoosh_fast_01", "at_ms": 6000, "gain_db": -7.5, "align_to_peak": true },
+  { "sfx_id": "chart_grow_01", "at_ms": 6400, "gain_db": -9.0, "align_to_peak": false },
+  { "sfx_id": "sub_impact_01", "at_ms": 8400, "gain_db": -6.5, "align_to_peak": true },
+  { "sfx_id": "swipe_clean_01", "at_ms": 12000, "gain_db": -8.0, "align_to_peak": true },
+  { "sfx_id": "map_pin_drop_01", "at_ms": 12650, "gain_db": -7.0, "align_to_peak": true },
+  { "sfx_id": "whoosh_soft_01", "at_ms": 14400, "gain_db": -9.0, "align_to_peak": true },
+  { "sfx_id": "map_pin_drop_02", "at_ms": 15900, "gain_db": -7.0, "align_to_peak": true },
+  { "sfx_id": "sub_tension_pulse_01", "at_ms": 18000, "gain_db": -8.5, "align_to_peak": true },
+  { "sfx_id": "verdict_thud_01", "at_ms": 21200, "gain_db": -5.5, "align_to_peak": true }
+]

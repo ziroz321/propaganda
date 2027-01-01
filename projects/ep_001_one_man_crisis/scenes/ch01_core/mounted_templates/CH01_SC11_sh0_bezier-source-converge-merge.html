@@ -1,0 +1,520 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<title>Bezier Source Converge Merge</title>
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html, body, #root {
+    width: 1920px;
+    height: 1080px;
+    overflow: hidden;
+    background: #07080A;
+    font-family: "Space Grotesk", "Inter", "Cairo", sans-serif;
+    -webkit-font-smoothing: antialiased;
+  }
+  #stage {
+    position: relative;
+    width: 1920px;
+    height: 1080px;
+    overflow: hidden;
+  }
+  .bg-grid {
+    position: absolute;
+    inset: 0;
+    background-image:
+      linear-gradient(rgba(255, 255, 255, 0.025) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(255, 255, 255, 0.025) 1px, transparent 1px);
+    background-size: 64px 64px;
+    mask-image: radial-gradient(ellipse 74% 72% at 54% 50%, #000 35%, transparent 100%);
+    -webkit-mask-image: radial-gradient(ellipse 74% 72% at 54% 50%, #000 35%, transparent 100%);
+    pointer-events: none;
+  }
+  .bg-light {
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+  }
+  .canvas-box {
+    position: absolute;
+    left: 50%;
+    top: 50%;
+    width: 1760px;
+    height: 960px;
+    margin: -480px 0 0 -880px;
+    will-change: transform;
+  }
+  .nodes-layer {
+    position: absolute;
+    left: 0;
+    top: 0;
+    width: 1760px;
+    height: 960px;
+  }
+  .src-node {
+    position: absolute;
+    left: 0;
+    top: 0;
+    border-radius: 50%;
+    background: linear-gradient(180deg, #1E222B 0%, #111318 100%);
+    border: 2px solid rgba(255, 255, 255, 0.14);
+    box-shadow:
+      inset 0 2px 0 rgba(255, 255, 255, 0.12),
+      0 12px 32px rgba(0, 0, 0, 0.65);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: #E4E4E7;
+    will-change: transform, opacity;
+  }
+  .src-tag {
+    position: absolute;
+    left: 0;
+    top: 0;
+    font-family: "JetBrains Mono", "IBM Plex Mono", monospace;
+    font-size: 18px;
+    font-weight: 600;
+    letter-spacing: 0.12em;
+    color: #9CA3AF;
+    white-space: nowrap;
+    pointer-events: none;
+    will-change: transform, opacity;
+  }
+  .pkt-head {
+    position: absolute;
+    left: 0;
+    top: 0;
+    width: 22px;
+    height: 22px;
+    border-radius: 50%;
+    pointer-events: none;
+    will-change: transform, opacity;
+  }
+  .pkt-tail {
+    position: absolute;
+    left: 0;
+    top: 0;
+    border-radius: 50%;
+    pointer-events: none;
+    will-change: transform, opacity;
+  }
+  .ripple {
+    position: absolute;
+    border-radius: 50%;
+    pointer-events: none;
+    will-change: transform, opacity;
+  }
+  .hub-badge {
+    position: absolute;
+    border-radius: 50%;
+    background: linear-gradient(180deg, #222631 0%, #12141A 100%);
+    border: 2.5px solid rgba(255, 255, 255, 0.18);
+    box-shadow:
+      inset 0 2px 0 rgba(255, 255, 255, 0.18),
+      0 24px 64px rgba(0, 0, 0, 0.85);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+    will-change: transform, opacity;
+  }
+  .hub-code {
+    font-family: "JetBrains Mono", "IBM Plex Mono", monospace;
+    font-size: 20px;
+    font-weight: 700;
+    letter-spacing: 0.16em;
+    color: #F4F4F5;
+  }
+  .caption-wrap {
+    position: absolute;
+    display: flex;
+    align-items: baseline;
+    justify-content: center;
+    white-space: nowrap;
+    will-change: transform, opacity;
+  }
+  .cap-word {
+    font-size: 52px;
+    font-weight: 600;
+    line-height: 1.25;
+  }
+  .vignette {
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    background: radial-gradient(ellipse 75% 75% at 50% 50%, transparent 45%, rgba(0, 0, 0, 0.65) 100%);
+  }
+</style>
+</head>
+<body>
+<div id="root" data-composition-id="bezier-source-converge-merge" data-width="1920" data-height="1080" data-fps="30" data-duration="5.6">
+  <div id="stage">
+    <div id="bgLight" class="bg-light"></div>
+    <div class="bg-grid"></div>
+    <div id="canvasBox" class="canvas-box">
+      <svg id="pathsSvg" width="1760" height="960" viewBox="0 0 1760 960" style="position:absolute;left:0;top:0;overflow:visible;">
+        <defs>
+          <linearGradient id="bscm-stroke" gradientUnits="userSpaceOnUse" x1="-88" y1="0" x2="1328" y2="0">
+            <stop offset="0" stop-color="#3F4452" />
+            <stop offset="0.48" stop-color="#7A8094" />
+            <stop offset="1" stop-color="#E4E4E7" />
+          </linearGradient>
+        </defs>
+      </svg>
+      <div id="nodesLayer" class="nodes-layer"></div>
+      <div id="rippleEl" class="ripple"></div>
+      <div id="hubBadge" class="hub-badge"></div>
+      <div id="captionWrap" class="caption-wrap"></div>
+    </div>
+    <div class="vignette"></div>
+  </div>
+</div>
+
+<script>
+(function () {
+  const DEFAULTS = {
+    durationSec: 5.6,
+    caption: "Four jurisdictions. One beneficial owner.",
+    hubLabel: "APEX",
+    accentColor: "#DC2626",
+    bgColor: "#07080A",
+    sources: [
+      { label: "CAYMAN TRUST", icon: "bank" },
+      { label: "DELAWARE LLC", icon: "shell" },
+      { label: "ZURICH VAULT", icon: "ledger" },
+      { label: "CYPRUS WIRE", icon: "wire" }
+    ]
+  };
+
+window.__PROPAGANDA_CONFIG__ = {"durationSec":5.6,"caption":"Four jurisdictions. One beneficial owner.","hubLabel":"APEX","accentColor":"#DC2626","bgColor":"#07080A","sources":[{"label":"CAYMAN TRUST","icon":"bank"},{"label":"DELAWARE LLC","icon":"shell"},{"label":"ZURICH VAULT","icon":"ledger"},{"label":"CYPRUS WIRE","icon":"wire"}],"eyebrow":"ONE","title":"Almost nobody outside a tight circle of bankers had ever heard his n"};
+  const cfg = Object.assign({}, DEFAULTS, window.__PROPAGANDA_CONFIG__ || {});
+  const dur = Math.max(2.5, Number(cfg.durationSec) || DEFAULTS.durationSec);
+  const sources = Array.isArray(cfg.sources) && cfg.sources.length === 4 ? cfg.sources : DEFAULTS.sources;
+
+  const root = document.getElementById("root");
+  root.setAttribute("data-duration", String(dur));
+  document.documentElement.style.background = cfg.bgColor;
+  document.body.style.background = cfg.bgColor;
+  root.style.background = cfg.bgColor;
+
+  function cubicBezier(p1x, p1y, p2x, p2y) {
+    return function (x) {
+      if (x <= 0) return 0;
+      if (x >= 1) return 1;
+      let t = x;
+      for (let i = 0; i < 8; i++) {
+        const mt = 1 - t;
+        const bx = 3 * mt * mt * t * p1x + 3 * mt * t * t * p2x + t * t * t;
+        const dx = 3 * mt * mt * p1x + 6 * mt * t * (p2x - p1x) + 3 * t * t * (1 - p2x);
+        if (Math.abs(dx) < 1e-6) break;
+        t = Math.max(0, Math.min(1, t - (bx - x) / dx));
+      }
+      const mt = 1 - t;
+      return 3 * mt * mt * t * p1y + 3 * mt * t * t * p2y + t * t * t;
+    };
+  }
+  const easeOut = cubicBezier(0.16, 1, 0.3, 1);
+  const easeIn = cubicBezier(0.55, 0.05, 0.85, 0.15);
+  const easeInOut = cubicBezier(0.65, 0, 0.35, 1);
+  const easeOutIn = cubicBezier(0.15, 0.85, 0.85, 0.15);
+
+  function solveSpring(tSec, stiffness, damping, mass) {
+    if (tSec <= 0) return 0;
+    const m = mass || 1;
+    const w0 = Math.sqrt(stiffness / m);
+    const zeta = damping / (2 * Math.sqrt(stiffness * m));
+    if (zeta < 1) {
+      const wd = w0 * Math.sqrt(1 - zeta * zeta);
+      return 1 - Math.exp(-zeta * w0 * tSec) * (Math.cos(wd * tSec) + (zeta * w0 / wd) * Math.sin(wd * tSec));
+    }
+    return 1 - Math.exp(-w0 * tSec) * (1 + w0 * tSec);
+  }
+
+  function clamp01(v) { return v < 0 ? 0 : v > 1 ? 1 : v; }
+  function lerp(p, a, b) { return a + (b - a) * p; }
+  function seg(t, a, b, fn) {
+    const p = clamp01((t - a) / Math.max(1e-6, b - a));
+    return fn ? fn(p) : p;
+  }
+  function outBack(p) {
+    const c1 = 1.70158, c3 = c1 + 1;
+    return 1 + c3 * Math.pow(p - 1, 3) + c1 * Math.pow(p - 1, 2);
+  }
+  function hexToRgb(hex) {
+    const h = (hex || "#DC2626").replace("#", "");
+    const n = parseInt(h.length === 3 ? h.split("").map(c => c + c).join("") : h, 16);
+    return [(n >> 16) & 255, (n >> 8) & 255, n & 255];
+  }
+  function mixColor(p, hexA, hexB) {
+    const a = hexToRgb(hexA), b = hexToRgb(hexB), q = clamp01(p);
+    return `rgb(${Math.round(a[0] + (b[0] - a[0]) * q)},${Math.round(a[1] + (b[1] - a[1]) * q)},${Math.round(a[2] + (b[2] - a[2]) * q)})`;
+  }
+
+  const [ar, ag, ab] = hexToRgb(cfg.accentColor);
+  document.getElementById("bgLight").style.background =
+    `radial-gradient(ellipse 62% 55% at 62% 38%, rgba(${ar},${ag},${ab},0.12) 0%, transparent 62%),` +
+    `radial-gradient(ellipse 50% 45% at 25% 50%, rgba(255,255,255,0.03) 0%, transparent 65%)`;
+
+  // 4x scaled coordinate system (440x240 -> 1760x960)
+  const S = 4;
+  const XC = 332 * S; // 1328
+  const YC = 120 * S; // 480
+  const YS = [36 * S, 92 * S, 148 * S, 204 * S]; // 144, 368, 592, 816
+  const X_START = -22 * S; // -88
+  const X_REST = 74 * S;   // 296
+  const X_C1 = 186 * S;    // 744
+  const X_C2 = 214 * S;    // 856
+  const LINE_LEN = X_REST - X_START; // 384
+  const BADGE_SIZE = 184; // 46 * 4
+  const NODE_MAX = 176;   // 44 * 4
+  const NODE_MID = 60;    // 15 * 4
+  const SHIFT = (352 - 240) * S; // 448px pan left to center hub
+
+  const SAMPLES = 1200;
+  function cubicPt(y0, u) {
+    const v = 1 - u;
+    return {
+      x: v * v * v * X_REST + 3 * v * v * u * X_C1 + 3 * v * u * u * X_C2 + u * u * u * XC,
+      y: v * v * v * y0 + 3 * v * v * u * y0 + 3 * v * u * u * YC + u * u * u * YC
+    };
+  }
+  function mkPathGeom(y0) {
+    const cum = [0];
+    let px = X_REST, py = y0, acc = 0;
+    for (let k = 1; k <= SAMPLES; k++) {
+      const p = cubicPt(y0, k / SAMPLES);
+      acc += Math.hypot(p.x - px, p.y - py);
+      cum.push(acc);
+      px = p.x; py = p.y;
+    }
+    const len = LINE_LEN + acc;
+    function pointAt(s) {
+      const sc = Math.max(0, Math.min(len, s));
+      if (sc <= LINE_LEN) return { x: X_START + sc, y: y0 };
+      const target = sc - LINE_LEN;
+      let lo = 0, hi = SAMPLES;
+      while (lo < hi) {
+        const mid = (lo + hi) >> 1;
+        if (cum[mid] < target) lo = mid + 1; else hi = mid;
+      }
+      const i = Math.max(1, lo);
+      const s0 = cum[i - 1], s1 = cum[i];
+      const u = (i - 1 + (s1 > s0 ? (target - s0) / (s1 - s0) : 0)) / SAMPLES;
+      return cubicPt(y0, u);
+    }
+    return { len, pointAt, f0: LINE_LEN / len };
+  }
+
+  const GEOMS = YS.map(mkPathGeom);
+  const ICONS = {
+    bank: '<path d="M3 10h18M5 10v8M9.5 10v8M14.5 10v8M19 10v8M2.5 18h19M12 4l9 6H3z"/>',
+    shell: '<rect x="5" y="4" width="14" height="16" rx="2"/><path d="M9 8h6M9 12h6M9 16h4"/>',
+    ledger: '<circle cx="12" cy="12" r="7.5"/><path d="M12 7.5v9M9.5 10c0-1 1.1-1.6 2.5-1.6s2.5.6 2.5 1.6-1.1 1.6-2.5 1.8-2.5.8-2.5 1.8 1.1 1.6 2.5 1.6 2.5-.6 2.5-1.6"/>',
+    wire: '<path d="M4 12h16M14 6l6 6-6 6M4 7v10"/>'
+  };
+
+  const svgNS = "http://www.w3.org/2000/svg";
+  const pathsSvg = document.getElementById("pathsSvg");
+  const nodesLayer = document.getElementById("nodesLayer");
+  const pathEls = [];
+  const nodeEls = [];
+  const tagEls = [];
+  const headEls = [];
+  const tailGroups = [];
+  const TAIL = 9;
+  const TAIL_GAP = 0.006;
+
+  sources.forEach((src, i) => {
+    const y0 = YS[i];
+    const p = document.createElementNS(svgNS, "path");
+    p.setAttribute("d", `M ${X_START},${y0} L ${X_REST},${y0} C ${X_C1},${y0} ${X_C2},${YC} ${XC},${YC}`);
+    p.setAttribute("fill", "none");
+    p.setAttribute("stroke", "url(#bscm-stroke)");
+    p.setAttribute("stroke-width", "3.6");
+    p.setAttribute("stroke-linecap", "round");
+    p.setAttribute("stroke-dasharray", String(GEOMS[i].len));
+    pathsSvg.appendChild(p);
+    pathEls.push(p);
+
+    const tails = [];
+    for (let j = 0; j < TAIL; j++) {
+      const dot = document.createElement("div");
+      dot.className = "pkt-tail";
+      const r = 10 * (1 - (j + 1) / (TAIL + 1));
+      dot.style.width = (r * 2) + "px";
+      dot.style.height = (r * 2) + "px";
+      dot.style.background = cfg.accentColor;
+      nodesLayer.appendChild(dot);
+      tails.push({ el: dot, r, j: j + 1 });
+    }
+    tailGroups.push(tails);
+
+    const head = document.createElement("div");
+    head.className = "pkt-head";
+    head.style.background = `radial-gradient(circle at 35% 35%, #FCA5A5, ${cfg.accentColor})`;
+    head.style.boxShadow = `0 0 0 6px rgba(${ar},${ag},${ab},0.22), 0 0 18px rgba(${ar},${ag},${ab},0.75)`;
+    nodesLayer.appendChild(head);
+    headEls.push(head);
+
+    const node = document.createElement("div");
+    node.className = "src-node";
+    node.innerHTML = `<svg width="78" height="78" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">${ICONS[src.icon] || ICONS.bank}</svg>`;
+    nodesLayer.appendChild(node);
+    nodeEls.push(node);
+
+    const tag = document.createElement("div");
+    tag.className = "src-tag";
+    tag.textContent = src.label;
+    nodesLayer.appendChild(tag);
+    tagEls.push(tag);
+  });
+
+  const rippleEl = document.getElementById("rippleEl");
+  rippleEl.style.left = (XC - BADGE_SIZE / 2) + "px";
+  rippleEl.style.top = (YC - BADGE_SIZE / 2) + "px";
+  rippleEl.style.width = BADGE_SIZE + "px";
+  rippleEl.style.height = BADGE_SIZE + "px";
+  rippleEl.style.border = `3px solid ${cfg.accentColor}`;
+
+  const hubBadge = document.getElementById("hubBadge");
+  hubBadge.style.left = (XC - BADGE_SIZE / 2) + "px";
+  hubBadge.style.top = (YC - BADGE_SIZE / 2) + "px";
+  hubBadge.style.width = BADGE_SIZE + "px";
+  hubBadge.style.height = BADGE_SIZE + "px";
+  hubBadge.innerHTML =
+    `<svg width="64" height="64" viewBox="0 0 32 32" fill="none">` +
+    `<polygon points="16,3 29,26 3,26" stroke="${cfg.accentColor}" stroke-width="2.6" stroke-linejoin="round"/>` +
+    `<circle cx="16" cy="18.5" r="3.4" fill="#F4F4F5"/>` +
+    `</svg>` +
+    `<div class="hub-code">${cfg.hubLabel}</div>`;
+
+  const captionWrap = document.getElementById("captionWrap");
+  captionWrap.style.left = (XC - 480) + "px";
+  captionWrap.style.width = "960px";
+  captionWrap.style.top = (YC + 144) + "px";
+  const capWords = String(cfg.caption || "").split(/\s+/).filter(Boolean);
+  const capSpans = capWords.map((w, i) => {
+    const sp = document.createElement("span");
+    sp.className = "cap-word";
+    sp.textContent = w;
+    sp.style.marginRight = i === capWords.length - 1 ? "0px" : "16px";
+    captionWrap.appendChild(sp);
+    return sp;
+  });
+  const CAP_ST = 0.78 / Math.max(1, capWords.length);
+  const CAP_WIN = CAP_ST * 1.5;
+
+  const canvasBox = document.getElementById("canvasBox");
+
+  function seek(tSec) {
+    const clamped = Math.max(0, Math.min(dur, tSec));
+    const t = clamped / dur;
+
+    const conv = seg(t, 0.34, 0.74, easeInOut);
+    const erase = seg(t, 0.78, 0.90, easeOut);
+    const pkCycle = (seg(t, 0.10, 0.74) * 2) % 1;
+    const pan = seg(t, 0.76, 0.93, easeInOut);
+
+    canvasBox.style.transform = `translateX(${(-pan * SHIFT).toFixed(2)}px)`;
+
+    const bp = seg(t, 0.16, 0.26, easeOut);
+    const badgeScale = lerp(bp, 0.7, 1) * (1 + seg(t, 0.70, 0.78, outBack) * 0.12 - seg(t, 0.78, 0.86, easeOut) * 0.12);
+    hubBadge.style.opacity = bp.toFixed(4);
+    hubBadge.style.transform = `scale(${badgeScale.toFixed(4)})`;
+
+    const ripple = seg(t, 0.72, 0.86, easeOut);
+    rippleEl.style.transform = `scale(${lerp(ripple, 1, 2.25).toFixed(4)})`;
+    rippleEl.style.opacity = (ripple > 0 && ripple < 1 ? (1 - ripple) * 0.75 : 0).toFixed(4);
+
+    const capShow = seg(t, 0.84, 0.90, easeOut);
+    const capInn = seg(t, 0.84, 0.95);
+    captionWrap.style.opacity = capShow.toFixed(4);
+    captionWrap.style.transform = `translateY(${((1 - capShow) * 18).toFixed(2)}px)`;
+    for (let i = 0; i < capSpans.length; i++) {
+      const q = clamp01((capInn - i * CAP_ST) / CAP_WIN);
+      capSpans[i].style.color = mixColor(q, "#52525B", "#F4F4F5");
+      capSpans[i].style.letterSpacing = (-0.012 - 0.02 * (1 - q)).toFixed(4) + "em";
+    }
+
+    for (let i = 0; i < 4; i++) {
+      const { len, pointAt, f0 } = GEOMS[i];
+      const draw = seg(t, 0.04 + i * 0.045, 0.21 + i * 0.045, easeOut);
+      const off = erase > 0 ? -erase * len : len * (1 - draw);
+      const pathOp = draw * (1 - clamp01((erase - 0.85) / 0.15));
+      pathEls[i].setAttribute("stroke-dashoffset", off.toFixed(1));
+      pathEls[i].setAttribute("opacity", pathOp.toFixed(3));
+
+      const frac = f0 + (1 - f0) * conv;
+      const pt = pointAt(len * frac);
+      const size = conv < 0.75 ? lerp(conv / 0.75, NODE_MAX, NODE_MID) : lerp((conv - 0.75) / 0.25, NODE_MID, 0);
+      const appear = seg(t, 0.02 + i * 0.04, 0.12 + i * 0.04, outBack);
+      const appearOp = seg(t, 0.02 + i * 0.04, 0.08 + i * 0.04, easeOut);
+      const nodeOp = appearOp * (conv > 0.92 ? clamp01((1 - conv) / 0.08) : 1);
+
+      const nEl = nodeEls[i];
+      const sz = Math.max(0.5, size);
+      nEl.style.width = sz.toFixed(2) + "px";
+      nEl.style.height = sz.toFixed(2) + "px";
+      nEl.style.transform = `translate(${(pt.x - sz / 2).toFixed(2)}px, ${(pt.y - sz / 2).toFixed(2)}px) scale(${appear.toFixed(3)})`;
+      nEl.style.opacity = nodeOp.toFixed(3);
+      const svgIcon = nEl.firstChild;
+      if (svgIcon) {
+        const iconSz = Math.max(0.5, sz * 0.45);
+        svgIcon.setAttribute("width", iconSz.toFixed(1));
+        svgIcon.setAttribute("height", iconSz.toFixed(1));
+      }
+
+      // Source label fades out gracefully as convergence begins
+      const tagOp = appearOp * (1 - seg(t, 0.32, 0.42, easeOut));
+      tagEls[i].style.opacity = tagOp.toFixed(3);
+      tagEls[i].style.transform = `translate(${(X_REST - 270).toFixed(1)}px, ${(YS[i] - 11).toFixed(1)}px)`;
+
+      // Comet packet + 9-dot tail
+      const ph = (pkCycle + i * 0.13) % 1;
+      const pkOn = seg(t, 0.10, 0.16) * (1 - seg(t, 0.70, 0.76));
+      const pkOp = pkOn * (1 - Math.abs(ph - 0.5) * 0.6);
+
+      if (pkOp > 0.01) {
+        const q = pointAt(len * (f0 + (1 - f0) * ph));
+        headEls[i].style.opacity = pkOp.toFixed(3);
+        headEls[i].style.transform = `translate(${(q.x - 11).toFixed(2)}px, ${(q.y - 11).toFixed(2)}px)`;
+      } else {
+        headEls[i].style.opacity = "0";
+      }
+
+      const tails = tailGroups[i];
+      for (let j = 0; j < tails.length; j++) {
+        const td = tails[j];
+        const pj = ph - td.j * TAIL_GAP;
+        if (pkOp > 0.01 && pj >= 0) {
+          const qp = pointAt(len * (f0 + (1 - f0) * pj));
+          td.el.style.opacity = (pkOp * 0.42 * (1 - td.j / (TAIL + 1))).toFixed(3);
+          td.el.style.transform = `translate(${(qp.x - td.r).toFixed(2)}px, ${(qp.y - td.r).toFixed(2)}px)`;
+        } else {
+          td.el.style.opacity = "0";
+        }
+      }
+    }
+  }
+
+  let curTime = 0;
+  let isPaused = true;
+  const tl = {
+    seek(t) { curTime = t; seek(t); return tl; },
+    time(t) { if (t === undefined) return curTime; return tl.seek(t); },
+    progress(p) { if (p === undefined) return curTime / dur; return tl.seek(p * dur); },
+    duration() { return dur; },
+    totalDuration() { return dur; },
+    pause() { isPaused = true; return tl; },
+    paused(v) { if (v === undefined) return isPaused; isPaused = !!v; return tl; }
+  };
+
+  window.__timelines = window.__timelines || {};
+  window.__timelines["bezier-source-converge-merge"] = tl;
+  window.__hf = { seek };
+  seek(0);
+})();
+</script>
+</body>
+</html>

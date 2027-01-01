@@ -1,0 +1,130 @@
+{
+  "schemaVersion": "propaganda.scene-spec.v1",
+  "sceneId": "CH01_SC01",
+  "chapterId": "CH01",
+  "orderIndex": 0,
+  "isHook": true,
+  "startSec": 0,
+  "endSec": 12.28,
+  "durationSec": 12.28,
+  "narrationText": "At 9:30 in the morning on Friday, March 26th, 2021, the opening bell rang at the New York Stock Exchange, and $20 billion began evaporating before anyone even ordered lunch.",
+  "clauses": [
+    {
+      "clauseIndex": 0,
+      "text": "At 9:30 in the morning on Friday, March 26th, 2021, the opening bell rang at the New York Stock Exchange, and $20 billion began evaporating before anyone even ordered lunch.",
+      "startSec": 0.08,
+      "endSec": 11.48,
+      "wordCount": 30
+    }
+  ],
+  "entities": [
+    {
+      "text": "Friday, March 26th, 2021",
+      "label": "DATE",
+      "startSec": 1.52,
+      "endSec": 3.96
+    },
+    {
+      "text": "the New York Stock Exchange",
+      "label": "ORG",
+      "startSec": 5.12,
+      "endSec": 6.92
+    },
+    {
+      "text": "$20 billion",
+      "label": "MONEY",
+      "startSec": 7.12,
+      "endSec": 8.92
+    }
+  ],
+  "rawTriggers": [
+    {
+      "triggerId": "CH01_SC01_TR01",
+      "timeSec": 1.52,
+      "localTimeSec": 1.52,
+      "word": "Friday, March 26th, 2021",
+      "source": "entity_mention",
+      "weight": 0.8,
+      "entityLabel": "DATE"
+    },
+    {
+      "triggerId": "CH01_SC01_TR04",
+      "timeSec": 2.88,
+      "localTimeSec": 2.88,
+      "word": "2021,",
+      "source": "numeric_fact",
+      "weight": 0.92,
+      "entityLabel": "NUMBER"
+    },
+    {
+      "triggerId": "CH01_SC01_TR02",
+      "timeSec": 5.12,
+      "localTimeSec": 5.12,
+      "word": "the New York Stock Exchange",
+      "source": "entity_mention",
+      "weight": 0.8,
+      "entityLabel": "ORG"
+    },
+    {
+      "triggerId": "CH01_SC01_TR03",
+      "timeSec": 7.12,
+      "localTimeSec": 7.12,
+      "word": "$20 billion",
+      "source": "numeric_fact",
+      "weight": 0.95,
+      "entityLabel": "MONEY"
+    }
+  ],
+  "activeTriggers": [
+    {
+      "triggerId": "CH01_SC01_TR01",
+      "timeSec": 1.52,
+      "localTimeSec": 1.52,
+      "word": "Friday, March 26th, 2021",
+      "source": "entity_mention",
+      "weight": 0.8,
+      "entityLabel": "DATE",
+      "kind": "shot_cut",
+      "motionHint": "switch_angle_or_broll"
+    },
+    {
+      "triggerId": "CH01_SC01_TR04",
+      "timeSec": 2.88,
+      "localTimeSec": 2.88,
+      "word": "2021,",
+      "source": "numeric_fact",
+      "weight": 0.92,
+      "entityLabel": "NUMBER",
+      "kind": "shot_cut",
+      "motionHint": "switch_angle_or_broll"
+    },
+    {
+      "triggerId": "CH01_SC01_TR02",
+      "timeSec": 5.12,
+      "localTimeSec": 5.12,
+      "word": "the New York Stock Exchange",
+      "source": "entity_mention",
+      "weight": 0.8,
+      "entityLabel": "ORG",
+      "kind": "in_scene_motion",
+      "motionHint": "camera_push_or_callout_highlight"
+    },
+    {
+      "triggerId": "CH01_SC01_TR03",
+      "timeSec": 7.12,
+      "localTimeSec": 7.12,
+      "word": "$20 billion",
+      "source": "numeric_fact",
+      "weight": 0.95,
+      "entityLabel": "MONEY",
+      "kind": "shot_cut",
+      "motionHint": "switch_angle_or_broll"
+    }
+  ],
+  "pauseAfterMs": 800,
+  "sceneType": "hook_montage",
+  "selectedTemplateId": "stat-counter-impact",
+  "buildMode": "template",
+  "activationRatio": 0.9,
+  "cutRatio": 0.75
+}

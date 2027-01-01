@@ -1,0 +1,173 @@
+{
+  "collection": "TV-Head Character Pose Pack",
+  "total_images": 27,
+  "categories": {
+    "original": 1,
+    "standing": 10,
+    "sitting": 16
+  },
+  "poses": [
+    {
+      "id": "ORIG_01",
+      "filename": "ORIG_01.png",
+      "category": "original",
+      "description": "Original standing reference image with 'PROPAGANDA' displayed in glitch text on the TV screen while buttoning the suit jacket."
+    },
+    {
+      "id": "STAND_01",
+      "filename": "STAND_01.png",
+      "category": "standing",
+      "description": "Standing with arms crossed confidently in front of the chest, screen off."
+    },
+    {
+      "id": "STAND_02",
+      "filename": "STAND_02.png",
+      "category": "standing",
+      "description": "Standing and pointing directly forward at the viewer with the right index finger."
+    },
+    {
+      "id": "STAND_03",
+      "filename": "STAND_03.png",
+      "category": "standing",
+      "description": "Standing while adjusting the striped red tie with the right hand and suit button with the left."
+    },
+    {
+      "id": "STAND_04",
+      "filename": "STAND_04.png",
+      "category": "standing",
+      "description": "Standing casually with both hands tucked into the suit trouser pockets."
+    },
+    {
+      "id": "STAND_05",
+      "filename": "STAND_05.png",
+      "category": "standing",
+      "description": "Standing with the right hand raised in an open-palm greeting or stop gesture."
+    },
+    {
+      "id": "STAND_06",
+      "filename": "STAND_06.png",
+      "category": "standing",
+      "description": "Standing and giving a thumbs-up gesture with the right hand."
+    },
+    {
+      "id": "STAND_07",
+      "filename": "STAND_07.png",
+      "category": "standing",
+      "description": "Standing formally with both hands clasped behind the back."
+    },
+    {
+      "id": "STAND_08",
+      "filename": "STAND_08.png",
+      "category": "standing",
+      "description": "Standing with the TV head tilted in thought, right hand touching the bottom edge of the monitor."
+    },
+    {
+      "id": "STAND_09",
+      "filename": "STAND_09.png",
+      "category": "standing",
+      "description": "Standing with the right hand placed flat over the chest in a sincere or pledge gesture."
+    },
+    {
+      "id": "STAND_10",
+      "filename": "STAND_10.png",
+      "category": "standing",
+      "description": "Standing while gripping both lapels of the suit jacket firmly with both hands."
+    },
+    {
+      "id": "SIT_01",
+      "filename": "SIT_01.png",
+      "category": "sitting",
+      "description": "Sitting at a desk writing on paper with a pen in the right hand while adjusting the tilted TV head with the left."
+    },
+    {
+      "id": "SIT_02",
+      "filename": "SIT_02.png",
+      "category": "sitting",
+      "description": "Sitting at a desk explaining a point with the right palm open and facing upward, left hand resting on the table."
+    },
+    {
+      "id": "SIT_03",
+      "filename": "SIT_03.png",
+      "category": "sitting",
+      "description": "Sitting at a desk pointing forward while speaking with the right hand, left hand resting on the desk."
+    },
+    {
+      "id": "SIT_04",
+      "filename": "SIT_04.png",
+      "category": "sitting",
+      "description": "Sitting at a desk making an 'OK' precision gesture with the right hand while speaking."
+    },
+    {
+      "id": "SIT_05",
+      "filename": "SIT_05.png",
+      "category": "sitting",
+      "description": "Sitting at a desk with both hands raised and palms open inward, framing or explaining a concept."
+    },
+    {
+      "id": "SIT_06",
+      "filename": "SIT_06.png",
+      "category": "sitting",
+      "description": "Sitting at a desk gesturing mid-speech with an open right hand held sideways near the chest."
+    },
+    {
+      "id": "SIT_07",
+      "filename": "SIT_07.png",
+      "category": "sitting",
+      "description": "Sitting at a desk with the right hand placed over the heart/chest while speaking sincerely."
+    },
+    {
+      "id": "SIT_08",
+      "filename": "SIT_08.png",
+      "category": "sitting",
+      "description": "Sitting at a desk with fingers interlocked and hands resting calmly on the wooden table."
+    },
+    {
+      "id": "SIT_09",
+      "filename": "SIT_09.png",
+      "category": "sitting",
+      "description": "Sitting at a desk raising the right index finger upward to emphasize an important point."
+    },
+    {
+      "id": "SIT_10",
+      "filename": "SIT_10.png",
+      "category": "sitting",
+      "description": "Sitting at a desk holding a pen in the right hand over a notebook while gesturing mid-explanation."
+    },
+    {
+      "id": "SIT_11",
+      "filename": "SIT_11.png",
+      "category": "sitting",
+      "description": "Sitting at a desk holding the right palm flat and facing downward to indicate calmness or moderation."
+    },
+    {
+      "id": "SIT_12",
+      "filename": "SIT_12.png",
+      "category": "sitting",
+      "description": "Sitting at a desk with both hands open and palms facing upward in a shrugging or questioning gesture."
+    },
+    {
+      "id": "SIT_13",
+      "filename": "SIT_13.png",
+      "category": "sitting",
+      "description": "Sitting at a desk holding the lower corner of the TV head thoughtfully with the right hand."
+    },
+    {
+      "id": "SIT_14",
+      "filename": "SIT_14.png",
+      "category": "sitting",
+      "description": "Sitting at a desk with the right hand curled upward in an expressive talking gesture."
+    },
+    {
+      "id": "SIT_15",
+      "filename": "SIT_15.png",
+      "category": "sitting",
+      "description": "Sitting at a desk with both arms spread wide and palms open in an expansive presentation gesture."
+    },
+    {
+      "id": "SIT_16",
+      "filename": "SIT_16.png",
+      "category": "sitting",
+      "description": "Sitting at a desk with both hands resting flat and side-by-side on the wooden surface."
+    }
+  ]
+}

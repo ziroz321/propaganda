@@ -1,0 +1,75 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "type": "object",
+  "properties": {
+    "schemaVersion": {
+      "default": "propaganda.transitions-manifest.v1",
+      "type": "string",
+      "const": "propaganda.transitions-manifest.v1"
+    },
+    "chapterId": {
+      "type": "string",
+      "minLength": 1
+    },
+    "supervisorSummary": {
+      "type": "string",
+      "minLength": 1
+    },
+    "transitions": {
+      "minItems": 1,
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "sceneId": {
+            "type": "string",
+            "minLength": 1
+          },
+          "transitionIn": {
+            "type": "string",
+            "enum": [
+              "hard_cut",
+              "whip",
+              "cross_dissolve",
+              "cut_zoom",
+              "flash_cut",
+              "fade"
+            ]
+          },
+          "durationMs": {
+            "default": 240,
+            "type": "integer",
+            "minimum": 0,
+            "maximum": 1500
+          },
+          "audioBridge": {
+            "default": "none",
+            "type": "string",
+            "enum": [
+              "none",
+              "j_cut",
+              "l_cut"
+            ]
+          },
+          "pacingNote": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "sceneId",
+          "transitionIn",
+          "durationMs",
+          "audioBridge"
+        ],
+        "additionalProperties": false
+      }
+    }
+  },
+  "required": [
+    "schemaVersion",
+    "chapterId",
+    "supervisorSummary",
+    "transitions"
+  ],
+  "additionalProperties": false
+}

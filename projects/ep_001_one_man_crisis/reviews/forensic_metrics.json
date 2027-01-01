@@ -1,0 +1,201 @@
+{
+  "total_duration_sec": 1255.19,
+  "total_scenes": 55,
+  "avg_shot_duration_sec": 22.82,
+  "min_shot_duration_sec": 7.17,
+  "max_shot_duration_sec": 59.14,
+  "rhythm_bands": {
+    "ultra_long (>10.0s)": 42,
+    "long (5.0-10.0s)": 13
+  },
+  "hook_0_30s_shots": [
+    {
+      "sceneId": "CH01_SC01",
+      "start": 0.0,
+      "end": 22.0,
+      "dur": 22.0,
+      "type": "kinetic_typography"
+    },
+    {
+      "sceneId": "CH01_SC02",
+      "start": 22.0,
+      "end": 46.54,
+      "dur": 24.54,
+      "type": "chart"
+    }
+  ],
+  "aroll_audit": {
+    "count": 21,
+    "total_sec": 200.39,
+    "pct_of_video": 16.0,
+    "over_12s_violations": [],
+    "max_gap_sec": 88.06,
+    "max_gap_span": [
+      875.1,
+      963.1,
+      "CH06_SC03"
+    ]
+  },
+  "stagnation_audit": {
+    "non_aroll_over_5s": 34,
+    "non_aroll_over_15s": 34,
+    "non_aroll_over_25s": 28,
+    "longest_8_shots": [
+      {
+        "sceneId": "CH06_SC02",
+        "dur": 59.14,
+        "type": "chart",
+        "absStart": 903.99
+      },
+      {
+        "sceneId": "CH03_SC06",
+        "dur": 45.8,
+        "type": "document",
+        "absStart": 420.15
+      },
+      {
+        "sceneId": "CH06_SC04",
+        "dur": 42.88,
+        "type": "document",
+        "absStart": 973.49
+      },
+      {
+        "sceneId": "CH05_SC04",
+        "dur": 41.94,
+        "type": "motion_graphics",
+        "absStart": 760.21
+      },
+      {
+        "sceneId": "CH07_SC04",
+        "dur": 39.74,
+        "type": "motion_graphics",
+        "absStart": 1166.55
+      },
+      {
+        "sceneId": "CH04_SC03",
+        "dur": 37.96,
+        "type": "chart",
+        "absStart": 535.59
+      },
+      {
+        "sceneId": "CH07_SC01",
+        "dur": 35.64,
+        "type": "document",
+        "absStart": 1090.61
+      },
+      {
+        "sceneId": "CH04_SC06",
+        "dur": 34.72,
+        "type": "motion_graphics",
+        "absStart": 615.13
+      }
+    ]
+  },
+  "adjacent_type_repeats": [
+    [
+      "CH02_SC03",
+      "CH02_SC04",
+      "motion_graphics"
+    ]
+  ],
+  "reused_media_files": {
+    "hero_01_wallstreet_crash.jpg": 4,
+    "wall_street_city.mp4": 2,
+    "hero_02_blacklisted_dossier.jpg": 6,
+    "ny_skyline_night.mp4": 2,
+    "hero_03_invisible_machine.jpg": 6,
+    "hero_05_prisoners_dilemma.jpg": 4,
+    "hero_04_margin_spark.jpg": 4,
+    "hero_06_credit_suisse_pillar.jpg": 4,
+    "hero_07_quiet_office_ending.jpg": 5
+  },
+  "sfx_total": 77,
+  "sfx_per_minute": 3.68,
+  "ffmpeg_black_segments": [],
+  "ffmpeg_freeze_segments_over_2_5s": [
+    {
+      "start": 26.604655,
+      "dur": 4.666667
+    },
+    {
+      "start": 31.271322,
+      "dur": 13.208333
+    },
+    {
+      "start": 213.896322,
+      "dur": 5.125
+    },
+    {
+      "start": 219.021322,
+      "dur": 10.416667
+    },
+    {
+      "start": 229.437988,
+      "dur": 10.416667
+    },
+    {
+      "start": 471.271322,
+      "dur": 25.416667
+    },
+    {
+      "start": 537.854655,
+      "dur": 9.666667
+    },
+    {
+      "start": 547.521322,
+      "dur": 25.791667
+    },
+    {
+      "start": 575.396322,
+      "dur": 3.375
+    },
+    {
+      "start": 578.771322,
+      "dur": 27.333333
+    },
+    {
+      "start": 724.562988,
+      "dur": 2.541667
+    },
+    {
+      "start": 727.104655,
+      "dur": 6.708333
+    },
+    {
+      "start": 733.812988,
+      "dur": 11.375
+    },
+    {
+      "start": 745.187988,
+      "dur": 5.833333
+    },
+    {
+      "start": 1128.771322,
+      "dur": 3.583333
+    },
+    {
+      "start": 1132.354655,
+      "dur": 10.416667
+    },
+    {
+      "start": 1142.771322,
+      "dur": 10.416667
+    },
+    {
+      "start": 1168.312988,
+      "dur": 5.708333
+    },
+    {
+      "start": 1174.021322,
+      "dur": 10.416667
+    },
+    {
+      "start": 1184.437988,
+      "dur": 10.416667
+    },
+    {
+      "start": 1194.854655,
+      "dur": 10.416667
+    }
+  ]
+}

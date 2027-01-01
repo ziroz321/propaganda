@@ -1,0 +1,25 @@
+{
+  "schemaVersion": "propaganda.scene-module.v1",
+  "sceneId": "CH01_SC01",
+  "mode": "template",
+  "templateId": "stat-counter-impact",
+  "templateConfig": {
+    "prefix": "$",
+    "targetValue": 64.8,
+    "decimals": 1,
+    "suffix": "B",
+    "label": "THE NEW YORK STOCK EXCHANGE",
+    "sublabel": "THE NEW YORK STOCK EXCHANGE",
+    "accentColor": "#DC2626",
+    "durationSec": 5
+  },
+  "cameraPreset": "cut_zoom_in",
+  "openingVisual": "At 9:30 in the morning on Friday, March 26th, 2021, the opening bell ran",
+  "closingVisual": "At 9:30 in the morning on Friday, March 26th, 2021, the opening bell ran",
+  "appliedTriggerIds": [
+    "CH01_SC01_TR01",
+    "CH01_SC01_TR04",
+    "CH01_SC01_TR02",
+    "CH01_SC01_TR03"
+  ]
+}

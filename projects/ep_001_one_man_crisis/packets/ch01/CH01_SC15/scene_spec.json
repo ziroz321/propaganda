@@ -1,0 +1,73 @@
+{
+  "schemaVersion": "propaganda.scene-spec.v1",
+  "sceneId": "CH01_SC15",
+  "chapterId": "CH01",
+  "orderIndex": 14,
+  "isHook": false,
+  "startSec": 119.68,
+  "endSec": 136.32,
+  "durationSec": 16.64,
+  "narrationText": "They employ armies of compliance officers, lawyers, and quantitative risk analysts. To convince Wall Street's most ruthless institutions to hand one man $160 billion in market firepower, you'd assume he had an untouchable track record, a spotless pedigree.",
+  "clauses": [
+    {
+      "clauseIndex": 21,
+      "text": "They employ armies of compliance officers, lawyers, and quantitative risk analysts.",
+      "startSec": 119.68,
+      "endSec": 123.84,
+      "wordCount": 11
+    },
+    {
+      "clauseIndex": 22,
+      "text": "To convince Wall Street's most ruthless institutions to hand one man $160 billion in market firepower, you'd assume he had an untouchable track record, a spotless pedigree.",
+      "startSec": 124.76,
+      "endSec": 135.84,
+      "wordCount": 27
+    }
+  ],
+  "entities": [
+    {
+      "text": "$160 billion",
+      "label": "MONEY",
+      "startSec": 128.68,
+      "endSec": 130.6
+    }
+  ],
+  "rawTriggers": [
+    {
+      "triggerId": "CH01_SC15_TR02",
+      "timeSec": 124.76,
+      "localTimeSec": 5.08,
+      "word": "To",
+      "source": "clause_boundary",
+      "weight": 0.65
+    },
+    {
+      "triggerId": "CH01_SC15_TR01",
+      "timeSec": 128.68,
+      "localTimeSec": 9,
+      "word": "$160 billion",
+      "source": "numeric_fact",
+      "weight": 0.95,
+      "entityLabel": "MONEY"
+    }
+  ],
+  "activeTriggers": [
+    {
+      "triggerId": "CH01_SC15_TR01",
+      "timeSec": 128.68,
+      "localTimeSec": 9,
+      "word": "$160 billion",
+      "source": "numeric_fact",
+      "weight": 0.95,
+      "entityLabel": "MONEY",
+      "kind": "in_scene_motion",
+      "motionHint": "camera_push_or_callout_highlight"
+    }
+  ],
+  "pauseAfterMs": 480,
+  "sceneType": "evidence_dossier",
+  "selectedTemplateId": "document-highlight-reveal",
+  "buildMode": "template",
+  "activationRatio": 0.65,
+  "cutRatio": 0.25
+}

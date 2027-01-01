@@ -1,0 +1,33 @@
+{
+  "master_wav": "C:\\Users\\moh15\\propaganda\\projects\\ep_001_one_man_crisis\\audio\\voice_test\\sample_Orus.wav",
+  "chunks_dir": "C:\\Users\\moh15\\propaganda\\projects\\ep_001_one_man_crisis\\audio\\voice_test\\sample_Orus_chunks",
+  "sample_rate": 24000,
+  "channels": 1,
+  "sampwidth": 2,
+  "total_duration_sec": 29.96,
+  "chunk_count": 1,
+  "chunks": [
+    {
+      "index": 1,
+      "id": "chunk_0001",
+      "file": "chunk_0001.wav",
+      "text": "At nine thirty A.M. on Friday, March twenty-sixth, twenty twenty-one, twenty billion dollars vanished from the New York Stock Exchange before lunch. No recession. No breaking scandal. Just one quiet man in a Midtown office nobody had ever heard of.",
+      "voice": "Orus",
+      "pause_after_ms": 350,
+      "source_format": "wav",
+      "channels": 1,
+      "sampwidth": 2,
+      "sample_rate": 24000,
+      "duration_sec": 29.96,
+      "model": "gemini-3.8-flash-tts",
+      "key_slot": "key#01",
+      "mime_type": "audio/wav",
+      "latency_sec": 10.51,
+      "prompt_tokens": 76,
+      "output_tokens": 749,
+      "http_version": "HTTP/2",
+      "start_sec": 0.0,
+      "end_sec": 29.96
+    }
+  ]
+}

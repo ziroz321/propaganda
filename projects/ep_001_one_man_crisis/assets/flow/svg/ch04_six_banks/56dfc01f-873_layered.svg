@@ -1,0 +1,243 @@
+<svg xmlns="http://www.w3.org/2000/svg" height="900" viewBox="0 0 1600 900" width="1600">
+  <defs>
+    
+    <filter filterUnits="userSpaceOnUse" height="140%" id="glow-amber" width="140%" x="-20%" y="-20%">
+      <feGaussianBlur in="SourceGraphic" result="blur1" stdDeviation="5"/>
+      <feGaussianBlur in="SourceGraphic" result="blur2" stdDeviation="12"/>
+      <feMerge>
+        <feMergeNode in="blur2"/>
+        <feMergeNode in="blur1"/>
+        <feMergeNode in="SourceGraphic"/>
+      </feMerge>
+    </filter>
+
+    <filter filterUnits="userSpaceOnUse" height="140%" id="glow-cyan" width="140%" x="-20%" y="-20%">
+      <feGaussianBlur in="SourceGraphic" result="blur1" stdDeviation="5"/>
+      <feGaussianBlur in="SourceGraphic" result="blur2" stdDeviation="12"/>
+      <feMerge>
+        <feMergeNode in="blur2"/>
+        <feMergeNode in="blur1"/>
+        <feMergeNode in="SourceGraphic"/>
+      </feMerge>
+    </filter>
+
+    <filter filterUnits="userSpaceOnUse" height="140%" id="hub-shadow" width="140%" x="-20%" y="-20%">
+      <feDropShadow dx="0" dy="0" flood-color="#000000" flood-opacity="0.9" stdDeviation="24"/>
+    </filter>
+
+    <filter filterUnits="userSpaceOnUse" height="140%" id="node-shadow" width="140%" x="-20%" y="-20%">
+      <feDropShadow dx="0" dy="8" flood-color="#000000" flood-opacity="0.75" stdDeviation="12"/>
+    </filter>
+
+    
+    <radialGradient cx="50%" cy="50%" id="radar-center-glow" r="50%">
+      <stop offset="0%" stop-color="#111827" stop-opacity="0.55"/>
+      <stop offset="55%" stop-color="#0D111A" stop-opacity="0.25"/>
+      <stop offset="100%" stop-color="#0A0B0E" stop-opacity="0"/>
+    </radialGradient>
+
+    
+    <g filter="url(#node-shadow)" id="vault-node-symbol">
+      
+      <polygon fill="#11151E" points="-44,-52 44,-52 52,-44 52,44 44,52 -44,52 -52,44 -52,-44" stroke="#283244" stroke-width="2"/>
+      
+      <path d="M-52,-28 L-52,-44 L-44,-52 L-28,-52 M28,-52 L44,-52 L52,-44 L52,-28 M52,28 L52,44 L44,52 L28,52 M-28,52 L-44,52 L-52,44 L-52,28" fill="none" stroke="#475569" stroke-width="2"/>
+      
+      <rect fill="#0B0E14" height="76" rx="6" stroke="#1E293B" stroke-width="1.5" width="76" x="-38" y="-38"/>
+      
+      <rect fill="#64748B" height="12" rx="1.5" width="6" x="-41" y="-22"/>
+      <rect fill="#64748B" height="12" rx="1.5" width="6" x="-41" y="10"/>
+      
+      <circle cx="2" cy="0" fill="#151C28" r="25" stroke="#94A3B8" stroke-width="2.5"/>
+      <circle cx="2" cy="0" fill="none" r="19" stroke="#334155" stroke-dasharray="4 3" stroke-width="1.5"/>
+      
+      <circle cx="2" cy="-21" fill="#CBD5E1" r="2"/>
+      <circle cx="2" cy="21" fill="#CBD5E1" r="2"/>
+      <circle cx="23" cy="0" fill="#CBD5E1" r="2"/>
+      <circle cx="-19" cy="0" fill="#CBD5E1" r="2"/>
+      
+      <line stroke="#E2E8F0" stroke-linecap="round" stroke-width="2.5" x1="2" x2="2" y1="0" y2="-13"/>
+      <line stroke="#E2E8F0" stroke-linecap="round" stroke-width="2.5" x1="2" x2="13.3" y1="0" y2="6.5"/>
+      <line stroke="#E2E8F0" stroke-linecap="round" stroke-width="2.5" x1="2" x2="-9.3" y1="0" y2="6.5"/>
+      <circle cx="2" cy="0" fill="#0B0E14" r="4.5" stroke="#E2E8F0" stroke-width="2"/>
+    </g>
+  </defs>
+
+  
+  <g id="layer-background">
+    <image height="900" href="884335dd.jpg" preserveAspectRatio="xMidYMid slice" width="1600" x="0" y="0"/>
+    
+    <g id="editorial-grid" opacity="0.14" stroke="#334155" stroke-width="1">
+      <line stroke-dasharray="4 8" x1="0" x2="1600" y1="450" y2="450"/>
+      <line stroke-dasharray="4 8" x1="800" x2="800" y1="0" y2="900"/>
+      <line opacity="0.35" x1="160" x2="160" y1="80" y2="820"/>
+      <line opacity="0.35" x1="1440" x2="1440" y1="80" y2="820"/>
+      <line opacity="0.25" x1="80" x2="1520" y1="145" y2="145"/>
+      <line opacity="0.25" x1="80" x2="1520" y1="755" y2="755"/>
+    </g>
+  </g>
+
+  
+  <g id="layer-radar-rings" pointer-events="none">
+    <circle cx="800" cy="450" fill="url(#radar-center-glow)" r="520"/>
+
+    
+    <path d="M800,450 L1080,170 A396,396 0 0,1 1196,450 Z" fill="#22D3EE" opacity="0.035"/>
+
+    
+    <circle cx="800" cy="450" fill="none" r="130" stroke="#1E293B" stroke-width="1.5"/>
+    <circle cx="800" cy="450" fill="none" r="195" stroke="#253247" stroke-dasharray="6 6" stroke-width="1.25"/>
+    <circle cx="800" cy="450" fill="none" r="265" stroke="#1E293B" stroke-width="1.5"/>
+    <circle cx="800" cy="450" fill="none" r="340" stroke="#283548" stroke-dasharray="16 8 3 8" stroke-width="1.25"/>
+    <circle cx="800" cy="450" fill="none" r="425" stroke="#1B2432" stroke-width="1.5"/>
+    <circle cx="800" cy="450" fill="none" r="515" stroke="#161E2B" stroke-dasharray="3 9" stroke-width="1"/>
+
+    
+    <ellipse cx="800" cy="450" fill="none" opacity="0.75" rx="480" ry="305" stroke="#1E293B" stroke-dasharray="8 8" stroke-width="1.25"/>
+
+    
+    <g opacity="0.75" stroke="#334155" stroke-width="1.5">
+      <line x1="800" x2="800" y1="178" y2="192"/>
+      <line x1="800" x2="800" y1="708" y2="722"/>
+      <line x1="528" x2="542" y1="450" y2="450"/>
+      <line x1="1058" x2="1072" y1="450" y2="450"/>
+      <line x1="613" x2="623" y1="263" y2="273"/>
+      <line x1="987" x2="977" y1="637" y2="627"/>
+      <line x1="987" x2="977" y1="263" y2="273"/>
+      <line x1="613" x2="623" y1="637" y2="627"/>
+    </g>
+  </g>
+
+  
+  
+  <g id="layer-network-lines">
+    
+    <g fill="none" filter="url(#glow-amber)" id="lines-amber-glow" opacity="0.75" stroke="#F59E0B" stroke-width="3">
+      
+      <line x1="790" x2="790" y1="197" y2="358"/>
+      
+      <line x1="1162" x2="883" y1="308" y2="410"/>
+      
+      <line x1="1167" x2="888" y1="574" y2="472"/>
+      
+      <line x1="810" x2="810" y1="703" y2="542"/>
+      
+      <line x1="438" x2="717" y1="592" y2="490"/>
+      
+      <line x1="433" x2="712" y1="326" y2="428"/>
+    </g>
+
+    <g fill="none" filter="url(#glow-cyan)" id="lines-cyan-glow" opacity="0.75" stroke="#06B6D4" stroke-width="3">
+      
+      <line x1="810" x2="810" y1="197" y2="358"/>
+      
+      <line x1="1167" x2="888" y1="326" y2="428"/>
+      
+      <line x1="1162" x2="883" y1="592" y2="490"/>
+      
+      <line x1="790" x2="790" y1="703" y2="542"/>
+      
+      <line x1="433" x2="712" y1="574" y2="472"/>
+      
+      <line x1="438" x2="717" y1="308" y2="410"/>
+    </g>
+
+    
+    <g fill="none" id="lines-amber-core" stroke="#FBBF24" stroke-linecap="round" stroke-width="1.8">
+      <line x1="790" x2="790" y1="197" y2="358"/>
+      <line x1="1162" x2="883" y1="308" y2="410"/>
+      <line x1="1167" x2="888" y1="574" y2="472"/>
+      <line x1="810" x2="810" y1="703" y2="542"/>
+      <line x1="438" x2="717" y1="592" y2="490"/>
+      <line x1="433" x2="712" y1="326" y2="428"/>
+    </g>
+
+    <g fill="none" id="lines-cyan-core" stroke="#22D3EE" stroke-linecap="round" stroke-width="1.8">
+      <line x1="810" x2="810" y1="197" y2="358"/>
+      <line x1="1167" x2="888" y1="326" y2="428"/>
+      <line x1="1162" x2="883" y1="592" y2="490"/>
+      <line x1="790" x2="790" y1="703" y2="542"/>
+      <line x1="433" x2="712" y1="574" y2="472"/>
+      <line x1="438" x2="717" y1="308" y2="410"/>
+    </g>
+
+    
+    <g id="flow-indicators">
+      
+      <g fill="#FEF08A">
+        <circle cx="790" cy="278" r="3"/>
+        <circle cx="1022" cy="359" r="3"/>
+        <circle cx="1027" cy="523" r="3"/>
+        <circle cx="810" cy="622" r="3"/>
+        <circle cx="578" cy="541" r="3"/>
+        <circle cx="573" cy="377" r="3"/>
+      </g>
+      
+      <g fill="#A5F3FC">
+        <circle cx="810" cy="278" r="3"/>
+        <circle cx="1027" cy="377" r="3"/>
+        <circle cx="1022" cy="541" r="3"/>
+        <circle cx="790" cy="622" r="3"/>
+        <circle cx="573" cy="523" r="3"/>
+        <circle cx="578" cy="359" r="3"/>
+      </g>
+      
+      <g fill="#F59E0B">
+        <circle cx="790" cy="358" r="3.5"/>
+        <circle cx="883" cy="410" r="3.5"/>
+        <circle cx="888" cy="472" r="3.5"/>
+        <circle cx="810" cy="542" r="3.5"/>
+        <circle cx="717" cy="490" r="3.5"/>
+        <circle cx="712" cy="428" r="3.5"/>
+      </g>
+      <g fill="#06B6D4">
+        <circle cx="810" cy="358" r="3.5"/>
+        <circle cx="888" cy="428" r="3.5"/>
+        <circle cx="883" cy="490" r="3.5"/>
+        <circle cx="790" cy="542" r="3.5"/>
+        <circle cx="712" cy="472" r="3.5"/>
+        <circle cx="717" cy="410" r="3.5"/>
+      </g>
+    </g>
+  </g>
+
+  
+  <g filter="url(#hub-shadow)" id="layer-central-hub" transform="translate(800, 450)">
+    
+    <polygon fill="#0B0E14" points="-39,-94 39,-94 94,-39 94,39 39,94 -39,94 -94,39 -94,-39" stroke="#2D3748" stroke-width="2.5"/>
+    
+    <polygon fill="#07090D" points="-31,-76 31,-76 76,-31 76,31 31,76 -31,76 -76,31 -76,-31" stroke="#1E293B" stroke-width="1.5"/>
+    
+    <polygon fill="none" points="-24,-58 24,-58 58,-24 58,24 24,58 -24,58 -58,24 -58,-24" stroke="#334155" stroke-dasharray="4 4" stroke-width="1"/>
+    
+    <circle cx="0" cy="0" fill="#0D1119" r="34" stroke="#1F2937" stroke-width="1.5"/>
+    
+    <path d="M-26,-15 A30,30 0 0,1 26,-15" fill="none" opacity="0.65" stroke="#F59E0B" stroke-width="2"/>
+    <path d="M26,15 A30,30 0 0,1 -26,15" fill="none" opacity="0.65" stroke="#06B6D4" stroke-width="2"/>
+    
+    <polygon fill="#050608" points="0,-18 14,0 0,18 -14,0" stroke="#475569" stroke-width="1.5"/>
+    <circle cx="0" cy="0" fill="#1E293B" r="4"/>
+  </g>
+
+  
+  <g id="layer-vault-nodes">
+    <g id="vault-node-1" transform="translate(800, 145)">
+      <use href="#vault-node-symbol"/>
+    </g>
+    <g id="vault-node-2" transform="translate(1216, 298)">
+      <use href="#vault-node-symbol"/>
+    </g>
+    <g id="vault-node-3" transform="translate(1216, 602)">
+      <use href="#vault-node-symbol"/>
+    </g>
+    <g id="vault-node-4" transform="translate(800, 755)">
+      <use href="#vault-node-symbol"/>
+    </g>
+    <g id="vault-node-5" transform="translate(384, 602)">
+      <use href="#vault-node-symbol"/>
+    </g>
+    <g id="vault-node-6" transform="translate(384, 298)">
+      <use href="#vault-node-symbol"/>
+    </g>
+  </g>
+</svg>

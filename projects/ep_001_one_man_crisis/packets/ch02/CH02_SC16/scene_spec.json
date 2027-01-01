@@ -1,0 +1,82 @@
+{
+  "schemaVersion": "propaganda.scene-spec.v1",
+  "sceneId": "CH02_SC16",
+  "chapterId": "CH02",
+  "orderIndex": 15,
+  "isHook": false,
+  "startSec": 126.44,
+  "endSec": 135.08,
+  "durationSec": 8.64,
+  "narrationText": "A family office doesn't. Overnight, a convicted fraudster operating in the heart of Midtown Manhattan became a complete regulatory ghost.",
+  "clauses": [
+    {
+      "clauseIndex": 25,
+      "text": "A family office doesn't.",
+      "startSec": 126.44,
+      "endSec": 128.4,
+      "wordCount": 4
+    },
+    {
+      "clauseIndex": 26,
+      "text": "Overnight, a convicted fraudster operating in the heart of Midtown Manhattan became a complete regulatory ghost.",
+      "startSec": 128.4,
+      "endSec": 135.08,
+      "wordCount": 16
+    }
+  ],
+  "entities": [],
+  "rawTriggers": [
+    {
+      "triggerId": "CH02_SC16_TR03",
+      "timeSec": 127.52,
+      "localTimeSec": 1.08,
+      "word": "[PAUSE]",
+      "source": "dramatic_pause",
+      "weight": 0.88
+    },
+    {
+      "triggerId": "CH02_SC16_TR02",
+      "timeSec": 128.4,
+      "localTimeSec": 1.96,
+      "word": "Overnight,",
+      "source": "clause_boundary",
+      "weight": 0.65
+    },
+    {
+      "triggerId": "CH02_SC16_TR01",
+      "timeSec": 129.28,
+      "localTimeSec": 2.84,
+      "word": "convicted",
+      "source": "contrast_pivot",
+      "weight": 0.85
+    }
+  ],
+  "activeTriggers": [
+    {
+      "triggerId": "CH02_SC16_TR03",
+      "timeSec": 127.52,
+      "localTimeSec": 1.08,
+      "word": "[PAUSE]",
+      "source": "dramatic_pause",
+      "weight": 0.88,
+      "kind": "shot_cut",
+      "motionHint": "switch_angle_or_broll"
+    },
+    {
+      "triggerId": "CH02_SC16_TR01",
+      "timeSec": 129.28,
+      "localTimeSec": 2.84,
+      "word": "convicted",
+      "source": "contrast_pivot",
+      "weight": 0.85,
+      "kind": "in_scene_motion",
+      "motionHint": "camera_push_or_callout_highlight"
+    }
+  ],
+  "pauseAfterMs": 0,
+  "sceneType": "software_terminal",
+  "selectedTemplateId": "ui-terminal-simulation",
+  "buildMode": "template",
+  "activationRatio": 0.65,
+  "cutRatio": 0.3
+}

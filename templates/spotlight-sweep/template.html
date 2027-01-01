@@ -1,0 +1,316 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=1920, height=1080, initial-scale=1.0" />
+<title>Spotlight Sweep Reveal</title>
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+  html, body, #root {
+    width: 1920px;
+    height: 1080px;
+    overflow: hidden;
+    background: #07080A;
+    font-family: "Inter", "Space Grotesk", "IBM Plex Sans Arabic", sans-serif;
+    -webkit-font-smoothing: antialiased;
+  }
+  .layer-abs { position: absolute; inset: 0; overflow: hidden; }
+  .curtain {
+    position: absolute; left: 0; right: 0; top: 0; height: 868px;
+    background-image:
+      repeating-linear-gradient(90deg, rgba(0,0,0,0.58) 0px, rgba(0,0,0,0) 46px, rgba(255,205,190,0.09) 70px, rgba(0,0,0,0) 96px, rgba(0,0,0,0.58) 132px),
+      repeating-linear-gradient(90deg, rgba(0,0,0,0) 0px, rgba(0,0,0,0.34) 210px, rgba(0,0,0,0) 330px),
+      linear-gradient(180deg, #160609 0%, #4A1019 55%, #2B080E 100%);
+  }
+  .title-box {
+    position: absolute; left: 0; right: 0; top: 340px; height: 260px;
+    display: flex; align-items: center; justify-content: center;
+  }
+  .title-text {
+    font-family: "Georgia", "Times New Roman", "Space Grotesk", serif;
+    font-size: 214px;
+    font-weight: 500;
+    letter-spacing: -0.035em;
+    line-height: 1;
+    white-space: nowrap;
+  }
+  .title-italic {
+    font-style: italic;
+    font-weight: 400;
+    letter-spacing: -0.02em;
+  }
+  .grain {
+    position: absolute; inset: 0; pointer-events: none;
+    opacity: 0.08; mix-blend-mode: soft-light;
+    background-image: radial-gradient(rgba(255,255,255,0.22) 1px, transparent 0);
+    background-size: 4px 4px;
+  }
+</style>
+</head>
+<body>
+<div id="root" data-composition-id="spotlight-sweep" data-width="1920" data-height="1080" data-fps="30" data-duration="5.6"></div>
+<script>
+/*__PROPAGANDA_CONFIG__*/
+(function () {
+  const DEFAULT_CFG = {
+    durationSec: 5.6,
+    kicker: "SPECIAL INVESTIGATION · CHAPTER I",
+    titleRoman: "Follow the",
+    titleItalic: "money.",
+    subtitle: "Inside the shadow ledgers reshaping global finance.",
+    footerTag: "PROPAGANDA DOCUMENTARY ARCHIVE",
+    accentColor: "#DC2626",
+    lampColor: "#FFE6C2"
+  };
+
+  const cfg = Object.assign({}, DEFAULT_CFG, window.__PROPAGANDA_CONFIG__ || {});
+  const DURATION = Math.max(3.0, Number(cfg.durationSec) || 5.6);
+  const root = document.getElementById("root");
+  root.setAttribute("data-duration", String(DURATION));
+
+  function cubicBezier(x1, y1, x2, y2) {
+    return function (x) {
+      if (x <= 0) return 0;
+      if (x >= 1) return 1;
+      let t = x;
+      for (let i = 0; i < 6; i++) {
+        const mt = 1 - t;
+        const bx = 3 * mt * mt * t * x1 + 3 * mt * t * t * x2 + t * t * t;
+        const dx = 3 * mt * mt * x1 + 6 * mt * t * (x2 - x1) + 3 * t * t * (1 - x2);
+        if (Math.abs(dx) < 1e-6) break;
+        t = Math.max(0, Math.min(1, t - (bx - x) / dx));
+      }
+      const mt = 1 - t;
+      return 3 * mt * mt * t * y1 + 3 * mt * t * t * y2 + t * t * t;
+    };
+  }
+  const EASE = {
+    easeOut: cubicBezier(0.16, 1, 0.3, 1),
+    easeIn: cubicBezier(0.55, 0.05, 0.85, 0.15),
+    easeInOut: cubicBezier(0.65, 0, 0.35, 1),
+    easeOutIn: cubicBezier(0.15, 0.85, 0.85, 0.15),
+    outCubic: cubicBezier(0.215, 0.61, 0.355, 1)
+  };
+  function solveSpring(tSec, stiffness, damping, mass) {
+    if (tSec <= 0) return 0;
+    const m = mass || 1, k = stiffness || 180, c = damping || 18;
+    const w0 = Math.sqrt(k / m), zeta = c / (2 * Math.sqrt(k * m));
+    if (zeta < 1) {
+      const wd = w0 * Math.sqrt(1 - zeta * zeta);
+      return 1 - Math.exp(-zeta * w0 * tSec) * (Math.cos(wd * tSec) + (zeta * w0 / wd) * Math.sin(wd * tSec));
+    }
+    return 1 - Math.exp(-w0 * tSec) * (1 + w0 * tSec);
+  }
+  function clamp(v, lo, hi) { return Math.max(lo, Math.min(hi, v)); }
+  function mix(a, b, t) { return a + (b - a) * t; }
+  function ramp(f, start, dur, easeFn) {
+    const p = clamp((f - start) / dur, 0, 1);
+    return easeFn ? easeFn(p) : p;
+  }
+  function rnd(i) {
+    const s = Math.sin(i * 91.7 + 13.1) * 43758.5453;
+    return s - Math.floor(s);
+  }
+
+  const WARM = cfg.lampColor || "#FFE6C2";
+  const INK = "#F8EFE2";
+  const GOLD = "#F59E0B";
+  const INK2 = "#C9B9A6";
+  const ACC = cfg.accentColor || "#DC2626";
+
+  const CX = 960;
+  const CY = 470;
+  const AMP = 600;
+  const PERIOD = 50;
+  const SWING0 = 8;
+  const SWING_END = SWING0 + PERIOD * 2.25; // 120.5
+  const IRIS_END = SWING_END + 20; // 140.5
+  const LAMP_Y = -160;
+  const FLOOR_Y = 868;
+  const R0 = 360;
+  const FLICKER = [0, 0.55, 0.15, 0.8, 0.45, 1];
+
+  const titleInner = cfg.titleRoman + ' <span class="title-italic">' + cfg.titleItalic + '</span>';
+
+  let motesSvg = "";
+  for (let i = 0; i < 56; i++) {
+    motesSvg += '<circle id="mote-' + i + '" cx="0" cy="0" r="1.5" fill="' + WARM + '" opacity="0"/>';
+  }
+
+  root.innerHTML =
+    '<div class="layer-abs" style="background:linear-gradient(180deg,#12070A 0%,#0A0507 60%,#07080A 100%);">' +
+      '<div class="curtain" style="opacity:0.16;"></div>' +
+      '<div class="layer-abs" style="background:radial-gradient(ellipse 30% 22% at 50% 0%, rgba(255,230,194,0.11) 0%, rgba(255,230,194,0) 100%);"></div>' +
+      '<div id="lit-curtain" class="layer-abs">' +
+        '<div class="curtain" style="opacity:0.95;"></div>' +
+        '<div class="layer-abs" style="background:rgba(255,154,106,0.08);mix-blend-mode:screen;"></div>' +
+      '</div>' +
+      // Stage floor
+      '<div style="position:absolute;left:0;right:0;top:' + FLOOR_Y + 'px;bottom:0;background:linear-gradient(180deg,#190B0C 0%,#07080A 100%);"></div>' +
+      '<div style="position:absolute;left:0;right:0;top:' + FLOOR_Y + 'px;height:2px;background:linear-gradient(90deg,transparent,rgba(255,230,194,0.16),transparent);"></div>' +
+      '<div id="floor-pool" class="layer-abs"></div>' +
+      // Dim permanent title shadow
+      '<div class="title-box" style="opacity:0.07;"><div class="title-text" style="color:' + INK + ';">' + titleInner + '</div></div>' +
+      // Volumetric light cone + dust motes
+      '<div id="cone-wrap" class="layer-abs">' +
+        '<svg viewBox="0 0 1920 1080" style="position:absolute;inset:0;width:100%;height:100%;">' +
+          '<defs>' +
+            '<linearGradient id="ssr-beam" x1="0" y1="' + LAMP_Y + '" x2="0" y2="900" gradientUnits="userSpaceOnUse">' +
+              '<stop offset="0" stop-color="' + WARM + '" stop-opacity="0.26"/>' +
+              '<stop offset="0.6" stop-color="' + WARM + '" stop-opacity="0.07"/>' +
+              '<stop offset="1" stop-color="' + WARM + '" stop-opacity="0"/>' +
+            '</linearGradient>' +
+            '<filter id="ssr-soft" x="-20%" y="-20%" width="140%" height="140%"><feGaussianBlur stdDeviation="18"/></filter>' +
+            '<clipPath id="ssr-clip"><polygon id="cone-clip-poly" points="0,0 0,0 0,0 0,0"/></clipPath>' +
+          '</defs>' +
+          '<polygon id="cone-poly" points="0,0 0,0 0,0 0,0" fill="url(#ssr-beam)" filter="url(#ssr-soft)"/>' +
+          '<g clip-path="url(#ssr-clip)">' + motesSvg + '</g>' +
+        '</svg>' +
+      '</div>' +
+      // Wall light pool
+      '<div id="wall-pool" class="layer-abs" style="mix-blend-mode:screen;"></div>' +
+      // Lit title + glow copy
+      '<div id="lit-title" class="layer-abs">' +
+        '<div class="title-box" style="filter:blur(16px);opacity:0.5;"><div class="title-text" style="color:' + WARM + ';">' + titleInner + '</div></div>' +
+        '<div class="title-box"><div class="title-text" style="color:' + INK + ';">' + titleInner + '</div></div>' +
+      '</div>' +
+      // Kicker
+      '<div id="kicker" style="position:absolute;left:0;right:0;top:' + (CY - 210) + 'px;display:flex;justify-content:center;align-items:center;gap:22px;font-family:\'JetBrains Mono\',monospace;font-size:22px;font-weight:700;text-transform:uppercase;color:' + GOLD + ';">' +
+        '<span id="k-line-l" style="height:1px;background:rgba(245,158,11,0.65);"></span>' +
+        '<span>' + cfg.kicker + '</span>' +
+        '<span id="k-line-r" style="height:1px;background:rgba(245,158,11,0.65);"></span>' +
+      '</div>' +
+      // Subtitle + archive footer
+      '<div id="sub-wrap" style="position:absolute;left:0;right:0;top:' + (CY + 170) + 'px;text-align:center;">' +
+        '<div style="font-size:40px;font-weight:450;color:' + INK2 + ';letter-spacing:-0.01em;">' + cfg.subtitle + '</div>' +
+        '<div id="footer-tag" style="margin-top:26px;display:inline-flex;align-items:center;gap:14px;font-family:\'JetBrains Mono\',monospace;font-size:20px;font-weight:600;letter-spacing:0.22em;color:' + INK + ';">' +
+          '<span style="width:10px;height:10px;border-radius:2px;background:' + ACC + ';display:inline-block;"></span>' +
+          '<span>' + cfg.footerTag + '</span>' +
+        '</div>' +
+      '</div>' +
+      '<div class="layer-abs" style="background:radial-gradient(ellipse 100% 100% at 50% 48%, transparent 36%, rgba(5,1,2,0.66) 100%);pointer-events:none;"></div>' +
+      '<div class="grain"></div>' +
+    '</div>';
+
+  const litCurtain = document.getElementById("lit-curtain");
+  const floorPool = document.getElementById("floor-pool");
+  const coneWrap = document.getElementById("cone-wrap");
+  const conePoly = document.getElementById("cone-poly");
+  const coneClipPoly = document.getElementById("cone-clip-poly");
+  const wallPool = document.getElementById("wall-pool");
+  const litTitle = document.getElementById("lit-title");
+  const kickerEl = document.getElementById("kicker");
+  const kLineL = document.getElementById("k-line-l");
+  const kLineR = document.getElementById("k-line-r");
+  const subWrap = document.getElementById("sub-wrap");
+  const footerTag = document.getElementById("footer-tag");
+  const moteEls = [];
+  for (let i = 0; i < 56; i++) moteEls.push(document.getElementById("mote-" + i));
+
+  function spotAt(f) {
+    const sf = clamp(f, SWING0, SWING_END);
+    const th = -Math.PI / 2 + (2 * Math.PI * (sf - SWING0)) / PERIOD;
+    const env = 1 - ramp(sf, SWING0 + PERIOD * 0.75, SWING_END - SWING0 - PERIOD * 0.75, EASE.easeInOut);
+    const u = Math.sin(th) * env;
+    return { x: CX + AMP * u, y: CY + 26 - 44 * u * u };
+  }
+
+  function lampOn(f) {
+    if (f < 4) return 0;
+    if (f >= 10) return 1;
+    return FLICKER[Math.min(5, Math.floor(f - 4))];
+  }
+
+  let currentTime = 0;
+  function seek(tSec) {
+    currentTime = clamp(Number(tSec) || 0, 0, DURATION);
+    const f = (currentTime / DURATION) * 170;
+
+    const on = lampOn(f);
+    const pos = spotAt(f);
+    const x = pos.x, y = pos.y;
+
+    const iris = ramp(f, SWING_END, IRIS_END - SWING_END, EASE.outCubic);
+    const coneFade = 1 - 0.7 * ramp(f, SWING_END, IRIS_END - SWING_END, null);
+    const radius = mix(R0, 1080, iris);
+    const ry = mix(R0 * 0.92, 480, iris);
+    const breathe = 1 + 0.04 * Math.sin(f / 17) * ramp(f, IRIS_END, 20, EASE.easeInOut);
+
+    const spotMask = "radial-gradient(ellipse " + radius.toFixed(1) + "px " + ry.toFixed(1) + "px at " + x.toFixed(1) + "px " + y.toFixed(1) + "px, #000 0%, rgba(0,0,0,0.92) 42%, rgba(0,0,0,0.35) 72%, transparent 100%)";
+
+    litCurtain.style.opacity = (on * breathe).toFixed(4);
+    litCurtain.style.webkitMaskImage = spotMask;
+    litCurtain.style.maskImage = spotMask;
+
+    litTitle.style.opacity = on.toFixed(4);
+    litTitle.style.webkitMaskImage = spotMask;
+    litTitle.style.maskImage = spotMask;
+
+    const topHalf = 40;
+    const poolHalf = mix(R0 * 1.05, 1300, iris);
+    const coneBottom = y + mix(R0 * 0.8, 420, iris);
+    const pts = (CX - topHalf) + "," + LAMP_Y + " " + (CX + topHalf) + "," + LAMP_Y + " " + (x + poolHalf).toFixed(1) + "," + coneBottom.toFixed(1) + " " + (x - poolHalf).toFixed(1) + "," + coneBottom.toFixed(1);
+    conePoly.setAttribute("points", pts);
+    coneClipPoly.setAttribute("points", pts);
+    coneWrap.style.opacity = (on * coneFade).toFixed(4);
+
+    floorPool.style.opacity = (on * coneFade * 0.9).toFixed(4);
+    floorPool.style.background = "radial-gradient(ellipse " + (poolHalf * 0.9).toFixed(0) + "px 70px at " + x.toFixed(1) + "px " + (FLOOR_Y + 60) + "px, rgba(255,230,194,0.22) 0%, rgba(255,230,194,0.06) 55%, rgba(255,230,194,0) 100%)";
+
+    wallPool.style.opacity = (on * mix(1, 0.55, iris) * breathe).toFixed(4);
+    wallPool.style.background = "radial-gradient(ellipse " + (radius * 1.2).toFixed(0) + "px " + (ry * 1.1).toFixed(0) + "px at " + x.toFixed(1) + "px " + y.toFixed(1) + "px, rgba(255,230,194,0.16) 0%, rgba(255,230,194,0.07) 48%, rgba(255,230,194,0) 100%)";
+
+    // Dust motes inside cone
+    for (let i = 0; i < 56; i++) {
+      const u = rnd(i);
+      const v = rnd(i + 100) - 0.5;
+      const drift = ((f * (0.35 + rnd(i + 200) * 0.5)) % 160) / 160;
+      const uu = (u + 1 - drift * 0.4) % 1;
+      const yy = mix(LAMP_Y + 120, coneBottom - 40, uu);
+      const k = (yy - LAMP_Y) / (coneBottom - LAMP_Y);
+      const half = mix(topHalf, poolHalf, k);
+      const axisX = mix(CX, x, k);
+      const xx = axisX + v * half * 1.6 + Math.sin(f / 23 + i) * 7;
+      const r = 0.9 + rnd(i + 300) * 1.8;
+      const tw = 0.35 + 0.65 * Math.abs(Math.sin(f / (11 + rnd(i + 400) * 9) + i));
+      const a = (0.16 + rnd(i + 500) * 0.4) * tw;
+      const el = moteEls[i];
+      el.setAttribute("cx", xx.toFixed(1));
+      el.setAttribute("cy", yy.toFixed(1));
+      el.setAttribute("r", r.toFixed(2));
+      el.setAttribute("opacity", a.toFixed(3));
+    }
+
+    const kicker = ramp(f, SWING_END + 7, 22, EASE.easeOut);
+    const sub = ramp(f, SWING_END + 13, 22, EASE.easeOut);
+    const foot = ramp(f, SWING_END + 22, 18, EASE.easeOut);
+
+    kickerEl.style.opacity = kicker.toFixed(4);
+    kickerEl.style.letterSpacing = mix(0.58, 0.32, kicker).toFixed(3) + "em";
+    const lw = mix(0, 70, kicker).toFixed(1) + "px";
+    kLineL.style.width = lw;
+    kLineR.style.width = lw;
+
+    subWrap.style.opacity = sub.toFixed(4);
+    subWrap.style.transform = "translateY(" + mix(18, 0, sub).toFixed(1) + "px)";
+    footerTag.style.opacity = foot.toFixed(4);
+  }
+
+  const tl = {
+    seek: function (t) { seek(t); return tl; },
+    time: function (t) { if (t !== undefined) { seek(t); return tl; } return currentTime; },
+    progress: function (p) { if (p !== undefined) { seek(p * DURATION); return tl; } return currentTime / DURATION; },
+    duration: function () { return DURATION; },
+    totalDuration: function () { return DURATION; },
+    pause: function () { return tl; },
+    paused: function () { return true; }
+  };
+
+  window.__timelines = window.__timelines || {};
+  window.__timelines["spotlight-sweep"] = tl;
+  window.__hf = { seek: seek };
+  seek(0);
+})();
+</script>
+</body>
+</html>

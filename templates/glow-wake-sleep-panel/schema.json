@@ -1,0 +1,38 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "type": "object",
+  "required": ["durationSec", "brandName", "boardTitle", "accentColor", "afterglowColor", "leftColumnTitle", "rightColumnTitle", "leftCards", "rightCards"],
+  "properties": {
+    "durationSec": { "type": "number", "minimum": 2.5, "maximum": 10, "default": 4.6 },
+    "brandName": { "type": "string", "default": "FINANCE ARCHIVE" },
+    "boardTitle": { "type": "string", "default": "Sovereign Liquidity Review" },
+    "accentColor": { "type": "string", "default": "#DC2626" },
+    "afterglowColor": { "type": "string", "default": "#22D3EE" },
+    "leftColumnTitle": { "type": "string", "default": "UNDER AUDIT" },
+    "rightColumnTitle": { "type": "string", "default": "FLAGGED EXPOSURES" },
+    "leftCards": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["code", "title", "amount"],
+        "properties": {
+          "code": { "type": "string" },
+          "title": { "type": "string" },
+          "amount": { "type": "string" }
+        }
+      }
+    },
+    "rightCards": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["code", "title", "amount"],
+        "properties": {
+          "code": { "type": "string" },
+          "title": { "type": "string" },
+          "amount": { "type": "string" }
+        }
+      }
+    }
+  }
+}

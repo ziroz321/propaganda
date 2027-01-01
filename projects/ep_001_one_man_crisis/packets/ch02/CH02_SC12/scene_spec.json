@@ -1,0 +1,98 @@
+{
+  "schemaVersion": "propaganda.scene-spec.v1",
+  "sceneId": "CH02_SC12",
+  "chapterId": "CH02",
+  "orderIndex": 11,
+  "isHook": false,
+  "startSec": 88.3,
+  "endSec": 96.34,
+  "durationSec": 8.04,
+  "narrationText": "Eventually, the fear of missing out crushed compliance. Goldman quietly lifted its own blacklist and invited Bill Hwang right back inside.",
+  "clauses": [
+    {
+      "clauseIndex": 17,
+      "text": "Eventually, the fear of missing out crushed compliance.",
+      "startSec": 88.3,
+      "endSec": 90.78,
+      "wordCount": 8
+    },
+    {
+      "clauseIndex": 18,
+      "text": "Goldman quietly lifted its own blacklist and invited Bill Hwang right back inside.",
+      "startSec": 91.58,
+      "endSec": 96.34,
+      "wordCount": 13
+    }
+  ],
+  "entities": [
+    {
+      "text": "Goldman",
+      "label": "ORG",
+      "startSec": 91.58,
+      "endSec": 91.98
+    },
+    {
+      "text": "Bill Hwang",
+      "label": "PERSON",
+      "startSec": 94.42,
+      "endSec": 94.94
+    }
+  ],
+  "rawTriggers": [
+    {
+      "triggerId": "CH02_SC12_TR03",
+      "timeSec": 90.9,
+      "localTimeSec": 2.6,
+      "word": "[PAUSE]",
+      "source": "dramatic_pause",
+      "weight": 0.88
+    },
+    {
+      "triggerId": "CH02_SC12_TR01",
+      "timeSec": 91.58,
+      "localTimeSec": 3.28,
+      "word": "Goldman",
+      "source": "entity_mention",
+      "weight": 0.8,
+      "entityLabel": "ORG"
+    },
+    {
+      "triggerId": "CH02_SC12_TR02",
+      "timeSec": 94.42,
+      "localTimeSec": 6.12,
+      "word": "Bill Hwang",
+      "source": "entity_mention",
+      "weight": 0.8,
+      "entityLabel": "PERSON"
+    }
+  ],
+  "activeTriggers": [
+    {
+      "triggerId": "CH02_SC12_TR03",
+      "timeSec": 90.9,
+      "localTimeSec": 2.6,
+      "word": "[PAUSE]",
+      "source": "dramatic_pause",
+      "weight": 0.88,
+      "kind": "in_scene_motion",
+      "motionHint": "camera_push_or_callout_highlight"
+    },
+    {
+      "triggerId": "CH02_SC12_TR02",
+      "timeSec": 94.42,
+      "localTimeSec": 6.12,
+      "word": "Bill Hwang",
+      "source": "entity_mention",
+      "weight": 0.8,
+      "entityLabel": "PERSON",
+      "kind": "in_scene_motion",
+      "motionHint": "camera_push_or_callout_highlight"
+    }
+  ],
+  "pauseAfterMs": 0,
+  "sceneType": "evidence_dossier",
+  "selectedTemplateId": "document-highlight-reveal",
+  "buildMode": "template",
+  "activationRatio": 0.65,
+  "cutRatio": 0.25
+}

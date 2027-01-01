@@ -1,0 +1,14 @@
+{
+  "id": "ui-terminal-simulation",
+  "name": "UI Data Stream Simulation",
+  "version": "1.0.0",
+  "category": "software_ui_simulation",
+  "engine": "hyperframes",
+  "entryFile": "template.html",
+  "schemaFile": "schema.json",
+  "defaultConfigFile": "default.config.json",
+  "contactSheetPath": "preview/contact-sheet.png",
+  "supportsDynamicDuration": true,
+  "description": "محاكاة تدفق بيانات وتحقيق رقمي أو ذكاء اصطناعي بتدفق سطري نقي بلا بطاقات وبلا وسوم إنجليزية دخيلة.",
+  "tags": ["terminal", "ai", "data", "simulation", "cardless"]
+}

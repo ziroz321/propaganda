@@ -1,0 +1,22 @@
+{
+  "id": "stroke-segment-build",
+  "name": "Stroke Segment Build",
+  "version": "1.0.0",
+  "category": "kinetic_typography",
+  "engine": "hyperframes",
+  "entryFile": "template.html",
+  "schemaFile": "schema.json",
+  "defaultConfigFile": "default.config.json",
+  "contactSheetPath": "preview/contact-sheet.png",
+  "supportsDynamicDuration": true,
+  "description": "Alien-style delayed-meaning neon reveal: a geometric title is broken into disconnected neon tube segments with electrode gaps that flicker on out of order at half-brightness, pause breathlessly, then lock in with three final key strokes and a full-sign power surge reflected across a dark floor.",
+  "tags": [
+    "shotcraft",
+    "opening",
+    "typography",
+    "neon",
+    "suspense",
+    "reveal",
+    "noir"
+  ]
+}

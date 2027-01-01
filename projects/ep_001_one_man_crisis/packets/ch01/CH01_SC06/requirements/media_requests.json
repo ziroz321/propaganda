@@ -1,0 +1,14 @@
+{
+  "schemaVersion": "propaganda.media-requests.v1",
+  "sceneId": "CH01_SC06",
+  "chapterId": "CH01",
+  "requests": [
+    {
+      "requestId": "CH01_SC06_BG",
+      "slotRole": "background_video",
+      "assetType": "stock_video",
+      "query": "Manhattan",
+      "rationale": "Contextual visual backing for system_diagram (CH01_SC06)."
+    }
+  ]
+}

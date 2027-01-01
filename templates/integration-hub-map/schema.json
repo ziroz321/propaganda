@@ -1,0 +1,33 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "type": "object",
+  "required": ["durationSec", "frontTitle", "hubTitle", "accentColor"],
+  "properties": {
+    "durationSec": {
+      "type": "number",
+      "minimum": 3.0,
+      "maximum": 15,
+      "default": 5.0
+    },
+    "frontTitle": {
+      "type": "string",
+      "default": "Annual Filing · 2023"
+    },
+    "hubTitle": {
+      "type": "string",
+      "default": "MERIDIAN NETWORK"
+    },
+    "accentColor": {
+      "type": "string",
+      "default": "#DC2626"
+    },
+    "secondaryAccent": {
+      "type": "string",
+      "default": "#22D3EE"
+    },
+    "bgColor": {
+      "type": "string",
+      "default": "#07080A"
+    }
+  }
+}

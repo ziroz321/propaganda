@@ -1,0 +1,16 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "type": "object",
+  "required": ["durationSec", "eyebrow", "headline", "subtitle", "accentColor", "secondaryColor", "dashATitle", "dashBTitle", "closeupHeading"],
+  "properties": {
+    "durationSec": { "type": "number", "minimum": 3.0, "maximum": 10, "default": 4.6 },
+    "eyebrow": { "type": "string", "default": "SPECIAL INVESTIGATION" },
+    "headline": { "type": "string", "default": "SHADOW CAPITAL" },
+    "subtitle": { "type": "string", "default": "How hidden leverage built the next financial fault line." },
+    "accentColor": { "type": "string", "default": "#DC2626" },
+    "secondaryColor": { "type": "string", "default": "#22D3EE" },
+    "dashATitle": { "type": "string", "default": "Global Credit Exposure" },
+    "dashBTitle": { "type": "string", "default": "AI Infrastructure Capex" },
+    "closeupHeading": { "type": "string", "default": "TOP FLAGGED FACILITIES" }
+  }
+}

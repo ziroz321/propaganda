@@ -1,0 +1,347 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<title>Page Waterfall Wall</title>
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html, body, #root {
+    width: 1920px;
+    height: 1080px;
+    overflow: hidden;
+    background: #07080A;
+    font-family: "Space Grotesk", "Inter", "Cairo", sans-serif;
+    -webkit-font-smoothing: antialiased;
+  }
+  #stage {
+    position: relative;
+    width: 1920px;
+    height: 1080px;
+    overflow: hidden;
+  }
+  #bgGlow {
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+  }
+  #zoomShell {
+    position: absolute;
+    left: 0;
+    top: 0;
+    overflow: hidden;
+  }
+  .ticker-persp {
+    position: absolute;
+    inset: 0;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    perspective: 1000px;
+  }
+  .ticker-plane {
+    display: flex;
+    gap: 26px;
+    transform: rotateX(20deg);
+    transform-origin: center center;
+  }
+  .ticker-col-mask {
+    width: 420px;
+    height: 1600px;
+    overflow: hidden;
+  }
+  .ticker-track {
+    display: flex;
+    flex-direction: column;
+    will-change: transform;
+  }
+  .doc-card {
+    position: relative;
+    width: 420px;
+    border-radius: 18px;
+    overflow: hidden;
+    background: linear-gradient(180deg, #161922 0%, #111318 100%);
+    margin-bottom: 26px;
+    padding: 24px 26px;
+    color: #F4F4F5;
+    box-shadow:
+      inset 0 0 0 1px rgba(255, 255, 255, 0.10),
+      inset 0 1px 0 rgba(255, 255, 255, 0.22),
+      0 2px 4px rgba(0, 0, 0, 0.45),
+      0 22px 48px -12px rgba(0, 0, 0, 0.78);
+  }
+  .doc-card.paper {
+    background: linear-gradient(180deg, #F4F4F5 0%, #EAEAEF 100%);
+    color: #111318;
+    box-shadow:
+      inset 0 0 0 1px rgba(255, 255, 255, 0.65),
+      inset 0 1px 0 rgba(255, 255, 255, 0.95),
+      0 2px 4px rgba(0, 0, 0, 0.4),
+      0 22px 48px -12px rgba(0, 0, 0, 0.72);
+  }
+  .doc-head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    font-family: "JetBrains Mono", "IBM Plex Mono", monospace;
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: 0.14em;
+    opacity: 0.65;
+  }
+  .doc-badge {
+    padding: 3px 9px;
+    border-radius: 6px;
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 0.1em;
+    color: #FFFFFF;
+  }
+  .doc-title {
+    font-size: 24px;
+    font-weight: 700;
+    letter-spacing: -0.025em;
+    margin-top: 12px;
+    line-height: 1.15;
+  }
+  .doc-stat {
+    font-family: "JetBrains Mono", "IBM Plex Mono", monospace;
+    font-size: 38px;
+    font-weight: 800;
+    letter-spacing: -0.03em;
+    margin-top: 10px;
+  }
+  .doc-body {
+    font-size: 14px;
+    line-height: 1.5;
+    opacity: 0.74;
+    margin-top: 10px;
+  }
+  .doc-foot {
+    display: flex;
+    justify-content: space-between;
+    font-family: "JetBrains Mono", "IBM Plex Mono", monospace;
+    font-size: 11px;
+    opacity: 0.55;
+    border-top: 1px solid rgba(128, 128, 140, 0.22);
+    padding-top: 12px;
+    margin-top: 16px;
+  }
+  .atmo-top {
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(to bottom, rgba(7, 8, 10, 0.56) 0%, rgba(7, 8, 10, 0) 52%);
+    pointer-events: none;
+  }
+  .fade-top {
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(to bottom, #07080A 0%, rgba(7, 8, 10, 0.88) 10%, rgba(7, 8, 10, 0) 30%);
+    pointer-events: none;
+  }
+  .fade-bot {
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(to top, #07080A 0%, rgba(7, 8, 10, 0.84) 8%, rgba(7, 8, 10, 0) 24%);
+    pointer-events: none;
+  }
+  .vignette {
+    position: absolute;
+    inset: 0;
+    background: radial-gradient(ellipse 75% 70% at 50% 50%, rgba(5, 6, 10, 0) 54%, rgba(5, 6, 10, 0.62) 100%);
+    pointer-events: none;
+  }
+</style>
+</head>
+<body>
+<div id="root" data-composition-id="page-waterfall-wall" data-width="1920" data-height="1080" data-fps="30" data-duration="5.0">
+  <div id="stage">
+    <div id="bgGlow"></div>
+    <div id="zoomShell">
+      <div class="ticker-persp">
+        <div class="ticker-plane">
+          <div class="ticker-col-mask"><div id="track0" class="ticker-track"></div></div>
+          <div class="ticker-col-mask"><div id="track1" class="ticker-track"></div></div>
+          <div class="ticker-col-mask"><div id="track2" class="ticker-track"></div></div>
+        </div>
+      </div>
+    </div>
+    <div class="atmo-top"></div>
+    <div class="fade-top"></div>
+    <div class="fade-bot"></div>
+    <div class="vignette"></div>
+  </div>
+</div>
+
+<script>
+(function () {
+  const DEFAULTS = {
+    durationSec: 5.0,
+    accentColor: "#DC2626",
+    secondaryAccent: "#22D3EE",
+    bgColor: "#07080A",
+    columnLoopsSec: [12, 9, 14]
+  };
+
+/*__PROPAGANDA_CONFIG__*/
+  const cfg = Object.assign({}, DEFAULTS, window.__PROPAGANDA_CONFIG__ || {});
+  const dur = Math.max(2.5, Number(cfg.durationSec) || DEFAULTS.durationSec);
+  const loops = Array.isArray(cfg.columnLoopsSec) && cfg.columnLoopsSec.length === 3 ? cfg.columnLoopsSec : DEFAULTS.columnLoopsSec;
+
+  const root = document.getElementById("root");
+  root.setAttribute("data-duration", String(dur));
+  document.documentElement.style.background = cfg.bgColor;
+  document.body.style.background = cfg.bgColor;
+  root.style.background = cfg.bgColor;
+
+  function cubicBezier(p1x, p1y, p2x, p2y) {
+    return function (x) {
+      if (x <= 0) return 0;
+      if (x >= 1) return 1;
+      let t = x;
+      for (let i = 0; i < 8; i++) {
+        const mt = 1 - t;
+        const bx = 3 * mt * mt * t * p1x + 3 * mt * t * t * p2x + t * t * t;
+        const dx = 3 * mt * mt * p1x + 6 * mt * t * (p2x - p1x) + 3 * t * t * (1 - p2x);
+        if (Math.abs(dx) < 1e-6) break;
+        t = Math.max(0, Math.min(1, t - (bx - x) / dx));
+      }
+      const mt = 1 - t;
+      return 3 * mt * mt * t * p1y + 3 * mt * t * t * p2y + t * t * t;
+    };
+  }
+  const easeOut = cubicBezier(0.16, 1, 0.3, 1);
+  const easeIn = cubicBezier(0.55, 0.05, 0.85, 0.15);
+  const easeInOut = cubicBezier(0.65, 0, 0.35, 1);
+  const easeOutIn = cubicBezier(0.15, 0.85, 0.85, 0.15);
+
+  function solveSpring(tSec, stiffness, damping, mass) {
+    if (tSec <= 0) return 0;
+    const m = mass || 1;
+    const w0 = Math.sqrt(stiffness / m);
+    const zeta = damping / (2 * Math.sqrt(stiffness * m));
+    if (zeta < 1) {
+      const wd = w0 * Math.sqrt(1 - zeta * zeta);
+      return 1 - Math.exp(-zeta * w0 * tSec) * (Math.cos(wd * tSec) + (zeta * w0 / wd) * Math.sin(wd * tSec));
+    }
+    return 1 - Math.exp(-w0 * tSec) * (1 + w0 * tSec);
+  }
+
+  function hexToRgb(hex) {
+    const h = (hex || "#DC2626").replace("#", "");
+    const n = parseInt(h.length === 3 ? h.split("").map(c => c + c).join("") : h, 16);
+    return [(n >> 16) & 255, (n >> 8) & 255, n & 255];
+  }
+
+  const [ar, ag, ab] = hexToRgb(cfg.accentColor);
+  const [sr, sg, sb] = hexToRgb(cfg.secondaryAccent || "#22D3EE");
+  document.getElementById("bgGlow").style.background =
+    `radial-gradient(ellipse 64% 56% at 50% 42%, rgba(${ar},${ag},${ab},0.16) 0%, transparent 66%),` +
+    `radial-gradient(ellipse 52% 46% at 24% 68%, rgba(${sr},${sg},${sb},0.08) 0%, transparent 68%)`;
+
+  // 10 distinct archival filing cards (4 / 3 / 3 across columns, zero reuse across columns)
+  const A = cfg.accentColor;
+  const C = cfg.secondaryAccent || "#22D3EE";
+
+  function makeCardHtml(spec) {
+    let viz = "";
+    if (spec.viz === "bars") {
+      const vals = spec.vals || [32, 46, 40, 62, 74, 92, 85];
+      viz = `<div style="display:flex;align-items:flex-end;gap:8px;height:78px;margin-top:16px;">${
+        vals.map((v, i) => `<div style="flex:1;height:${v}%;border-radius:4px;background:${i >= vals.length - 2 ? A : spec.paper ? "#CBD5E1" : "rgba(255,255,255,0.16)"};"></div>`).join("")
+      }</div>`;
+    } else if (spec.viz === "line") {
+      viz = `<svg width="368" height="82" viewBox="0 0 368 82" style="margin-top:14px;display:block;">
+        <path d="M4,66 L64,54 L124,60 L184,36 L244,44 L304,18 L364,12 L364,80 L4,80 Z" fill="${spec.hot ? `rgba(${ar},${ag},${ab},0.18)` : `rgba(${sr},${sg},${sb},0.16)`}"/>
+        <path d="M4,66 L64,54 L124,60 L184,36 L244,44 L304,18 L364,12" fill="none" stroke="${spec.hot ? A : C}" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>
+      </svg>`;
+    } else if (spec.viz === "rows") {
+      viz = `<div style="margin-top:14px;display:flex;flex-direction:column;gap:8px;">${
+        spec.rows.map(([k, v, hot]) => `<div style="display:flex;justify-content:space-between;font-family:'JetBrains Mono',monospace;font-size:13px;padding:7px 10px;border-radius:7px;background:${spec.paper ? "rgba(0,0,0,0.05)" : "rgba(255,255,255,0.05)"};"><span>${k}</span><span style="font-weight:700;color:${hot ? A : "inherit"};">${v}</span></div>`).join("")
+      }</div>`;
+    } else if (spec.viz === "redacted") {
+      viz = `<div style="margin-top:14px;display:flex;flex-direction:column;gap:9px;">
+        <div style="height:11px;width:92%;border-radius:3px;background:${spec.paper ? "#181B22" : "rgba(255,255,255,0.22)"};"></div>
+        <div style="display:flex;gap:8px;"><div style="height:11px;width:36%;border-radius:3px;background:${A};"></div><div style="height:11px;width:48%;border-radius:3px;background:${spec.paper ? "#D4D4D8" : "rgba(255,255,255,0.12)"};"></div></div>
+        <div style="height:11px;width:78%;border-radius:3px;background:${spec.paper ? "#181B22" : "rgba(255,255,255,0.18)"};"></div>
+        <div style="height:11px;width:62%;border-radius:3px;background:${spec.paper ? "#D4D4D8" : "rgba(255,255,255,0.10)"};"></div>
+      </div>`;
+    }
+    return `<div class="doc-card${spec.paper ? " paper" : ""}">
+      <div class="doc-head"><span>${spec.code}</span><span class="doc-badge" style="background:${spec.hot ? A : "#272C3B"};">${spec.tag}</span></div>
+      <div class="doc-title">${spec.title}</div>
+      ${spec.stat ? `<div class="doc-stat" style="color:${spec.hot ? A : "inherit"};">${spec.stat}</div>` : ""}
+      ${spec.body ? `<div class="doc-body">${spec.body}</div>` : ""}
+      ${viz}
+      <div class="doc-foot"><span>${spec.source}</span><span>${spec.date}</span></div>
+    </div>`;
+  }
+
+  const COL_SPECS = [
+    [
+      { code: "FORM 10-K · EX-01", tag: "FILING", title: "Cayman Holding Transfer", stat: "$412.6M", viz: "bars", vals: [26, 38, 34, 52, 68, 94, 88], hot: true, paper: true, source: "SEC EDGAR", date: "Q3 2024" },
+      { code: "WIRE LOG · EX-02", tag: "LEDGER", title: "Zurich Escrow Routing", viz: "rows", rows: [["Account #402-B", "$84.5M", true], ["Nominee Trust", "$31.2M", false], ["Clearing Fee", "$1.4M", false]], hot: false, paper: false, source: "SWISS ARCHIVE", date: "OCT 12" },
+      { code: "MARKET · EX-03", tag: "VOLUME", title: "Dark Pool Short Spike", stat: "-64.2%", viz: "line", hot: true, paper: false, source: "NYSE TAPE", date: "48H WINDOW" },
+      { code: "MEMO · EX-10", tag: "SEALED", title: "Board Exemption Waiver", body: "Internal counsel authorized off-balance collateral pledge prior to Q3 disclosure.", viz: "redacted", hot: false, paper: true, source: "DISCOVERY", date: "PAGE 14" }
+    ],
+    [
+      { code: "AUDIT · EX-04", tag: "DEFICIT", title: "Unreconciled Reserves", stat: "$4.82B", viz: "line", hot: true, paper: false, source: "FORENSIC REVIEW", date: "FY 2023" },
+      { code: "REGISTRY · EX-05", tag: "SHELL", title: "Delaware Nominee Tree", viz: "rows", rows: [["Apex Holdings LLC", "100%", true], ["Meridian SPV-4", "87%", false], ["Cyprus Sub-Trust", "64%", false]], hot: false, paper: true, source: "CORP REGISTRY", date: "VERIFIED" },
+      { code: "DEPOSITION · EX-06", tag: "REDACTED", title: "Whistleblower Affidavit", body: "Sworn testimony detailing midnight ledger adjustments across three clearing banks.", viz: "redacted", hot: true, paper: false, source: "COURT EXHIBIT", date: "SEALED" }
+    ],
+    [
+      { code: "CREDIT · EX-07", tag: "TRANCHE", title: "Subprime Override Note", stat: "AAA → CCC", viz: "bars", vals: [88, 82, 74, 58, 42, 24, 14], hot: false, paper: false, source: "RATING DESK", date: "SEP 28" },
+      { code: "FOOTNOTE · EX-08", tag: "OMITTED", title: "Intercompany Credit Line", body: "Footnote 14 omitted cross-collateral guarantees held by offshore trustee.", viz: "redacted", hot: true, paper: true, source: "ANNUAL REPORT", date: "PAGE 118" },
+      { code: "TREASURY · EX-09", tag: "OUTFLOW", title: "Cross-Border Settlement", viz: "rows", rows: [["Grand Cayman", "$190.0M", true], ["Nicosia Wire", "$63.4M", false], ["Luxembourg SPV", "$115.8M", false]], hot: false, paper: false, source: "FINCEN LOG", date: "Q4 2023" }
+    ]
+  ];
+
+  const tracks = [0, 1, 2].map(i => document.getElementById("track" + i));
+  const directions = [-1, 1, -1]; // center column opposite direction
+
+  COL_SPECS.forEach((items, colIdx) => {
+    const htmlOnce = items.map(makeCardHtml).join("");
+    tracks[colIdx].innerHTML = htmlOnce + htmlOnce; // exact 2x duplication for seamless -50% loop
+  });
+
+  const zoomShell = document.getElementById("zoomShell");
+  const BASE_ZOOM = 1.2;
+  const PUSH = 0.06;
+
+  function seek(tSec) {
+    const clamped = Math.max(0, Math.min(dur, tSec));
+    const p = clamped / dur;
+
+    const zoom = BASE_ZOOM * (1 + PUSH * p);
+    zoomShell.style.width = (1920 / zoom).toFixed(2) + "px";
+    zoomShell.style.height = (1080 / zoom).toFixed(2) + "px";
+    zoomShell.style.zoom = zoom.toFixed(5);
+
+    for (let i = 0; i < 3; i++) {
+      const loopDur = Math.max(2, Number(loops[i]) || 10);
+      const frac = (clamped % loopDur) / loopDur;
+      // direction -1: 0% -> -50% (scroll up); direction +1: -50% -> 0% (scroll down)
+      const pct = directions[i] === -1 ? -50 * frac : -50 * (1 - frac);
+      tracks[i].style.transform = `translate3d(0, ${pct.toFixed(4)}%, 0)`;
+    }
+  }
+
+  let curTime = 0;
+  let isPaused = true;
+  const tl = {
+    seek(t) { curTime = t; seek(t); return tl; },
+    time(t) { if (t === undefined) return curTime; return tl.seek(t); },
+    progress(p) { if (p === undefined) return curTime / dur; return tl.seek(p * dur); },
+    duration() { return dur; },
+    totalDuration() { return dur; },
+    pause() { isPaused = true; return tl; },
+    paused(v) { if (v === undefined) return isPaused; isPaused = !!v; return tl; }
+  };
+
+  window.__timelines = window.__timelines || {};
+  window.__timelines["page-waterfall-wall"] = tl;
+  window.__hf = { seek };
+  seek(0);
+})();
+</script>
+</body>
+</html>

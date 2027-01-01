@@ -1,0 +1,472 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<title>Neon Frame Forerun</title>
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html, body, #root {
+    width: 1920px;
+    height: 1080px;
+    overflow: hidden;
+    background: #07080A;
+    font-family: "Space Grotesk", "Inter", "Cairo", sans-serif;
+    -webkit-font-smoothing: antialiased;
+  }
+  #stage {
+    position: relative;
+    width: 1920px;
+    height: 1080px;
+    overflow: hidden;
+  }
+  #stageLight {
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+  }
+  .persp-wrap {
+    position: absolute;
+    inset: 0;
+    perspective: 1600px;
+    perspective-origin: 50% 45%;
+  }
+  #panelRig {
+    position: absolute;
+    left: 240px;
+    top: 120px;
+    width: 1440px;
+    height: 840px;
+    transform-style: preserve-3d;
+  }
+  #rimShadow {
+    position: absolute;
+    inset: 0;
+    border-radius: 18px;
+    transform: translateZ(-2px);
+    pointer-events: none;
+  }
+  #panelBase {
+    position: absolute;
+    inset: 0;
+    border-radius: 18px;
+    overflow: hidden;
+    background: linear-gradient(180deg, #161922 0%, #101218 100%);
+    border: 1px solid rgba(255, 255, 255, 0.08);
+  }
+  .sidebar-bg {
+    position: absolute;
+    left: 0;
+    top: 0;
+    bottom: 0;
+    width: 330px;
+    background: #0D0F14;
+    border-right: 1px solid rgba(255, 255, 255, 0.07);
+  }
+  #lightWipe {
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+  }
+  #partsLayer {
+    position: absolute;
+    inset: 0;
+    transform-style: preserve-3d;
+  }
+  .float-part {
+    position: absolute;
+    transform-style: preserve-3d;
+  }
+  .float-shadow {
+    position: absolute;
+    left: 0;
+    top: 0;
+    pointer-events: none;
+  }
+  .vignette {
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    background: radial-gradient(ellipse 75% 75% at 50% 50%, transparent 40%, rgba(0, 0, 0, 0.72) 100%);
+  }
+</style>
+</head>
+<body>
+<div id="root" data-composition-id="neon-frame-forerun" data-width="1920" data-height="1080" data-fps="30" data-duration="4.67">
+  <div id="stage">
+    <div id="stageLight"></div>
+    <div class="persp-wrap">
+      <div id="panelRig">
+        <div id="echoMount" style="position:absolute;inset:0;transform-style:preserve-3d;pointer-events:none;"></div>
+        <div id="rimShadow"></div>
+        <div id="panelBase">
+          <div class="sidebar-bg"></div>
+          <div id="lightWipe"></div>
+        </div>
+        <div id="partsLayer"></div>
+        <svg id="mainFrameSvg" width="1484" height="884" viewBox="0 0 1484 884" style="position:absolute;left:-22px;top:-22px;overflow:visible;transform:translateZ(2px);pointer-events:none;">
+          <defs>
+            <linearGradient id="nff-grad" gradientUnits="userSpaceOnUse" x1="0" y1="0" x2="1484" y2="884">
+              <stop id="gStop0" offset="0" stop-color="#DC2626" />
+              <stop offset="0.52" stop-color="#F59E0B" />
+              <stop id="gStop1" offset="1" stop-color="#22D3EE" />
+            </linearGradient>
+            <radialGradient id="nff-head">
+              <stop offset="0" stop-color="#FFFFFF" />
+              <stop offset="0.28" stop-color="#FEE2E2" stop-opacity="0.92" />
+              <stop offset="1" stop-color="#DC2626" stop-opacity="0" />
+            </radialGradient>
+          </defs>
+          <g id="tubeTop"></g>
+          <g id="tubeBot"></g>
+          <circle id="startDot" cx="0" cy="442" r="34" fill="url(#nff-head)" opacity="0" />
+          <circle id="head0" cx="0" cy="442" r="46" fill="url(#nff-head)" opacity="0" />
+          <circle id="head1" cx="0" cy="442" r="46" fill="url(#nff-head)" opacity="0" />
+          <circle id="collideFlash" cx="1484" cy="442" r="60" fill="url(#nff-head)" opacity="0" />
+        </svg>
+      </div>
+    </div>
+    <div class="vignette"></div>
+  </div>
+</div>
+
+<script>
+(function () {
+  const DEFAULTS = {
+    durationSec: 4.67,
+    brandName: "MERIDIAN",
+    greeting: "Audit Overview",
+    dateLabel: "Q3 · 2024",
+    accentColor: "#DC2626",
+    secondaryAccent: "#22D3EE",
+    bgColor: "#07080A"
+  };
+
+window.__PROPAGANDA_CONFIG__ = {"durationSec":4.67,"brandName":"MERIDIAN","greeting":"Audit Overview","dateLabel":"INVESTIGATION","accentColor":"#DC2626","secondaryAccent":"#22D3EE","bgColor":"#07080A"};
+  const cfg = Object.assign({}, DEFAULTS, window.__PROPAGANDA_CONFIG__ || {});
+  const dur = Math.max(2.5, Number(cfg.durationSec) || DEFAULTS.durationSec);
+
+  const root = document.getElementById("root");
+  root.setAttribute("data-duration", String(dur));
+  document.documentElement.style.background = cfg.bgColor;
+  document.body.style.background = cfg.bgColor;
+  root.style.background = cfg.bgColor;
+
+  function cubicBezier(p1x, p1y, p2x, p2y) {
+    return function (x) {
+      if (x <= 0) return 0;
+      if (x >= 1) return 1;
+      let t = x;
+      for (let i = 0; i < 8; i++) {
+        const mt = 1 - t;
+        const bx = 3 * mt * mt * t * p1x + 3 * mt * t * t * p2x + t * t * t;
+        const dx = 3 * mt * mt * p1x + 6 * mt * t * (p2x - p1x) + 3 * t * t * (1 - p2x);
+        if (Math.abs(dx) < 1e-6) break;
+        t = Math.max(0, Math.min(1, t - (bx - x) / dx));
+      }
+      const mt = 1 - t;
+      return 3 * mt * mt * t * p1y + 3 * mt * t * t * p2y + t * t * t;
+    };
+  }
+  const easeOut = cubicBezier(0.16, 1, 0.3, 1);
+  const easeIn = cubicBezier(0.55, 0.05, 0.85, 0.15);
+  const easeInOut = cubicBezier(0.65, 0, 0.35, 1);
+  const easeOutIn = cubicBezier(0.15, 0.85, 0.85, 0.15);
+  const easeFall = cubicBezier(0.55, 0, 0.75, 0.95);
+
+  function solveSpring(tSec, stiffness, damping, mass) {
+    if (tSec <= 0) return 0;
+    const m = mass || 1;
+    const w0 = Math.sqrt(stiffness / m);
+    const zeta = damping / (2 * Math.sqrt(stiffness * m));
+    if (zeta < 1) {
+      const wd = w0 * Math.sqrt(1 - zeta * zeta);
+      return 1 - Math.exp(-zeta * w0 * tSec) * (Math.cos(wd * tSec) + (zeta * w0 / wd) * Math.sin(wd * tSec));
+    }
+    return 1 - Math.exp(-w0 * tSec) * (1 + w0 * tSec);
+  }
+
+  function clamp01(v) { return v < 0 ? 0 : v > 1 ? 1 : v; }
+  function mix(a, b, p) { return a + (b - a) * p; }
+  function ramp(f, start, len, fn) {
+    const p = clamp01((f - start) / Math.max(1e-6, len));
+    return fn ? fn(p) : p;
+  }
+  function hexToRgb(hex) {
+    const h = (hex || "#DC2626").replace("#", "");
+    const n = parseInt(h.length === 3 ? h.split("").map(c => c + c).join("") : h, 16);
+    return [(n >> 16) & 255, (n >> 8) & 255, n & 255];
+  }
+
+  const [ar, ag, ab] = hexToRgb(cfg.accentColor);
+  const [sr, sg, sb] = hexToRgb(cfg.secondaryAccent || "#22D3EE");
+  document.getElementById("gStop0").setAttribute("stop-color", cfg.accentColor);
+  document.getElementById("gStop1").setAttribute("stop-color", cfg.secondaryAccent || "#22D3EE");
+
+  const PW = 1440, PH = 840, PAD = 22, FW = PW + PAD * 2, FH = PH + PAD * 2, PERSP = 1600;
+  const FRAME_D = `M 0 ${FH / 2} L 0 0 L ${FW} 0 L ${FW} ${FH} L 0 ${FH} Z`;
+  const PERIM = 2 * (FW + FH);
+
+  function pointAt(u) {
+    let s = (((u % 1) + 1) % 1) * PERIM;
+    const segs = [[0, FH / 2, 0, 0], [0, 0, FW, 0], [FW, 0, FW, FH], [FW, FH, 0, FH], [0, FH, 0, FH / 2]];
+    for (let i = 0; i < segs.length; i++) {
+      const [x1, y1, x2, y2] = segs[i];
+      const len = Math.hypot(x2 - x1, y2 - y1);
+      if (s <= len) return [x1 + ((x2 - x1) * s) / len, y1 + ((y2 - y1) * s) / len];
+      s -= len;
+    }
+    return [0, FH / 2];
+  }
+
+  const svgNS = "http://www.w3.org/2000/svg";
+  function buildTube(parent, strokeUrl, wScale) {
+    const widths = [34 * wScale, 14 * wScale, 5 * wScale, 1.6 * wScale];
+    const strokes = [strokeUrl, strokeUrl, strokeUrl, "#FFF5F5"];
+    const baseOps = [0.08, 0.20, 0.92, 0.88];
+    const paths = [];
+    for (let i = 0; i < 4; i++) {
+      const p = document.createElementNS(svgNS, "path");
+      p.setAttribute("d", FRAME_D);
+      p.setAttribute("pathLength", "1000");
+      p.setAttribute("fill", "none");
+      p.setAttribute("stroke", strokes[i]);
+      p.setAttribute("stroke-width", widths[i].toFixed(2));
+      p.setAttribute("stroke-linejoin", "miter");
+      parent.appendChild(p);
+      paths.push({ el: p, baseOp: baseOps[i], isCore: i === 3 });
+    }
+    return paths;
+  }
+
+  const tubeTop = buildTube(document.getElementById("tubeTop"), "url(#nff-grad)", 1);
+  const tubeBot = buildTube(document.getElementById("tubeBot"), "url(#nff-grad)", 1);
+
+  // 5 depth-tunnel echoes
+  const echoMount = document.getElementById("echoMount");
+  const ECHO = [];
+  const offOrder = [2, 1, 0, 1, 2];
+  for (let i = 0; i < 5; i++) {
+    const k = i + 1;
+    const z = 320 * k;
+    const g = 1.13 + 0.2 * k;
+    const s = (g * (PERSP + z)) / PERSP;
+    const svg = document.createElementNS(svgNS, "svg");
+    svg.setAttribute("width", String(FW)); svg.setAttribute("height", String(FH));
+    svg.setAttribute("viewBox", `0 0 ${FW} ${FH}`);
+    svg.style.position = "absolute"; svg.style.left = (-PAD) + "px"; svg.style.top = (-PAD) + "px";
+    svg.style.overflow = "visible";
+    svg.style.transform = `translateZ(${-z}px) scale(${s.toFixed(4)})`;
+    const col = k % 2 ? cfg.accentColor : (cfg.secondaryAccent || "#22D3EE");
+    const paths = buildTube(svg, col, 1.2 + k * 0.3);
+    echoMount.appendChild(svg);
+    ECHO.push({ k, svg, paths, on: 20 + i * 4, off: 94 + offOrder[i] * 7 + (i % 2) * 2 });
+  }
+
+  const STRIKE = [0, 0.7, 0.15, 0.9, 0.35, 1];
+  const FADE = [1, 0.3, 0.8, 0.12, 0.4, 0];
+  function strike(f, on) { return f < on ? 0 : f - on >= STRIKE.length ? 1 : STRIKE[Math.floor(f - on)]; }
+  function quench(f, off) { return f < off ? 1 : f - off >= FADE.length ? 0 : FADE[Math.floor(f - off)]; }
+
+  // Investigative Terminal UI Parts (true 3D floating + same-shape shadows)
+  const PARTS_SPEC = [
+    {
+      x: 40, y: 44, w: 260, land: 0.0, H: 150,
+      html: `<div style="display:flex;align-items:center;gap:14px;">
+        <div style="width:42px;height:42px;border-radius:10px;background:${cfg.accentColor};display:flex;align-items:center;justify-content:center;font-weight:800;font-size:22px;color:#fff;">M</div>
+        <div style="font-family:'JetBrains Mono',monospace;font-size:24px;font-weight:700;color:#F4F4F5;letter-spacing:0.1em;">${cfg.brandName}</div>
+      </div>`
+    },
+    ...["Overview", "Wires", "Entities", "Filings"].map((n, i) => ({
+      x: 28, y: 156 + i * 76, w: 274, land: 0.08 + i * 0.06, H: 130,
+      html: `<div style="display:flex;align-items:center;gap:16px;height:62px;padding:0 18px;border-radius:14px;background:${i === 0 ? "#1C202B" : "transparent"};border:${i === 0 ? "1px solid rgba(255,255,255,0.12)" : "1px solid transparent"};">
+        <div style="width:14px;height:14px;border-radius:4px;background:${i === 0 ? cfg.accentColor : "#52525B"};"></div>
+        <div style="font-size:28px;font-weight:${i === 0 ? 700 : 500};color:${i === 0 ? "#F4F4F5" : "#A1A1AA"};">${n}</div>
+        ${i === 1 ? `<div style="margin-left:auto;font-family:'JetBrains Mono',monospace;font-size:18px;font-weight:700;color:#fff;background:${cfg.accentColor};border-radius:10px;padding:3px 10px;">14</div>` : ""}
+      </div>`
+    })),
+    {
+      x: 384, y: 48, w: 960, land: 0.04, H: 170,
+      html: `<div style="display:flex;align-items:baseline;gap:26px;">
+        <div style="font-size:62px;font-weight:750;color:#F4F4F5;letter-spacing:-0.035em;">${cfg.greeting}</div>
+        <div style="font-family:'JetBrains Mono',monospace;font-size:26px;color:#71717A;font-weight:600;">${cfg.dateLabel}</div>
+      </div>`
+    },
+    ...[
+      ["Flagged Wires", "14", "Unverified", cfg.accentColor],
+      ["Shell Entities", "07", "3 Jurisdictions", "#F59E0B"],
+      ["Total Exposure", "$4.8B", "+64% YoY", cfg.secondaryAccent || "#22D3EE"]
+    ].map(([lbl, val, sub, col], i) => ({
+      x: 384 + i * 334, y: 170, w: 310, land: 0.20 + i * 0.07, H: 160,
+      html: `<div style="height:186px;border-radius:20px;background:#1A1E28;border:1px solid rgba(255,255,255,0.10);padding:24px 26px;">
+        <div style="font-size:22px;font-weight:500;color:#A1A1AA;">${lbl}</div>
+        <div style="display:flex;align-items:baseline;gap:14px;margin-top:12px;">
+          <div style="font-size:74px;font-weight:800;color:${i === 2 ? col : "#F4F4F5"};letter-spacing:-0.04em;line-height:1;">${val}</div>
+        </div>
+        <div style="font-family:'JetBrains Mono',monospace;font-size:17px;font-weight:600;color:${col};margin-top:14px;">${sub}</div>
+      </div>`
+    })),
+    {
+      x: 388, y: 396, w: 400, land: 0.42, H: 120,
+      html: `<div style="font-family:'JetBrains Mono',monospace;font-size:20px;font-weight:700;letter-spacing:0.14em;color:#71717A;">PRIORITY LEDGER ITEMS</div>`
+    },
+    ...[
+      ["Cayman Trust Wire #402 — $84.5M", cfg.accentColor, "Flagged", "CY"],
+      ["Delaware Nominee Filing — Exemption 4B", "#F59E0B", "Review", "DE"],
+      ["Zurich Escrow Mirror — Unreconciled", cfg.accentColor, "Blocked", "CH"],
+      ["SEC Footnote 14 — Restatement Draft", cfg.secondaryAccent || "#22D3EE", "Pending", "US"]
+    ].map(([title, dotCol, status, code], i) => ({
+      x: 384, y: 442 + i * 88, w: 978, land: 0.50 + i * 0.12, H: 140,
+      html: `<div style="display:flex;align-items:center;gap:20px;height:74px;padding:0 24px;border-radius:16px;background:#1A1E28;border:1px solid rgba(255,255,255,0.09);">
+        <div style="width:20px;height:20px;border-radius:10px;border:3px solid ${dotCol};flex:none;"></div>
+        <div style="font-size:28px;font-weight:600;color:#F4F4F5;letter-spacing:-0.015em;">${title}</div>
+        <div style="margin-left:auto;font-family:'JetBrains Mono',monospace;font-size:18px;font-weight:700;border-radius:8px;padding:5px 14px;color:${status === "Blocked" || status === "Flagged" ? "#FCA5A5" : "#E4E4E7"};background:${status === "Blocked" || status === "Flagged" ? "rgba(220,38,38,0.2)" : "rgba(255,255,255,0.08)"};">${status}</div>
+        <div style="width:42px;height:42px;border-radius:21px;background:#272C3B;color:#E4E4E7;font-family:'JetBrains Mono',monospace;font-size:15px;font-weight:700;display:flex;align-items:center;justify-content:center;">${code}</div>
+      </div>`
+    }))
+  ];
+
+  const partsLayer = document.getElementById("partsLayer");
+  const partRefs = PARTS_SPEC.map(spec => {
+    const wrap = document.createElement("div");
+    wrap.className = "float-part";
+    wrap.style.left = spec.x + "px"; wrap.style.top = spec.y + "px"; wrap.style.width = spec.w + "px";
+
+    const sh = document.createElement("div");
+    sh.className = "float-shadow";
+    sh.style.width = spec.w + "px";
+    sh.innerHTML = spec.html;
+
+    const body = document.createElement("div");
+    body.innerHTML = spec.html;
+
+    wrap.appendChild(sh); wrap.appendChild(body);
+    partsLayer.appendChild(wrap);
+    return { spec, sh, body };
+  });
+
+  const stageLight = document.getElementById("stageLight");
+  const panelRig = document.getElementById("panelRig");
+  const rimShadow = document.getElementById("rimShadow");
+  const panelBase = document.getElementById("panelBase");
+  const lightWipe = document.getElementById("lightWipe");
+  const startDot = document.getElementById("startDot");
+  const head0 = document.getElementById("head0");
+  const head1 = document.getElementById("head1");
+  const collideFlash = document.getElementById("collideFlash");
+
+  function seek(tSec) {
+    const clamped = Math.max(0, Math.min(dur, tSec));
+    const frame = (clamped / dur) * 140;
+
+    const trace = ramp(frame, 2, 20, easeOut);
+    const half = trace * 500;
+    const meet = ramp(frame, 21, 14, easeOut);
+    const flash = frame >= 21 ? (1 - meet) : 0;
+
+    const vis = ramp(frame, 16, 14, easeOut);
+    const lit = ramp(frame, 24, 60, easeInOut);
+
+    const settle = ramp(frame, 0, 96, easeOut);
+    const drift = ramp(frame, 90, 50, easeInOut);
+    const rotY = mix(-30, -12, settle) + 1.5 * drift;
+    const rotX = mix(10, 5, settle);
+    const rotZ = mix(-7, -2.5, settle);
+    const scale = mix(0.80, 0.88, settle) + 0.01 * drift;
+
+    const frameCore = mix(1, 0.35, ramp(frame, 60, 40, easeInOut));
+    const frameA = 1 - 0.35 * ramp(frame, 96, 30, easeInOut);
+    const rim = ramp(frame, 40, 40, easeOut) * (1 + 0.25 * ramp(frame, 100, 30, easeInOut));
+    const stageI = 0.55 + 0.45 * ramp(frame, 18, 30, easeOut) - 0.3 * ramp(frame, 96, 30, easeInOut);
+
+    stageLight.style.background =
+      `radial-gradient(ellipse 65% 55% at 30% 10%, rgba(${ar},${ag},${ab},${(0.18 * stageI).toFixed(3)}) 0%, transparent 65%),` +
+      `radial-gradient(ellipse 55% 48% at 85% 90%, rgba(${sr},${sg},${sb},${(0.12 * stageI).toFixed(3)}) 0%, transparent 64%)`;
+
+    panelRig.style.transform = `scale(${scale.toFixed(4)}) rotateY(${rotY.toFixed(3)}deg) rotateX(${rotX.toFixed(3)}deg) rotateZ(${rotZ.toFixed(3)}deg)`;
+
+    rimShadow.style.opacity = clamp01(trace * 2).toFixed(3);
+    rimShadow.style.boxShadow = `0 40px 120px -10px rgba(0,0,0,0.9), -30px -10px 80px 6px rgba(${ar},${ag},${ab},${(0.32 * rim).toFixed(3)}), 30px 30px 90px 10px rgba(${sr},${sg},${sb},${(0.24 * rim).toFixed(3)})`;
+
+    panelBase.style.opacity = vis.toFixed(3);
+    panelBase.style.filter = lit < 0.995 ? `brightness(${Math.max(0.05, lit).toFixed(3)})` : "none";
+    lightWipe.style.background = `linear-gradient(90deg, rgba(10,8,20,0) ${mix(-40, 100, lit).toFixed(1)}%, rgba(10,8,20,0.68) ${mix(0, 160, lit).toFixed(1)}%)`;
+
+    // Main neon frame dual-head race
+    const dashStr = `${half.toFixed(2)} 1000`;
+    for (let i = 0; i < 4; i++) {
+      const tOp = trace > 0 ? tubeTop[i].baseOp * frameA * (tubeTop[i].isCore ? frameCore : 1) : 0;
+      tubeTop[i].el.setAttribute("stroke-dasharray", dashStr);
+      tubeTop[i].el.setAttribute("stroke-dashoffset", "0");
+      tubeTop[i].el.setAttribute("opacity", tOp.toFixed(3));
+
+      tubeBot[i].el.setAttribute("stroke-dasharray", dashStr);
+      tubeBot[i].el.setAttribute("stroke-dashoffset", (-(1000 - half)).toFixed(2));
+      tubeBot[i].el.setAttribute("opacity", tOp.toFixed(3));
+    }
+
+    startDot.setAttribute("opacity", frame < 3 ? "1" : "0");
+    if (trace > 0 && trace < 0.999) {
+      const [x0, y0] = pointAt(trace * 0.5);
+      const [x1, y1] = pointAt(1 - trace * 0.5);
+      head0.setAttribute("cx", x0.toFixed(1)); head0.setAttribute("cy", y0.toFixed(1)); head0.setAttribute("opacity", "1");
+      head1.setAttribute("cx", x1.toFixed(1)); head1.setAttribute("cy", y1.toFixed(1)); head1.setAttribute("opacity", "1");
+    } else {
+      head0.setAttribute("opacity", "0");
+      head1.setAttribute("opacity", "0");
+    }
+    collideFlash.setAttribute("r", (60 + 160 * meet).toFixed(1));
+    collideFlash.setAttribute("opacity", flash.toFixed(3));
+
+    // Tunnel echoes
+    for (let i = 0; i < ECHO.length; i++) {
+      const e = ECHO[i];
+      const a = strike(frame, e.on) * quench(frame, e.off) * (0.44 - e.k * 0.06) * (0.85 + 0.15 * Math.sin(frame / 7 + e.k));
+      e.svg.style.opacity = a > 0.002 ? "1" : "0";
+      if (a > 0.002) {
+        for (let j = 0; j < 4; j++) {
+          e.paths[j].el.setAttribute("opacity", (e.paths[j].baseOp * a * (e.paths[j].isCore ? 0.5 : 1)).toFixed(3));
+        }
+      }
+    }
+
+    // Staggered 3D component drop
+    for (let i = 0; i < partRefs.length; i++) {
+      const pr = partRefs[i];
+      const lf = 54 + easeOut(pr.spec.land) * 50;
+      const q = clamp01((frame - (lf - 24)) / 24);
+      const h = (1 - easeFall(q)) * pr.spec.H;
+
+      pr.body.style.transform = `translateZ(${(h + 1).toFixed(2)}px)`;
+      pr.body.style.opacity = vis.toFixed(3);
+      pr.body.style.filter = lit < 0.995 ? `brightness(${Math.max(0.06, lit).toFixed(3)})` : "none";
+
+      if (h > 0.5) {
+        pr.sh.style.opacity = (Math.max(0, 0.45 - h * 0.0016) * lit * vis).toFixed(3);
+        pr.sh.style.transform = `translate3d(${(h * 0.34).toFixed(2)}px, ${(h * 0.5).toFixed(2)}px, 0.5px) scale(${(1 + h * 0.0011).toFixed(4)})`;
+        pr.sh.style.filter = `brightness(0) blur(${(2 + h * 0.12).toFixed(2)}px)`;
+      } else {
+        pr.sh.style.opacity = "0";
+      }
+    }
+  }
+
+  let curTime = 0;
+  let isPaused = true;
+  const tl = {
+    seek(t) { curTime = t; seek(t); return tl; },
+    time(t) { if (t === undefined) return curTime; return tl.seek(t); },
+    progress(p) { if (p === undefined) return curTime / dur; return tl.seek(p * dur); },
+    duration() { return dur; },
+    totalDuration() { return dur; },
+    pause() { isPaused = true; return tl; },
+    paused(v) { if (v === undefined) return isPaused; isPaused = !!v; return tl; }
+  };
+
+  window.__timelines = window.__timelines || {};
+  window.__timelines["neon-frame-forerun"] = tl;
+  window.__hf = { seek };
+  seek(0);
+})();
+</script>
+</body>
+</html>

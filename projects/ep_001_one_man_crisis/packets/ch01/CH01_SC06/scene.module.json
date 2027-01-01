@@ -1,0 +1,37 @@
+{
+  "schemaVersion": "propaganda.scene-module.v1",
+  "sceneId": "CH01_SC06",
+  "mode": "template",
+  "templateId": "bezier-source-converge-merge",
+  "templateConfig": {
+    "durationSec": 5.6,
+    "caption": "By midday, seasoned brokers were staring at their screens in total disbelief.",
+    "hubLabel": "MANHATTAN",
+    "accentColor": "#DC2626",
+    "bgColor": "#07080A",
+    "sources": [
+      {
+        "label": "CAYMAN TRUST",
+        "icon": "bank"
+      },
+      {
+        "label": "DELAWARE LLC",
+        "icon": "shell"
+      },
+      {
+        "label": "ZURICH VAULT",
+        "icon": "ledger"
+      },
+      {
+        "label": "CYPRUS WIRE",
+        "icon": "wire"
+      }
+    ]
+  },
+  "cameraPreset": "wide_push",
+  "openingVisual": "By midday, seasoned brokers were staring at their screens in total disbe",
+  "closingVisual": "Trading desks across Manhattan scrambled for answers.",
+  "appliedTriggerIds": [
+    "CH01_SC06_TR01"
+  ]
+}

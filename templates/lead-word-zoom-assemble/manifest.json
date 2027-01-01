@@ -1,0 +1,14 @@
+{
+  "id": "lead-word-zoom-assemble",
+  "name": "Lead Word Zoom Assemble",
+  "version": "1.0.0",
+  "category": "kinetic_typography",
+  "engine": "hyperframes",
+  "entryFile": "template.html",
+  "schemaFile": "schema.json",
+  "defaultConfigFile": "default.config.json",
+  "contactSheetPath": "preview/contact-sheet.png",
+  "supportsDynamicDuration": true,
+  "description": "Hero lead word opens at 2.3x scale centered, pushes 6% forward, then recedes and slides left on a single unified curve anchored to the lead-word baseline while trailing words push in from the right, followed by simultaneous subline reveal and crash-zoom handoff.",
+  "tags": ["shotcraft", "opening", "zoom", "assemble", "headline", "crash-zoom"]
+}

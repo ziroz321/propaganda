@@ -1,0 +1,14 @@
+{
+  "id": "split-text-stagger",
+  "name": "Split Text Stagger",
+  "version": "1.0.0",
+  "category": "kinetic_typography",
+  "engine": "hyperframes",
+  "entryFile": "template.html",
+  "schemaFile": "schema.json",
+  "defaultConfigFile": "default.config.json",
+  "contactSheetPath": "preview/contact-sheet.png",
+  "supportsDynamicDuration": true,
+  "description": "Precision character-by-character masked rise with 10% vertical overshoot, velocity-driven vertical SVG motion blur, and a synchronized crimson baseline growing left-to-right across the exact headline width.",
+  "tags": ["shotcraft", "split-text", "stagger", "overshoot", "baseline", "headline"]
+}

@@ -1,0 +1,15 @@
+{
+  "sceneId": "CH01_SC09",
+  "assets": [
+    {
+      "requestId": "CH01_SC09_BG",
+      "slotRole": "background_video",
+      "assetType": "stock_video",
+      "fileName": "background_video_i2v_03_spark_phone_gop24.mp4",
+      "sourcePath": "C:\\Users\\moh15\\propaganda\\projects\\ep_001_one_man_crisis\\assets\\.gop24_cache\\i2v_03_spark_phone_gop24.mp4",
+      "sha256": "34a5b8873ac562738adb01d52dd956b538dc3f175cd50f768540184d94d72c50",
+      "arollOffsetSec": null,
+      "arollMirrored": null
+    }
+  ]
+}

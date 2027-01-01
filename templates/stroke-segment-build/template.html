@@ -1,0 +1,549 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=1920, height=1080, initial-scale=1.0" />
+<title>Stroke Segment Build</title>
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+  html, body, #root {
+    width: 1920px;
+    height: 1080px;
+    overflow: hidden;
+    background: #07080A;
+    font-family: "Inter", "IBM Plex Sans Arabic", -apple-system, BlinkMacSystemFont, sans-serif;
+    -webkit-font-smoothing: antialiased;
+  }
+  #root { position: relative; }
+  .layer { position: absolute; inset: 0; pointer-events: none; }
+  #camera-wrap {
+    position: absolute; inset: 0;
+    transform-origin: 50% 45%;
+  }
+  #wall-ambient {
+    position: absolute;
+    left: 160px; top: -40px;
+    width: 1600px; height: 960px;
+  }
+  #floor-surface {
+    position: absolute;
+    left: 0; right: 0; top: 780px; bottom: 0;
+    background: linear-gradient(180deg, rgba(5, 6, 9, 0.62) 0%, rgba(4, 5, 8, 0.92) 100%);
+  }
+  #floor-seam-glow {
+    position: absolute;
+    left: 260px; width: 1400px; top: 740px; height: 120px;
+  }
+  #floor-seam {
+    position: absolute;
+    left: 0; right: 0; top: 780px; height: 1px;
+    background: linear-gradient(90deg, rgba(244,244,245,0) 0%, rgba(244,244,245,0.09) 50%, rgba(244,244,245,0) 100%);
+  }
+  #reflection-wrap {
+    position: absolute; inset: 0;
+    transform: translateY(1560px) scaleY(-1);
+    transform-origin: 0 0;
+    opacity: 0.42;
+    filter: blur(5px);
+    -webkit-mask-image: linear-gradient(180deg, transparent 440px, rgba(0,0,0,0.9) 740px, #000 779px, transparent 780px);
+    mask-image: linear-gradient(180deg, transparent 440px, rgba(0,0,0,0.9) 740px, #000 779px, transparent 780px);
+  }
+  #sign-pulse-refl, #sign-pulse-main {
+    position: absolute; inset: 0;
+    transform-origin: 960px 390px;
+  }
+  #vignette {
+    position: absolute; inset: 0;
+    background: radial-gradient(ellipse 72% 70% at 50% 45%, rgba(7,8,10,0) 32%, rgba(7,8,10,0.78) 100%);
+  }
+  #subtitle-row {
+    position: absolute;
+    left: 0; right: 0;
+    top: 652px;
+    text-align: center;
+    font-family: "Inter", sans-serif;
+    font-size: 30px;
+    font-weight: 600;
+    letter-spacing: 0.32em;
+    color: #9CA3AF;
+    opacity: 0;
+  }
+  .sub-brand {
+    font-family: "Space Grotesk", "Inter", sans-serif;
+    font-weight: 700;
+    letter-spacing: 0.14em;
+    color: #F4F4F5;
+  }
+  .sub-dot { margin: 0 0.5em 0 0.7em; }
+</style>
+</head>
+<body>
+<div id="root" data-composition-id="stroke-segment-build" data-width="1920" data-height="1080" data-fps="30" data-duration="5.5">
+  <div id="camera-wrap">
+    <div id="wall-ambient" class="layer"></div>
+    <div id="floor-surface" class="layer"></div>
+    <div id="floor-seam-glow" class="layer"></div>
+    <div id="floor-seam" class="layer"></div>
+    <div id="reflection-wrap">
+      <div id="sign-pulse-refl"></div>
+    </div>
+    <div id="sign-pulse-main"></div>
+    <div id="subtitle-row">
+      <span id="sub-brand" class="sub-brand"></span>
+      <span id="sub-dot" class="sub-dot">●</span>
+      <span id="sub-text"></span>
+    </div>
+  </div>
+  <div id="vignette" class="layer"></div>
+</div>
+<script>
+(function () {
+  /*__PROPAGANDA_CONFIG__*/
+  const DEFAULT_CONFIG = {
+    durationSec: 5.5,
+    word: "DEBT",
+    brandName: "PROPAGANDA",
+    subtitle: "THE TRILLION DOLLAR ILLUSION",
+    bgColor: "#07080A",
+    tubeColor: "#EF4444",
+    glowColor: "#DC2626",
+    coreColor: "#FFF1F2",
+    inkColor: "#F4F4F5"
+  };
+  const cfg = Object.assign({}, DEFAULT_CONFIG, window.__PROPAGANDA_CONFIG__ || {});
+  const root = document.getElementById("root");
+  const DUR_SEC = Math.max(2, Number(cfg.durationSec) || 5.5);
+  const REF_FRAMES = 165;
+  root.setAttribute("data-duration", String(DUR_SEC));
+  root.style.background = cfg.bgColor;
+
+  // PROPAGANDA 4-curve Cubic Bezier + Spring
+  function cubicBezier(x1, y1, x2, y2) {
+    function sampleX(t) { return ((1 - 3 * x2 + 3 * x1) * t + (3 * x2 - 6 * x1)) * t * t + 3 * x1 * t; }
+    function sampleY(t) { return ((1 - 3 * y2 + 3 * y1) * t + (3 * y2 - 6 * y1)) * t * t + 3 * y1 * t; }
+    function derivX(t) { return 3 * (1 - 3 * x2 + 3 * x1) * t * t + 2 * (3 * x2 - 6 * x1) * t + 3 * x1; }
+    return function (x) {
+      if (x <= 0) return 0;
+      if (x >= 1) return 1;
+      let t = x;
+      for (let i = 0; i < 6; i++) {
+        const dx = sampleX(t) - x;
+        const d = derivX(t);
+        if (Math.abs(dx) < 1e-5 || Math.abs(d) < 1e-6) break;
+        t -= dx / d;
+      }
+      t = Math.max(0, Math.min(1, t));
+      return sampleY(t);
+    };
+  }
+  const easeOut = cubicBezier(0.16, 1, 0.3, 1);
+  const easeIn = cubicBezier(0.55, 0.05, 0.85, 0.15);
+  const easeInOut = cubicBezier(0.65, 0, 0.35, 1);
+  const easeOutIn = cubicBezier(0.15, 0.85, 0.85, 0.15);
+
+  function solveSpring(tSec, stiffness, damping, mass) {
+    if (tSec <= 0) return 0;
+    const m = mass || 1;
+    const w0 = Math.sqrt(stiffness / m);
+    const zeta = damping / (2 * Math.sqrt(stiffness * m));
+    if (zeta < 1) {
+      const wd = w0 * Math.sqrt(1 - zeta * zeta);
+      return 1 - Math.exp(-zeta * w0 * tSec) * (Math.cos(wd * tSec) + (zeta * w0 / wd) * Math.sin(wd * tSec));
+    }
+    return 1 - Math.exp(-w0 * tSec) * (1 + w0 * tSec);
+  }
+
+  function clamp01(v) { return v < 0 ? 0 : v > 1 ? 1 : v; }
+  function ramp(frame, start, dur, easeFn) {
+    const t = clamp01((frame - start) / Math.max(0.0001, dur));
+    return easeFn ? easeFn(t) : t;
+  }
+  function interpLinear(v, xs, ys) {
+    if (v <= xs[0]) return ys[0];
+    const last = xs.length - 1;
+    if (v >= xs[last]) return ys[last];
+    for (let i = 0; i < last; i++) {
+      if (v >= xs[i] && v <= xs[i + 1]) {
+        const t = (v - xs[i]) / (xs[i + 1] - xs[i]);
+        return ys[i] + (ys[i + 1] - ys[i]) * t;
+      }
+    }
+    return ys[last];
+  }
+  function hexToRgb(hex) {
+    const h = String(hex || "#DC2626").replace("#", "");
+    const n = parseInt(h.length === 3 ? h.split("").map(c => c + c).join("") : h, 16);
+    return [(n >> 16) & 255, (n >> 8) & 255, n & 255];
+  }
+  function rgba(rgb, a) { return `rgba(${rgb[0]},${rgb[1]},${rgb[2]},${a})`; }
+
+  const TUBE = cfg.tubeColor;
+  const GLOW = cfg.glowColor;
+  const CORE = cfg.coreColor;
+  const GLOW_RGB = hexToRgb(GLOW);
+
+  // Geometric 260x400 single-line segmented stroke font (each letter split into 2-6 disconnected neon tubes)
+  function letterSegs(ch, x0) {
+    const X = (v) => v + x0;
+    const map = {
+      D: [
+        { d: `M ${X(34)} 20 L ${X(34)} 196` },
+        { d: `M ${X(34)} 204 L ${X(34)} 380` },
+        { d: `M ${X(58)} 20 L ${X(122)} 20 C ${X(196)} 20 ${X(228)} 82 ${X(228)} 196`, key: true },
+        { d: `M ${X(228)} 204 C ${X(228)} 318 ${X(196)} 380 ${X(122)} 380 L ${X(58)} 380` }
+      ],
+      E: [
+        { d: `M ${X(34)} 20 L ${X(34)} 196` },
+        { d: `M ${X(34)} 204 L ${X(34)} 380` },
+        { d: `M ${X(58)} 20 L ${X(224)} 20` },
+        { d: `M ${X(58)} 200 L ${X(192)} 200`, key: true },
+        { d: `M ${X(58)} 380 L ${X(224)} 380` }
+      ],
+      B: [
+        { d: `M ${X(34)} 20 L ${X(34)} 196` },
+        { d: `M ${X(34)} 204 L ${X(34)} 380` },
+        { d: `M ${X(58)} 20 L ${X(140)} 20 C ${X(198)} 20 ${X(224)} 54 ${X(224)} 106 C ${X(224)} 158 ${X(196)} 194 ${X(140)} 194 L ${X(58)} 194` },
+        { d: `M ${X(58)} 204 L ${X(148)} 204 C ${X(204)} 204 ${X(230)} 240 ${X(230)} 292 C ${X(230)} 346 ${X(202)} 380 ${X(146)} 380 L ${X(58)} 380`, key: true }
+      ],
+      T: [
+        { d: `M ${X(24)} 20 L ${X(126)} 20` },
+        { d: `M ${X(134)} 20 L ${X(236)} 20`, key: true },
+        { d: `M ${X(130)} 44 L ${X(130)} 204` },
+        { d: `M ${X(130)} 214 L ${X(130)} 380` }
+      ],
+      S: [
+        { d: `M ${X(228)} 92 C ${X(214)} 44 ${X(176)} 20 ${X(130)} 20` },
+        { d: `M ${X(130)} 20 C ${X(72)} 20 ${X(34)} 54 ${X(34)} 104` },
+        { d: `M ${X(34)} 104 C ${X(34)} 156 ${X(78)} 178 ${X(130)} 196` },
+        { d: `M ${X(130)} 196 C ${X(186)} 214 ${X(228)} 240 ${X(228)} 296`, key: true },
+        { d: `M ${X(228)} 296 C ${X(228)} 348 ${X(186)} 380 ${X(130)} 380` },
+        { d: `M ${X(130)} 380 C ${X(80)} 380 ${X(42)} 356 ${X(30)} 306` }
+      ],
+      H: [
+        { d: `M ${X(34)} 20 L ${X(34)} 196` },
+        { d: `M ${X(34)} 204 L ${X(34)} 380` },
+        { d: `M ${X(226)} 20 L ${X(226)} 380` },
+        { d: `M ${X(58)} 200 L ${X(202)} 200`, key: true }
+      ],
+      I: [
+        { d: `M ${X(130)} 20 L ${X(130)} 196` },
+        { d: `M ${X(130)} 204 L ${X(130)} 380` }
+      ],
+      P: [
+        { d: `M ${X(34)} 20 L ${X(34)} 196` },
+        { d: `M ${X(34)} 204 L ${X(34)} 380` },
+        { d: `M ${X(58)} 20 L ${X(140)} 20 C ${X(196)} 20 ${X(228)} 56 ${X(228)} 108` },
+        { d: `M ${X(228)} 108 C ${X(228)} 160 ${X(196)} 196 ${X(140)} 196 L ${X(58)} 196`, key: true }
+      ],
+      A: [
+        { d: `M ${X(30)} 380 L ${X(126)} 24` },
+        { d: `M ${X(134)} 24 L ${X(230)} 380` },
+        { d: `M ${X(68)} 256 L ${X(192)} 256`, key: true }
+      ],
+      C: [
+        { d: `M ${X(222)} 90 C ${X(206)} 42 ${X(170)} 20 ${X(130)} 20` },
+        { d: `M ${X(130)} 20 C ${X(68)} 20 ${X(34)} 82 ${X(34)} 200`, key: true },
+        { d: `M ${X(34)} 200 C ${X(34)} 318 ${X(68)} 380 ${X(130)} 380` },
+        { d: `M ${X(130)} 380 C ${X(170)} 380 ${X(206)} 358 ${X(222)} 310` }
+      ],
+      F: [
+        { d: `M ${X(34)} 20 L ${X(34)} 196` },
+        { d: `M ${X(34)} 204 L ${X(34)} 380` },
+        { d: `M ${X(58)} 20 L ${X(224)} 20` },
+        { d: `M ${X(58)} 200 L ${X(188)} 200`, key: true }
+      ],
+      G: [
+        { d: `M ${X(220)} 86 C ${X(202)} 40 ${X(168)} 20 ${X(130)} 20 C ${X(68)} 20 ${X(34)} 82 ${X(34)} 200` },
+        { d: `M ${X(34)} 200 C ${X(34)} 318 ${X(68)} 380 ${X(134)} 380 C ${X(188)} 380 ${X(224)} 340 ${X(226)} 260` },
+        { d: `M ${X(136)} 214 L ${X(226)} 214 L ${X(226)} 376`, key: true }
+      ],
+      K: [
+        { d: `M ${X(34)} 20 L ${X(34)} 196` },
+        { d: `M ${X(34)} 204 L ${X(34)} 380` },
+        { d: `M ${X(220)} 20 L ${X(62)} 196`, key: true },
+        { d: `M ${X(116)} 160 L ${X(226)} 380` }
+      ],
+      L: [
+        { d: `M ${X(34)} 20 L ${X(34)} 196` },
+        { d: `M ${X(34)} 204 L ${X(34)} 380` },
+        { d: `M ${X(58)} 380 L ${X(224)} 380`, key: true }
+      ],
+      M: [
+        { d: `M ${X(30)} 380 L ${X(30)} 24` },
+        { d: `M ${X(36)} 30 L ${X(130)} 228`, key: true },
+        { d: `M ${X(130)} 228 L ${X(224)} 30` },
+        { d: `M ${X(230)} 24 L ${X(230)} 380` }
+      ],
+      N: [
+        { d: `M ${X(34)} 380 L ${X(34)} 24` },
+        { d: `M ${X(42)} 34 L ${X(218)} 366`, key: true },
+        { d: `M ${X(226)} 380 L ${X(226)} 24` }
+      ],
+      O: [
+        { d: `M ${X(130)} 20 C ${X(68)} 20 ${X(34)} 82 ${X(34)} 200` },
+        { d: `M ${X(34)} 200 C ${X(34)} 318 ${X(68)} 380 ${X(130)} 380` },
+        { d: `M ${X(130)} 20 C ${X(192)} 20 ${X(226)} 82 ${X(226)} 200`, key: true },
+        { d: `M ${X(226)} 200 C ${X(226)} 318 ${X(192)} 380 ${X(130)} 380` }
+      ],
+      R: [
+        { d: `M ${X(34)} 20 L ${X(34)} 196` },
+        { d: `M ${X(34)} 204 L ${X(34)} 380` },
+        { d: `M ${X(58)} 20 L ${X(140)} 20 C ${X(196)} 20 ${X(226)} 56 ${X(226)} 108 C ${X(226)} 160 ${X(196)} 196 ${X(140)} 196 L ${X(58)} 196` },
+        { d: `M ${X(148)} 204 L ${X(226)} 380`, key: true }
+      ],
+      U: [
+        { d: `M ${X(34)} 20 L ${X(34)} 260` },
+        { d: `M ${X(34)} 260 C ${X(34)} 340 ${X(74)} 380 ${X(130)} 380 C ${X(186)} 380 ${X(226)} 340 ${X(226)} 260`, key: true },
+        { d: `M ${X(226)} 20 L ${X(226)} 260` }
+      ],
+      V: [
+        { d: `M ${X(30)} 20 L ${X(126)} 376` },
+        { d: `M ${X(134)} 376 L ${X(230)} 20`, key: true }
+      ],
+      W: [
+        { d: `M ${X(24)} 20 L ${X(76)} 376` },
+        { d: `M ${X(80)} 376 L ${X(130)} 160`, key: true },
+        { d: `M ${X(130)} 160 L ${X(180)} 376` },
+        { d: `M ${X(184)} 376 L ${X(236)} 20` }
+      ],
+      X: [
+        { d: `M ${X(34)} 20 L ${X(126)} 196` },
+        { d: `M ${X(134)} 204 L ${X(226)} 380` },
+        { d: `M ${X(226)} 20 L ${X(34)} 380`, key: true }
+      ],
+      Y: [
+        { d: `M ${X(30)} 20 L ${X(126)} 196` },
+        { d: `M ${X(230)} 20 L ${X(134)} 196`, key: true },
+        { d: `M ${X(130)} 204 L ${X(130)} 380` }
+      ],
+      Z: [
+        { d: `M ${X(34)} 20 L ${X(226)} 20` },
+        { d: `M ${X(222)} 28 L ${X(38)} 372`, key: true },
+        { d: `M ${X(34)} 380 L ${X(226)} 380` }
+      ]
+    };
+    return map[ch] || map.O;
+  }
+
+  const word = String(cfg.word || "DEBT").toUpperCase().replace(/[^A-Z]/g, "").slice(0, 6) || "DEBT";
+  const LW = 260, LH = 400, GAP = 70, ADV = LW + GAP;
+  const WORD_W = ADV * (word.length - 1) + LW;
+  const FIT_SCALE = WORD_W > 1620 ? 1620 / WORD_W : 1;
+  const OX = (1920 - WORD_W * FIT_SCALE) / 2;
+  const OY = 190;
+  const SW = 30;
+
+  const SEGS = [];
+  for (let li = 0; li < word.length; li++) {
+    const segs = letterSegs(word[li], li * ADV);
+    for (let j = 0; j < segs.length; j++) {
+      SEGS.push({ d: segs[j].d, key: !!segs[j].key, letter: li });
+    }
+  }
+
+  // Deterministic scramble: push up to 3 key segments to the final 3 slots
+  const keyIdxs = [];
+  const normIdxs = [];
+  for (let i = 0; i < SEGS.length; i++) {
+    if (SEGS[i].key) keyIdxs.push(i);
+    else normIdxs.push(i);
+  }
+  while (keyIdxs.length > 3) {
+    normIdxs.push(keyIdxs.shift());
+  }
+  while (keyIdxs.length < 3 && normIdxs.length > 0) {
+    keyIdxs.push(normIdxs.pop());
+  }
+  // Interleave normIdxs across letters deterministically
+  normIdxs.sort((a, b) => {
+    const ha = Math.sin(a * 17.3 + 1.1) * 10000;
+    const hb = Math.sin(b * 17.3 + 1.1) * 10000;
+    return (ha - Math.floor(ha)) - (hb - Math.floor(hb));
+  });
+  const ORDER = normIdxs.concat(keyIdxs);
+  const NORM_COUNT = normIdxs.length;
+
+  const FIRST = 12;
+  const SPAN = 60;
+  const KEY_AT = [86, 93, 99];
+  const STRIKE = 7;
+  const REVEAL = 105;
+
+  function startOf(rank) {
+    if (rank < NORM_COUNT) {
+      const t = NORM_COUNT <= 1 ? 0 : rank / (NORM_COUNT - 1);
+      return FIRST + SPAN * easeOut(t);
+    }
+    const ki = Math.min(2, rank - NORM_COUNT);
+    return KEY_AT[ki];
+  }
+
+  const segStart = new Array(SEGS.length);
+  for (let rank = 0; rank < ORDER.length; rank++) {
+    segStart[ORDER[rank]] = startOf(rank);
+  }
+
+  function strikeVal(f, s) {
+    return interpLinear(f, [s, s + 1, s + 2, s + 3, s + 4, s + 5, s + STRIKE], [0, 1, 0.12, 0.95, 0.4, 1, 0.58]);
+  }
+  function hum(f, i) {
+    return 1 + 0.035 * Math.sin(f * 0.9 + i * 2.3) * Math.sin(f * 0.37 + i);
+  }
+
+  // Build SVG sign (main + reflection) once and mutate attributes per frame
+  const SVG_NS = "http://www.w3.org/2000/svg";
+  function createSign(container, idPrefix) {
+    const svg = document.createElementNS(SVG_NS, "svg");
+    svg.setAttribute("width", "1920");
+    svg.setAttribute("height", "1080");
+    svg.style.cssText = "position:absolute;inset:0;overflow:visible;";
+    svg.innerHTML = `
+      <defs>
+        <filter id="${idPrefix}w" x="-20%" y="-40%" width="140%" height="180%"><feGaussianBlur stdDeviation="22"/></filter>
+        <filter id="${idPrefix}n" x="-20%" y="-40%" width="140%" height="180%"><feGaussianBlur stdDeviation="6"/></filter>
+      </defs>`;
+    const rootG = document.createElementNS(SVG_NS, "g");
+    rootG.setAttribute("transform", `translate(${OX.toFixed(1)} ${OY}) scale(${FIT_SCALE.toFixed(4)})`);
+    rootG.setAttribute("fill", "none");
+    rootG.setAttribute("stroke-linecap", "round");
+    rootG.setAttribute("stroke-linejoin", "round");
+
+    const gWide = document.createElementNS(SVG_NS, "g");
+    gWide.setAttribute("filter", `url(#${idPrefix}w)`);
+    const gNear = document.createElementNS(SVG_NS, "g");
+    gNear.setAttribute("filter", `url(#${idPrefix}n)`);
+    const gTube = document.createElementNS(SVG_NS, "g");
+    const gCore = document.createElementNS(SVG_NS, "g");
+
+    const nodes = SEGS.map((seg) => {
+      function mk(stroke, width) {
+        const p = document.createElementNS(SVG_NS, "path");
+        p.setAttribute("d", seg.d);
+        p.setAttribute("stroke", stroke);
+        p.setAttribute("stroke-width", String(width));
+        p.setAttribute("pathLength", "1");
+        p.setAttribute("stroke-dasharray", "0.92 1");
+        p.setAttribute("stroke-dashoffset", "-0.04");
+        p.style.display = "none";
+        return p;
+      }
+      const pw = mk(GLOW, SW + 46);
+      const pn = mk(TUBE, SW + 12);
+      const pt = mk(TUBE, SW);
+      const pc = mk(CORE, SW * 0.32);
+      gWide.appendChild(pw);
+      gNear.appendChild(pn);
+      gTube.appendChild(pt);
+      gCore.appendChild(pc);
+      return { pw, pn, pt, pc };
+    });
+
+    rootG.appendChild(gWide);
+    rootG.appendChild(gNear);
+    rootG.appendChild(gTube);
+    rootG.appendChild(gCore);
+    svg.appendChild(rootG);
+    container.appendChild(svg);
+    return nodes;
+  }
+
+  const reflPulseEl = document.getElementById("sign-pulse-refl");
+  const mainPulseEl = document.getElementById("sign-pulse-main");
+  const reflNodes = createSign(reflPulseEl, "ssbr");
+  const mainNodes = createSign(mainPulseEl, "ssb");
+
+  document.getElementById("sub-brand").textContent = cfg.brandName;
+  document.getElementById("sub-brand").style.color = cfg.inkColor;
+  document.getElementById("sub-dot").style.color = TUBE;
+  document.getElementById("sub-text").textContent = cfg.subtitle;
+
+  const wallAmbient = document.getElementById("wall-ambient");
+  const floorSeamGlow = document.getElementById("floor-seam-glow");
+  const cameraWrap = document.getElementById("camera-wrap");
+  const subtitleRow = document.getElementById("subtitle-row");
+
+  wallAmbient.style.background = `radial-gradient(ellipse 50% 46% at 50% 46%, ${rgba(GLOW_RGB, 0.30)} 0%, ${rgba(GLOW_RGB, 0.12)} 45%, ${rgba(GLOW_RGB, 0)} 72%)`;
+  floorSeamGlow.style.background = `radial-gradient(ellipse 50% 50% at 50% 50%, ${rgba(GLOW_RGB, 0.32)} 0%, ${rgba(GLOW_RGB, 0)} 70%)`;
+
+  let currentTime = 0;
+
+  function updateSignNodes(nodes, f, reveal, surge) {
+    for (let i = 0; i < SEGS.length; i++) {
+      const s = segStart[i];
+      const n = nodes[i];
+      if (f < s) {
+        n.pw.style.display = "none";
+        n.pn.style.display = "none";
+        n.pt.style.display = "none";
+        n.pc.style.display = "none";
+        continue;
+      }
+      const b0 = strikeVal(f, s);
+      const settled = f >= s + STRIKE;
+      const level = settled ? 0.58 + 0.42 * reveal : b0;
+      const b = level * (settled ? hum(f, i) : 1) * (1 + 0.25 * surge);
+
+      n.pw.style.display = "";
+      n.pn.style.display = "";
+      n.pt.style.display = "";
+      n.pc.style.display = "";
+
+      n.pw.setAttribute("opacity", Math.min(1, 0.4 * b + 0.4 * surge).toFixed(4));
+      n.pn.setAttribute("opacity", Math.min(1, 0.75 * b).toFixed(4));
+      n.pt.setAttribute("opacity", Math.min(1, 0.35 + 0.65 * b).toFixed(4));
+      n.pc.setAttribute("opacity", Math.min(1, b).toFixed(4));
+    }
+  }
+
+  function seek(tSec) {
+    currentTime = Math.max(0, Math.min(DUR_SEC, Number(tSec) || 0));
+    const norm = currentTime / DUR_SEC;
+    const f = norm * (REF_FRAMES - 1);
+
+    let litCount = 0;
+    for (let i = 0; i < SEGS.length; i++) {
+      if (f >= segStart[i] + 1) litCount++;
+    }
+
+    const reveal = ramp(f, REVEAL, 8, easeOut);
+    const surgeUp = ramp(f, REVEAL, 3, easeOut);
+    const surgeDown = 1 - ramp(f, REVEAL + 3, 19, easeOut);
+    const surge = f < REVEAL ? 0 : (f < REVEAL + 3 ? surgeUp : surgeDown);
+    const pulse = 1 + 0.02 * surge;
+    const ambient = 0.14 + 0.48 * (litCount / SEGS.length) + 0.35 * reveal + 0.3 * surge;
+    const push = 1 + 0.035 * ramp(f, 0, REF_FRAMES, easeInOut);
+    const kicker = ramp(f, REVEAL + 8, 16, easeOut);
+
+    cameraWrap.style.transform = `scale(${push.toFixed(5)})`;
+    wallAmbient.style.opacity = Math.min(1, ambient).toFixed(4);
+    floorSeamGlow.style.opacity = Math.min(1, ambient * 0.9).toFixed(4);
+
+    const pulseStr = `scale(${pulse.toFixed(5)})`;
+    reflPulseEl.style.transform = pulseStr;
+    mainPulseEl.style.transform = pulseStr;
+
+    updateSignNodes(reflNodes, f, reveal, surge);
+    updateSignNodes(mainNodes, f, reveal, surge);
+
+    subtitleRow.style.opacity = kicker.toFixed(4);
+    subtitleRow.style.transform = `translateY(${((1 - kicker) * 14).toFixed(2)}px)`;
+  }
+
+  const tl = {
+    seek(t) { seek(t); return tl; },
+    time(t) { if (t === undefined) return currentTime; seek(t); return tl; },
+    progress(p) { if (p === undefined) return currentTime / DUR_SEC; seek(p * DUR_SEC); return tl; },
+    duration() { return DUR_SEC; },
+    totalDuration() { return DUR_SEC; },
+    pause() { return tl; },
+    paused() { return true; }
+  };
+
+  window.__timelines = window.__timelines || {};
+  window.__timelines["stroke-segment-build"] = tl;
+  window.__hf = { seek };
+  seek(0);
+})();
+</script>
+</body>
+</html>

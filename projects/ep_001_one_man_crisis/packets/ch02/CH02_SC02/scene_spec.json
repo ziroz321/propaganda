@@ -1,0 +1,29 @@
+{
+  "schemaVersion": "propaganda.scene-spec.v1",
+  "sceneId": "CH02_SC02",
+  "chapterId": "CH02",
+  "orderIndex": 1,
+  "isHook": true,
+  "startSec": 5.04,
+  "endSec": 7.28,
+  "durationSec": 2.24,
+  "narrationText": "They were permanent federal records.",
+  "clauses": [
+    {
+      "clauseIndex": 1,
+      "text": "They were permanent federal records.",
+      "startSec": 5.04,
+      "endSec": 7.28,
+      "wordCount": 5
+    }
+  ],
+  "entities": [],
+  "rawTriggers": [],
+  "activeTriggers": [],
+  "pauseAfterMs": 0,
+  "sceneType": "evidence_dossier",
+  "selectedTemplateId": "newspaper-headline-cutout",
+  "buildMode": "template",
+  "activationRatio": 0.65,
+  "cutRatio": 0.25
+}

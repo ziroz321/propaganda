@@ -1,0 +1,87 @@
+{
+  "schema": "propaganda.layers-manifest.v1",
+  "layers_dir": "C:\\Users\\moh15\\propaganda\\projects\\ep_001_one_man_crisis\\assets\\flow\\layers\\ch02_dossier",
+  "layer_count": 4,
+  "layers": [
+    {
+      "file": "layer_00_background.jpg",
+      "is_background": true,
+      "w_px": 2720,
+      "h_px": 1530,
+      "cx_pct": 50.0,
+      "cy_pct": 50.0,
+      "cx_1920": 960.0,
+      "cy_1080": 540.0,
+      "bbox_pct": {
+        "x": 0.0,
+        "y": 0.0,
+        "w": 100.0,
+        "h": 100.0,
+        "y2": 100.0
+      },
+      "area_pct": 100.0,
+      "callout_side": "top",
+      "z_plane": -60
+    },
+    {
+      "file": "layer_01_fg1.png",
+      "is_background": false,
+      "w_px": 2720,
+      "h_px": 1530,
+      "cx_pct": 30.22,
+      "cy_pct": 68.46,
+      "cx_1920": 580.2,
+      "cy_1080": 739.4,
+      "bbox_pct": {
+        "x": 8.75,
+        "y": 42.88,
+        "w": 42.94,
+        "h": 51.18,
+        "y2": 94.05
+      },
+      "area_pct": 21.98,
+      "callout_side": "left",
+      "z_plane": 38
+    },
+    {
+      "file": "layer_02_fg2.png",
+      "is_background": false,
+      "w_px": 2720,
+      "h_px": 1530,
+      "cx_pct": 46.31,
+      "cy_pct": 71.14,
+      "cx_1920": 889.2,
+      "cy_1080": 768.3,
+      "bbox_pct": {
+        "x": 9.82,
+        "y": 42.29,
+        "w": 72.98,
+        "h": 57.71,
+        "y2": 100.0
+      },
+      "area_pct": 42.12,
+      "callout_side": "top",
+      "z_plane": 58
+    },
+    {
+      "file": "layer_03_fg3.png",
+      "is_background": false,
+      "w_px": 2720,
+      "h_px": 1530,
+      "cx_pct": 78.71,
+      "cy_pct": 34.9,
+      "cx_1920": 1511.2,
+      "cy_1080": 376.9,
+      "bbox_pct": {
+        "x": 59.49,
+        "y": 0.0,
+        "w": 38.46,
+        "h": 69.8,
+        "y2": 69.8
+      },
+      "area_pct": 26.85,
+      "callout_side": "right",
+      "z_plane": 18
+    }
+  ]
+}

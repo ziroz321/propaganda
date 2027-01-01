@@ -1,0 +1,14 @@
+{
+  "id": "deck-deal-flyin",
+  "name": "Deck Deal Fly-In",
+  "version": "1.0.0",
+  "category": "document_book",
+  "engine": "hyperframes",
+  "entryFile": "template.html",
+  "schemaFile": "schema.json",
+  "defaultConfigFile": "default.config.json",
+  "contactSheetPath": "preview/contact-sheet.png",
+  "supportsDynamicDuration": true,
+  "description": "Close-up 3D orbit around a physical stack of 26 archival exhibit cards on a brushed graphite desk, followed by anticipation press, hard-accelerating card dealing into a lit evidence board, Hermite spline runway-overview camera chase, and live exhibit counter.",
+  "tags": ["shotcraft", "ui-entrance", "deck-deal", "3d-camera", "hermite", "document_book"]
+}

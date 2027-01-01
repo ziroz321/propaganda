@@ -1,0 +1,94 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "type": "object",
+  "properties": {
+    "id": {
+      "type": "string",
+      "pattern": "^[a-z0-9-]+$"
+    },
+    "name": {
+      "type": "string",
+      "minLength": 1
+    },
+    "version": {
+      "type": "string",
+      "pattern": "^\\d+\\.\\d+\\.\\d+$"
+    },
+    "category": {
+      "type": "string",
+      "enum": [
+        "document_book",
+        "phone_interface",
+        "kinetic_typography",
+        "paper_writing",
+        "map_2d",
+        "map_3d",
+        "morphing",
+        "whiteboard_diagram",
+        "charts_infographics",
+        "software_ui_simulation",
+        "research",
+        "camera_motion",
+        "transitions_effects"
+      ]
+    },
+    "engine": {
+      "type": "string",
+      "enum": [
+        "hyperframes",
+        "remotion",
+        "motion-canvas",
+        "threejs",
+        "animejs",
+        "blender",
+        "ffmpeg"
+      ]
+    },
+    "entryFile": {
+      "type": "string",
+      "minLength": 1
+    },
+    "schemaFile": {
+      "default": "schema.json",
+      "type": "string"
+    },
+    "defaultConfigFile": {
+      "default": "default.config.json",
+      "type": "string"
+    },
+    "contactSheetPath": {
+      "default": "preview/contact-sheet.png",
+      "type": "string"
+    },
+    "supportsDynamicDuration": {
+      "default": true,
+      "type": "boolean"
+    },
+    "description": {
+      "type": "string",
+      "minLength": 1
+    },
+    "tags": {
+      "default": [],
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    }
+  },
+  "required": [
+    "id",
+    "name",
+    "version",
+    "category",
+    "engine",
+    "entryFile",
+    "schemaFile",
+    "defaultConfigFile",
+    "contactSheetPath",
+    "supportsDynamicDuration",
+    "description",
+    "tags"
+  ],
+  "additionalProperties": false
+}

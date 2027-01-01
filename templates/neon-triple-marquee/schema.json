@@ -1,0 +1,37 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Neon Triple Marquee Configuration",
+  "type": "object",
+  "required": [
+    "durationSec",
+    "rows"
+  ],
+  "properties": {
+    "durationSec": {
+      "type": "number",
+      "minimum": 3,
+      "maximum": 10,
+      "default": 5
+    },
+    "bgColor": {
+      "type": "string",
+      "default": "#07080A"
+    },
+    "rows": {
+      "type": "array",
+      "minItems": 3,
+      "maxItems": 3,
+      "items": {
+        "type": "object",
+        "required": ["word", "color", "core", "dir", "speed"],
+        "properties": {
+          "word": { "type": "string" },
+          "color": { "type": "string" },
+          "core": { "type": "string" },
+          "dir": { "type": "integer", "enum": [1, -1] },
+          "speed": { "type": "number", "minimum": 3, "maximum": 20 }
+        }
+      }
+    }
+  }
+}

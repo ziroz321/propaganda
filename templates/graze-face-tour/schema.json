@@ -1,0 +1,51 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "type": "object",
+  "required": ["durationSec", "workspaceTitle", "accentColor", "secondaryGlow", "treeItems", "recentDocs", "navTabs", "flaggedRows"],
+  "properties": {
+    "durationSec": { "type": "number", "minimum": 2.5, "maximum": 12, "default": 5.0 },
+    "workspaceTitle": { "type": "string", "default": "Capital Ledger" },
+    "accentColor": { "type": "string", "default": "#DC2626" },
+    "secondaryGlow": { "type": "string", "default": "#22D3EE" },
+    "treeItems": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["label", "depth"],
+        "properties": {
+          "label": { "type": "string" },
+          "depth": { "type": "integer", "minimum": 0, "maximum": 2 },
+          "count": { "type": "string" }
+        }
+      }
+    },
+    "recentDocs": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["title", "sub", "meta"],
+        "properties": {
+          "title": { "type": "string" },
+          "sub": { "type": "string" },
+          "meta": { "type": "string" }
+        }
+      }
+    },
+    "navTabs": {
+      "type": "array",
+      "items": { "type": "string" }
+    },
+    "flaggedRows": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["name", "progress", "due"],
+        "properties": {
+          "name": { "type": "string" },
+          "progress": { "type": "number", "minimum": 0, "maximum": 1 },
+          "due": { "type": "string" }
+        }
+      }
+    }
+  }
+}

@@ -1,0 +1,14 @@
+{
+  "schemaVersion": "propaganda.media-requests.v1",
+  "sceneId": "CH02_SC18",
+  "chapterId": "CH02",
+  "requests": [
+    {
+      "requestId": "CH02_SC18_BG",
+      "slotRole": "background_video",
+      "assetType": "stock_video",
+      "query": "March 2020 Bill Hwang $1.5 billion",
+      "rationale": "Contextual visual backing for data_chart_crash (CH02_SC18)."
+    }
+  ]
+}

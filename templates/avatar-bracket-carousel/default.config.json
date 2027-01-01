@@ -1,0 +1,13 @@
+{
+  "durationSec": 5.2,
+  "prefix": "Inside the",
+  "suffix": "network",
+  "accentColor": "#DC2626",
+  "bgColor": "#07080A",
+  "items": [
+    { "role": "Financier", "icon": "vault", "shade": "#242834" },
+    { "role": "Lobbyist", "icon": "briefcase", "shade": "#2C3140" },
+    { "role": "Auditor", "icon": "ledger", "shade": "#343B4D" },
+    { "role": "Regulator", "icon": "scales", "shade": "#3D4559" }
+  ]
+}

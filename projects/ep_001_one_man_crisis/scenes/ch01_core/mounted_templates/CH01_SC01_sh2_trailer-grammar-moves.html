@@ -1,0 +1,325 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=1920, height=1080, initial-scale=1.0" />
+<title>Trailer Bumper Cold Open</title>
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+  html, body, #root {
+    width: 1920px;
+    height: 1080px;
+    overflow: hidden;
+    background: #000000;
+    font-family: "Inter", "Space Grotesk", "IBM Plex Sans Arabic", sans-serif;
+    -webkit-font-smoothing: antialiased;
+  }
+  .layer-abs { position: absolute; inset: 0; overflow: hidden; }
+  .grain {
+    position: absolute; inset: 0; pointer-events: none;
+    opacity: 0.055; mix-blend-mode: soft-light;
+    background-image: radial-gradient(rgba(255,255,255,0.22) 1px, transparent 0);
+    background-size: 4px 4px;
+  }
+</style>
+</head>
+<body>
+<div id="root" data-composition-id="trailer-grammar-moves" data-width="1920" data-height="1080" data-fps="30" data-duration="4.6"></div>
+<script>
+window.__PROPAGANDA_CONFIG__ = {"durationSec":4.6,"eyebrow":"FRIDAY, MARCH 26, 2021 · 9:30 AM ET","headline":"EST. $20B SWING","subtitle":"At 9:30 AM ET, the NYSE opening bell rang — an estimated $20B market-value swing followed. Illustrative estimate; not investment advice.","accentColor":"#DC2626","secondaryColor":"#22D3EE","dashATitle":"EST. $20B SWING","dashBTitle":"NYSE OPENING BELL","closeupHeading":"NEW YORK STOCK EXCHANGE","disclaimer":"Illustrative estimate, not a verified loss figure. Not investment advice.","sourceNote":"Qualified estimate; consult official market data for verified figures."};
+(function () {
+  const DEFAULT_CFG = {
+    durationSec: 4.6,
+    eyebrow: "SPECIAL INVESTIGATION",
+    headline: "SHADOW CAPITAL",
+    subtitle: "How hidden leverage built the next financial fault line.",
+    accentColor: "#DC2626",
+    secondaryColor: "#22D3EE",
+    dashATitle: "Global Credit Exposure",
+    dashBTitle: "AI Infrastructure Capex",
+    closeupHeading: "TOP FLAGGED FACILITIES"
+  };
+
+  const cfg = Object.assign({}, DEFAULT_CFG, window.__PROPAGANDA_CONFIG__ || {});
+  const DURATION = Math.max(3.0, Number(cfg.durationSec) || 4.6);
+  const root = document.getElementById("root");
+  root.setAttribute("data-duration", String(DURATION));
+
+  function cubicBezier(x1, y1, x2, y2) {
+    return function (x) {
+      if (x <= 0) return 0;
+      if (x >= 1) return 1;
+      let t = x;
+      for (let i = 0; i < 6; i++) {
+        const mt = 1 - t;
+        const bx = 3 * mt * mt * t * x1 + 3 * mt * t * t * x2 + t * t * t;
+        const dx = 3 * mt * mt * x1 + 6 * mt * t * (x2 - x1) + 3 * t * t * (1 - x2);
+        if (Math.abs(dx) < 1e-6) break;
+        t = Math.max(0, Math.min(1, t - (bx - x) / dx));
+      }
+      const mt = 1 - t;
+      return 3 * mt * mt * t * y1 + 3 * mt * t * t * y2 + t * t * t;
+    };
+  }
+  const EASE = {
+    easeOut: cubicBezier(0.16, 1, 0.3, 1),
+    easeIn: cubicBezier(0.55, 0.05, 0.85, 0.15),
+    easeInOut: cubicBezier(0.65, 0, 0.35, 1),
+    easeOutIn: cubicBezier(0.15, 0.85, 0.85, 0.15),
+    outCubic: cubicBezier(0.215, 0.61, 0.355, 1),
+    outQuad: cubicBezier(0.25, 0.46, 0.45, 0.94)
+  };
+  function solveSpring(tSec, stiffness, damping, mass) {
+    if (tSec <= 0) return 0;
+    const m = mass || 1, k = stiffness || 180, c = damping || 18;
+    const w0 = Math.sqrt(k / m), zeta = c / (2 * Math.sqrt(k * m));
+    if (zeta < 1) {
+      const wd = w0 * Math.sqrt(1 - zeta * zeta);
+      return 1 - Math.exp(-zeta * w0 * tSec) * (Math.cos(wd * tSec) + (zeta * w0 / wd) * Math.sin(wd * tSec));
+    }
+    return 1 - Math.exp(-w0 * tSec) * (1 + w0 * tSec);
+  }
+  function clamp(v, lo, hi) { return Math.max(lo, Math.min(hi, v)); }
+  function mix(a, b, t) { return a + (b - a) * t; }
+  function ramp(f, start, dur, easeFn) {
+    const p = clamp((f - start) / dur, 0, 1);
+    return easeFn ? easeFn(p) : p;
+  }
+
+  const ACC = cfg.accentColor || "#DC2626";
+  const CYAN = cfg.secondaryColor || "#22D3EE";
+
+  function buildDashA() {
+    const facilities = [
+      ["/cayman/spv-04", "$1.42B", "+34.2%"],
+      ["/zurich/repo-19", "$890M", "+18.7%"],
+      ["/lux/lease-88", "$2.15B", "+41.0%"],
+      ["/nyc/cds-tranche", "$3.60B", "+62.5%"]
+    ];
+    const facRows = facilities.map(function (r, idx) {
+      return '<div style="display:flex;align-items:center;justify-content:space-between;padding:14px 0;border-bottom:1px solid rgba(255,255,255,0.07);font-family:\'JetBrains Mono\',monospace;">' +
+        '<span style="font-size:18px;color:' + (idx === 0 ? '#FFFFFF' : '#CBD5E1') + ';font-weight:' + (idx === 0 ? '700' : '500') + ';">' + r[0] + '</span>' +
+        '<span style="font-size:18px;color:#F8FAFC;font-weight:700;">' + r[1] + '</span>' +
+        '<span style="font-size:16px;color:' + ACC + ';font-weight:700;">' + r[2] + '</span>' +
+      '</div>';
+    }).join("");
+
+    return '<div style="width:1920px;height:1080px;background:#07080A;padding:56px 64px;display:flex;flex-direction:column;gap:32px;color:#F4F4F5;">' +
+      '<div style="display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid rgba(255,255,255,0.08);padding-bottom:24px;">' +
+        '<div style="display:flex;align-items:center;gap:18px;">' +
+          '<div style="width:14px;height:40px;background:' + ACC + ';border-radius:3px;"></div>' +
+          '<div style="font-family:\'Space Grotesk\',sans-serif;font-size:40px;font-weight:800;letter-spacing:-0.02em;">' + cfg.dashATitle + '</div>' +
+        '</div>' +
+        '<div style="font-family:\'JetBrains Mono\',monospace;font-size:20px;color:#94A3B8;">Q4 FILINGS · CONSOLIDATED LEDGER</div>' +
+      '</div>' +
+      '<div style="display:grid;grid-template-columns:1.1fr 1.2fr 0.9fr;gap:32px;flex:1;">' +
+        // Left column
+        '<div style="background:#111318;border:1px solid rgba(255,255,255,0.08);border-radius:20px;padding:32px;display:flex;flex-direction:column;justify-content:space-between;">' +
+          '<div>' +
+            '<div style="font-family:\'JetBrains Mono\',monospace;font-size:16px;color:#94A3B8;letter-spacing:0.12em;">TOTAL SHADOW LEVERAGE</div>' +
+            '<div style="font-family:\'Space Grotesk\',sans-serif;font-size:86px;font-weight:800;margin-top:14px;letter-spacing:-0.04em;">$14.8T</div>' +
+            '<div style="font-family:\'JetBrains Mono\',monospace;font-size:20px;color:' + ACC + ';margin-top:8px;">▲ +28.4% YoY UNREGULATED</div>' +
+          '</div>' +
+          '<svg width="100%" height="360" viewBox="0 0 500 360">' +
+            '<path d="M 10 310 L 80 285 L 150 295 L 220 220 L 290 235 L 360 130 L 430 105 L 490 30" fill="none" stroke="' + ACC + '" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>' +
+            '<path d="M 10 310 L 80 285 L 150 295 L 220 220 L 290 235 L 360 130 L 430 105 L 490 30 V 350 H 10 Z" fill="rgba(220,38,38,0.14)"/>' +
+          '</svg>' +
+        '</div>' +
+        // Center column (top card is Cut 3 closeup focus!)
+        '<div style="display:flex;flex-direction:column;gap:32px;">' +
+          '<div style="background:#141720;border:1.5px solid rgba(220,38,38,0.45);border-radius:20px;padding:30px 34px;box-shadow:0 0 50px rgba(220,38,38,0.12);">' +
+            '<div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:14px;">' +
+              '<div style="font-family:\'JetBrains Mono\',monospace;font-size:17px;font-weight:700;letter-spacing:0.14em;color:' + ACC + ';">' + cfg.closeupHeading + '</div>' +
+              '<div style="font-family:\'JetBrains Mono\',monospace;font-size:15px;color:#94A3B8;">EXPOSURE</div>' +
+            '</div>' +
+            facRows +
+          '</div>' +
+          '<div style="background:#111318;border:1px solid rgba(255,255,255,0.08);border-radius:20px;padding:30px;flex:1;display:flex;flex-direction:column;justify-content:space-between;">' +
+            '<div style="font-family:\'JetBrains Mono\',monospace;font-size:16px;color:#94A3B8;letter-spacing:0.12em;">COLLATERAL COVERAGE RATIO</div>' +
+            '<div style="display:flex;align-items:flex-end;gap:18px;height:180px;">' +
+              [52, 68, 84, 74, 96, 118, 146, 168].map(function (h, i) {
+                return '<div style="flex:1;height:' + h + 'px;border-radius:6px 6px 0 0;background:' + (i >= 6 ? ACC : '#262B38') + ';"></div>';
+              }).join("") +
+            '</div>' +
+          '</div>' +
+        '</div>' +
+        // Right column
+        '<div style="background:#111318;border:1px solid rgba(255,255,255,0.08);border-radius:20px;padding:32px;display:flex;flex-direction:column;gap:28px;">' +
+          '<div style="font-family:\'JetBrains Mono\',monospace;font-size:16px;color:#94A3B8;letter-spacing:0.12em;">JURISDICTION SPLIT</div>' +
+          [['Cayman Islands', 44, ACC], ['Luxembourg', 26, CYAN], ['Zurich', 18, '#F59E0B'], ['Singapore', 12, '#10B981']].map(function (item) {
+            return '<div>' +
+              '<div style="display:flex;justify-content:space-between;font-size:20px;margin-bottom:10px;"><span>' + item[0] + '</span><span style="font-family:\'JetBrains Mono\',monospace;font-weight:700;">' + item[1] + '%</span></div>' +
+              '<div style="height:12px;border-radius:6px;background:#1E222D;overflow:hidden;"><div style="width:' + item[1] + '%;height:100%;background:' + item[2] + ';border-radius:6px;"></div></div>' +
+            '</div>';
+          }).join("") +
+        '</div>' +
+      '</div>' +
+    '</div>';
+  }
+
+  function buildDashB() {
+    return '<div style="width:1920px;height:1080px;background:#0A0C10;padding:56px 64px;display:flex;flex-direction:column;gap:32px;color:#F4F4F5;">' +
+      '<div style="display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid rgba(255,255,255,0.08);padding-bottom:24px;">' +
+        '<div style="display:flex;align-items:center;gap:18px;">' +
+          '<div style="width:14px;height:40px;background:' + CYAN + ';border-radius:3px;"></div>' +
+          '<div style="font-family:\'Space Grotesk\',sans-serif;font-size:40px;font-weight:800;letter-spacing:-0.02em;">' + cfg.dashBTitle + '</div>' +
+        '</div>' +
+        '<div style="font-family:\'JetBrains Mono\',monospace;font-size:20px;color:' + CYAN + ';">HYPERSCALE DEBT INDEX</div>' +
+      '</div>' +
+      '<div style="display:grid;grid-template-columns:repeat(3,1fr);gap:28px;">' +
+        [['ANNUAL CAPEX COMMITMENT', '$320B', '+64% YoY', CYAN], ['OFF-BALANCE LEASES', '$118B', 'UNCONSOLIDATED', '#F59E0B'], ['DEPRECIATION HORIZON', '3.5 YR', 'GPU SILICON CYCLE', ACC]].map(function (c) {
+          return '<div style="background:#11141C;border:1px solid rgba(255,255,255,0.08);border-radius:20px;padding:32px;">' +
+            '<div style="font-family:\'JetBrains Mono\',monospace;font-size:15px;color:#94A3B8;letter-spacing:0.12em;">' + c[0] + '</div>' +
+            '<div style="font-family:\'Space Grotesk\',sans-serif;font-size:74px;font-weight:800;margin-top:12px;">' + c[1] + '</div>' +
+            '<div style="font-family:\'JetBrains Mono\',monospace;font-size:17px;color:' + c[3] + ';margin-top:8px;">' + c[2] + '</div>' +
+          '</div>';
+        }).join("") +
+      '</div>' +
+      '<div style="flex:1;background:#11141C;border:1px solid rgba(255,255,255,0.08);border-radius:20px;padding:36px;display:flex;flex-direction:column;justify-content:space-between;">' +
+        '<div style="font-family:\'JetBrains Mono\',monospace;font-size:17px;color:#94A3B8;letter-spacing:0.12em;">COMPUTE DEBT VS. REVENUE CURVE (2022–2026)</div>' +
+        '<svg width="100%" height="440" viewBox="0 0 1720 440">' +
+          '<path d="M 20 390 C 360 380, 720 340, 1080 210 C 1320 120, 1520 55, 1700 20" fill="none" stroke="' + CYAN + '" stroke-width="7" stroke-linecap="round"/>' +
+          '<path d="M 20 395 C 400 390, 820 375, 1220 340 C 1460 318, 1600 295, 1700 278" fill="none" stroke="' + ACC + '" stroke-width="6" stroke-dasharray="14 10" stroke-linecap="round"/>' +
+        '</svg>' +
+      '</div>' +
+    '</div>';
+  }
+
+  const dashAHtml = buildDashA();
+  const dashBHtml = buildDashB();
+
+  root.innerHTML =
+    '<div class="layer-abs" style="background:#000000;">' +
+      // Cut 1
+      '<div id="cut-1" class="layer-abs" style="display:none;">' +
+        '<div id="cut-1-inner" class="layer-abs" style="transform-origin:50% 50%;">' + dashAHtml + '</div>' +
+        '<div class="layer-abs" style="background:radial-gradient(ellipse 100% 100% at 50% 50%, transparent 50%, rgba(7,8,10,0.45) 100%);pointer-events:none;"></div>' +
+        '<div class="grain"></div>' +
+      '</div>' +
+      // Cut 2
+      '<div id="cut-2" class="layer-abs" style="display:none;">' +
+        '<div id="cut-2-inner" class="layer-abs" style="transform-origin:50% 50%;">' + dashBHtml + '</div>' +
+        '<div class="layer-abs" style="background:radial-gradient(ellipse 100% 100% at 50% 50%, transparent 50%, rgba(7,8,10,0.45) 100%);pointer-events:none;"></div>' +
+        '<div class="grain"></div>' +
+      '</div>' +
+      // Cut 3 (2.2x close-up on center Top Flagged Facilities card)
+      '<div id="cut-3" class="layer-abs" style="display:none;">' +
+        '<div id="cut-3-inner" class="layer-abs" style="transform-origin:50% 50%;">' +
+          '<div style="position:absolute;left:0;top:0;width:1920px;height:1080px;transform:translate(960px,540px) scale(2.2) translate(-1020px,-330px);transform-origin:0 0;">' +
+            dashAHtml +
+          '</div>' +
+        '</div>' +
+        '<div class="layer-abs" style="background:radial-gradient(ellipse 100% 100% at 50% 50%, transparent 45%, rgba(7,8,10,0.52) 100%);pointer-events:none;"></div>' +
+        '<div class="grain"></div>' +
+      '</div>' +
+      // Pure Black Silent Beat (nothing rendered)
+      // Formal Title Card Reveal
+      '<div id="title-stage" class="layer-abs" style="display:none;">' +
+        '<div id="title-bg" class="layer-abs" style="background:radial-gradient(ellipse 75% 65% at 50% 38%, #1A1216 0%, #0B0C10 55%, #07080A 100%);"></div>' +
+        '<div style="position:absolute;inset:0;display:flex;align-items:center;justify-content:center;">' +
+          '<div id="title-group" style="display:flex;flex-direction:column;align-items:center;">' +
+            '<div id="t-eyebrow" style="font-family:\'JetBrains Mono\',monospace;font-size:28px;font-weight:700;letter-spacing:0.24em;color:' + ACC + ';margin-bottom:28px;display:flex;align-items:center;gap:18px;">' +
+              '<span style="width:42px;height:2px;background:' + ACC + ';"></span>' +
+              '<span>' + cfg.eyebrow + '</span>' +
+              '<span style="width:42px;height:2px;background:' + ACC + ';"></span>' +
+            '</div>' +
+            '<div id="t-headline" style="font-family:\'Space Grotesk\',sans-serif;font-weight:850;font-size:164px;line-height:1;color:#F4F4F5;text-align:center;white-space:nowrap;">' + cfg.headline + '</div>' +
+            '<div id="t-sub" style="margin-top:36px;font-size:38px;font-weight:450;color:#A1A1AA;letter-spacing:-0.01em;text-align:center;">' + cfg.subtitle + '</div>' +
+          '</div>' +
+        '</div>' +
+        '<div class="layer-abs" style="background:radial-gradient(ellipse 100% 100% at 50% 50%, transparent 50%, rgba(0,0,0,0.55) 100%);pointer-events:none;"></div>' +
+        '<div class="grain"></div>' +
+      '</div>' +
+    '</div>';
+
+  const cut1 = document.getElementById("cut-1");
+  const cut1In = document.getElementById("cut-1-inner");
+  const cut2 = document.getElementById("cut-2");
+  const cut2In = document.getElementById("cut-2-inner");
+  const cut3 = document.getElementById("cut-3");
+  const cut3In = document.getElementById("cut-3-inner");
+  const titleStage = document.getElementById("title-stage");
+  const titleBg = document.getElementById("title-bg");
+  const titleGroup = document.getElementById("title-group");
+  const tEyebrow = document.getElementById("t-eyebrow");
+  const tHeadline = document.getElementById("t-headline");
+  const tSub = document.getElementById("t-sub");
+
+  // Timeline (140 frames total):
+  // 0..8: Cut 1 | 8..16: Cut 2 | 16..24: Cut 3 | 24..28.5: Pure Black Silent Beat | 28.5..58.5: Title Reveal | 58.5..140: Frozen Hold
+  const CUT_2 = 8;
+  const CUT_3 = 16;
+  const BLACK = 24;
+  const TITLE = 28.5;
+  const TITLE_IN = 16;
+  const SETTLED = TITLE + 30; // 58.5
+
+  let currentTime = 0;
+  function seek(tSec) {
+    currentTime = clamp(Number(tSec) || 0, 0, DURATION);
+    const frame = (currentTime / DURATION) * 140;
+
+    cut1.style.display = "none";
+    cut2.style.display = "none";
+    cut3.style.display = "none";
+    titleStage.style.display = "none";
+
+    if (frame < CUT_2) {
+      cut1.style.display = "block";
+      const s = 1 + 0.04 * clamp(frame / 8, 0, 1);
+      cut1In.style.transform = "scale(" + s.toFixed(4) + ")";
+      return;
+    }
+    if (frame < CUT_3) {
+      cut2.style.display = "block";
+      const s = 1 + 0.04 * clamp((frame - CUT_2) / 8, 0, 1);
+      cut2In.style.transform = "scale(" + s.toFixed(4) + ")";
+      return;
+    }
+    if (frame < BLACK) {
+      cut3.style.display = "block";
+      const s = 1 + 0.04 * clamp((frame - CUT_3) / 8, 0, 1);
+      cut3In.style.transform = "scale(" + s.toFixed(4) + ")";
+      return;
+    }
+    if (frame < TITLE) {
+      // Pure black silent beat
+      return;
+    }
+
+    // Formal title card reveal -> true freeze at SETTLED
+    titleStage.style.display = "block";
+    const ef = Math.min(frame, SETTLED);
+    const lightUp = ramp(ef, TITLE, 12, EASE.easeOut);
+    const op = ramp(ef, TITLE, TITLE_IN, EASE.outQuad);
+    const rise = mix(44, 0, ramp(ef, TITLE, TITLE_IN, EASE.outCubic));
+    const track = mix(0.055, -0.015, ramp(ef, TITLE, SETTLED - TITLE, EASE.easeOut));
+    const eyebrow = ramp(ef, TITLE + 2, 16, EASE.easeOut);
+    const sub = ramp(ef, TITLE + 6, 18, EASE.easeOut);
+
+    titleBg.style.opacity = lightUp.toFixed(4);
+    titleGroup.style.transform = "translateY(" + rise.toFixed(2) + "px)";
+    tEyebrow.style.opacity = eyebrow.toFixed(4);
+    tHeadline.style.opacity = op.toFixed(4);
+    tHeadline.style.letterSpacing = track.toFixed(4) + "em";
+    tSub.style.opacity = sub.toFixed(4);
+  }
+
+  const tl = {
+    seek: function (t) { seek(t); return tl; },
+    time: function (t) { if (t !== undefined) { seek(t); return tl; } return currentTime; },
+    progress: function (p) { if (p !== undefined) { seek(p * DURATION); return tl; } return currentTime / DURATION; },
+    duration: function () { return DURATION; },
+    totalDuration: function () { return DURATION; },
+    pause: function () { return tl; },
+    paused: function () { return true; }
+  };
+
+  window.__timelines = window.__timelines || {};
+  window.__timelines["trailer-grammar-moves"] = tl;
+  window.__hf = { seek: seek };
+  seek(0);
+})();
+</script>
+</body>
+</html>

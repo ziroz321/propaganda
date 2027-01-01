@@ -1,0 +1,775 @@
+{
+  "chapters": [
+    {
+      "chapterId": "CH01",
+      "title": "Twenty Billion Before Lunch",
+      "fullVoiceoverText": "At nine-thirty in the morning on Friday, March 26, 2021, the opening bell rang at the New York Stock Exchange — and twenty billion dollars began evaporating before anyone even ordered lunch. Massive, frantic blocks of stock hit the tape all at once. Twenty billion, climbing toward thirty billion dollars, dumped at steep discounts with zero mercy.\n\nHousehold media giants — ViacomCBS and Discovery — went into vertical free fall, losing more than half their value inside a single week. Roughly a hundred billion dollars in market value simply vanished into thin air. Yet there was no disastrous earnings report. No accounting scandal. No war, no sudden shock in the broader economy. By midday, seasoned brokers were staring at their screens in total disbelief.\n\nTrading desks across Manhattan scrambled for answers. Everyone assumed a giant sovereign wealth fund was imploding behind closed doors. They were completely wrong.\n\nThe entire financial earthquake didn't come from a sprawling Wall Street bank, a panicked pension, or a foreign government. It radiated out of one quiet, unmarked Midtown Manhattan office — a tiny operation that wasn't even registered with federal regulators as a hedge fund. No flashy headquarters. No public website.\n\nThe firm was called Archegos Capital Management. The man running it was Bill Hwang. Almost nobody outside a tight circle of bankers had ever heard his name — yet somehow, this one private trader had quietly built more than one hundred sixty billion dollars in stock market exposure. That's a single individual swinging a portfolio bigger than the annual economic output of most nations.\n\nWhen his trades snapped, the blast tore from New York to Tokyo to Zurich — leaving over ten billion dollars in global bank losses behind.\n\nPause and think about what that kind of trust requires. The world's biggest investment banks are supposed to be Fort Knox for risk management. They employ armies of compliance officers, lawyers, and quantitative risk analysts. To convince Wall Street's most ruthless institutions to hand one man one hundred sixty billion dollars in market firepower, you'd assume he had an untouchable track record. A spotless pedigree.\n\nBut Bill Hwang didn't have a spotless pedigree. He was a convicted insider trader, banned from Hong Kong markets, and sitting on Goldman Sachs's own blacklist.",
+      "scenes": [
+        {
+          "sceneId": "CH01_SC01",
+          "chapterId": "CH01",
+          "order": 1,
+          "voiceoverText": "At nine-thirty in the morning on Friday, March 26, 2021, the opening bell rang at the New York Stock Exchange — and twenty billion dollars began evaporating before anyone even ordered lunch. Massive, frantic blocks of stock hit the tape all at once. Twenty billion, climbing toward thirty billion dollars, dumped at steep discounts with zero mercy.",
+          "narrativeGoal": "[main] Drop viewers straight into the Friday morning March 26, 2021 anomaly with urgent, felt financial scale.",
+          "visualDescription": "Cardless dark obsidian trading floor archival footage darkened to neo-noir contrast; floating crimson kinetic clock ticking from 09:30 AM beside stark white typography '$20B–$30B' cascading downward like heavy falling blocks, zero boxes or HUD frames.",
+          "rollType": "b_roll",
+          "semanticWeight": "main",
+          "shotType": "kinetic_typography",
+          "pacingMode": "tension_impact",
+          "onScreenHeadline": "9:30 AM. $20 Billion Gone.",
+          "requiredAssets": [
+            "nyse_opening_bell_dark_archival",
+            "kinetic_counter_20b_to_30b"
+          ],
+          "suggestedEngine": "hyperframes",
+          "sfxCues": [
+            "impact_surprise:sub_hit",
+            "ui_motion:ticker_rapid_ticks",
+            "suspense_tension:low_dark_drone"
+          ],
+          "estimatedDurationMs": 24400
+        },
+        {
+          "sceneId": "CH01_SC02",
+          "chapterId": "CH01",
+          "order": 2,
+          "voiceoverText": "Household media giants — ViacomCBS and Discovery — went into vertical free fall, losing more than half their value inside a single week. Roughly a hundred billion dollars in market value simply vanished into thin air. Yet there was no disastrous earnings report. No accounting scandal. No war, no sudden shock in the broader economy. By midday, seasoned brokers were staring at their screens in total disbelief.",
+          "narrativeGoal": "[sub] Sharpen the paradox: ~$100B wiped out and >50% plunges with zero public catalyst.",
+          "visualDescription": "Clean minimalist dark-mode line chart on matte charcoal void: crimson price lines for ViacomCBS and Discovery shear vertically past '-50%' while a stark floating figure '$100B WIPED' fractures into dust particles; three faint archival newspaper front pages drift behind showing calm, routine headlines.",
+          "rollType": "b_roll",
+          "semanticWeight": "sub",
+          "shotType": "chart",
+          "pacingMode": "tension_impact",
+          "onScreenHeadline": "$100 Billion Erased Without News",
+          "requiredAssets": [
+            "viacom_discovery_crash_chart_data",
+            "calm_march2021_headlines_overlay"
+          ],
+          "suggestedEngine": "hyperframes",
+          "sfxCues": [
+            "ui_motion:chart_drop_sweep",
+            "impact_surprise:muted_boom"
+          ],
+          "estimatedDurationMs": 27600
+        },
+        {
+          "sceneId": "CH01_SC03",
+          "chapterId": "CH01",
+          "order": 3,
+          "voiceoverText": "Trading desks across Manhattan scrambled for answers. Everyone assumed a giant sovereign wealth fund was imploding behind closed doors. They were completely wrong.",
+          "narrativeGoal": "[main] Shatter Wall Street's false assumption with direct presenter confrontation.",
+          "visualDescription": "TV-Head presenter standing (STAND_02, right hand pointing forward toward viewer) over a softly blurred obsidian Manhattan skyline at dusk; presenter's CRT glass remains completely clean and blank with zero overlays on the screen; subtle floating amber phrase placed cleanly in upper-left negative space.",
+          "rollType": "a_roll",
+          "semanticWeight": "main",
+          "aRollPoseId": "STAND_02",
+          "shotType": "a_roll",
+          "pacingMode": "tension_impact",
+          "onScreenHeadline": "Wall Street Guessed Wrong",
+          "requiredAssets": [
+            "tv_head_STAND_02",
+            "manhattan_dusk_blur_bg"
+          ],
+          "suggestedEngine": "hyperframes",
+          "sfxCues": [
+            "transitions:crt_glitch",
+            "impact_surprise:sharp_stinger"
+          ],
+          "estimatedDurationMs": 10200
+        },
+        {
+          "sceneId": "CH01_SC04",
+          "chapterId": "CH01",
+          "order": 4,
+          "voiceoverText": "The entire financial earthquake didn't come from a sprawling Wall Street bank, a panicked pension, or a foreign government. It radiated out of one quiet, unmarked Midtown Manhattan office — a tiny operation that wasn't even registered with federal regulators as a hedge fund. No flashy headquarters. No public website.",
+          "narrativeGoal": "[main] Contrast global market chaos with the tiny unregistered Midtown office.",
+          "visualDescription": "Moody slow push-in aerial-to-street transition over Midtown Manhattan glass towers settling on a single dimly lit office window glowing warm amber against dark steel; crisp floating white caption in open negative space, zero card borders.",
+          "rollType": "b_roll",
+          "semanticWeight": "main",
+          "shotType": "video",
+          "pacingMode": "investigative_flow",
+          "onScreenHeadline": "One Quiet Midtown Office",
+          "requiredAssets": [
+            "midtown_manhattan_night_aerial",
+            "single_lit_office_window_shot"
+          ],
+          "suggestedEngine": "hyperframes",
+          "sfxCues": [
+            "transitions:soft_whoosh",
+            "environment_ambience:distant_city_hum"
+          ],
+          "estimatedDurationMs": 21200
+        },
+        {
+          "sceneId": "CH01_SC05",
+          "chapterId": "CH01",
+          "order": 5,
+          "voiceoverText": "The firm was called Archegos Capital Management. The man running it was Bill Hwang. Almost nobody outside a tight circle of bankers had ever heard his name — yet somehow, this one private trader had quietly built more than one hundred sixty billion dollars in stock market exposure. That's a single individual swinging a portfolio bigger than the annual economic output of most nations.",
+          "narrativeGoal": "[sub] Reveal Bill Hwang, Archegos Capital Management, and the felt scale of $160B+ exposure.",
+          "visualDescription": "High-contrast monochrome archival portrait treatment of Bill Hwang emerging out of grain shadows beside floating serif typography 'ARCHEGOS CAPITAL' and an expanding crimson scale bar stretching out to '$160B+ EXPOSURE' dwarfing silhouetted national skyline markers.",
+          "rollType": "b_roll",
+          "semanticWeight": "sub",
+          "shotType": "motion_graphics",
+          "pacingMode": "investigative_flow",
+          "onScreenHeadline": "One Man. $160 Billion Exposed.",
+          "requiredAssets": [
+            "bill_hwang_archival_portrait",
+            "exposure_scale_bar_160b"
+          ],
+          "suggestedEngine": "hyperframes",
+          "sfxCues": [
+            "ui_motion:counter_roll_heavy",
+            "suspense_tension:sub_swell"
+          ],
+          "estimatedDurationMs": 27000
+        },
+        {
+          "sceneId": "CH01_SC06",
+          "chapterId": "CH01",
+          "order": 6,
+          "voiceoverText": "When his trades snapped, the blast tore from New York to Tokyo to Zurich — leaving over ten billion dollars in global bank losses behind.",
+          "narrativeGoal": "[main] Establish the global cross-continental bank contagion with presenter urgency.",
+          "visualDescription": "TV-Head presenter standing (STAND_08, finger thoughtfully touching bottom edge of blank CRT head) layered over a faint dark-slate world arc connecting New York, Tokyo, and Zurich in thin crimson filaments; CRT screen stays completely blank and unobstructed.",
+          "rollType": "a_roll",
+          "semanticWeight": "main",
+          "aRollPoseId": "STAND_08",
+          "shotType": "a_roll",
+          "pacingMode": "investigative_flow",
+          "onScreenHeadline": "$10 Billion Global Contagion",
+          "requiredAssets": [
+            "tv_head_STAND_08",
+            "world_arc_ny_tokyo_zurich_bg"
+          ],
+          "suggestedEngine": "hyperframes",
+          "sfxCues": [
+            "transitions:crt_switch",
+            "impact_surprise:deep_thud"
+          ],
+          "estimatedDurationMs": 10600
+        },
+        {
+          "sceneId": "CH01_SC07",
+          "chapterId": "CH01",
+          "order": 7,
+          "voiceoverText": "Pause and think about what that kind of trust requires. The world's biggest investment banks are supposed to be Fort Knox for risk management. They employ armies of compliance officers, lawyers, and quantitative risk analysts. To convince Wall Street's most ruthless institutions to hand one man one hundred sixty billion dollars in market firepower, you'd assume he had an untouchable track record. A spotless pedigree.",
+          "narrativeGoal": "[main] Build the logical expectation of Wall Street vetting before breaking it.",
+          "visualDescription": "Architectural low-angle dark monochrome footage of towering bank vaults and glass headquarters transitioning into crisp floating compliance dossiers and red-ink audit checklists gliding cleanly across a dark slate canvas.",
+          "rollType": "b_roll",
+          "semanticWeight": "main",
+          "shotType": "document",
+          "pacingMode": "investigative_flow",
+          "onScreenHeadline": "Who Gets $160 Billion?",
+          "requiredAssets": [
+            "bank_headquarters_monochrome_clip",
+            "compliance_dossier_sheets"
+          ],
+          "suggestedEngine": "hyperframes",
+          "sfxCues": [
+            "transitions:paper_slide",
+            "environment_ambience:vault_room_tone"
+          ],
+          "estimatedDurationMs": 27400
+        },
+        {
+          "sceneId": "CH01_SC08",
+          "chapterId": "CH01",
+          "order": 8,
+          "voiceoverText": "But Bill Hwang didn't have a spotless pedigree. He was a convicted insider trader, banned from Hong Kong markets, and sitting on Goldman Sachs's own blacklist.",
+          "narrativeGoal": "[main] Deliver the sharp BUT turning point launching directly into CH02.",
+          "visualDescription": "TV-Head presenter standing (STAND_05, right palm raised in a firm stop gesture) against stark obsidian background with a single razor-thin crimson backlight rim; CRT glass remains clean and blank; crisp floating headline sits in upper-right negative space.",
+          "rollType": "a_roll",
+          "semanticWeight": "main",
+          "aRollPoseId": "STAND_05",
+          "shotType": "a_roll",
+          "pacingMode": "tension_impact",
+          "onScreenHeadline": "Convicted. Banned. Blacklisted.",
+          "requiredAssets": [
+            "tv_head_STAND_05",
+            "obsidian_crimson_rim_bg"
+          ],
+          "suggestedEngine": "hyperframes",
+          "sfxCues": [
+            "impact_surprise:sub_slam",
+            "transitions:crt_glitch"
+          ],
+          "estimatedDurationMs": 11400
+        }
+      ]
+    },
+    {
+      "chapterId": "CH02",
+      "title": "The Blacklisted Ghost",
+      "fullVoiceoverText": "That insider trading conviction and Goldman Sachs blacklist weren't ancient Wall Street whispers — they were permanent federal records. Back in 2012, Bill Hwang's previous hedge fund, Tiger Asia Management, pleaded guilty to wire fraud tied to illegal insider trading in Chinese bank stocks. Federal regulators hit him with a forty-four-million-dollar settlement with the Securities and Exchange Commission, and Hong Kong slapped him with a four-year trading ban. Goldman Sachs slammed its doors shut and put him on an internal compliance blacklist.\n\nIn modern finance, that record should be a career death sentence. So how did nearly every major bank end up fighting for his business?\n\nBecause Wall Street has a dangerously short memory when a client pays massive trading commissions. Hwang didn't vanish after his 2012 disgrace. He quietly relaunched under a brand-new name: Archegos Capital Management. And he wasn't making quiet, passive bets. He traded relentlessly, aggressively, and at staggering volume — generating rivers of lucrative brokerage fees for whichever prime broker was willing to execute his orders.\n\nOne by one, rival banks decided that moral outrage was simply too expensive. Morgan Stanley opened its doors. Credit Suisse welcomed him in. Nomura, UBS, and Deutsche Bank all lined up to finance his trades and collect his fees. Meanwhile, Goldman Sachs sat on the sidelines watching its fiercest competitors pocket millions from the exact man Goldman had turned away. Eventually, the fear of missing out crushed compliance. Goldman quietly lifted its own blacklist and invited Bill Hwang right back inside.\n\nGetting Wall Street's doors back open was only half the trick. To grow unchecked, Hwang needed to disappear completely from Washington's radar.\n\nHe pulled it off with a simple legal label. By taking zero outside investor money and managing only his own personal wealth, Hwang classified Archegos as a Family Office. Under American securities law, that designation acted like an invisibility cloak. Traditional hedge funds have to register with the SEC, submit to regular oversight, and open their books to regulators. A Family Office doesn't. Overnight, a convicted fraudster operating in the heart of Midtown Manhattan became a complete regulatory ghost.\n\nYet even with Wall Street's prime brokers eager to lend and federal regulators completely blind, one massive puzzle still remained. In March 2020, Bill Hwang started with one point five billion dollars of his own capital. Just twelve months later, by March 2021, he controlled more than one hundred sixty billion dollars in stock market exposure — a hundred-fold explosion in a single year.\n\nHow do you multiply your market firepower by more than a hundred in twelve months — without regulators seeing a single public filing?",
+      "scenes": [
+        {
+          "sceneId": "CH02_SC01",
+          "chapterId": "CH02",
+          "order": 1,
+          "voiceoverText": "That insider trading conviction and Goldman Sachs blacklist weren't ancient Wall Street whispers — they were permanent federal records. Back in 2012, Bill Hwang's previous hedge fund, Tiger Asia Management, pleaded guilty to wire fraud tied to illegal insider trading in Chinese bank stocks. Federal regulators hit him with a forty-four-million-dollar settlement with the Securities and Exchange Commission, and Hong Kong slapped him with a four-year trading ban. Goldman Sachs slammed its doors shut and put him on an internal compliance blacklist.",
+          "narrativeGoal": "[main] Immediately pay off CH01's turning point with the exact 2012 Tiger Asia legal record and Goldman blacklist.",
+          "visualDescription": "Archival-styled SEC enforcement release and court plea paper floating on a dark charcoal desk plane; warm amber highlighter sweeps cleanly over 'TIGER ASIA MANAGEMENT', '$44 MILLION SETTLEMENT', '4-YEAR HONG KONG BAN', and 'GOLDMAN SACHS BLACKLIST' with no boxed UI chrome.",
+          "rollType": "b_roll",
+          "semanticWeight": "main",
+          "shotType": "document",
+          "pacingMode": "investigative_flow",
+          "onScreenHeadline": "2012: $44M SEC Settlement",
+          "requiredAssets": [
+            "sec_2012_tiger_asia_document",
+            "hk_ban_stamp_graphic"
+          ],
+          "suggestedEngine": "hyperframes",
+          "sfxCues": [
+            "transitions:paper_slide",
+            "ui_motion:highlight_scratch",
+            "impact_surprise:stamp_thud"
+          ],
+          "estimatedDurationMs": 35600
+        },
+        {
+          "sceneId": "CH02_SC02",
+          "chapterId": "CH02",
+          "order": 2,
+          "voiceoverText": "In modern finance, that record should be a career death sentence. So how did nearly every major bank end up fighting for his business?",
+          "narrativeGoal": "[main] Pose the core mystery of CH02 directly via seated presenter interrogation.",
+          "visualDescription": "TV-Head presenter sitting at wooden desk (SIT_12, both open palms raised in an inquisitive shrug) over a muted obsidian studio backdrop; CRT glass stays clean and completely blank; crisp floating question text sits cleanly to the left of the presenter.",
+          "rollType": "a_roll",
+          "semanticWeight": "main",
+          "aRollPoseId": "SIT_12",
+          "shotType": "a_roll",
+          "pacingMode": "investigative_flow",
+          "onScreenHeadline": "Why Did Banks Reopen Doors?",
+          "requiredAssets": [
+            "tv_head_SIT_12",
+            "dark_studio_backdrop"
+          ],
+          "suggestedEngine": "hyperframes",
+          "sfxCues": [
+            "transitions:crt_switch",
+            "environment_ambience:crt_hum"
+          ],
+          "estimatedDurationMs": 10600
+        },
+        {
+          "sceneId": "CH02_SC03",
+          "chapterId": "CH02",
+          "order": 3,
+          "voiceoverText": "Because Wall Street has a dangerously short memory when a client pays massive trading commissions. Hwang didn't vanish after his 2012 disgrace. He quietly relaunched under a brand-new name: Archegos Capital Management. And he wasn't making quiet, passive bets. He traded relentlessly, aggressively, and at staggering volume — generating rivers of lucrative brokerage fees for whichever prime broker was willing to execute his orders.",
+          "narrativeGoal": "[main] Expose the commission incentive engine driving prime broker amnesia.",
+          "visualDescription": "Dark minimalist typography transition morphing 'TIGER ASIA' into 'ARCHEGOS CAPITAL' while glowing gold flow-lines stream outward like rapid order ticks representing relentless trading volume and fee streams.",
+          "rollType": "b_roll",
+          "semanticWeight": "main",
+          "shotType": "motion_graphics",
+          "pacingMode": "investigative_flow",
+          "onScreenHeadline": "Commissions Erased Every Red Flag",
+          "requiredAssets": [
+            "name_morph_tiger_to_archegos",
+            "gold_fee_flow_particles"
+          ],
+          "suggestedEngine": "hyperframes",
+          "sfxCues": [
+            "ui_motion:rapid_order_clicks",
+            "transitions:smooth_whoosh"
+          ],
+          "estimatedDurationMs": 26600
+        },
+        {
+          "sceneId": "CH02_SC04",
+          "chapterId": "CH02",
+          "order": 4,
+          "voiceoverText": "One by one, rival banks decided that moral outrage was simply too expensive. Morgan Stanley opened its doors. Credit Suisse welcomed him in. Nomura, UBS, and Deutsche Bank all lined up to finance his trades and collect his fees. Meanwhile, Goldman Sachs sat on the sidelines watching its fiercest competitors pocket millions from the exact man Goldman had turned away. Eventually, the fear of missing out crushed compliance. Goldman quietly lifted its own blacklist and invited Bill Hwang right back inside.",
+          "narrativeGoal": "[sub] Show the competitive domino effect of prime brokers breaking compliance discipline.",
+          "visualDescription": "Six stark monochrome bank monolith wordmarks (Morgan Stanley, Credit Suisse, Nomura, UBS, Deutsche Bank, Goldman Sachs) illuminating one by one in warm amber on an obsidian plane; a red 'BLACKLISTED' strike across Goldman dissolves into bright gold as the final door swings open.",
+          "rollType": "b_roll",
+          "semanticWeight": "sub",
+          "shotType": "motion_graphics",
+          "pacingMode": "investigative_flow",
+          "onScreenHeadline": "FOMO Crushed Compliance",
+          "requiredAssets": [
+            "six_prime_broker_wordmarks",
+            "blacklist_dissolve_animation"
+          ],
+          "suggestedEngine": "hyperframes",
+          "sfxCues": [
+            "ui_motion:lock_unlock_sequence",
+            "suspense_tension:rising_pulse"
+          ],
+          "estimatedDurationMs": 32800
+        },
+        {
+          "sceneId": "CH02_SC05",
+          "chapterId": "CH02",
+          "order": 5,
+          "voiceoverText": "Getting Wall Street's doors back open was only half the trick. To grow unchecked, Hwang needed to disappear completely from Washington's radar.",
+          "narrativeGoal": "[main] Pivot from bank onboarding to regulatory invisibility.",
+          "visualDescription": "TV-Head presenter sitting at desk (SIT_09, index finger pointing straight up beside his CRT head making a sharp key point) over dark charcoal backdrop; CRT screen strictly clean and blank; floating headline in clean negative space.",
+          "rollType": "a_roll",
+          "semanticWeight": "main",
+          "aRollPoseId": "SIT_09",
+          "shotType": "a_roll",
+          "pacingMode": "tension_impact",
+          "onScreenHeadline": "Disappearing From Washington",
+          "requiredAssets": [
+            "tv_head_SIT_09",
+            "dark_studio_backdrop"
+          ],
+          "suggestedEngine": "hyperframes",
+          "sfxCues": [
+            "transitions:crt_glitch",
+            "ui_motion:sharp_tick"
+          ],
+          "estimatedDurationMs": 10000
+        },
+        {
+          "sceneId": "CH02_SC06",
+          "chapterId": "CH02",
+          "order": 6,
+          "voiceoverText": "He pulled it off with a simple legal label. By taking zero outside investor money and managing only his own personal wealth, Hwang classified Archegos as a Family Office. Under American securities law, that designation acted like an invisibility cloak. Traditional hedge funds have to register with the SEC, submit to regular oversight, and open their books to regulators. A Family Office doesn't. Overnight, a convicted fraudster operating in the heart of Midtown Manhattan became a complete regulatory ghost.",
+          "narrativeGoal": "[main] Explain the Family Office regulatory exemption cleanly without jargon overload.",
+          "visualDescription": "Minimalist two-column Cardless comparison floating on dark obsidian: left side 'HEDGE FUND' illuminated under a stark white spotlight with SEC audit lines; right side 'FAMILY OFFICE' slipping completely into shadow until only a faint ghost outline remains.",
+          "rollType": "b_roll",
+          "semanticWeight": "main",
+          "shotType": "document",
+          "pacingMode": "investigative_flow",
+          "onScreenHeadline": "The Family Office Exemption",
+          "requiredAssets": [
+            "sec_registration_statute_excerpt",
+            "spotlight_shadow_comparison"
+          ],
+          "suggestedEngine": "hyperframes",
+          "sfxCues": [
+            "transitions:paper_slide",
+            "suspense_tension:hollow_wind_drone"
+          ],
+          "estimatedDurationMs": 32400
+        },
+        {
+          "sceneId": "CH02_SC07",
+          "chapterId": "CH02",
+          "order": 7,
+          "voiceoverText": "Yet even with Wall Street's prime brokers eager to lend and federal regulators completely blind, one massive puzzle still remained. In March 2020, Bill Hwang started with one point five billion dollars of his own capital. Just twelve months later, by March 2021, he controlled more than one hundred sixty billion dollars in stock market exposure — a hundred-fold explosion in a single year.",
+          "narrativeGoal": "[main] Quantify the impossible 12-month jump from $1.5B to $160B+.",
+          "visualDescription": "Minimalist dark-mode timeline beam stretching from 'MARCH 2020: $1.5B' as a tiny amber pillar on the left to a towering crimson monolith 'MARCH 2021: $160B+' shooting off the top of the frame on the right; clean floating typography, zero cards.",
+          "rollType": "b_roll",
+          "semanticWeight": "main",
+          "shotType": "chart",
+          "pacingMode": "tension_impact",
+          "onScreenHeadline": "$1.5 Billion To $160 Billion",
+          "requiredAssets": [
+            "growth_pillar_1_5b_to_160b",
+            "march2020_to_march2021_timeline"
+          ],
+          "suggestedEngine": "hyperframes",
+          "sfxCues": [
+            "ui_motion:counter_surge",
+            "suspense_tension:riser_short"
+          ],
+          "estimatedDurationMs": 26600
+        },
+        {
+          "sceneId": "CH02_SC08",
+          "chapterId": "CH02",
+          "order": 8,
+          "voiceoverText": "How do you multiply your market firepower by more than a hundred in twelve months — without regulators seeing a single public filing?",
+          "narrativeGoal": "[main] Close CH02 with the sharp BUT/gap question propelling viewers directly into CH03's mechanism.",
+          "visualDescription": "TV-Head presenter standing (STAND_08, finger thoughtfully against the bottom of his blank CRT head) over pitch-dark backdrop with subtle volumetric dust; CRT screen completely blank; crisp headline floats cleanly beside him.",
+          "rollType": "a_roll",
+          "semanticWeight": "main",
+          "aRollPoseId": "STAND_08",
+          "shotType": "a_roll",
+          "pacingMode": "tension_impact",
+          "onScreenHeadline": "100x Growth. Zero Filings.",
+          "requiredAssets": [
+            "tv_head_STAND_08",
+            "obsidian_dust_backdrop"
+          ],
+          "suggestedEngine": "hyperframes",
+          "sfxCues": [
+            "impact_surprise:sub_hit",
+            "transitions:crt_glitch"
+          ],
+          "estimatedDurationMs": 9800
+        }
+      ]
+    },
+    {
+      "chapterId": "CH03",
+      "title": "The Invisible Leverage Machine",
+      "fullVoiceoverText": "If you or any everyday investor walk into a brokerage account to buy a hundred dollars of stock with borrowed money, federal law stops you right down the middle. You have to put up at least fifty percent of the purchase price in your own cash, capping normal stock market leverage at two-to-one. Regulators built that guardrail — known as Regulation T — after the crash of 1929 for one clear reason: to stop reckless borrowed money from blowing up the entire financial system.\n\nOn paper, Regulation T looks airtight. The problem is that Wall Street engineered a completely legal side door that walks right around it.\n\nHere's how the workaround actually operates. Instead of buying shares in your own name, you walk up to a major investment bank and sign a private contract. The bank steps onto the open market, uses its own massive balance sheet to buy the actual shares, and holds legal title to that stock on its own books. You never officially own a single share. Instead, you post a much smaller security deposit — typically just fifteen to twenty percent of the stock's value. In return, the bank promises to pay you every dollar that stock climbs, and you promise to cover every dollar it drops.\n\nWall Street calls this private side bet a Total Return Swap. Look at what that contract instantly unlocks. Because you're only posting fifteen to twenty percent collateral instead of fifty percent, you shatter the two-to-one ceiling completely. Suddenly, you're operating at five-to-one, six-to-one, or even higher leverage on every dollar you put down. One billion dollars of cash suddenly commands five or six billion dollars in stock market firepower.\n\nExtreme leverage wasn't even the deadliest part of the contract. The real power of a Total Return Swap is that it erases your name completely.\n\nUnder normal stock market rules, if any investor buys more than five percent of a public American company, federal law forces a public filing called Form 13D — flashing a bright warning siren across Wall Street. Big institutional managers also have to publish quarterly holdings on Form 13F so rivals and regulators can see every major bet. Because the banks held legal title to the shares underneath Bill Hwang's swaps, the banks' names showed up on ownership filings — never his. Combine Total Return Swaps with Archegos's Family Office exemption, and the disclosure system went pitch black. Zero Form 13Fs. Zero Form 13Ds. One trader could secretly control over half of a major American corporation without filing a single sheet of paper.\n\nInside that legal blackout, Archegos went nuclear. Between March 2020 and March 2021, Hwang's personal equity exploded twenty-four-fold — from one point five billion dollars to thirty-six billion dollars at its peak. Stacked with five-to-one and six-to-one swap leverage, his total exposure surged past one hundred sixty billion dollars. Yet no single bank on earth would ever lend one man one hundred sixty billion dollars against a tiny handful of stocks.\n\nTherefore, Hwang used an even simpler trick. How do you hide a hundred-sixty-billion-dollar bet from the very banks funding it?",
+      "scenes": [
+        {
+          "sceneId": "CH03_SC01",
+          "chapterId": "CH03",
+          "order": 1,
+          "voiceoverText": "If you or any everyday investor walk into a brokerage account to buy a hundred dollars of stock with borrowed money, federal law stops you right down the middle. You have to put up at least fifty percent of the purchase price in your own cash, capping normal stock market leverage at two-to-one. Regulators built that guardrail — known as Regulation T — after the crash of 1929 for one clear reason: to stop reckless borrowed money from blowing up the entire financial system.",
+          "narrativeGoal": "[main] Explain Regulation T's 50% margin cap in everyday English before attaching the term.",
+          "visualDescription": "Crisp Cardless motion diagram on matte obsidian: a $100 stock block splits cleanly down the middle — 50% solid amber 'YOUR CASH' on the left, 50% muted silver 'BORROWED' on the right, locked by a thin horizontal brass barrier labeled 'REGULATION T — 2:1 CAP'.",
+          "rollType": "b_roll",
+          "semanticWeight": "main",
+          "shotType": "motion_graphics",
+          "pacingMode": "investigative_flow",
+          "onScreenHeadline": "Regulation T: The 50% Limit",
+          "requiredAssets": [
+            "reg_t_50_50_split_diagram"
+          ],
+          "suggestedEngine": "hyperframes",
+          "sfxCues": [
+            "ui_motion:clean_snap",
+            "ui_motion:barrier_lock"
+          ],
+          "estimatedDurationMs": 34400
+        },
+        {
+          "sceneId": "CH03_SC02",
+          "chapterId": "CH03",
+          "order": 2,
+          "voiceoverText": "On paper, Regulation T looks airtight. The problem is that Wall Street engineered a completely legal side door that walks right around it.",
+          "narrativeGoal": "[main] Pivot from the rulebook to the loophole via seated presenter.",
+          "visualDescription": "TV-Head presenter sitting at wooden desk (SIT_05, both hands curved open framing an invisible mechanism in front of chest) against a dark charcoal background; CRT screen remains clean and blank with zero overlays; crisp headline floats in upper-left open space.",
+          "rollType": "a_roll",
+          "semanticWeight": "main",
+          "aRollPoseId": "SIT_05",
+          "shotType": "a_roll",
+          "pacingMode": "investigative_flow",
+          "onScreenHeadline": "Wall Street's Legal Side Door",
+          "requiredAssets": [
+            "tv_head_SIT_05",
+            "dark_studio_backdrop"
+          ],
+          "suggestedEngine": "hyperframes",
+          "sfxCues": [
+            "transitions:crt_switch",
+            "environment_ambience:crt_hum"
+          ],
+          "estimatedDurationMs": 10000
+        },
+        {
+          "sceneId": "CH03_SC03",
+          "chapterId": "CH03",
+          "order": 3,
+          "voiceoverText": "Here's how the workaround actually operates. Instead of buying shares in your own name, you walk up to a major investment bank and sign a private contract. The bank steps onto the open market, uses its own massive balance sheet to buy the actual shares, and holds legal title to that stock on its own books. You never officially own a single share. Instead, you post a much smaller security deposit — typically just fifteen to twenty percent of the stock's value. In return, the bank promises to pay you every dollar that stock climbs, and you promise to cover every dollar it drops.",
+          "narrativeGoal": "[main] Visually demystify Total Return Swaps in plain English before naming them.",
+          "visualDescription": "Clean three-node Cardless flow diagram on dark slate: 'CLIENT' sends a thin 15–20% amber deposit slice to 'PRIME BANK'; 'PRIME BANK' buys 100% of shares from 'STOCK MARKET' with legal title locked on the bank's side; bi-directional green/crimson profit-and-loss arrows stream back to 'CLIENT'.",
+          "rollType": "b_roll",
+          "semanticWeight": "main",
+          "shotType": "motion_graphics",
+          "pacingMode": "investigative_flow",
+          "onScreenHeadline": "Bank Holds Title. Client Takes Risk.",
+          "requiredAssets": [
+            "trs_three_node_flow_diagram"
+          ],
+          "suggestedEngine": "hyperframes",
+          "sfxCues": [
+            "ui_motion:node_connect_ticks",
+            "transitions:soft_whoosh"
+          ],
+          "estimatedDurationMs": 43600
+        },
+        {
+          "sceneId": "CH03_SC04",
+          "chapterId": "CH03",
+          "order": 4,
+          "voiceoverText": "Wall Street calls this private side bet a Total Return Swap. Look at what that contract instantly unlocks. Because you're only posting fifteen to twenty percent collateral instead of fifty percent, you shatter the two-to-one ceiling completely. Suddenly, you're operating at five-to-one, six-to-one, or even higher leverage on every dollar you put down. One billion dollars of cash suddenly commands five or six billion dollars in stock market firepower.",
+          "narrativeGoal": "[sub] Name Total Return Swaps and dramatize the leap from 2x to 5x–6x+ leverage.",
+          "visualDescription": "Continue directly from SC03's diagram: the 50% Regulation T bar shatters cleanly as the amber collateral slice compresses to 15–20% and a stacked crimson leverage tower expands upward to '5x–6x+ LEVERAGE', turning '$1B' into '$5B–$6B FIREPOWER'.",
+          "rollType": "b_roll",
+          "semanticWeight": "sub",
+          "shotType": "chart",
+          "pacingMode": "investigative_flow",
+          "onScreenHeadline": "Total Return Swaps: 6x Leverage",
+          "requiredAssets": [
+            "leverage_multiplier_5x_6x_chart"
+          ],
+          "suggestedEngine": "hyperframes",
+          "sfxCues": [
+            "impact_surprise:glass_crack_subtle",
+            "ui_motion:stack_rise_ticks"
+          ],
+          "estimatedDurationMs": 28400
+        },
+        {
+          "sceneId": "CH03_SC05",
+          "chapterId": "CH03",
+          "order": 5,
+          "voiceoverText": "Extreme leverage wasn't even the deadliest part of the contract. The real power of a Total Return Swap is that it erases your name completely.",
+          "narrativeGoal": "[main] Deliver the second half of the trap — total ownership anonymity — on A-Roll.",
+          "visualDescription": "TV-Head presenter sitting at desk (SIT_04, right hand making a crisp precision OK gesture) over dark obsidian studio backdrop; CRT glass stays completely blank; stark floating white text appears cleanly in left negative space.",
+          "rollType": "a_roll",
+          "semanticWeight": "main",
+          "aRollPoseId": "SIT_04",
+          "shotType": "a_roll",
+          "pacingMode": "tension_impact",
+          "onScreenHeadline": "Erasing The Owner's Name",
+          "requiredAssets": [
+            "tv_head_SIT_04",
+            "dark_studio_backdrop"
+          ],
+          "suggestedEngine": "hyperframes",
+          "sfxCues": [
+            "transitions:crt_glitch",
+            "impact_surprise:muted_boom"
+          ],
+          "estimatedDurationMs": 10600
+        },
+        {
+          "sceneId": "CH03_SC06",
+          "chapterId": "CH03",
+          "order": 6,
+          "voiceoverText": "Under normal stock market rules, if any investor buys more than five percent of a public American company, federal law forces a public filing called Form 13D — flashing a bright warning siren across Wall Street. Big institutional managers also have to publish quarterly holdings on Form 13F so rivals and regulators can see every major bet. Because the banks held legal title to the shares underneath Bill Hwang's swaps, the banks' names showed up on ownership filings — never his. Combine Total Return Swaps with Archegos's Family Office exemption, and the disclosure system went pitch black. Zero Form 13Fs. Zero Form 13Ds. One trader could secretly control over half of a major American corporation without filing a single sheet of paper.",
+          "narrativeGoal": "[main] Explain SEC Form 13D and Form 13F invisibility combined with the Family Office exemption.",
+          "visualDescription": "Clean archival SEC Form 13D and Form 13F header documents floating on dark charcoal; the 'OWNER' line prints prime bank names while 'BILL HWANG / ARCHEGOS' stays completely redacted in pure black ink; a '5% DISCLOSURE TRIGGER' line pulses quietly while a crimson shadow bar climbs past '50%+ SECRET CONTROL'.",
+          "rollType": "b_roll",
+          "semanticWeight": "main",
+          "shotType": "document",
+          "pacingMode": "investigative_flow",
+          "onScreenHeadline": "Zero 13F. Zero 13D. Total Dark.",
+          "requiredAssets": [
+            "sec_form_13d_13f_documents",
+            "redacted_owner_overlay"
+          ],
+          "suggestedEngine": "hyperframes",
+          "sfxCues": [
+            "transitions:paper_slide",
+            "ui_motion:redaction_swipe",
+            "suspense_tension:low_dark_drone"
+          ],
+          "estimatedDurationMs": 49600
+        },
+        {
+          "sceneId": "CH03_SC07",
+          "chapterId": "CH03",
+          "order": 7,
+          "voiceoverText": "Inside that legal blackout, Archegos went nuclear. Between March 2020 and March 2021, Hwang's personal equity exploded twenty-four-fold — from one point five billion dollars to thirty-six billion dollars at its peak. Stacked with five-to-one and six-to-one swap leverage, his total exposure surged past one hundred sixty billion dollars. Yet no single bank on earth would ever lend one man one hundred sixty billion dollars against a tiny handful of stocks.",
+          "narrativeGoal": "[main] Show the verified $1.5B -> $36B equity -> $160B+ gross exposure climb and plant the single-bank contradiction.",
+          "visualDescription": "Layered Cardless area chart rising sharply across 12 months: golden inner band climbing from '$1.5B' to '$36B EQUITY', dwarfed by a towering crimson outer shadow surging past '$160B+ EXPOSURE'; at the peak, a single solitary bank icon shakes under the impossible weight.",
+          "rollType": "b_roll",
+          "semanticWeight": "main",
+          "shotType": "chart",
+          "pacingMode": "tension_impact",
+          "onScreenHeadline": "$36B Equity. $160B Exposure.",
+          "requiredAssets": [
+            "equity_36b_exposure_160b_chart"
+          ],
+          "suggestedEngine": "hyperframes",
+          "sfxCues": [
+            "ui_motion:counter_roll_heavy",
+            "suspense_tension:riser_tense"
+          ],
+          "estimatedDurationMs": 30000
+        },
+        {
+          "sceneId": "CH03_SC08",
+          "chapterId": "CH03",
+          "order": 8,
+          "voiceoverText": "Therefore, Hwang used an even simpler trick. How do you hide a hundred-sixty-billion-dollar bet from the very banks funding it?",
+          "narrativeGoal": "[main] Land the THEREFORE turning point straight into CH04.",
+          "visualDescription": "TV-Head presenter standing (STAND_02, right hand pointing forward toward viewer) framed cleanly on deep obsidian with cool slate rim lighting; CRT glass completely blank; crisp floating question headline positioned to the upper right.",
+          "rollType": "a_roll",
+          "semanticWeight": "main",
+          "aRollPoseId": "STAND_02",
+          "shotType": "a_roll",
+          "pacingMode": "tension_impact",
+          "onScreenHeadline": "Hiding $160 Billion From Lenders",
+          "requiredAssets": [
+            "tv_head_STAND_02",
+            "obsidian_slate_rim_bg"
+          ],
+          "suggestedEngine": "hyperframes",
+          "sfxCues": [
+            "impact_surprise:sub_hit",
+            "transitions:crt_glitch"
+          ],
+          "estimatedDurationMs": 9600
+        }
+      ]
+    },
+    {
+      "chapterId": "CH04",
+      "title": "Six Blindfolded Giants",
+      "fullVoiceoverText": "The answer was shockingly simple. Bill Hwang never walked into one bank and asked for a hundred and sixty billion dollars. Any risk officer on earth would have laughed him out of the lobby. Instead, he walked into six fierce Wall Street rivals — Credit Suisse, Nomura, Morgan Stanley, Goldman Sachs, UBS, and Deutsche Bank — and placed the exact same bet at every single desk.\n\nPrime brokers guard their client books like nuclear launch codes. None of those six giants could legally call a rival and compare notes.\n\nAnd Hwang wasn't spreading that borrowed money safely across hundreds of companies in the broader stock market. He concentrated nearly all of his hundred-sixty-billion-dollar firepower into roughly eight stocks — names like Discovery, Baidu, Tencent Music, Chinese tutoring company GSX Techedu, and above all, American media giant ViacomCBS. Piece by hidden piece, across those six rival swap desks, one unregistered trader quietly accumulated control of more than fifty percent of ViacomCBS's entire publicly traded stock.\n\nHere's why that prime broker blindfold was so lethal. Inside Credit Suisse's risk department, or on Nomura's trading floor, their individual slice of ViacomCBS looked completely manageable — a modest, routine stake held by a lucrative private client. Not a single risk committee could see that five competitors down the street were holding the exact same stock, as collateral, for the exact same man. Six blindfolded giants were all leaning against the exact same fragile wall — each convinced it was standing alone.\n\nWorse still, splitting the bet didn't just hide the danger. It turned Bill Hwang's portfolio into a self-feeding financial mirage.\n\nWatch how the loop actually worked. Day after day, Hwang's six prime brokers bought massive blocks of ViacomCBS and Discovery on the open market to hedge his swap contracts. That relentless wall of buying pushed the share prices straight upward. Higher stock prices instantly inflated the value of Archegos's existing holdings on paper. Seeing bigger paper equity on their screens, the banks' automated risk models unlocked billions more in fresh credit. Hwang took that newly borrowed cash and bought even more of the exact same shares — shoving prices even higher.\n\nEconomists have a name for this kind of feedback loop: reflexivity — when the sheer force of your own buying manufactures the very rally that convinces lenders to hand you more debt. Bill Hwang wasn't just riding a lucky bull market. His borrowed billions were inflating his own collateral, and six rival banks kept lending against the illusion. By late March 2021, his paper equity topped thirty-six billion dollars, and the machine looked completely unstoppable.\n\nThat machine works forever, as long as the stock never drops. But on Monday, March 22, 2021, ViacomCBS's own CEO accidentally pulled the pin.",
+      "scenes": [
+        {
+          "sceneId": "CH04_SC01",
+          "chapterId": "CH04",
+          "order": 1,
+          "voiceoverText": "The answer was shockingly simple. Bill Hwang never walked into one bank and asked for a hundred and sixty billion dollars. Any risk officer on earth would have laughed him out of the lobby. Instead, he walked into six fierce Wall Street rivals — Credit Suisse, Nomura, Morgan Stanley, Goldman Sachs, UBS, and Deutsche Bank — and placed the exact same bet at every single desk.",
+          "narrativeGoal": "[main] Immediately answer CH03's question by revealing the six-bank split.",
+          "visualDescription": "Cardless top-down architectural diagram on obsidian: a central glowing amber point splits cleanly into six thin crimson beams reaching six isolated bank towers labeled Credit Suisse, Nomura, Morgan Stanley, Goldman Sachs, UBS, and Deutsche Bank, separated by opaque vertical shadow walls.",
+          "rollType": "b_roll",
+          "semanticWeight": "main",
+          "shotType": "motion_graphics",
+          "pacingMode": "investigative_flow",
+          "onScreenHeadline": "Six Banks. One Identical Bet.",
+          "requiredAssets": [
+            "six_bank_hub_spoke_diagram"
+          ],
+          "suggestedEngine": "hyperframes",
+          "sfxCues": [
+            "ui_motion:six_beam_pings",
+            "transitions:whoosh_split"
+          ],
+          "estimatedDurationMs": 26800
+        },
+        {
+          "sceneId": "CH04_SC02",
+          "chapterId": "CH04",
+          "order": 2,
+          "voiceoverText": "Prime brokers guard their client books like nuclear launch codes. None of those six giants could legally call a rival and compare notes.",
+          "narrativeGoal": "[main] Underscore the strict client-confidentiality silo between prime brokers.",
+          "visualDescription": "TV-Head presenter sitting at wooden desk (SIT_06, vertical presenting hand gesture making a crisp emphatic beat) over dark charcoal backdrop; CRT screen stays completely blank and unobstructed; minimal headline floats cleanly to the upper left.",
+          "rollType": "a_roll",
+          "semanticWeight": "main",
+          "aRollPoseId": "SIT_06",
+          "shotType": "a_roll",
+          "pacingMode": "investigative_flow",
+          "onScreenHeadline": "Zero Visibility Between Rivals",
+          "requiredAssets": [
+            "tv_head_SIT_06",
+            "dark_studio_backdrop"
+          ],
+          "suggestedEngine": "hyperframes",
+          "sfxCues": [
+            "transitions:crt_switch",
+            "ui_motion:vault_click"
+          ],
+          "estimatedDurationMs": 9800
+        },
+        {
+          "sceneId": "CH04_SC03",
+          "chapterId": "CH04",
+          "order": 3,
+          "voiceoverText": "And Hwang wasn't spreading that borrowed money safely across hundreds of companies in the broader stock market. He concentrated nearly all of his hundred-sixty-billion-dollar firepower into roughly eight stocks — names like Discovery, Baidu, Tencent Music, Chinese tutoring company GSX Techedu, and above all, American media giant ViacomCBS. Piece by hidden piece, across those six rival swap desks, one unregistered trader quietly accumulated control of more than fifty percent of ViacomCBS's entire publicly traded stock.",
+          "narrativeGoal": "[main] Reveal extreme portfolio concentration across ~8 stocks and >50% hidden ViacomCBS control.",
+          "visualDescription": "Minimalist Cardless treemap dissolving from a faded grid of 500 tiny dots into just eight bright glowing blocks led by Discovery, Baidu, Tencent Music, GSX Techedu, and a massive crimson ViacomCBS ring filling past the '50%+' threshold as six separate slices merge together.",
+          "rollType": "b_roll",
+          "semanticWeight": "main",
+          "shotType": "chart",
+          "pacingMode": "investigative_flow",
+          "onScreenHeadline": "Over 50% Of ViacomCBS",
+          "requiredAssets": [
+            "eight_stock_concentration_map",
+            "viacom_50pct_ring_chart"
+          ],
+          "suggestedEngine": "hyperframes",
+          "sfxCues": [
+            "ui_motion:slice_merge_clicks",
+            "suspense_tension:sub_swell"
+          ],
+          "estimatedDurationMs": 32400
+        },
+        {
+          "sceneId": "CH04_SC04",
+          "chapterId": "CH04",
+          "order": 4,
+          "voiceoverText": "Here's why that prime broker blindfold was so lethal. Inside Credit Suisse's risk department, or on Nomura's trading floor, their individual slice of ViacomCBS looked completely manageable — a modest, routine stake held by a lucrative private client. Not a single risk committee could see that five competitors down the street were holding the exact same stock, as collateral, for the exact same man. Six blindfolded giants were all leaning against the exact same fragile wall — each convinced it was standing alone.",
+          "narrativeGoal": "[sub] Contrast each bank's calm local view with the hidden systemic overlap.",
+          "visualDescription": "Continue from SC03's ring: camera pulls back to show six isolated narrow spotlight beams illuminating only a small green-tinted wedge of the ViacomCBS circle — then the lights suddenly widen to reveal all six beams overlapping on the exact same glowing crimson core.",
+          "rollType": "b_roll",
+          "semanticWeight": "sub",
+          "shotType": "motion_graphics",
+          "pacingMode": "investigative_flow",
+          "onScreenHeadline": "Six Slices. One Fragile Core.",
+          "requiredAssets": [
+            "six_spotlight_overlap_graphic"
+          ],
+          "suggestedEngine": "hyperframes",
+          "sfxCues": [
+            "ui_motion:spotlight_hum_ticks",
+            "impact_surprise:low_reveal_thud"
+          ],
+          "estimatedDurationMs": 34400
+        },
+        {
+          "sceneId": "CH04_SC05",
+          "chapterId": "CH04",
+          "order": 5,
+          "voiceoverText": "Worse still, splitting the bet didn't just hide the danger. It turned Bill Hwang's portfolio into a self-feeding financial mirage.",
+          "narrativeGoal": "[main] Introduce the reflexivity loop transition directly via seated presenter.",
+          "visualDescription": "TV-Head presenter sitting at wooden desk (SIT_09, index finger pointing straight up beside his blank CRT head) on clean dark charcoal backdrop; CRT glass remains completely clean and blank; crisp floating headline positioned in negative space.",
+          "rollType": "a_roll",
+          "semanticWeight": "main",
+          "aRollPoseId": "SIT_09",
+          "shotType": "a_roll",
+          "pacingMode": "tension_impact",
+          "onScreenHeadline": "A Self-Feeding Financial Mirage",
+          "requiredAssets": [
+            "tv_head_SIT_09",
+            "dark_studio_backdrop"
+          ],
+          "suggestedEngine": "hyperframes",
+          "sfxCues": [
+            "transitions:crt_glitch",
+            "ui_motion:sharp_tick"
+          ],
+          "estimatedDurationMs": 9200
+        },
+        {
+          "sceneId": "CH04_SC06",
+          "chapterId": "CH04",
+          "order": 6,
+          "voiceoverText": "Watch how the loop actually worked. Day after day, Hwang's six prime brokers bought massive blocks of ViacomCBS and Discovery on the open market to hedge his swap contracts. That relentless wall of buying pushed the share prices straight upward. Higher stock prices instantly inflated the value of Archegos's existing holdings on paper. Seeing bigger paper equity on their screens, the banks' automated risk models unlocked billions more in fresh credit. Hwang took that newly borrowed cash and bought even more of the exact same shares — shoving prices even higher.",
+          "narrativeGoal": "[main] Walk step by step through the four-stage price-and-credit inflation loop in plain English.",
+          "visualDescription": "Clean circular Cardless kinetic loop rotating clockwise on matte obsidian: 'BUY SHARES' -> 'PRICE SURGES' -> 'PAPER EQUITY RISES' -> 'BANKS LEND MORE', spinning faster and brighter in amber-to-crimson with each revolution as the central price curve climbs steeply.",
+          "rollType": "b_roll",
+          "semanticWeight": "main",
+          "shotType": "motion_graphics",
+          "pacingMode": "investigative_flow",
+          "onScreenHeadline": "Buy. Inflate. Borrow. Repeat.",
+          "requiredAssets": [
+            "reflexivity_four_stage_loop"
+          ],
+          "suggestedEngine": "hyperframes",
+          "sfxCues": [
+            "ui_motion:accelerating_cycle_ticks",
+            "suspense_tension:loop_riser"
+          ],
+          "estimatedDurationMs": 37400
+        },
+        {
+          "sceneId": "CH04_SC07",
+          "chapterId": "CH04",
+          "order": 7,
+          "voiceoverText": "Economists have a name for this kind of feedback loop: reflexivity — when the sheer force of your own buying manufactures the very rally that convinces lenders to hand you more debt. Bill Hwang wasn't just riding a lucky bull market. His borrowed billions were inflating his own collateral, and six rival banks kept lending against the illusion. By late March 2021, his paper equity topped thirty-six billion dollars, and the machine looked completely unstoppable.",
+          "narrativeGoal": "[sub] Name 'reflexivity' after explaining it and bring equity to its $36B peak right before the snap.",
+          "visualDescription": "Continue from SC06: the spinning cycle resolves into a sharp climbing ViacomCBS-style stock parabola peaking beside stark glowing typography '$36B PAPER EQUITY' suspended thinly over an empty dark abyss.",
+          "rollType": "b_roll",
+          "semanticWeight": "sub",
+          "shotType": "chart",
+          "pacingMode": "tension_impact",
+          "onScreenHeadline": "Reflexivity: Borrowing Against A Mirage",
+          "requiredAssets": [
+            "parabola_peak_36b_chart"
+          ],
+          "suggestedEngine": "hyperframes",
+          "sfxCues": [
+            "suspense_tension:high_tension_hold",
+            "ui_motion:peak_chime_metallic"
+          ],
+          "estimatedDurationMs": 31200
+        },
+        {
+          "sceneId": "CH04_SC08",
+          "chapterId": "CH04",
+          "order": 8,
+          "voiceoverText": "That machine works forever, as long as the stock never drops. But on Monday, March 22, 2021, ViacomCBS's own CEO accidentally pulled the pin.",
+          "narrativeGoal": "[main] Deliver the chilling BUT cliffhanger propelling directly into CH05.",
+          "visualDescription": "TV-Head presenter standing (STAND_10, both hands gripping suit lapels with executive gravity) against pitch-black backdrop lit by a sharp crimson rim light; CRT screen remains completely clean and blank; stark date headline floats cleanly in upper-left negative space.",
+          "rollType": "a_roll",
+          "semanticWeight": "main",
+          "aRollPoseId": "STAND_10",
+          "shotType": "a_roll",
+          "pacingMode": "tension_impact",
+          "onScreenHeadline": "Monday, March 22, 2021",
+          "requiredAssets": [
+            "tv_head_STAND_10",
+            "obsidian_crimson_rim_bg"
+          ],
+          "suggestedEngine": "hyperframes",
+          "sfxCues": [
+            "impact_surprise:pin_pull_click",
+            "impact_surprise:sub_drop"
+          ],
+          "estimatedDurationMs": 10600
+        }
+      ]
+    }
+  ]
+}

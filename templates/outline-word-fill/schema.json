@@ -1,0 +1,46 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Outline Word Fill Config",
+  "type": "object",
+  "required": ["word", "durationSec"],
+  "properties": {
+    "word": {
+      "type": "string",
+      "description": "Single short punchy word (4-8 characters) for outline-to-solid lock."
+    },
+    "eyebrow": {
+      "type": "string",
+      "description": "Small monospace heading revealed above the word inside the ring."
+    },
+    "subline": {
+      "type": "string",
+      "description": "Documentary thesis line revealed below the word inside the ring."
+    },
+    "beforeLabel": {
+      "type": "string",
+      "description": "Left reticle label (e.g. '2008')."
+    },
+    "beforeValue": {
+      "type": "string",
+      "description": "Left reticle figure (e.g. '$700B')."
+    },
+    "afterLabel": {
+      "type": "string",
+      "description": "Right reticle label (e.g. '2024')."
+    },
+    "afterValue": {
+      "type": "string",
+      "description": "Right reticle figure that lights up in accent color on lock (e.g. '$4.8T')."
+    },
+    "accentColor": {
+      "type": "string",
+      "description": "Lock & shockwave accent color (default crimson #DC2626)."
+    },
+    "durationSec": {
+      "type": "number",
+      "minimum": 2.0,
+      "maximum": 8.0,
+      "description": "Total duration in seconds (default 3.0s)."
+    }
+  }
+}

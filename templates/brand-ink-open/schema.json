@@ -1,0 +1,38 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Brand Ink Open Config",
+  "type": "object",
+  "required": ["wordmark", "kicker", "durationSec"],
+  "properties": {
+    "wordmark": {
+      "type": "string",
+      "description": "Primary investigative imprint or series title pressed glyph-by-glyph."
+    },
+    "kicker": {
+      "type": "string",
+      "description": "Monospace subtitle typed below the wordmark."
+    },
+    "backgroundColor": {
+      "type": "string",
+      "description": "Editorial canvas background color (default porcelain #F4F4F5)."
+    },
+    "inkColor": {
+      "type": "string",
+      "description": "Primary wordmark ink color (default obsidian #07080A)."
+    },
+    "mutedInkColor": {
+      "type": "string",
+      "description": "Secondary kicker ink color."
+    },
+    "accentColor": {
+      "type": "string",
+      "description": "Accent color for crosshair, letterpress glint, and cursor (default crimson #DC2626)."
+    },
+    "durationSec": {
+      "type": "number",
+      "minimum": 2.0,
+      "maximum": 10.0,
+      "description": "Total duration in seconds (default 3.5s)."
+    }
+  }
+}

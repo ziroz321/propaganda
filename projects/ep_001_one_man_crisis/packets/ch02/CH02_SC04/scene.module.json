@@ -1,0 +1,25 @@
+{
+  "schemaVersion": "propaganda.scene-module.v1",
+  "sceneId": "CH02_SC04",
+  "mode": "template",
+  "templateId": "stat-counter-impact",
+  "templateConfig": {
+    "prefix": "$",
+    "targetValue": 44,
+    "decimals": 0,
+    "suffix": "M",
+    "label": "SEC Settlement",
+    "sublabel": "Four-year Hong Kong Ban",
+    "accentColor": "#DC2626",
+    "durationSec": 5
+  },
+  "cameraPreset": "wide_push",
+  "openingVisual": "opening_chart.png",
+  "closingVisual": "closing_chart.png",
+  "appliedTriggerIds": [
+    "CH02_SC04_TR01",
+    "CH02_SC04_TR02",
+    "CH02_SC04_TR03",
+    "CH02_SC04_TR05"
+  ]
+}

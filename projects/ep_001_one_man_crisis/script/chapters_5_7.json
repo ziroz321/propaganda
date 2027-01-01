@@ -1,0 +1,551 @@
+{
+  "chapters": [
+    {
+      "chapterId": "CH05",
+      "title": "The 48-Hour Prisoner's Dilemma",
+      "fullVoiceoverText": "Monday night, March 22, 2021. ViacomCBS looks at its soaring stock price and makes the most ordinary move in corporate finance: it announces a $3 billion offering of new stock and convertible preferred shares. Management isn't trying to trigger a panic. They're simply raising cash while shares look hot—completely unaware that one secretive client already controls over half their outstanding shares through hidden swaps. The instant new supply hits the market, that artificial price floor cracks.\n\nAt five-to-one leverage, a routine dip isn't a bruise—it's a hemorrhage. The exact same borrowed firepower that multiplied $1.5 billion into $36 billion in a single year now runs violently in reverse. Tuesday morning, ViacomCBS slides, and the first margin calls slam into Archegos's Midtown desk. By Wednesday and Thursday, those cash demands swell into the billions. Bill Hwang empties his remaining reserves trying to prop up the trade, watching a $36 billion paper fortune bleed out hour by hour.\n\nHere is the flaw nobody priced in. When a normal fund fails, one lender quietly sells its shares. Archegos wasn't financed by one bank.\n\nThursday night, March 25. Archegos runs out of cash and misses its margin calls. For the first time, the six competing prime brokers do the one thing they never did while collecting fees: they get on the same emergency call. Goldman Sachs, Morgan Stanley, Credit Suisse, Nomura, UBS, and Deutsche Bank dial in—and freeze. Every rival in that room realizes they're holding the exact same concentrated collateral: ViacomCBS, Discovery, Baidu, Tencent Music, and GSX Techedu. Together, they're wired to a $160 billion time bomb. Someone proposes a truce: coordinate a slow, orderly unwind so nobody craters the price.\n\nThat truce didn't survive the night. In a prisoner's dilemma, if everyone holds, everyone survives. If one bank bolts first, it walks away whole.\n\nFriday morning, March 26, 2021. Before New York finishes its coffee, the pact shatters. Goldman Sachs and Morgan Stanley break ranks first, slamming the New York Stock Exchange with massive forced block trades. Twenty to thirty billion dollars of stock gets dumped before lunch. No bad earnings. No corporate scandal. Just the fastest desks sprinting for the only fire exit and slamming the door on everyone behind them.\n\nThe stampede turns a slide into a free fall. Within one week of its March 19 close, ViacomCBS plunges more than fifty percent. Roughly $100 billion in market capitalization evaporates in broad daylight across Hwang's favorite names. Forty-eight hours after the banks picked up the phone, Bill Hwang's entire $36 billion fortune is reduced to ash—leaving Wall Street scrambling to figure out who is still holding the bag.\n\nForty-eight hours erased one man's fortune in New York. But the real shockwave didn't stop at Midtown. It ripped straight into the vaults of Tokyo and Zurich.",
+      "scenes": [
+        {
+          "sceneId": "CH05_SC01",
+          "chapterId": "CH05",
+          "order": 1,
+          "voiceoverText": "Monday night, March 22, 2021. ViacomCBS looks at its soaring stock price and makes the most ordinary move in corporate finance: it announces a $3 billion offering of new stock and convertible preferred shares. Management isn't trying to trigger a panic. They're simply raising cash while shares look hot—completely unaware that one secretive client already controls over half their outstanding shares through hidden swaps. The instant new supply hits the market, that artificial price floor cracks.",
+          "narrativeGoal": "[main] Pick up seamlessly from CH04 with the March 22 ViacomCBS $3B offering that breaks the artificial price floor",
+          "visualDescription": "Cardless Cinema obsidian backdrop (#07080A). An archival ViacomCBS prospectus document drifts forward in 3D space; a crimson highlighter sweep locks onto '$3,000,000,000' while a hairline crimson fracture splits horizontally across the dark slate plane beneath it. No boxes or web cards.",
+          "rollType": "b_roll",
+          "semanticWeight": "main",
+          "shotType": "document",
+          "pacingMode": "escalating",
+          "onScreenHeadline": "March 22: The $3B Offering",
+          "requiredAssets": [
+            "viacomcbs_offering_document",
+            "crimson_fracture_overlay"
+          ],
+          "suggestedEngine": "hyperframes",
+          "sfxCues": [
+            "transitions:paper_slide",
+            "suspense_tension:dark_drone"
+          ],
+          "estimatedDurationMs": 32500
+        },
+        {
+          "sceneId": "CH05_SC02",
+          "chapterId": "CH05",
+          "order": 2,
+          "voiceoverText": "At five-to-one leverage, a routine dip isn't a bruise—it's a hemorrhage. The exact same borrowed firepower that multiplied $1.5 billion into $36 billion in a single year now runs violently in reverse. Tuesday morning, ViacomCBS slides, and the first margin calls slam into Archegos's Midtown desk. By Wednesday and Thursday, those cash demands swell into the billions. Bill Hwang empties his remaining reserves trying to prop up the trade, watching a $36 billion paper fortune bleed out hour by hour.",
+          "narrativeGoal": "[main] Show 5:1 leverage reversing Tuesday through Thursday as cascading margin calls drain $36B in paper equity",
+          "visualDescription": "Dark obsidian chart canvas (#07080A). A jagged amber-to-crimson equity curve climbs sharply from $1.5B to $36B, then snaps downward across Tuesday, Wednesday, and Thursday tick markers as glowing crimson margin-call pulses flash across the descent. JetBrains Mono figures float cleanly with zero card borders.",
+          "rollType": "b_roll",
+          "semanticWeight": "main",
+          "shotType": "chart",
+          "pacingMode": "escalating",
+          "onScreenHeadline": "Leverage Runs in Reverse",
+          "requiredAssets": [
+            "archegos_margin_cascade_chart",
+            "viacomcbs_intraday_drop"
+          ],
+          "suggestedEngine": "hyperframes",
+          "sfxCues": [
+            "ui_motion:chart_ticks",
+            "suspense_tension:heartbeat"
+          ],
+          "estimatedDurationMs": 32900
+        },
+        {
+          "sceneId": "CH05_SC03",
+          "chapterId": "CH05",
+          "order": 3,
+          "voiceoverText": "Here is the flaw nobody priced in. When a normal fund fails, one lender quietly sells its shares. Archegos wasn't financed by one bank.",
+          "narrativeGoal": "[main] Presenter pauses the cascade to isolate the systemic multiplier: multiple competing banks",
+          "visualDescription": "TV-Head presenter seated at wooden desk (SIT_13 animated WebM loop, transparent alpha over obsidian noir backdrop with subtle cyan/red rim lights). Presenter's CRT glass remains completely clean and blank—zero overlays on the screen. Crisp off-white headline floats cleanly in the lower-left negative space.",
+          "rollType": "a_roll",
+          "semanticWeight": "main",
+          "aRollPoseId": "SIT_13",
+          "shotType": "a_roll",
+          "pacingMode": "calm",
+          "onScreenHeadline": "Not Just One Lender",
+          "requiredAssets": [
+            "tv_head_SIT_13_webm"
+          ],
+          "suggestedEngine": "hyperframes",
+          "sfxCues": [
+            "transitions:crt_glitch",
+            "environment_ambience:crt_hum"
+          ],
+          "estimatedDurationMs": 10200
+        },
+        {
+          "sceneId": "CH05_SC04",
+          "chapterId": "CH05",
+          "order": 4,
+          "voiceoverText": "Thursday night, March 25. Archegos runs out of cash and misses its margin calls. For the first time, the six competing prime brokers do the one thing they never did while collecting fees: they get on the same emergency call. Goldman Sachs, Morgan Stanley, Credit Suisse, Nomura, UBS, and Deutsche Bank dial in—and freeze. Every rival in that room realizes they're holding the exact same concentrated collateral: ViacomCBS, Discovery, Baidu, Tencent Music, and GSX Techedu. Together, they're wired to a $160 billion time bomb. Someone proposes a truce: coordinate a slow, orderly unwind so nobody craters the price.",
+          "narrativeGoal": "[main] Reconstruct the Thursday night March 25 emergency multi-bank call where six blindfolded rivals discover identical collateral",
+          "visualDescription": "Minimalist 3D dark-room schematic on #07080A: six luminous cyan node lines labeled with the six bank names converge into one blinding crimson core reading '$160B'. Identical ticker strings (ViacomCBS, Discovery, Baidu, Tencent Music, GSX Techedu) snap into alignment along all six beams, visualizing the sudden shared realization.",
+          "rollType": "b_roll",
+          "semanticWeight": "main",
+          "shotType": "motion_graphics",
+          "pacingMode": "escalating",
+          "onScreenHeadline": "Six Banks. Same Collateral.",
+          "requiredAssets": [
+            "six_bank_call_network_graphic",
+            "shared_collateral_tickers"
+          ],
+          "suggestedEngine": "hyperframes",
+          "sfxCues": [
+            "ui_motion:clicks",
+            "suspense_tension:riser",
+            "impact_surprise:sub_hit"
+          ],
+          "estimatedDurationMs": 40200
+        },
+        {
+          "sceneId": "CH05_SC05",
+          "chapterId": "CH05",
+          "order": 5,
+          "voiceoverText": "That truce didn't survive the night. In a prisoner's dilemma, if everyone holds, everyone survives. If one bank bolts first, it walks away whole.",
+          "narrativeGoal": "[main] Standing presenter delivers the Prisoner's Dilemma verdict right before the Friday morning break",
+          "visualDescription": "TV-Head presenter standing with right hand raised palm-out in warning gesture (STAND_05 transparent cutout over stark obsidian studio backdrop with faint crimson backlight). Presenter's CRT screen stays strictly blank and clean; crisp Space Grotesk headline floats high-left off the silhouette.",
+          "rollType": "a_roll",
+          "semanticWeight": "main",
+          "aRollPoseId": "STAND_05",
+          "shotType": "a_roll",
+          "pacingMode": "shock",
+          "onScreenHeadline": "First Out Survives",
+          "requiredAssets": [
+            "tv_head_STAND_05_png"
+          ],
+          "suggestedEngine": "hyperframes",
+          "sfxCues": [
+            "impact_surprise:sub_hit"
+          ],
+          "estimatedDurationMs": 10200
+        },
+        {
+          "sceneId": "CH05_SC06",
+          "chapterId": "CH05",
+          "order": 6,
+          "voiceoverText": "Friday morning, March 26, 2021. Before New York finishes its coffee, the pact shatters. Goldman Sachs and Morgan Stanley break ranks first, slamming the New York Stock Exchange with massive forced block trades. Twenty to thirty billion dollars of stock gets dumped before lunch. No bad earnings. No corporate scandal. Just the fastest desks sprinting for the only fire exit and slamming the door on everyone behind them.",
+          "narrativeGoal": "[main] Dramatize the Friday morning March 26 fire sale as Goldman and Morgan Stanley dump $20B-$30B before lunch",
+          "visualDescription": "High-contrast kinetic typography over moody desaturated Wall Street trading floor footage (#07080A grade). Bold crimson JetBrains Mono figures '$20B–$30B' slam frame-center in sync with rapid block-trade sell waves cascading downward like falling dominoes. Zero HUD tags or pill boxes.",
+          "rollType": "b_roll",
+          "semanticWeight": "main",
+          "shotType": "kinetic_typography",
+          "pacingMode": "fast_varied",
+          "onScreenHeadline": "$20B–$30B Dumped Before Lunch",
+          "requiredAssets": [
+            "nyse_morning_broll",
+            "block_trade_kinetic_numbers"
+          ],
+          "suggestedEngine": "hyperframes",
+          "sfxCues": [
+            "transitions:whoosh",
+            "impact_surprise:slam",
+            "ui_motion:counter_rolls"
+          ],
+          "estimatedDurationMs": 27400
+        },
+        {
+          "sceneId": "CH05_SC07",
+          "chapterId": "CH05",
+          "order": 7,
+          "voiceoverText": "The stampede turns a slide into a free fall. Within one week of its March 19 close, ViacomCBS plunges more than fifty percent. Roughly $100 billion in market capitalization evaporates in broad daylight across Hwang's favorite names. Forty-eight hours after the banks picked up the phone, Bill Hwang's entire $36 billion fortune is reduced to ash—leaving Wall Street scrambling to figure out who is still holding the bag.",
+          "narrativeGoal": "[sub] Quantify the immediate market crater: ViacomCBS down >50%, ~$100B market cap wiped, $36B equity erased",
+          "visualDescription": "Continuation of the dark crimson market telemetry field: ViacomCBS price line shears vertically past -50% as an amber-to-crimson counter wipes $100B in market cap down to smoke on obsidian black. Clean floating numerals only.",
+          "rollType": "b_roll",
+          "semanticWeight": "sub",
+          "shotType": "chart",
+          "pacingMode": "shock",
+          "onScreenHeadline": "$100B Wiped in Daylight",
+          "requiredAssets": [
+            "viacomcbs_50pct_crash_chart",
+            "market_cap_wipe_counter"
+          ],
+          "suggestedEngine": "hyperframes",
+          "sfxCues": [
+            "ui_motion:chart_ticks",
+            "impact_surprise:boom"
+          ],
+          "estimatedDurationMs": 28600
+        },
+        {
+          "sceneId": "CH05_SC08",
+          "chapterId": "CH05",
+          "order": 8,
+          "voiceoverText": "Forty-eight hours erased one man's fortune in New York. But the real shockwave didn't stop at Midtown. It ripped straight into the vaults of Tokyo and Zurich.",
+          "narrativeGoal": "[main] Deliver the BUT chapter turn sending the shockwave from New York to Tokyo and Zurich",
+          "visualDescription": "TV-Head presenter standing, pointing directly forward at the viewer (STAND_02 transparent cutout over obsidian black with subtle crimson rim glow). CRT glass stays completely blank and untouched; crisp off-white headline floats cleanly beside the frame edge.",
+          "rollType": "a_roll",
+          "semanticWeight": "main",
+          "aRollPoseId": "STAND_02",
+          "shotType": "a_roll",
+          "pacingMode": "shock",
+          "onScreenHeadline": "Next Stop: Tokyo and Zurich",
+          "requiredAssets": [
+            "tv_head_STAND_02_png"
+          ],
+          "suggestedEngine": "hyperframes",
+          "sfxCues": [
+            "transitions:crt_glitch",
+            "suspense_tension:riser"
+          ],
+          "estimatedDurationMs": 11400
+        }
+      ]
+    },
+    {
+      "chapterId": "CH06",
+      "title": "How a 167-Year Bank Died",
+      "fullVoiceoverText": "When the dust settled on Monday morning, the wreckage wasn't trapped in Manhattan. Across global prime brokers, Archegos's collapse tore open more than $10 billion in realized losses. And the international scorecard proved one ruthless law of Wall Street's prisoner's dilemma: first out lives, last out bleeds. Goldman Sachs broke ranks first on Friday morning and walked away with losses near zero. Deutsche Bank liquidated early and escaped almost completely unscathed.\n\nEvery institution that hesitated paid in blood. Japan's MUFG absorbed a $300 million hit to its international brokerage business. Switzerland's UBS swallowed an $861 million charge in a single quarter. Even Morgan Stanley—despite dumping aggressively on March 26—still ate $911 million on its leftover exposure. Then came Tokyo's Nomura Holdings: a brutal $2.85 billion crater that devastated its American prime brokerage division. And standing dead last at the exit was Credit Suisse. Too slow to cut and blind to its own risk concentration, Zurich's banking titan absorbed a staggering $5.5 billion loss—over 4.4 billion Swiss francs incinerated on one client's swaps. More than half of Wall Street's entire Archegos bill landed on one vault.\n\nFive and a half billion didn't bankrupt Credit Suisse that afternoon. It did something far deadlier. It shattered the belief that anyone in Zurich was steering the ship.\n\nFor two straight years, that Archegos wound refused to clot. Capital thinned, institutional credibility eroded, and nervous depositors began pulling their money out of Zurich. A 167-year-old Swiss banking pillar built on caution and discretion suddenly looked fragile to the entire world. By March 2023, Credit Suisse ran out of road. Over a single panic-stricken weekend, Swiss regulators engineered an emergency rescue: archrival UBS swallowed Credit Suisse for just 3 billion Swiss francs—roughly $3.2 billion—less than the bank had lost on Bill Hwang alone.\n\nTo keep the collapse from freezing global finance, Switzerland wiped 16 billion Swiss francs—about $17.2 billion—of Credit Suisse's AT1 bonds straight to zero, erasing bondholders overnight. Behind the emergency takeover stood a 100 billion franc, $104 billion Swiss National Bank liquidity backstop—a sovereign state shield deployed to contain the contagion.\n\nPause on that chain reaction. One unregistered Midtown family office helped topple a 167-year-old global bank and forced a central bank into the fire.\n\nThree years after the fire sale, federal prosecutors delivered the courtroom reckoning. In July 2024, a New York jury convicted Bill Hwang on ten federal counts, including racketeering conspiracy, securities fraud, market manipulation, and wire fraud. On November 20, 2024, Judge Alvin K. Hellerstein sentenced him to eighteen years in federal prison—closing the criminal file while leaving the broader Wall Street machinery untouched.\n\nWall Street exhaled and labeled Bill Hwang a once-in-a-generation freak accident. Except open the history books, and a colder truth stares back. This bomb goes off every decade.",
+      "scenes": [
+        {
+          "sceneId": "CH06_SC01",
+          "chapterId": "CH06",
+          "order": 1,
+          "voiceoverText": "When the dust settled on Monday morning, the wreckage wasn't trapped in Manhattan. Across global prime brokers, Archegos's collapse tore open more than $10 billion in realized losses. And the international scorecard proved one ruthless law of Wall Street's prisoner's dilemma: first out lives, last out bleeds. Goldman Sachs broke ranks first on Friday morning and walked away with losses near zero. Deutsche Bank liquidated early and escaped almost completely unscathed.",
+          "narrativeGoal": "[main] Establish the $10B+ global contagion and contrast the early escapees (Goldman Sachs and Deutsche Bank)",
+          "visualDescription": "Dark obsidian 3D vector world map (#07080A). Glowing crimson shockwave arcs shoot outward from New York to Tokyo and Zurich while '$10B+' pulses over the Atlantic; two faint cyan shields mark Goldman Sachs and Deutsche Bank stepping clear near zero.",
+          "rollType": "b_roll",
+          "semanticWeight": "main",
+          "shotType": "map",
+          "pacingMode": "escalating",
+          "onScreenHeadline": "$10 Billion Lost Worldwide",
+          "requiredAssets": [
+            "global_contagion_arc_map",
+            "bank_escape_markers"
+          ],
+          "suggestedEngine": "hyperframes",
+          "sfxCues": [
+            "transitions:whoosh",
+            "impact_surprise:sub_hit"
+          ],
+          "estimatedDurationMs": 29000
+        },
+        {
+          "sceneId": "CH06_SC02",
+          "chapterId": "CH06",
+          "order": 2,
+          "voiceoverText": "Every institution that hesitated paid in blood. Japan's MUFG absorbed a $300 million hit to its international brokerage business. Switzerland's UBS swallowed an $861 million charge in a single quarter. Even Morgan Stanley—despite dumping aggressively on March 26—still ate $911 million on its leftover exposure. Then came Tokyo's Nomura Holdings: a brutal $2.85 billion crater that devastated its American prime brokerage division. And standing dead last at the exit was Credit Suisse. Too slow to cut and blind to its own risk concentration, Zurich's banking titan absorbed a staggering $5.5 billion loss—over 4.4 billion Swiss francs incinerated on one client's swaps. More than half of Wall Street's entire Archegos bill landed on one vault.",
+          "narrativeGoal": "[main] Break down the exact verified bank-by-bank losses culminating in Credit Suisse's fatal $5.5B blow",
+          "visualDescription": "Cardless horizontal crimson bar comparison rising across deep obsidian (#07080A) with JetBrains Mono figures: MUFG $300M, UBS $861M, Morgan Stanley $911M, Nomura $2.85B, then camera pulls smoothly back on an easeInOut curve as Credit Suisse's massive $5.5B (CHF 4.4B+) crimson bar dominates the entire frame.",
+          "rollType": "b_roll",
+          "semanticWeight": "main",
+          "shotType": "chart",
+          "pacingMode": "fast_varied",
+          "onScreenHeadline": "Credit Suisse Takes $5.5B",
+          "requiredAssets": [
+            "archegos_bank_losses_bar_chart"
+          ],
+          "suggestedEngine": "hyperframes",
+          "sfxCues": [
+            "ui_motion:chart_ticks",
+            "ui_motion:counter_rolls",
+            "impact_surprise:slam"
+          ],
+          "estimatedDurationMs": 48200
+        },
+        {
+          "sceneId": "CH06_SC03",
+          "chapterId": "CH06",
+          "order": 3,
+          "voiceoverText": "Five and a half billion didn't bankrupt Credit Suisse that afternoon. It did something far deadlier. It shattered the belief that anyone in Zurich was steering the ship.",
+          "narrativeGoal": "[main] Seated presenter reframes the $5.5B hit as a fatal collapse of institutional trust",
+          "visualDescription": "TV-Head presenter seated at desk with right index finger raised making a decisive key point (SIT_09 animated WebM loop, transparent alpha over obsidian backdrop). Presenter's CRT screen stays strictly blank and clean; crisp headline floats cleanly off to the lower left.",
+          "rollType": "a_roll",
+          "semanticWeight": "main",
+          "aRollPoseId": "SIT_09",
+          "shotType": "a_roll",
+          "pacingMode": "calm",
+          "onScreenHeadline": "The Wound That Never Healed",
+          "requiredAssets": [
+            "tv_head_SIT_09_webm"
+          ],
+          "suggestedEngine": "hyperframes",
+          "sfxCues": [
+            "transitions:crt_glitch",
+            "environment_ambience:crt_hum"
+          ],
+          "estimatedDurationMs": 11600
+        },
+        {
+          "sceneId": "CH06_SC04",
+          "chapterId": "CH06",
+          "order": 4,
+          "voiceoverText": "For two straight years, that Archegos wound refused to clot. Capital thinned, institutional credibility eroded, and nervous depositors began pulling their money out of Zurich. A 167-year-old Swiss banking pillar built on caution and discretion suddenly looked fragile to the entire world. By March 2023, Credit Suisse ran out of road. Over a single panic-stricken weekend, Swiss regulators engineered an emergency rescue: archrival UBS swallowed Credit Suisse for just 3 billion Swiss francs—roughly $3.2 billion—less than the bank had lost on Bill Hwang alone.",
+          "narrativeGoal": "[main] Connect the March 2021 Archegos wound directly to the March 2023 collapse and $3.2B UBS emergency takeover",
+          "visualDescription": "Archival Zurich headquarters facade graded in cold charcoal noir (#111318) layered with a crisp floating timeline advancing from 'MARCH 2021' to 'MARCH 2023'. The 167-year emblem fractures cleanly as 'CHF 3B / $3.2B' settles in stark amber typography—zero cards or HUD overlays.",
+          "rollType": "b_roll",
+          "semanticWeight": "main",
+          "shotType": "document",
+          "pacingMode": "escalating",
+          "onScreenHeadline": "March 2023: 167 Years End",
+          "requiredAssets": [
+            "credit_suisse_zurich_archival",
+            "ubs_takeover_announcement_doc"
+          ],
+          "suggestedEngine": "hyperframes",
+          "sfxCues": [
+            "transitions:paper_slide",
+            "suspense_tension:dark_drone"
+          ],
+          "estimatedDurationMs": 33800
+        },
+        {
+          "sceneId": "CH06_SC05",
+          "chapterId": "CH06",
+          "order": 5,
+          "voiceoverText": "To keep the collapse from freezing global finance, Switzerland wiped 16 billion Swiss francs—about $17.2 billion—of Credit Suisse's AT1 bonds straight to zero, erasing bondholders overnight. Behind the emergency takeover stood a 100 billion franc, $104 billion Swiss National Bank liquidity backstop—a sovereign state shield deployed to contain the contagion.",
+          "narrativeGoal": "[sub] Detail the systemic rescue math: $17.2B AT1 wipeout and $104B Swiss National Bank liquidity guarantee",
+          "visualDescription": "Clean scale visualization on obsidian black (#07080A): a crimson ledger block labeled 'AT1 BONDS — $17.2B' collapses instantaneously to '$0.00', immediately dwarfed by a monumental glowing amber pillar rising to 'CHF 100B / $104B' for the Swiss National Bank backstop.",
+          "rollType": "b_roll",
+          "semanticWeight": "sub",
+          "shotType": "chart",
+          "pacingMode": "shock",
+          "onScreenHeadline": "$104B Swiss State Backstop",
+          "requiredAssets": [
+            "at1_zero_wipe_graphic",
+            "snb_104b_backstop_scale"
+          ],
+          "suggestedEngine": "hyperframes",
+          "sfxCues": [
+            "impact_surprise:boom",
+            "ui_motion:counter_rolls"
+          ],
+          "estimatedDurationMs": 22200
+        },
+        {
+          "sceneId": "CH06_SC06",
+          "chapterId": "CH06",
+          "order": 6,
+          "voiceoverText": "Pause on that chain reaction. One unregistered Midtown family office helped topple a 167-year-old global bank and forced a central bank into the fire.",
+          "narrativeGoal": "[main] Standing presenter emphasizes the staggering asymmetry between one family office and a sovereign rescue",
+          "visualDescription": "TV-Head presenter standing, gripping suit lapels with executive gravity (STAND_10 transparent cutout over obsidian studio void with faint amber backlight). CRT screen stays completely clean and blank; crisp Space Grotesk phrase floats off-center.",
+          "rollType": "a_roll",
+          "semanticWeight": "main",
+          "aRollPoseId": "STAND_10",
+          "shotType": "a_roll",
+          "pacingMode": "calm",
+          "onScreenHeadline": "One Office. Sovereign Fallout.",
+          "requiredAssets": [
+            "tv_head_STAND_10_png"
+          ],
+          "suggestedEngine": "hyperframes",
+          "sfxCues": [
+            "impact_surprise:sub_hit"
+          ],
+          "estimatedDurationMs": 10200
+        },
+        {
+          "sceneId": "CH06_SC07",
+          "chapterId": "CH06",
+          "order": 7,
+          "voiceoverText": "Three years after the fire sale, federal prosecutors delivered the courtroom reckoning. In July 2024, a New York jury convicted Bill Hwang on ten federal counts, including racketeering conspiracy, securities fraud, market manipulation, and wire fraud. On November 20, 2024, Judge Alvin K. Hellerstein sentenced him to eighteen years in federal prison—closing the criminal file while leaving the broader Wall Street machinery untouched.",
+          "narrativeGoal": "[main] Deliver the verified 2024 federal conviction and 18-year prison sentence",
+          "visualDescription": "Federal Manhattan court indictment pages drift across charcoal noir (#111318). Clean crimson underlines sweep across 'JULY 2024 — 10 COUNTS' and 'NOVEMBER 20, 2024 — 18 YEARS' with Judge Alvin K. Hellerstein cited in muted slate (#A1A1AA) below. Cardless layout.",
+          "rollType": "b_roll",
+          "semanticWeight": "main",
+          "shotType": "document",
+          "pacingMode": "calm",
+          "onScreenHeadline": "10 Counts. 18 Years Prison.",
+          "requiredAssets": [
+            "sdny_conviction_document",
+            "federal_courthouse_archival"
+          ],
+          "suggestedEngine": "hyperframes",
+          "sfxCues": [
+            "transitions:paper_slide",
+            "impact_surprise:slam"
+          ],
+          "estimatedDurationMs": 26200
+        },
+        {
+          "sceneId": "CH06_SC08",
+          "chapterId": "CH06",
+          "order": 8,
+          "voiceoverText": "Wall Street exhaled and labeled Bill Hwang a once-in-a-generation freak accident. Except open the history books, and a colder truth stares back. This bomb goes off every decade.",
+          "narrativeGoal": "[main] Deliver the BUT chapter turn challenging Wall Street's 'freak accident' narrative and opening the historical zoom-out",
+          "visualDescription": "TV-Head presenter standing with arms crossed in stern verdict posture (STAND_01 studio-black frame with subtle cyan-and-crimson rim lighting). CRT glass remains totally blank and untouched; crisp off-white headline floats cleanly at lower left.",
+          "rollType": "a_roll",
+          "semanticWeight": "main",
+          "aRollPoseId": "STAND_01",
+          "shotType": "a_roll",
+          "pacingMode": "shock",
+          "onScreenHeadline": "Not a Freak Accident",
+          "requiredAssets": [
+            "tv_head_STAND_01_png"
+          ],
+          "suggestedEngine": "hyperframes",
+          "sfxCues": [
+            "transitions:crt_glitch",
+            "suspense_tension:riser"
+          ],
+          "estimatedDurationMs": 11600
+        }
+      ]
+    },
+    {
+      "chapterId": "CH07",
+      "title": "The Next One Man",
+      "fullVoiceoverText": "Rewind to 1995 on Singapore's SIMEX exchange. One derivatives trader, Nick Leeson, buries unauthorized Nikkei futures and options losses inside a secret five-digit ledger: Error Account 88888. By the time the hole is exposed, the direct loss hits £827 million—climbing toward roughly £927 million at final closeout. Barings Bank, a 233-year-old British institution that survived wars and revolutions, plunges into insolvency overnight and is sold to ING for a single pound.\n\nFast-forward to 2008 in Paris. On Société Générale's Delta One desk, a single trader named Jérôme Kerviel amasses €50 billion in unauthorized directional bets, masking his true exposure behind fictitious offsetting trades so internal risk screens stay quiet. When the bank uncovers the hidden book in the middle of the 2008 downturn, a frantic three-day emergency liquidation locks in a €4.9 billion loss—€4.82 billion net.\n\n1995 in Singapore. 2008 in Paris. 2021 in Midtown Manhattan. Three different decades, three different instruments, and the exact same systemic detonation.\n\nStrip away the headlines, and every one-man global crisis runs on the exact same three-part formula. First: asymmetric incentive—when massive fees and bonuses arrive today, nobody in the building wants to question where the profits actually come from. Second: shadow leverage—swaps, futures, or hidden error accounts that let one person command tens of billions on a sliver of real capital. Third: blinded counterparties—rival banks and internal risk desks so siloed that nobody sees the full bet until the exit door jams shut. Lock those three gears together, and you don't need a pandemic or a war to crack global finance.\n\nCalling Bill Hwang a lone supervillain misses the entire point. He didn't outsmart Wall Street in the dark. Wall Street competed to turn off the lights.\n\nPicture that quiet New York office one last time. No marble bank lobby. No roaring trading floor. Just one desk, a few glowing screens, and a phone line to competing lenders chasing the same commissions. Total Return Swaps still trade behind closed doors. Family offices still sit outside public hedge fund disclosure. The machinery wasn't dismantled after 2021—it just went quiet again, waiting for the next hungry desk to pull the lever.\n\nThe names change. The institutions change. The formula never does. The only question left isn't whether one man can crack the system—it's who holds the match right now.",
+      "scenes": [
+        {
+          "sceneId": "CH07_SC01",
+          "chapterId": "CH07",
+          "order": 1,
+          "voiceoverText": "Rewind to 1995 on Singapore's SIMEX exchange. One derivatives trader, Nick Leeson, buries unauthorized Nikkei futures and options losses inside a secret five-digit ledger: Error Account 88888. By the time the hole is exposed, the direct loss hits £827 million—climbing toward roughly £927 million at final closeout. Barings Bank, a 233-year-old British institution that survived wars and revolutions, plunges into insolvency overnight and is sold to ING for a single pound.",
+          "narrativeGoal": "[main] Establish the 1995 historical echo: Nick Leeson, Error Account 88888, £827M loss, and 233-year-old Barings Bank sold for £1",
+          "visualDescription": "Grainy 1995 archival SIMEX ledger aesthetic over obsidian black (#07080A). Crisp amber JetBrains Mono digits '88888' fracture into crimson '£827M', then snap into a stark closing stamp: '233 YEARS — SOLD FOR £1'. Zero web cards or HUD borders.",
+          "rollType": "b_roll",
+          "semanticWeight": "main",
+          "shotType": "document",
+          "pacingMode": "narrative_continuous",
+          "onScreenHeadline": "1995: Error Account 88888",
+          "requiredAssets": [
+            "barings_1995_ledger_graphic",
+            "simex_archival_texture"
+          ],
+          "suggestedEngine": "hyperframes",
+          "sfxCues": [
+            "transitions:paper_slide",
+            "impact_surprise:sub_hit"
+          ],
+          "estimatedDurationMs": 29800
+        },
+        {
+          "sceneId": "CH07_SC02",
+          "chapterId": "CH07",
+          "order": 2,
+          "voiceoverText": "Fast-forward to 2008 in Paris. On Société Générale's Delta One desk, a single trader named Jérôme Kerviel amasses €50 billion in unauthorized directional bets, masking his true exposure behind fictitious offsetting trades so internal risk screens stay quiet. When the bank uncovers the hidden book in the middle of the 2008 downturn, a frantic three-day emergency liquidation locks in a €4.9 billion loss—€4.82 billion net.",
+          "narrativeGoal": "[main] Establish the 2008 historical echo: Jérôme Kerviel, Delta One desk, €50B hidden bets, and €4.9B Société Générale loss",
+          "visualDescription": "Dark obsidian balance-sheet mirror graphic (#07080A): phantom cyan offsetting lines dissolve to reveal a towering crimson '€50B' exposure bar; a rapid three-day countdown shears it down into a stark '€4.9B LOSS' figure in crisp JetBrains Mono.",
+          "rollType": "b_roll",
+          "semanticWeight": "main",
+          "shotType": "chart",
+          "pacingMode": "escalating",
+          "onScreenHeadline": "2008: €50B Hidden Bets",
+          "requiredAssets": [
+            "kerviel_delta_one_chart",
+            "socgen_3day_unwind_graphic"
+          ],
+          "suggestedEngine": "hyperframes",
+          "sfxCues": [
+            "ui_motion:chart_ticks",
+            "impact_surprise:slam"
+          ],
+          "estimatedDurationMs": 27400
+        },
+        {
+          "sceneId": "CH07_SC03",
+          "chapterId": "CH07",
+          "order": 3,
+          "voiceoverText": "1995 in Singapore. 2008 in Paris. 2021 in Midtown Manhattan. Three different decades, three different instruments, and the exact same systemic detonation.",
+          "narrativeGoal": "[main] Seated presenter links all three decades into one recurring systemic pattern",
+          "visualDescription": "TV-Head presenter seated at desk, both curved hands framing the concept in front of his chest (SIT_05 animated WebM loop, transparent alpha over obsidian backdrop). Presenter's CRT glass remains strictly blank and clean; crisp off-white headline floats cleanly at lower left.",
+          "rollType": "a_roll",
+          "semanticWeight": "main",
+          "aRollPoseId": "SIT_05",
+          "shotType": "a_roll",
+          "pacingMode": "calm",
+          "onScreenHeadline": "Three Decades. One Pattern.",
+          "requiredAssets": [
+            "tv_head_SIT_05_webm"
+          ],
+          "suggestedEngine": "hyperframes",
+          "sfxCues": [
+            "transitions:crt_glitch"
+          ],
+          "estimatedDurationMs": 9400
+        },
+        {
+          "sceneId": "CH07_SC04",
+          "chapterId": "CH07",
+          "order": 4,
+          "voiceoverText": "Strip away the headlines, and every one-man global crisis runs on the exact same three-part formula. First: asymmetric incentive—when massive fees and bonuses arrive today, nobody in the building wants to question where the profits actually come from. Second: shadow leverage—swaps, futures, or hidden error accounts that let one person command tens of billions on a sliver of real capital. Third: blinded counterparties—rival banks and internal risk desks so siloed that nobody sees the full bet until the exit door jams shut. Lock those three gears together, and you don't need a pandemic or a war to crack global finance.",
+          "narrativeGoal": "[main] Crystallize the universal 3-part formula: Asymmetric Incentive + Shadow Leverage + Blinded Counterparties",
+          "visualDescription": "Cardless Cinema triangular diagram forged in crisp white, amber, and crimson light over pure obsidian (#07080A). Each vertex locks into place one by one—'ASYMMETRIC INCENTIVE', 'SHADOW LEVERAGE', 'BLINDED COUNTERPARTIES'—connecting into a glowing crimson fracture ring at the center with zero boxes or UI chrome.",
+          "rollType": "b_roll",
+          "semanticWeight": "main",
+          "shotType": "motion_graphics",
+          "pacingMode": "alternating",
+          "onScreenHeadline": "The Three-Part Crisis Formula",
+          "requiredAssets": [
+            "three_part_formula_triangle_graphic"
+          ],
+          "suggestedEngine": "hyperframes",
+          "sfxCues": [
+            "ui_motion:clicks",
+            "suspense_tension:dark_drone",
+            "impact_surprise:sub_hit"
+          ],
+          "estimatedDurationMs": 42000
+        },
+        {
+          "sceneId": "CH07_SC05",
+          "chapterId": "CH07",
+          "order": 5,
+          "voiceoverText": "Calling Bill Hwang a lone supervillain misses the entire point. He didn't outsmart Wall Street in the dark. Wall Street competed to turn off the lights.",
+          "narrativeGoal": "[main] Standing presenter delivers the central thesis reframing blame from one villain to structural incentives",
+          "visualDescription": "TV-Head presenter standing formally with hands clasped behind his back (STAND_07 transparent cutout over dark studio obsidian with cool cyan left rim light). CRT glass stays completely clean and blank; crisp headline floats high right.",
+          "rollType": "a_roll",
+          "semanticWeight": "main",
+          "aRollPoseId": "STAND_07",
+          "shotType": "a_roll",
+          "pacingMode": "calm",
+          "onScreenHeadline": "Wall Street Cut the Lights",
+          "requiredAssets": [
+            "tv_head_STAND_07_png"
+          ],
+          "suggestedEngine": "hyperframes",
+          "sfxCues": [
+            "environment_ambience:room_tone"
+          ],
+          "estimatedDurationMs": 10800
+        },
+        {
+          "sceneId": "CH07_SC06",
+          "chapterId": "CH07",
+          "order": 6,
+          "voiceoverText": "Picture that quiet New York office one last time. No marble bank lobby. No roaring trading floor. Just one desk, a few glowing screens, and a phone line to competing lenders chasing the same commissions. Total Return Swaps still trade behind closed doors. Family offices still sit outside public hedge fund disclosure. The machinery wasn't dismantled after 2021—it just went quiet again, waiting for the next hungry desk to pull the lever.",
+          "narrativeGoal": "[main] Return visually to the opening image of a single quiet New York office and show the structural loophole remains armed",
+          "visualDescription": "Slow easeInOut push toward a lone dim Manhattan high-rise office window at night, desaturated neo-noir grade (#07080A). Subtle amber monitor glow reflects across empty glass; faint cyan fiber lines pulse invisibly outward across the skyline before fading into darkness.",
+          "rollType": "b_roll",
+          "semanticWeight": "main",
+          "shotType": "video",
+          "pacingMode": "calm",
+          "onScreenHeadline": "The Loophole Stays Open",
+          "requiredAssets": [
+            "quiet_midtown_office_night_broll"
+          ],
+          "suggestedEngine": "hyperframes",
+          "sfxCues": [
+            "environment_ambience:room_tone",
+            "suspense_tension:dark_drone"
+          ],
+          "estimatedDurationMs": 29200
+        },
+        {
+          "sceneId": "CH07_SC07",
+          "chapterId": "CH07",
+          "order": 7,
+          "voiceoverText": "The names change. The institutions change. The formula never does. The only question left isn't whether one man can crack the system—it's who holds the match right now.",
+          "narrativeGoal": "[main] Deliver a haunting, decisive closing reframe leaving the viewer questioning where the next hidden trade sits",
+          "visualDescription": "TV-Head presenter standing in thoughtful silhouette with right index finger resting near the bottom bezel of the CRT head (STAND_08 transparent cutout on pure obsidian black). CRT screen remains completely clean and blank. Slow deliberate hold into silence, cut to black.",
+          "rollType": "a_roll",
+          "semanticWeight": "main",
+          "aRollPoseId": "STAND_08",
+          "shotType": "a_roll",
+          "pacingMode": "shock",
+          "onScreenHeadline": "Who Holds the Match?",
+          "requiredAssets": [
+            "tv_head_STAND_08_png"
+          ],
+          "suggestedEngine": "hyperframes",
+          "sfxCues": [
+            "impact_surprise:sub_hit",
+            "environment_ambience:crt_hum"
+          ],
+          "estimatedDurationMs": 11800
+        }
+      ]
+    }
+  ]
+}

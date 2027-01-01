@@ -1,0 +1,584 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<title>Draw SVG Trace Callout</title>
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html, body, #root {
+    width: 1920px;
+    height: 1080px;
+    overflow: hidden;
+    background: #07080A;
+    font-family: "Space Grotesk", "Inter", "Cairo", sans-serif;
+    -webkit-font-smoothing: antialiased;
+  }
+  #stage {
+    position: relative;
+    width: 1920px;
+    height: 1080px;
+    overflow: hidden;
+  }
+  .bg-light {
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+  }
+  .dot-grid {
+    position: absolute;
+    inset: 0;
+    background-image: radial-gradient(circle, rgba(244, 244, 245, 0.22) 2px, transparent 2.4px);
+    background-size: 48px 48px;
+    background-position: 24px 18px;
+    mask-image: radial-gradient(ellipse 62% 66% at 50% 50%, #000 32%, transparent 100%);
+    -webkit-mask-image: radial-gradient(ellipse 62% 66% at 50% 50%, #000 32%, transparent 100%);
+    pointer-events: none;
+  }
+  #camWrap {
+    position: absolute;
+    inset: 0;
+    transform-origin: 960px 540px;
+    will-change: transform;
+  }
+  #cardBg {
+    position: absolute;
+    left: 400px;
+    top: 210px;
+    width: 1120px;
+    height: 660px;
+    border-radius: 28px;
+    background: linear-gradient(180deg, #161922 0%, #111318 100%);
+    will-change: opacity, box-shadow;
+  }
+  #cardContent {
+    position: absolute;
+    left: 400px;
+    top: 210px;
+    width: 1120px;
+    height: 660px;
+    padding: 50px 64px 44px;
+  }
+  .top-row {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+  }
+  .top-dot {
+    width: 12px;
+    height: 12px;
+    border-radius: 6px;
+  }
+  .eyebrow {
+    font-family: "JetBrains Mono", "IBM Plex Mono", monospace;
+    font-size: 24px;
+    font-weight: 600;
+    letter-spacing: 0.14em;
+    color: #A1A1AA;
+  }
+  .ver-tag {
+    margin-left: auto;
+    font-family: "JetBrains Mono", "IBM Plex Mono", monospace;
+    font-size: 22px;
+    font-weight: 500;
+    color: #71717A;
+  }
+  .left-col {
+    position: absolute;
+    left: 64px;
+    top: 126px;
+    width: 560px;
+  }
+  .card-title {
+    font-size: 64px;
+    font-weight: 650;
+    letter-spacing: -0.03em;
+    color: #A1A1AA;
+    line-height: 1.05;
+  }
+  .stat-box {
+    position: relative;
+    display: inline-block;
+    margin-top: 8px;
+  }
+  .hero-stat {
+    font-size: 186px;
+    font-weight: 800;
+    letter-spacing: -0.055em;
+    color: #F4F4F5;
+    line-height: 0.92;
+  }
+  .card-desc {
+    margin-top: 44px;
+    font-size: 30px;
+    font-weight: 400;
+    line-height: 1.38;
+    color: #A1A1AA;
+  }
+  .chart-label {
+    position: absolute;
+    left: 680px;
+    top: 126px;
+    font-family: "JetBrains Mono", "IBM Plex Mono", monospace;
+    font-size: 20px;
+    font-weight: 600;
+    letter-spacing: 0.12em;
+    color: #71717A;
+  }
+  .bars-box {
+    position: absolute;
+    left: 680px;
+    top: 162px;
+    width: 376px;
+    height: 290px;
+    display: flex;
+    align-items: flex-end;
+    gap: 10px;
+  }
+  .bar-col {
+    flex: 1;
+    height: 100%;
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-end;
+  }
+  .bar-fill {
+    width: 100%;
+    border-radius: 7px;
+  }
+  .bar-labels {
+    position: absolute;
+    left: 680px;
+    top: 464px;
+    width: 376px;
+    display: flex;
+    gap: 10px;
+  }
+  .bar-lbl {
+    flex: 1;
+    text-align: center;
+    font-family: "JetBrains Mono", "IBM Plex Mono", monospace;
+    font-size: 17px;
+    font-weight: 600;
+    color: #71717A;
+  }
+  .footer-row {
+    position: absolute;
+    left: 64px;
+    right: 64px;
+    bottom: 42px;
+    display: flex;
+    align-items: center;
+    gap: 16px;
+  }
+  .footer-line {
+    position: absolute;
+    left: 0;
+    right: 0;
+    top: -24px;
+    height: 1px;
+    background: rgba(255, 255, 255, 0.10);
+  }
+  .footer-mark {
+    width: 44px;
+    height: 44px;
+    border-radius: 10px;
+    background: #1C202B;
+    border: 1px solid rgba(255, 255, 255, 0.14);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+  .footer-name {
+    font-family: "JetBrains Mono", "IBM Plex Mono", monospace;
+    font-size: 24px;
+    font-weight: 700;
+    letter-spacing: 0.08em;
+    color: #F4F4F5;
+  }
+  .footer-meta {
+    font-size: 24px;
+    color: #71717A;
+  }
+  #cardHairline {
+    position: absolute;
+    left: 400px;
+    top: 210px;
+    width: 1120px;
+    height: 660px;
+    border-radius: 28px;
+    border: 1.5px solid rgba(255, 255, 255, 0.14);
+    pointer-events: none;
+  }
+  .vignette {
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    background: radial-gradient(ellipse 75% 75% at 50% 50%, transparent 45%, rgba(0, 0, 0, 0.62) 100%);
+  }
+</style>
+</head>
+<body>
+<div id="root" data-composition-id="draw-svg-trace" data-width="1920" data-height="1080" data-fps="30" data-duration="4.4">
+  <div id="stage">
+    <div id="bgLight" class="bg-light"></div>
+    <div class="dot-grid"></div>
+    <div id="camWrap">
+      <div id="cardBg"></div>
+      <div id="cardContent">
+        <div id="r0" class="top-row">
+          <div id="topDot" class="top-dot"></div>
+          <div id="eyebrowTxt" class="eyebrow"></div>
+          <div id="verTxt" class="ver-tag"></div>
+        </div>
+        <div class="left-col">
+          <div id="r1" class="card-title"></div>
+          <div id="r2" class="stat-box">
+            <div id="heroStatTxt" class="hero-stat"></div>
+            <svg width="300" height="26" viewBox="0 0 300 26" preserveAspectRatio="none" style="position:absolute;left:4px;bottom:-26px;width:calc(100% - 8px);overflow:visible;">
+              <path id="ulMain" d="M4,15 C70,6 150,20 230,9 S290,10 300,8" fill="none" stroke-width="12" stroke-linecap="round" pathLength="1" stroke-dasharray="1" stroke-dashoffset="1" opacity="0.95" />
+              <path id="ulPen" d="M4,15 C70,6 150,20 230,9 S290,10 300,8" fill="none" stroke-width="16" stroke-linecap="round" pathLength="1" stroke-dasharray="0.06 0.94" stroke-dashoffset="0.06" opacity="0" />
+            </svg>
+          </div>
+          <div id="r3" class="card-desc"></div>
+        </div>
+        <div id="r4a" class="chart-label"></div>
+        <div id="barsBox" class="bars-box"></div>
+        <div id="r4b" class="bar-labels"></div>
+        <div id="r5" class="footer-row">
+          <div class="footer-line"></div>
+          <div class="footer-mark">
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="none">
+              <rect x="3" y="3" width="18" height="18" rx="3" stroke="#F4F4F5" stroke-width="2" />
+              <path id="markSlash" d="M7 17 L17 7" stroke="#DC2626" stroke-width="2.6" stroke-linecap="round" />
+            </svg>
+          </div>
+          <div id="footerName" class="footer-name"></div>
+          <div id="footerMeta" class="footer-meta"></div>
+        </div>
+      </div>
+      <div id="cardHairline"></div>
+
+      <svg id="marksSvg" width="1920" height="1080" style="position:absolute;left:0;top:0;overflow:visible;pointer-events:none;"></svg>
+
+      <svg id="traceSvg" width="1120" height="660" style="position:absolute;left:400px;top:210px;overflow:visible;pointer-events:none;">
+        <rect id="traceMain" x="0" y="0" width="1120" height="660" rx="28" fill="none" stroke="#F4F4F5" stroke-width="6" pathLength="1" stroke-dasharray="1" stroke-dashoffset="1" stroke-linecap="round" />
+        <rect id="nib0" x="0" y="0" width="1120" height="660" rx="28" fill="none" stroke="#F4F4F5" stroke-width="6.8" pathLength="1" stroke-dasharray="0.04 0.96" stroke-dashoffset="0.04" stroke-linecap="round" opacity="0" />
+        <rect id="nib1" x="0" y="0" width="1120" height="660" rx="28" fill="none" stroke="#F4F4F5" stroke-width="8.4" pathLength="1" stroke-dasharray="0.024 0.976" stroke-dashoffset="0.024" stroke-linecap="round" opacity="0" />
+        <rect id="nib2" x="0" y="0" width="1120" height="660" rx="28" fill="none" stroke="#F4F4F5" stroke-width="10.2" pathLength="1" stroke-dasharray="0.0112 0.9888" stroke-dashoffset="0.0112" stroke-linecap="round" opacity="0" />
+        <g id="penTip" opacity="0">
+          <circle id="tipHalo" cx="28" cy="0" r="14" fill="rgba(220,38,38,0.32)" />
+          <circle id="tipCore" cx="28" cy="0" r="8" fill="#F4F4F5" />
+          <circle id="tipSpec" cx="26" cy="-2" r="2.2" fill="#FFFFFF" />
+        </g>
+      </svg>
+    </div>
+    <div class="vignette"></div>
+  </div>
+</div>
+
+<script>
+(function () {
+  const DEFAULTS = {
+    durationSec: 4.4,
+    eyebrow: "FORENSIC AUDIT · SUMMARY",
+    versionTag: "EX-04 · 2024",
+    title: "Offshore exposure",
+    heroStat: "87%",
+    description: "Share of holding assets routed through non-disclosing shell entities.",
+    chartTitle: "OUTFLOW · BY QUARTER",
+    footerTitle: "MERIDIAN HOLDINGS",
+    footerMeta: "Verified against Cayman registry",
+    accentColor: "#DC2626",
+    bgColor: "#07080A",
+    bars: [28, 34, 31, 42, 39, 49, 55, 52, 64, 76, 84, 96]
+  };
+
+/*__PROPAGANDA_CONFIG__*/
+  const cfg = Object.assign({}, DEFAULTS, window.__PROPAGANDA_CONFIG__ || {});
+  const dur = Math.max(2.5, Number(cfg.durationSec) || DEFAULTS.durationSec);
+  const bars = Array.isArray(cfg.bars) && cfg.bars.length === 12 ? cfg.bars : DEFAULTS.bars;
+
+  const root = document.getElementById("root");
+  root.setAttribute("data-duration", String(dur));
+  document.documentElement.style.background = cfg.bgColor;
+  document.body.style.background = cfg.bgColor;
+  root.style.background = cfg.bgColor;
+
+  function cubicBezier(p1x, p1y, p2x, p2y) {
+    return function (x) {
+      if (x <= 0) return 0;
+      if (x >= 1) return 1;
+      let t = x;
+      for (let i = 0; i < 8; i++) {
+        const mt = 1 - t;
+        const bx = 3 * mt * mt * t * p1x + 3 * mt * t * t * p2x + t * t * t;
+        const dx = 3 * mt * mt * p1x + 6 * mt * t * (p2x - p1x) + 3 * t * t * (1 - p2x);
+        if (Math.abs(dx) < 1e-6) break;
+        t = Math.max(0, Math.min(1, t - (bx - x) / dx));
+      }
+      const mt = 1 - t;
+      return 3 * mt * mt * t * p1y + 3 * mt * t * t * p2y + t * t * t;
+    };
+  }
+  const easeOut = cubicBezier(0.16, 1, 0.3, 1);
+  const easeIn = cubicBezier(0.55, 0.05, 0.85, 0.15);
+  const easeInOut = cubicBezier(0.65, 0, 0.35, 1);
+  const easeOutIn = cubicBezier(0.15, 0.85, 0.85, 0.15);
+
+  function solveSpring(tSec, stiffness, damping, mass) {
+    if (tSec <= 0) return 0;
+    const m = mass || 1;
+    const w0 = Math.sqrt(stiffness / m);
+    const zeta = damping / (2 * Math.sqrt(stiffness * m));
+    if (zeta < 1) {
+      const wd = w0 * Math.sqrt(1 - zeta * zeta);
+      return 1 - Math.exp(-zeta * w0 * tSec) * (Math.cos(wd * tSec) + (zeta * w0 / wd) * Math.sin(wd * tSec));
+    }
+    return 1 - Math.exp(-w0 * tSec) * (1 + w0 * tSec);
+  }
+
+  function clamp01(v) { return v < 0 ? 0 : v > 1 ? 1 : v; }
+  function ramp(f, start, len, fn) {
+    const p = clamp01((f - start) / Math.max(1e-6, len));
+    return fn ? fn(p) : p;
+  }
+  function hexToRgb(hex) {
+    const h = (hex || "#DC2626").replace("#", "");
+    const n = parseInt(h.length === 3 ? h.split("").map(c => c + c).join("") : h, 16);
+    return [(n >> 16) & 255, (n >> 8) & 255, n & 255];
+  }
+
+  const [ar, ag, ab] = hexToRgb(cfg.accentColor);
+  document.getElementById("bgLight").style.background =
+    `radial-gradient(ellipse 62% 52% at 42% 18%, rgba(${ar},${ag},${ab},0.12) 0%, transparent 64%),` +
+    `radial-gradient(ellipse 50% 45% at 86% 86%, rgba(34,211,238,0.05) 0%, transparent 62%)`;
+
+  document.getElementById("topDot").style.background = cfg.accentColor;
+  document.getElementById("eyebrowTxt").textContent = cfg.eyebrow;
+  document.getElementById("verTxt").textContent = cfg.versionTag;
+  document.getElementById("r1").textContent = cfg.title;
+  document.getElementById("heroStatTxt").textContent = cfg.heroStat;
+  document.getElementById("r3").textContent = cfg.description;
+  document.getElementById("r4a").textContent = cfg.chartTitle;
+  document.getElementById("footerName").textContent = cfg.footerTitle;
+  document.getElementById("footerMeta").textContent = cfg.footerMeta;
+  document.getElementById("markSlash").setAttribute("stroke", cfg.accentColor);
+  document.getElementById("ulMain").setAttribute("stroke", cfg.accentColor);
+  document.getElementById("ulPen").setAttribute("stroke", cfg.accentColor);
+  document.getElementById("tipHalo").setAttribute("fill", `rgba(${ar},${ag},${ab},0.36)`);
+
+  const barsBox = document.getElementById("barsBox");
+  const barLabels = document.getElementById("r4b");
+  const barEls = [];
+  const months = ["1", "2", "3", "4", "5", "6", "7", "8", "9", "10", "11", "12"];
+  for (let i = 0; i < 12; i++) {
+    const col = document.createElement("div");
+    col.className = "bar-col";
+    const fill = document.createElement("div");
+    fill.className = "bar-fill";
+    const hot = i >= 9;
+    fill.style.background = hot
+      ? `linear-gradient(180deg, #F87171 0%, ${cfg.accentColor} 100%)`
+      : "rgba(244, 244, 245, 0.14)";
+    fill.style.opacity = hot ? String(0.65 + (i - 9) * 0.17) : "1";
+    fill.style.height = "0%";
+    col.appendChild(fill);
+    barsBox.appendChild(col);
+    barEls.push(fill);
+
+    const lbl = document.createElement("div");
+    lbl.className = "bar-lbl";
+    lbl.textContent = months[i];
+    if (hot) lbl.style.color = cfg.accentColor;
+    barLabels.appendChild(lbl);
+  }
+
+  // Crop marks SVG
+  const CW = 1120, CH = 660, CX = 400, CY = 210, RX = 28;
+  const svgNS = "http://www.w3.org/2000/svg";
+  const marksSvg = document.getElementById("marksSvg");
+  const cornersSpec = [
+    [CX, CY, -1, -1],
+    [CX + CW, CY, 1, -1],
+    [CX + CW, CY + CH, 1, 1],
+    [CX, CY + CH, -1, 1]
+  ];
+  const markGroups = cornersSpec.map(() => {
+    const g = document.createElementNS(svgNS, "g");
+    g.setAttribute("stroke", "#A1A1AA");
+    g.setAttribute("stroke-width", "2.5");
+    g.setAttribute("stroke-linecap", "round");
+    const l1 = document.createElementNS(svgNS, "line");
+    const l2 = document.createElementNS(svgNS, "line");
+    const dot = document.createElementNS(svgNS, "circle");
+    dot.setAttribute("r", "4");
+    dot.setAttribute("fill", cfg.accentColor);
+    dot.setAttribute("stroke", "none");
+    g.appendChild(l1); g.appendChild(l2); g.appendChild(dot);
+    marksSvg.appendChild(g);
+    return { l1, l2, dot };
+  });
+
+  function rrPoint(u, x, y, w, h, r) {
+    const sx = w - 2 * r, sy = h - 2 * r, arc = (Math.PI * r) / 2;
+    const Ltot = 2 * sx + 2 * sy + 4 * arc;
+    let s = (((u % 1) + 1) % 1) * Ltot;
+    const segs = [
+      [sx, k => [x + r + k * sx, y]],
+      [arc, k => [x + w - r + r * Math.sin((k * Math.PI) / 2), y + r - r * Math.cos((k * Math.PI) / 2)]],
+      [sy, k => [x + w, y + r + k * sy]],
+      [arc, k => [x + w - r + r * Math.cos((k * Math.PI) / 2), y + h - r + r * Math.sin((k * Math.PI) / 2)]],
+      [sx, k => [x + w - r - k * sx, y + h]],
+      [arc, k => [x + r - r * Math.sin((k * Math.PI) / 2), y + h - r + r * Math.cos((k * Math.PI) / 2)]],
+      [sy, k => [x, y + h - r - k * sy]],
+      [arc, k => [x + r - r * Math.cos((k * Math.PI) / 2), y + r - r * Math.sin((k * Math.PI) / 2)]]
+    ];
+    for (let i = 0; i < segs.length; i++) {
+      if (s <= segs[i][0]) return segs[i][1](segs[i][0] > 0 ? s / segs[i][0] : 0);
+      s -= segs[i][0];
+    }
+    return [x + r, y];
+  }
+
+  const camWrap = document.getElementById("camWrap");
+  const cardBg = document.getElementById("cardBg");
+  const cardHairline = document.getElementById("cardHairline");
+  const traceSvg = document.getElementById("traceSvg");
+  const traceMain = document.getElementById("traceMain");
+  const nibs = [
+    { el: document.getElementById("nib0"), len: 0.04 },
+    { el: document.getElementById("nib1"), len: 0.024 },
+    { el: document.getElementById("nib2"), len: 0.0112 }
+  ];
+  const penTip = document.getElementById("penTip");
+  const tipHalo = document.getElementById("tipHalo");
+  const tipCore = document.getElementById("tipCore");
+  const tipSpec = document.getElementById("tipSpec");
+  const ulMain = document.getElementById("ulMain");
+  const ulPen = document.getElementById("ulPen");
+
+  const riseEls = [
+    { el: document.getElementById("r0"), k: 0 },
+    { el: document.getElementById("r1"), k: 1 },
+    { el: document.getElementById("r2"), k: 2 },
+    { el: document.getElementById("r3"), k: 3 },
+    { el: document.getElementById("r4a"), k: 4 },
+    { el: document.getElementById("r4b"), k: 4 },
+    { el: document.getElementById("r5"), k: 5 }
+  ];
+
+  function seek(tSec) {
+    const clamped = Math.max(0, Math.min(dur, tSec));
+    const frame = (clamped / dur) * 132;
+
+    const p = ramp(frame, 10, 40, easeInOut);
+    const flash = frame < 52 ? ramp(frame, 50, 2) : 1 - ramp(frame, 52, 6, easeOut);
+    const strokeW = 6 + flash * 5;
+    const strokeColor = flash > 0.45 ? cfg.accentColor : "#F4F4F5";
+
+    const traceOp = 1 - ramp(frame, 56, 10);
+    const borderOp = 1 - traceOp;
+    const lift = ramp(frame, 50, 22, easeOut);
+
+    const push = 1 + 0.009 * ramp(frame, 60, 72, easeInOut);
+    camWrap.style.transform = `scale(${push.toFixed(5)})`;
+
+    cardBg.style.opacity = ramp(frame, 50, 10, easeOut).toFixed(4);
+    const shBlur = 12 + lift * 56;
+    const shY = 6 + lift * 28;
+    cardBg.style.boxShadow = `inset 0 1px 0 rgba(255,255,255,0.12), 0 ${shY.toFixed(1)}px ${shBlur.toFixed(1)}px rgba(0,0,0,0.72)`;
+    cardHairline.style.opacity = borderOp.toFixed(4);
+
+    // Staggered content rise
+    for (let i = 0; i < riseEls.length; i++) {
+      const item = riseEls[i];
+      const t = ramp(frame, 52 + item.k * 3, 12, easeOut);
+      item.el.style.opacity = t.toFixed(4);
+      item.el.style.transform = `translateY(${((1 - t) * 14).toFixed(2)}px)`;
+      item.el.style.filter = t < 0.995 ? `blur(${((1 - t) * 6).toFixed(2)}px)` : "none";
+    }
+
+    const barsVis = ramp(frame, 61, 12, easeOut) > 0 ? 1 : 0;
+    barsBox.style.opacity = String(barsVis);
+    for (let i = 0; i < 12; i++) {
+      const g = ramp(frame, 56 + i * 1.5, 14, easeOut);
+      barEls[i].style.height = (bars[i] * g).toFixed(2) + "%";
+    }
+
+    // Crop marks
+    const marksPop = ramp(frame, 50, 10, easeOut);
+    const marksOp = 1 - ramp(frame, 52, 12, easeOut);
+    marksSvg.style.opacity = marksOp.toFixed(4);
+    if (marksOp > 0.001) {
+      for (let k = 0; k < 4; k++) {
+        const [x, y, sx, sy] = cornersSpec[k];
+        const t = ramp(frame, k * 2, 12, easeOut);
+        const off = 26 + 22 * marksPop;
+        const len = 54 * t;
+        const ox = x + sx * off, oy = y + sy * off;
+        const mg = markGroups[k];
+        mg.l1.setAttribute("x1", ox.toFixed(1)); mg.l1.setAttribute("y1", oy.toFixed(1));
+        mg.l1.setAttribute("x2", (ox - sx * len).toFixed(1)); mg.l1.setAttribute("y2", oy.toFixed(1));
+        mg.l1.setAttribute("opacity", t.toFixed(3));
+        mg.l2.setAttribute("x1", ox.toFixed(1)); mg.l2.setAttribute("y1", oy.toFixed(1));
+        mg.l2.setAttribute("x2", ox.toFixed(1)); mg.l2.setAttribute("y2", (oy - sy * len).toFixed(1));
+        mg.l2.setAttribute("opacity", t.toFixed(3));
+        mg.dot.setAttribute("cx", ox.toFixed(1)); mg.dot.setAttribute("cy", oy.toFixed(1));
+        mg.dot.setAttribute("opacity", t.toFixed(3));
+      }
+    }
+
+    // Perimeter trace + pen tip
+    traceSvg.style.opacity = traceOp.toFixed(4);
+    traceMain.setAttribute("stroke", strokeColor);
+    traceMain.setAttribute("stroke-width", strokeW.toFixed(2));
+    traceMain.setAttribute("stroke-dashoffset", (1 - p).toFixed(4));
+
+    let penOp = 0;
+    if (p > 0 && p < 0.995) {
+      penOp = p < 0.02 ? p / 0.02 : p > 0.97 ? (0.995 - p) / 0.025 : 1;
+    }
+    for (let k = 0; k < nibs.length; k++) {
+      nibs[k].el.setAttribute("opacity", penOp.toFixed(3));
+      nibs[k].el.setAttribute("stroke-dashoffset", (nibs[k].len - p).toFixed(4));
+    }
+    penTip.setAttribute("opacity", penOp.toFixed(3));
+    if (penOp > 0.001) {
+      const [nx, ny] = rrPoint(p, 0, 0, CW, CH, RX);
+      tipHalo.setAttribute("cx", nx.toFixed(2)); tipHalo.setAttribute("cy", ny.toFixed(2));
+      tipCore.setAttribute("cx", nx.toFixed(2)); tipCore.setAttribute("cy", ny.toFixed(2));
+      tipSpec.setAttribute("cx", (nx - 2).toFixed(2)); tipSpec.setAttribute("cy", (ny - 2).toFixed(2));
+    }
+
+    // Crimson hand-drawn underline (74 -> 92f)
+    const up = ramp(frame, 74, 18, easeOut);
+    ulMain.setAttribute("stroke-dashoffset", (1 - up).toFixed(4));
+    ulMain.setAttribute("opacity", up > 0.001 ? "0.95" : "0");
+    let upenOp = 0;
+    if (up > 0 && up < 0.99) {
+      upenOp = up < 0.04 ? up / 0.04 : up > 0.92 ? (0.99 - up) / 0.07 : 1;
+    }
+    ulPen.setAttribute("opacity", upenOp.toFixed(3));
+    ulPen.setAttribute("stroke-dashoffset", (0.06 - up).toFixed(4));
+  }
+
+  let curTime = 0;
+  let isPaused = true;
+  const tl = {
+    seek(t) { curTime = t; seek(t); return tl; },
+    time(t) { if (t === undefined) return curTime; return tl.seek(t); },
+    progress(p) { if (p === undefined) return curTime / dur; return tl.seek(p * dur); },
+    duration() { return dur; },
+    totalDuration() { return dur; },
+    pause() { isPaused = true; return tl; },
+    paused(v) { if (v === undefined) return isPaused; isPaused = !!v; return tl; }
+  };
+
+  window.__timelines = window.__timelines || {};
+  window.__timelines["draw-svg-trace"] = tl;
+  window.__hf = { seek };
+  seek(0);
+})();
+</script>
+</body>
+</html>

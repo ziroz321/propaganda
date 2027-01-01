@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="ar">
+  <head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=1080, height=1440">
+    <title>Maxsell Video Captions</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@700;800;900&display=swap" rel="stylesheet">
+    <script src="https://cdn.jsdelivr.net/npm/gsap@3.14.2/dist/gsap.min.js"></script>
+    <style>
+      * {
+        box-sizing: border-box;
+      }
+      html, body {
+        margin: 0;
+        padding: 0;
+        width: 1080px;
+        height: 1440px;
+        background-color: #000000;
+        overflow: hidden;
+        font-family: 'Cairo', system-ui, -apple-system, sans-serif;
+      }
+
+      #master-root {
+        position: relative;
+        width: 1080px;
+        height: 1440px;
+        overflow: hidden;
+      }
+
+      .clip {
+        position: absolute;
+        inset: 0;
+        width: 1080px;
+        height: 1440px;
+        overflow: hidden;
+      }
+
+      #video-bg {
+        width: 1080px;
+        height: 1440px;
+        object-fit: cover;
+      }
+    </style>
+  </head>
+  <body>
+    <div id="master-root" class="clip" data-composition-id="hyper" data-width="1080" data-height="1440" data-start="0" data-duration="33.51">
+      <!-- Main Video Layer -->
+      <video id="video-bg" class="clip" src="assets/202610141043.mp4" data-start="0" data-duration="33.51" data-has-audio="true" playsinline preload="auto"></video>
+
+      <!-- Captions Overlay Layer -->
+      <div id="captions-overlay" class="clip" data-composition-id="captions" data-composition-src="compositions/captions.html" data-track-kind="captions" data-start="0" data-duration="33.51"></div>
+    </div>
+
+    <script>
+      (function() {
+        const masterTl = gsap.timeline({ paused: true });
+        window.__timelines = window.__timelines || {};
+        window.__timelines["hyper"] = masterTl;
+      })();
+    </script>
+  </body>
+</html>

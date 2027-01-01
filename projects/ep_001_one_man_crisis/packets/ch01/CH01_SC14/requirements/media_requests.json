@@ -1,0 +1,14 @@
+{
+  "schemaVersion": "propaganda.media-requests.v1",
+  "sceneId": "CH01_SC14",
+  "chapterId": "CH01",
+  "requests": [
+    {
+      "requestId": "CH01_SC14_BG",
+      "slotRole": "background_video",
+      "assetType": "stock_video",
+      "query": "system_diagram",
+      "rationale": "Contextual visual backing for system_diagram (CH01_SC14)."
+    }
+  ]
+}

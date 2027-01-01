@@ -1,0 +1,15 @@
+{
+  "updatedAt": "2026-12-31T11:38:53.785Z",
+  "count": 1,
+  "entries": [
+    {
+      "timestamp": "2026-12-31T11:38:48.436Z",
+      "segmentId": "blind_120_165",
+      "atMs": 400,
+      "action": "swap",
+      "fromSfxId": "cam_lens_move_ov_01",
+      "toSfxId": "cam_air_pan_ov_01",
+      "gainDb": -12
+    }
+  ]
+}

@@ -1,0 +1,13 @@
+Rewind to 1995 on Singapore's SIMEX exchange. One derivatives trader, Nick Leeson, buries unauthorized Nikkei futures and options losses inside a secret five-digit ledger: Error Account 88888. By the time the hole is exposed, the direct loss hits £827 million—climbing toward roughly £927 million at final closeout. Barings Bank, a 233-year-old British institution that survived wars and revolutions, plunges into insolvency overnight and is sold to ING for a single pound.
+
+Fast-forward to 2008 in Paris. On Société Générale's Delta One desk, a single trader named Jérôme Kerviel amasses €50 billion in unauthorized directional bets, masking his true exposure behind fictitious offsetting trades so internal risk screens stay quiet. When the bank uncovers the hidden book in the middle of the 2008 downturn, a frantic three-day emergency liquidation locks in a €4.9 billion loss—€4.82 billion net.
+
+1995 in Singapore. 2008 in Paris. 2021 in Midtown Manhattan. Three different decades, three different instruments, and the exact same systemic detonation.
+
+Strip away the headlines, and every one-man global crisis runs on the exact same three-part formula. First: asymmetric incentive—when massive fees and bonuses arrive today, nobody in the building wants to question where the profits actually come from. Second: shadow leverage—swaps, futures, or hidden error accounts that let one person command tens of billions on a sliver of real capital. Third: blinded counterparties—rival banks and internal risk desks so siloed that nobody sees the full bet until the exit door jams shut. Lock those three gears together, and you don't need a pandemic or a war to crack global finance.
+
+Calling Bill Hwang a lone supervillain misses the entire point. He didn't outsmart Wall Street in the dark. Wall Street competed to turn off the lights.
+
+Picture that quiet New York office one last time. No marble bank lobby. No roaring trading floor. Just one desk, a few glowing screens, and a phone line to competing lenders chasing the same commissions. Total Return Swaps still trade behind closed doors. Family offices still sit outside public hedge fund disclosure. The machinery wasn't dismantled after 2021—it just went quiet again, waiting for the next hungry desk to pull the lever.
+
+The names change. The institutions change. The formula never does. The only question left isn't whether one man can crack the system—it's who holds the match right now.

@@ -1,0 +1,87 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "type": "object",
+  "properties": {
+    "schemaVersion": {
+      "default": "propaganda.media-requests.v1",
+      "type": "string",
+      "const": "propaganda.media-requests.v1"
+    },
+    "sceneId": {
+      "type": "string",
+      "minLength": 1
+    },
+    "chapterId": {
+      "type": "string",
+      "minLength": 1
+    },
+    "requests": {
+      "minItems": 1,
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "requestId": {
+            "type": "string",
+            "minLength": 1
+          },
+          "slotRole": {
+            "type": "string",
+            "enum": [
+              "background_video",
+              "hero_plate",
+              "aroll_clip",
+              "aroll_standing_png",
+              "overlay_graphic"
+            ]
+          },
+          "assetType": {
+            "type": "string",
+            "enum": [
+              "stock_video",
+              "stock_image",
+              "brand_kit_aroll",
+              "brand_kit_standing",
+              "hero_local",
+              "flow_i2v"
+            ]
+          },
+          "query": {
+            "type": "string"
+          },
+          "brandKitRef": {
+            "type": "string"
+          },
+          "localRef": {
+            "type": "string"
+          },
+          "arollOffsetSec": {
+            "type": "number",
+            "minimum": 0
+          },
+          "arollMirrored": {
+            "type": "boolean"
+          },
+          "rationale": {
+            "type": "string",
+            "minLength": 1
+          }
+        },
+        "required": [
+          "requestId",
+          "slotRole",
+          "assetType",
+          "rationale"
+        ],
+        "additionalProperties": false
+      }
+    }
+  },
+  "required": [
+    "schemaVersion",
+    "sceneId",
+    "chapterId",
+    "requests"
+  ],
+  "additionalProperties": false
+}

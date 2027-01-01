@@ -1,0 +1,107 @@
+{
+  "schema": "propaganda.layers-manifest.v1",
+  "layers_dir": "C:\\Users\\moh15\\propaganda\\projects\\test_flow_pipeline\\assets\\scene1\\layers",
+  "layer_count": 5,
+  "layers": [
+    {
+      "file": "layer_00_background.jpg",
+      "is_background": true,
+      "w_px": 2720,
+      "h_px": 1530,
+      "cx_pct": 50.0,
+      "cy_pct": 50.0,
+      "cx_1920": 960.0,
+      "cy_1080": 540.0,
+      "bbox_pct": {
+        "x": 0.0,
+        "y": 0.0,
+        "w": 100.0,
+        "h": 100.0,
+        "y2": 100.0
+      },
+      "area_pct": 100.0,
+      "callout_side": "top",
+      "z_plane": -60
+    },
+    {
+      "file": "layer_01_fg1.png",
+      "is_background": false,
+      "w_px": 2720,
+      "h_px": 1530,
+      "cx_pct": 23.38,
+      "cy_pct": 75.0,
+      "cx_1920": 448.9,
+      "cy_1080": 810.0,
+      "bbox_pct": {
+        "x": 7.13,
+        "y": 56.8,
+        "w": 32.5,
+        "h": 36.41,
+        "y2": 93.2
+      },
+      "area_pct": 11.83,
+      "callout_side": "left",
+      "z_plane": 78
+    },
+    {
+      "file": "layer_02_fg2.png",
+      "is_background": false,
+      "w_px": 2720,
+      "h_px": 1530,
+      "cx_pct": 50.0,
+      "cy_pct": 52.19,
+      "cx_1920": 960.0,
+      "cy_1080": 563.7,
+      "bbox_pct": {
+        "x": 38.2,
+        "y": 31.63,
+        "w": 23.6,
+        "h": 41.11,
+        "y2": 72.75
+      },
+      "area_pct": 9.7,
+      "callout_side": "top",
+      "z_plane": 38
+    },
+    {
+      "file": "layer_03_fg3.png",
+      "is_background": false,
+      "w_px": 2720,
+      "h_px": 1530,
+      "cx_pct": 79.6,
+      "cy_pct": 31.93,
+      "cx_1920": 1528.3,
+      "cy_1080": 344.8,
+      "bbox_pct": {
+        "x": 65.96,
+        "y": 4.58,
+        "w": 27.28,
+        "h": 54.71,
+        "y2": 59.28
+      },
+      "area_pct": 14.92,
+      "callout_side": "right",
+      "z_plane": 18
+    },
+    {
+      "file": "layer_04_fg4.png",
+      "is_background": false,
+      "w_px": 2720,
+      "h_px": 1530,
+      "cx_pct": 75.83,
+      "cy_pct": 75.95,
+      "cx_1920": 1455.9,
+      "cy_1080": 820.3,
+      "bbox_pct": {
+        "x": 60.37,
+        "y": 60.39,
+        "w": 30.92,
+        "h": 31.11,
+        "y2": 91.5
+      },
+      "area_pct": 9.62,
+      "callout_side": "right",
+      "z_plane": 58
+    }
+  ]
+}

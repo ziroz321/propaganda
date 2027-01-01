@@ -1,0 +1,90 @@
+{
+  "projectId": "ref_en_001",
+  "referenceSource": {
+    "title": "reference",
+    "localPath": "C:\\Users\\moh15\\propaganda\\projects\\ref_en_001\\source\\reference.mp4",
+    "durationSec": 983.365,
+    "width": 854,
+    "height": 480,
+    "fps": 29.97
+  },
+  "pacing": {
+    "totalShots": 124,
+    "cutsPerMinute": 7.57,
+    "avgShotSec": 7.93,
+    "medianShotSec": 4.35,
+    "minShotSec": 0.5,
+    "maxShotSec": 70.67,
+    "fastCutSharePct": 34.7,
+    "mediumShotSharePct": 32.3,
+    "longHoldSharePct": 33.1
+  },
+  "visualTone": {
+    "avgLuma": 104.39,
+    "avgContrast": 50.83,
+    "avgSaturation": 75.5,
+    "theme": "balanced_editorial",
+    "palette": [
+      {
+        "hex": "#13181F",
+        "sharePct": 22.39,
+        "role": "background"
+      },
+      {
+        "hex": "#827771",
+        "sharePct": 19.28,
+        "role": "primary"
+      },
+      {
+        "hex": "#373131",
+        "sharePct": 16.76,
+        "role": "secondary"
+      },
+      {
+        "hex": "#ACB6B5",
+        "sharePct": 16.45,
+        "role": "accent"
+      },
+      {
+        "hex": "#6B423A",
+        "sharePct": 12.95,
+        "role": "accent"
+      },
+      {
+        "hex": "#E6DFD8",
+        "sharePct": 12.17,
+        "role": "accent"
+      }
+    ]
+  },
+  "rules": {
+    "recommendedBeatRangeSec": [
+      3.0,
+      11.1
+    ],
+    "cardlessCinema": true,
+    "forbidDevAndEnglishJunkLabels": true,
+    "zeroMusic": true,
+    "cameraSafety": {
+      "maxZoom": 1.1,
+      "maxPanX": 36,
+      "maxPanY": 20,
+      "minSafePaddingPx": 56
+    },
+    "typographyNotes": [],
+    "transitionNotes": [],
+    "compositionNotes": []
+  },
+  "artifacts": {
+    "contactSheetPath": "C:\\Users\\moh15\\propaganda\\projects\\ref_en_001\\analysis\\contact_sheets\\reference-sheet.jpg",
+    "scenesJsonPath": "C:\\Users\\moh15\\propaganda\\projects\\ref_en_001\\analysis\\scenes.json",
+    "sourceJsonPath": "C:\\Users\\moh15\\propaganda\\projects\\ref_en_001\\analysis\\source.json"
+  },
+  "meta": {
+    "schemaVersion": "1.0.0",
+    "version": 1,
+    "parentVersion": null,
+    "updatedAt": "2026-12-30T13:45:48.633653+00:00",
+    "updatedBy": "analyze_reference.py"
+  }
+}

@@ -1,0 +1,7 @@
+file 'C:/Users/moh15/propaganda/projects/ep_001_one_man_crisis/renders/ch01_final_360p.mp4'
+file 'C:/Users/moh15/propaganda/projects/ep_001_one_man_crisis/renders/ch02_final_360p.mp4'
+file 'C:/Users/moh15/propaganda/projects/ep_001_one_man_crisis/renders/ch03_final_360p.mp4'
+file 'C:/Users/moh15/propaganda/projects/ep_001_one_man_crisis/renders/ch04_final_360p.mp4'
+file 'C:/Users/moh15/propaganda/projects/ep_001_one_man_crisis/renders/ch05_final_360p.mp4'
+file 'C:/Users/moh15/propaganda/projects/ep_001_one_man_crisis/renders/ch06_final_360p.mp4'
+file 'C:/Users/moh15/propaganda/projects/ep_001_one_man_crisis/renders/ch07_final_360p.mp4'

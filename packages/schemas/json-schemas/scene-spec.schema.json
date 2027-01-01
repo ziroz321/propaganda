@@ -1,0 +1,285 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "type": "object",
+  "properties": {
+    "schemaVersion": {
+      "default": "propaganda.scene-spec.v1",
+      "type": "string",
+      "const": "propaganda.scene-spec.v1"
+    },
+    "sceneId": {
+      "type": "string",
+      "minLength": 1
+    },
+    "chapterId": {
+      "type": "string",
+      "minLength": 1
+    },
+    "orderIndex": {
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 9007199254740991
+    },
+    "isHook": {
+      "default": false,
+      "type": "boolean"
+    },
+    "startSec": {
+      "type": "number",
+      "minimum": 0
+    },
+    "endSec": {
+      "type": "number",
+      "exclusiveMinimum": 0
+    },
+    "durationSec": {
+      "type": "number",
+      "exclusiveMinimum": 0
+    },
+    "narrationText": {
+      "type": "string",
+      "minLength": 1
+    },
+    "clauses": {
+      "minItems": 1,
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "clauseIndex": {
+            "type": "integer",
+            "minimum": 0,
+            "maximum": 9007199254740991
+          },
+          "text": {
+            "type": "string",
+            "minLength": 1
+          },
+          "startSec": {
+            "type": "number",
+            "minimum": 0
+          },
+          "endSec": {
+            "type": "number",
+            "minimum": 0
+          },
+          "wordCount": {
+            "type": "integer",
+            "minimum": 0,
+            "maximum": 9007199254740991
+          }
+        },
+        "required": [
+          "clauseIndex",
+          "text",
+          "startSec",
+          "endSec",
+          "wordCount"
+        ],
+        "additionalProperties": false
+      }
+    },
+    "entities": {
+      "default": [],
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "text": {
+            "type": "string",
+            "minLength": 1
+          },
+          "label": {
+            "type": "string",
+            "minLength": 1
+          },
+          "startSec": {
+            "type": "number",
+            "minimum": 0
+          },
+          "endSec": {
+            "type": "number",
+            "minimum": 0
+          }
+        },
+        "required": [
+          "text",
+          "label",
+          "startSec",
+          "endSec"
+        ],
+        "additionalProperties": false
+      }
+    },
+    "sceneType": {
+      "type": "string",
+      "enum": [
+        "hook_montage",
+        "aroll_studio",
+        "evidence_dossier",
+        "data_chart_crash",
+        "system_diagram",
+        "kinetic_statement",
+        "cinematic_broll",
+        "software_terminal"
+      ]
+    },
+    "selectedTemplateId": {
+      "type": "string"
+    },
+    "buildMode": {
+      "type": "string",
+      "enum": [
+        "template",
+        "custom"
+      ]
+    },
+    "activationRatio": {
+      "type": "number",
+      "minimum": 0,
+      "maximum": 1
+    },
+    "cutRatio": {
+      "type": "number",
+      "minimum": 0,
+      "maximum": 1
+    },
+    "rawTriggers": {
+      "default": [],
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "triggerId": {
+            "type": "string",
+            "minLength": 1
+          },
+          "timeSec": {
+            "type": "number",
+            "minimum": 0
+          },
+          "localTimeSec": {
+            "type": "number",
+            "minimum": 0
+          },
+          "word": {
+            "type": "string",
+            "minLength": 1
+          },
+          "source": {
+            "type": "string",
+            "enum": [
+              "numeric_fact",
+              "entity_mention",
+              "contrast_pivot",
+              "dramatic_pause",
+              "clause_boundary"
+            ]
+          },
+          "weight": {
+            "type": "number",
+            "minimum": 0,
+            "maximum": 1
+          },
+          "entityLabel": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "triggerId",
+          "timeSec",
+          "localTimeSec",
+          "word",
+          "source",
+          "weight"
+        ],
+        "additionalProperties": false
+      }
+    },
+    "activeTriggers": {
+      "default": [],
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "triggerId": {
+            "type": "string",
+            "minLength": 1
+          },
+          "timeSec": {
+            "type": "number",
+            "minimum": 0
+          },
+          "localTimeSec": {
+            "type": "number",
+            "minimum": 0
+          },
+          "word": {
+            "type": "string",
+            "minLength": 1
+          },
+          "source": {
+            "type": "string",
+            "enum": [
+              "numeric_fact",
+              "entity_mention",
+              "contrast_pivot",
+              "dramatic_pause",
+              "clause_boundary"
+            ]
+          },
+          "weight": {
+            "type": "number",
+            "minimum": 0,
+            "maximum": 1
+          },
+          "entityLabel": {
+            "type": "string"
+          },
+          "kind": {
+            "type": "string",
+            "enum": [
+              "shot_cut",
+              "in_scene_motion"
+            ]
+          },
+          "motionHint": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "triggerId",
+          "timeSec",
+          "localTimeSec",
+          "word",
+          "source",
+          "weight",
+          "kind"
+        ],
+        "additionalProperties": false
+      }
+    },
+    "pauseAfterMs": {
+      "default": 0,
+      "type": "number",
+      "minimum": 0
+    }
+  },
+  "required": [
+    "schemaVersion",
+    "sceneId",
+    "chapterId",
+    "orderIndex",
+    "isHook",
+    "startSec",
+    "endSec",
+    "durationSec",
+    "narrationText",
+    "clauses",
+    "entities",
+    "rawTriggers",
+    "activeTriggers",
+    "pauseAfterMs"
+  ],
+  "additionalProperties": false
+}

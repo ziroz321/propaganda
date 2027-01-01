@@ -1,0 +1,3207 @@
+{
+  "projectId": "ep_001_one_man_crisis",
+  "chapters": [
+    {
+      "chapterId": "CH06",
+      "mode": "automatic_tts",
+      "rawAudioPath": "C:\\Users\\moh15\\propaganda\\projects\\ep_001_one_man_crisis\\audio\\chapters\\ch06_vo_raw.wav",
+      "processedAudioPath": "C:\\Users\\moh15\\propaganda\\projects\\ep_001_one_man_crisis\\audio\\chapters\\ch06_vo.wav",
+      "audioSha256": "7a834381fe1ccd9c457263ac0f765c66e0cd334b686dfd6346ec6f6bfda75a61",
+      "actualDurationMs": 215540,
+      "silences": [
+        {
+          "startMs": 1950,
+          "endMs": 2220,
+          "classification": "natural_pause",
+          "removed": false
+        },
+        {
+          "startMs": 4010,
+          "endMs": 4670,
+          "classification": "dramatic_pause",
+          "removed": false
+        },
+        {
+          "startMs": 6230,
+          "endMs": 6500,
+          "classification": "natural_pause",
+          "removed": false
+        },
+        {
+          "startMs": 11110,
+          "endMs": 11710,
+          "classification": "natural_pause",
+          "removed": false
+        },
+        {
+          "startMs": 16140,
+          "endMs": 16600,
+          "classification": "natural_pause",
+          "removed": false
+        },
+        {
+          "startMs": 17430,
+          "endMs": 17890,
+          "classification": "natural_pause",
+          "removed": false
+        },
+        {
+          "startMs": 18870,
+          "endMs": 19560,
+          "classification": "dramatic_pause",
+          "removed": false
+        },
+        {
+          "startMs": 22040,
+          "endMs": 22300,
+          "classification": "natural_pause",
+          "removed": false
+        },
+        {
+          "startMs": 23990,
+          "endMs": 24650,
+          "classification": "dramatic_pause",
+          "removed": false
+        },
+        {
+          "startMs": 28240,
+          "endMs": 28890,
+          "classification": "dramatic_pause",
+          "removed": false
+        },
+        {
+          "startMs": 32390,
+          "endMs": 33030,
+          "classification": "natural_pause",
+          "removed": false
+        },
+        {
+          "startMs": 38550,
+          "endMs": 39140,
+          "classification": "natural_pause",
+          "removed": false
+        },
+        {
+          "startMs": 44650,
+          "endMs": 45690,
+          "classification": "dramatic_pause",
+          "removed": false
+        },
+        {
+          "startMs": 46650,
+          "endMs": 47130,
+          "classification": "natural_pause",
+          "removed": false
+        },
+        {
+          "startMs": 49750,
+          "endMs": 50070,
+          "classification": "natural_pause",
+          "removed": false
+        },
+        {
+          "startMs": 53850,
+          "endMs": 55130,
+          "classification": "dramatic_pause",
+          "removed": false
+        },
+        {
+          "startMs": 56960,
+          "endMs": 57490,
+          "classification": "natural_pause",
+          "removed": false
+        },
+        {
+          "startMs": 60680,
+          "endMs": 61050,
+          "classification": "natural_pause",
+          "removed": false
+        },
+        {
+          "startMs": 63590,
+          "endMs": 64420,
+          "classification": "dramatic_pause",
+          "removed": false
+        },
+        {
+          "startMs": 66230,
+          "endMs": 66750,
+          "classification": "natural_pause",
+          "removed": false
+        },
+        {
+          "startMs": 67580,
+          "endMs": 68460,
+          "classification": "dramatic_pause",
+          "removed": false
+        },
+        {
+          "startMs": 69230,
+          "endMs": 69730,
+          "classification": "natural_pause",
+          "removed": false
+        },
+        {
+          "startMs": 71850,
+          "endMs": 72480,
+          "classification": "natural_pause",
+          "removed": false
+        },
+        {
+          "startMs": 72530,
+          "endMs": 72890,
+          "classification": "natural_pause",
+          "removed": false
+        },
+        {
+          "startMs": 77350,
+          "endMs": 77750,
+          "classification": "natural_pause",
+          "removed": false
+        },
+        {
+          "startMs": 82390,
+          "endMs": 83250,
+          "classification": "dramatic_pause",
+          "removed": false
+        },
+        {
+          "startMs": 85710,
+          "endMs": 86040,
+          "classification": "natural_pause",
+          "removed": false
+        },
+        {
+          "startMs": 87440,
+          "endMs": 88110,
+          "classification": "dramatic_pause",
+          "removed": false
+        },
+        {
+          "startMs": 91440,
+          "endMs": 92030,
+          "classification": "natural_pause",
+          "removed": false
+        },
+        {
+          "startMs": 93540,
+          "endMs": 94430,
+          "classification": "dramatic_pause",
+          "removed": false
+        },
+        {
+          "startMs": 97700,
+          "endMs": 98470,
+          "classification": "dramatic_pause",
+          "removed": false
+        },
+        {
+          "startMs": 100070,
+          "endMs": 100330,
+          "classification": "natural_pause",
+          "removed": false
+        },
+        {
+          "startMs": 102500,
+          "endMs": 103320,
+          "classification": "dramatic_pause",
+          "removed": false
+        },
+        {
+          "startMs": 104250,
+          "endMs": 104600,
+          "classification": "natural_pause",
+          "removed": false
+        },
+        {
+          "startMs": 106400,
+          "endMs": 106910,
+          "classification": "natural_pause",
+          "removed": false
+        },
+        {
+          "startMs": 110280,
+          "endMs": 111430,
+          "classification": "dramatic_pause",
+          "removed": false
+        },
+        {
+          "startMs": 114390,
+          "endMs": 115030,
+          "classification": "natural_pause",
+          "removed": false
+        },
+        {
+          "startMs": 116800,
+          "endMs": 117350,
+          "classification": "natural_pause",
+          "removed": false
+        },
+        {
+          "startMs": 119650,
+          "endMs": 121250,
+          "classification": "unnecessary",
+          "removed": false
+        },
+        {
+          "startMs": 122510,
+          "endMs": 122950,
+          "classification": "natural_pause",
+          "removed": false
+        },
+        {
+          "startMs": 124630,
+          "endMs": 125740,
+          "classification": "dramatic_pause",
+          "removed": false
+        },
+        {
+          "startMs": 127780,
+          "endMs": 128200,
+          "classification": "natural_pause",
+          "removed": false
+        },
+        {
+          "startMs": 130750,
+          "endMs": 131610,
+          "classification": "dramatic_pause",
+          "removed": false
+        },
+        {
+          "startMs": 135740,
+          "endMs": 136210,
+          "classification": "natural_pause",
+          "removed": false
+        },
+        {
+          "startMs": 137870,
+          "endMs": 138530,
+          "classification": "dramatic_pause",
+          "removed": false
+        },
+        {
+          "startMs": 140820,
+          "endMs": 141290,
+          "classification": "natural_pause",
+          "removed": false
+        },
+        {
+          "startMs": 143660,
+          "endMs": 143970,
+          "classification": "natural_pause",
+          "removed": false
+        },
+        {
+          "startMs": 146460,
+          "endMs": 146860,
+          "classification": "natural_pause",
+          "removed": false
+        },
+        {
+          "startMs": 148740,
+          "endMs": 149100,
+          "classification": "natural_pause",
+          "removed": false
+        },
+        {
+          "startMs": 151910,
+          "endMs": 152230,
+          "classification": "natural_pause",
+          "removed": false
+        },
+        {
+          "startMs": 153500,
+          "endMs": 154330,
+          "classification": "dramatic_pause",
+          "removed": false
+        },
+        {
+          "startMs": 157180,
+          "endMs": 157530,
+          "classification": "natural_pause",
+          "removed": false
+        },
+        {
+          "startMs": 160850,
+          "endMs": 161290,
+          "classification": "natural_pause",
+          "removed": false
+        },
+        {
+          "startMs": 163970,
+          "endMs": 164450,
+          "classification": "natural_pause",
+          "removed": false
+        },
+        {
+          "startMs": 165850,
+          "endMs": 166570,
+          "classification": "dramatic_pause",
+          "removed": false
+        },
+        {
+          "startMs": 172570,
+          "endMs": 172860,
+          "classification": "natural_pause",
+          "removed": false
+        },
+        {
+          "startMs": 174940,
+          "endMs": 175510,
+          "classification": "natural_pause",
+          "removed": false
+        },
+        {
+          "startMs": 177060,
+          "endMs": 177520,
+          "classification": "natural_pause",
+          "removed": false
+        },
+        {
+          "startMs": 179980,
+          "endMs": 180920,
+          "classification": "dramatic_pause",
+          "removed": false
+        },
+        {
+          "startMs": 182300,
+          "endMs": 182610,
+          "classification": "natural_pause",
+          "removed": false
+        },
+        {
+          "startMs": 185870,
+          "endMs": 186370,
+          "classification": "natural_pause",
+          "removed": false
+        },
+        {
+          "startMs": 188050,
+          "endMs": 188450,
+          "classification": "natural_pause",
+          "removed": false
+        },
+        {
+          "startMs": 189340,
+          "endMs": 189780,
+          "classification": "natural_pause",
+          "removed": false
+        },
+        {
+          "startMs": 190830,
+          "endMs": 191130,
+          "classification": "natural_pause",
+          "removed": false
+        },
+        {
+          "startMs": 191800,
+          "endMs": 192850,
+          "classification": "dramatic_pause",
+          "removed": false
+        },
+        {
+          "startMs": 194590,
+          "endMs": 195080,
+          "classification": "natural_pause",
+          "removed": false
+        },
+        {
+          "startMs": 199380,
+          "endMs": 200070,
+          "classification": "dramatic_pause",
+          "removed": false
+        },
+        {
+          "startMs": 201230,
+          "endMs": 201580,
+          "classification": "natural_pause",
+          "removed": false
+        },
+        {
+          "startMs": 204070,
+          "endMs": 204540,
+          "classification": "natural_pause",
+          "removed": false
+        },
+        {
+          "startMs": 209330,
+          "endMs": 209840,
+          "classification": "natural_pause",
+          "removed": false
+        },
+        {
+          "startMs": 210190,
+          "endMs": 210520,
+          "classification": "natural_pause",
+          "removed": false
+        },
+        {
+          "startMs": 211440,
+          "endMs": 211730,
+          "classification": "natural_pause",
+          "removed": false
+        },
+        {
+          "startMs": 213300,
+          "endMs": 213930,
+          "classification": "natural_pause",
+          "removed": false
+        }
+      ],
+      "segments": [
+        {
+          "segmentId": "CH06_SEG001",
+          "text": "When the dust settled on Monday morning, the wreckage wasn't trapped in Manhattan.",
+          "startMs": 40,
+          "endMs": 4640,
+          "linkedSceneIds": [],
+          "words": [
+            {
+              "word": "When",
+              "startMs": 40,
+              "endMs": 200
+            },
+            {
+              "word": "the",
+              "startMs": 200,
+              "endMs": 360
+            },
+            {
+              "word": "dust",
+              "startMs": 360,
+              "endMs": 720
+            },
+            {
+              "word": "settled",
+              "startMs": 720,
+              "endMs": 1160
+            },
+            {
+              "word": "on",
+              "startMs": 1160,
+              "endMs": 1320
+            },
+            {
+              "word": "Monday",
+              "startMs": 1320,
+              "endMs": 1640
+            },
+            {
+              "word": "morning,",
+              "startMs": 1640,
+              "endMs": 2160
+            },
+            {
+              "word": "the",
+              "startMs": 2160,
+              "endMs": 2240
+            },
+            {
+              "word": "wreckage",
+              "startMs": 2240,
+              "endMs": 2760
+            },
+            {
+              "word": "wasn't",
+              "startMs": 2760,
+              "endMs": 3040
+            },
+            {
+              "word": "trapped",
+              "startMs": 3040,
+              "endMs": 3360
+            },
+            {
+              "word": "in",
+              "startMs": 3360,
+              "endMs": 3560
+            },
+            {
+              "word": "Manhattan.",
+              "startMs": 3560,
+              "endMs": 4640
+            }
+          ]
+        },
+        {
+          "segmentId": "CH06_SEG002",
+          "text": "Across global prime brokers, Archegos's collapse tore open more than $10 billion in realized losses.",
+          "startMs": 4640,
+          "endMs": 10880,
+          "linkedSceneIds": [],
+          "words": [
+            {
+              "word": "Across",
+              "startMs": 4640,
+              "endMs": 5080
+            },
+            {
+              "word": "global",
+              "startMs": 5080,
+              "endMs": 5480
+            },
+            {
+              "word": "prime",
+              "startMs": 5480,
+              "endMs": 5840
+            },
+            {
+              "word": "brokers,",
+              "startMs": 5840,
+              "endMs": 6440
+            },
+            {
+              "word": "Archegos's",
+              "startMs": 6440,
+              "endMs": 7160
+            },
+            {
+              "word": "collapse",
+              "startMs": 7160,
+              "endMs": 7640
+            },
+            {
+              "word": "tore",
+              "startMs": 7640,
+              "endMs": 7920
+            },
+            {
+              "word": "open",
+              "startMs": 7920,
+              "endMs": 8280
+            },
+            {
+              "word": "more",
+              "startMs": 8280,
+              "endMs": 8440
+            },
+            {
+              "word": "than",
+              "startMs": 8440,
+              "endMs": 8560
+            },
+            {
+              "word": "$10",
+              "startMs": 8560,
+              "endMs": 9080
+            },
+            {
+              "word": "billion",
+              "startMs": 9080,
+              "endMs": 9960
+            },
+            {
+              "word": "in",
+              "startMs": 9960,
+              "endMs": 10160
+            },
+            {
+              "word": "realized",
+              "startMs": 10160,
+              "endMs": 10720
+            },
+            {
+              "word": "losses.",
+              "startMs": 10720,
+              "endMs": 10880
+            }
+          ]
+        },
+        {
+          "segmentId": "CH06_SEG003",
+          "text": "And the international scorecard proved one ruthless law of Wall Street's prisoners dilemma.",
+          "startMs": 11640,
+          "endMs": 16600,
+          "linkedSceneIds": [],
+          "words": [
+            {
+              "word": "And",
+              "startMs": 11640,
+              "endMs": 11800
+            },
+            {
+              "word": "the",
+              "startMs": 11800,
+              "endMs": 11920
+            },
+            {
+              "word": "international",
+              "startMs": 11920,
+              "endMs": 12480
+            },
+            {
+              "word": "scorecard",
+              "startMs": 12480,
+              "endMs": 13120
+            },
+            {
+              "word": "proved",
+              "startMs": 13120,
+              "endMs": 13520
+            },
+            {
+              "word": "one",
+              "startMs": 13520,
+              "endMs": 13840
+            },
+            {
+              "word": "ruthless",
+              "startMs": 13840,
+              "endMs": 14360
+            },
+            {
+              "word": "law",
+              "startMs": 14360,
+              "endMs": 14640
+            },
+            {
+              "word": "of",
+              "startMs": 14640,
+              "endMs": 14800
+            },
+            {
+              "word": "Wall",
+              "startMs": 14800,
+              "endMs": 15000
+            },
+            {
+              "word": "Street's",
+              "startMs": 15000,
+              "endMs": 15400
+            },
+            {
+              "word": "prisoners",
+              "startMs": 15400,
+              "endMs": 15840
+            },
+            {
+              "word": "dilemma.",
+              "startMs": 15840,
+              "endMs": 16600
+            }
+          ]
+        },
+        {
+          "segmentId": "CH06_SEG004",
+          "text": "First outlives, last out bleeds.",
+          "startMs": 16600,
+          "endMs": 19520,
+          "linkedSceneIds": [],
+          "words": [
+            {
+              "word": "First",
+              "startMs": 16600,
+              "endMs": 16880
+            },
+            {
+              "word": "outlives,",
+              "startMs": 16880,
+              "endMs": 17920
+            },
+            {
+              "word": "last",
+              "startMs": 17920,
+              "endMs": 18240
+            },
+            {
+              "word": "out",
+              "startMs": 18240,
+              "endMs": 18360
+            },
+            {
+              "word": "bleeds.",
+              "startMs": 18360,
+              "endMs": 19520
+            }
+          ]
+        },
+        {
+          "segmentId": "CH06_SEG005",
+          "text": "Goldman Sachs broke ranks first on Friday morning and walked away with losses near zero.",
+          "startMs": 19520,
+          "endMs": 23920,
+          "linkedSceneIds": [],
+          "words": [
+            {
+              "word": "Goldman",
+              "startMs": 19520,
+              "endMs": 19920
+            },
+            {
+              "word": "Sachs",
+              "startMs": 19920,
+              "endMs": 20280
+            },
+            {
+              "word": "broke",
+              "startMs": 20280,
+              "endMs": 20520
+            },
+            {
+              "word": "ranks",
+              "startMs": 20520,
+              "endMs": 21000
+            },
+            {
+              "word": "first",
+              "startMs": 21000,
+              "endMs": 21240
+            },
+            {
+              "word": "on",
+              "startMs": 21240,
+              "endMs": 21440
+            },
+            {
+              "word": "Friday",
+              "startMs": 21440,
+              "endMs": 21800
+            },
+            {
+              "word": "morning",
+              "startMs": 21800,
+              "endMs": 22240
+            },
+            {
+              "word": "and",
+              "startMs": 22240,
+              "endMs": 22400
+            },
+            {
+              "word": "walked",
+              "startMs": 22400,
+              "endMs": 22680
+            },
+            {
+              "word": "away",
+              "startMs": 22680,
+              "endMs": 22880
+            },
+            {
+              "word": "with",
+              "startMs": 22880,
+              "endMs": 23080
+            },
+            {
+              "word": "losses",
+              "startMs": 23080,
+              "endMs": 23480
+            },
+            {
+              "word": "near",
+              "startMs": 23480,
+              "endMs": 23720
+            },
+            {
+              "word": "zero.",
+              "startMs": 23720,
+              "endMs": 23920
+            }
+          ]
+        },
+        {
+          "segmentId": "CH06_SEG006",
+          "text": "Deutsche Bank liquidated early and escaped almost completely unscathed.",
+          "startMs": 24600,
+          "endMs": 28920,
+          "linkedSceneIds": [],
+          "words": [
+            {
+              "word": "Deutsche",
+              "startMs": 24600,
+              "endMs": 24960
+            },
+            {
+              "word": "Bank",
+              "startMs": 24960,
+              "endMs": 25160
+            },
+            {
+              "word": "liquidated",
+              "startMs": 25160,
+              "endMs": 25720
+            },
+            {
+              "word": "early",
+              "startMs": 25720,
+              "endMs": 26160
+            },
+            {
+              "word": "and",
+              "startMs": 26160,
+              "endMs": 26320
+            },
+            {
+              "word": "escaped",
+              "startMs": 26320,
+              "endMs": 26800
+            },
+            {
+              "word": "almost",
+              "startMs": 26800,
+              "endMs": 27120
+            },
+            {
+              "word": "completely",
+              "startMs": 27120,
+              "endMs": 27720
+            },
+            {
+              "word": "unscathed.",
+              "startMs": 27720,
+              "endMs": 28920
+            }
+          ]
+        },
+        {
+          "segmentId": "CH06_SEG007",
+          "text": "Every institution that hesitated paid in blood.",
+          "startMs": 28920,
+          "endMs": 33040,
+          "linkedSceneIds": [],
+          "words": [
+            {
+              "word": "Every",
+              "startMs": 28920,
+              "endMs": 29440
+            },
+            {
+              "word": "institution",
+              "startMs": 29440,
+              "endMs": 30160
+            },
+            {
+              "word": "that",
+              "startMs": 30160,
+              "endMs": 30360
+            },
+            {
+              "word": "hesitated",
+              "startMs": 30360,
+              "endMs": 31160
+            },
+            {
+              "word": "paid",
+              "startMs": 31160,
+              "endMs": 31600
+            },
+            {
+              "word": "in",
+              "startMs": 31600,
+              "endMs": 32000
+            },
+            {
+              "word": "blood.",
+              "startMs": 32000,
+              "endMs": 33040
+            }
+          ]
+        },
+        {
+          "segmentId": "CH06_SEG008",
+          "text": "Japan's MUFG absorbed a $300 million hit to its international brokerage business.",
+          "startMs": 33040,
+          "endMs": 38480,
+          "linkedSceneIds": [],
+          "words": [
+            {
+              "word": "Japan's",
+              "startMs": 33040,
+              "endMs": 33680
+            },
+            {
+              "word": "MUFG",
+              "startMs": 33680,
+              "endMs": 34360
+            },
+            {
+              "word": "absorbed",
+              "startMs": 34360,
+              "endMs": 34840
+            },
+            {
+              "word": "a",
+              "startMs": 34840,
+              "endMs": 35000
+            },
+            {
+              "word": "$300",
+              "startMs": 35000,
+              "endMs": 35840
+            },
+            {
+              "word": "million",
+              "startMs": 35840,
+              "endMs": 36520
+            },
+            {
+              "word": "hit",
+              "startMs": 36520,
+              "endMs": 36800
+            },
+            {
+              "word": "to",
+              "startMs": 36800,
+              "endMs": 36920
+            },
+            {
+              "word": "its",
+              "startMs": 36920,
+              "endMs": 37120
+            },
+            {
+              "word": "international",
+              "startMs": 37120,
+              "endMs": 37720
+            },
+            {
+              "word": "brokerage",
+              "startMs": 37720,
+              "endMs": 38200
+            },
+            {
+              "word": "business.",
+              "startMs": 38200,
+              "endMs": 38480
+            }
+          ]
+        },
+        {
+          "segmentId": "CH06_SEG009",
+          "text": "Switzerland's UBS swallowed an $861 million charge in a single quarter.",
+          "startMs": 39360,
+          "endMs": 45640,
+          "linkedSceneIds": [],
+          "words": [
+            {
+              "word": "Switzerland's",
+              "startMs": 39360,
+              "endMs": 39920
+            },
+            {
+              "word": "UBS",
+              "startMs": 39920,
+              "endMs": 40600
+            },
+            {
+              "word": "swallowed",
+              "startMs": 40600,
+              "endMs": 41040
+            },
+            {
+              "word": "an",
+              "startMs": 41040,
+              "endMs": 41160
+            },
+            {
+              "word": "$861",
+              "startMs": 41160,
+              "endMs": 42520
+            },
+            {
+              "word": "million",
+              "startMs": 42520,
+              "endMs": 43240
+            },
+            {
+              "word": "charge",
+              "startMs": 43240,
+              "endMs": 43600
+            },
+            {
+              "word": "in",
+              "startMs": 43600,
+              "endMs": 43760
+            },
+            {
+              "word": "a",
+              "startMs": 43760,
+              "endMs": 43960
+            },
+            {
+              "word": "single",
+              "startMs": 43960,
+              "endMs": 44320
+            },
+            {
+              "word": "quarter.",
+              "startMs": 44320,
+              "endMs": 45640
+            }
+          ]
+        },
+        {
+          "segmentId": "CH06_SEG010",
+          "text": "Even Morgan Stanley, despite dumping aggressively on March 26th, still ate $911 million on its leftover exposure.",
+          "startMs": 45640,
+          "endMs": 53800,
+          "linkedSceneIds": [],
+          "words": [
+            {
+              "word": "Even",
+              "startMs": 45640,
+              "endMs": 45920
+            },
+            {
+              "word": "Morgan",
+              "startMs": 45920,
+              "endMs": 46240
+            },
+            {
+              "word": "Stanley,",
+              "startMs": 46240,
+              "endMs": 47120
+            },
+            {
+              "word": "despite",
+              "startMs": 47120,
+              "endMs": 47560
+            },
+            {
+              "word": "dumping",
+              "startMs": 47560,
+              "endMs": 47960
+            },
+            {
+              "word": "aggressively",
+              "startMs": 47960,
+              "endMs": 48720
+            },
+            {
+              "word": "on",
+              "startMs": 48720,
+              "endMs": 48880
+            },
+            {
+              "word": "March",
+              "startMs": 48880,
+              "endMs": 49120
+            },
+            {
+              "word": "26th,",
+              "startMs": 49120,
+              "endMs": 50040
+            },
+            {
+              "word": "still",
+              "startMs": 50040,
+              "endMs": 50440
+            },
+            {
+              "word": "ate",
+              "startMs": 50440,
+              "endMs": 50720
+            },
+            {
+              "word": "$911",
+              "startMs": 50720,
+              "endMs": 51840
+            },
+            {
+              "word": "million",
+              "startMs": 51840,
+              "endMs": 52680
+            },
+            {
+              "word": "on",
+              "startMs": 52680,
+              "endMs": 52760
+            },
+            {
+              "word": "its",
+              "startMs": 52760,
+              "endMs": 52960
+            },
+            {
+              "word": "leftover",
+              "startMs": 52960,
+              "endMs": 53400
+            },
+            {
+              "word": "exposure.",
+              "startMs": 53400,
+              "endMs": 53800
+            }
+          ]
+        },
+        {
+          "segmentId": "CH06_SEG011",
+          "text": "Then came Tokyo's Nomura Holdings, a brutal $2.85 billion crater that devastated its American prime brokerage division.",
+          "startMs": 55100,
+          "endMs": 63520,
+          "linkedSceneIds": [],
+          "words": [
+            {
+              "word": "Then",
+              "startMs": 55100,
+              "endMs": 55400
+            },
+            {
+              "word": "came",
+              "startMs": 55400,
+              "endMs": 55640
+            },
+            {
+              "word": "Tokyo's",
+              "startMs": 55640,
+              "endMs": 56080
+            },
+            {
+              "word": "Nomura",
+              "startMs": 56080,
+              "endMs": 56480
+            },
+            {
+              "word": "Holdings,",
+              "startMs": 56480,
+              "endMs": 57480
+            },
+            {
+              "word": "a",
+              "startMs": 57480,
+              "endMs": 57640
+            },
+            {
+              "word": "brutal",
+              "startMs": 57640,
+              "endMs": 58080
+            },
+            {
+              "word": "$2.85",
+              "startMs": 58080,
+              "endMs": 59440
+            },
+            {
+              "word": "billion",
+              "startMs": 59440,
+              "endMs": 60240
+            },
+            {
+              "word": "crater",
+              "startMs": 60240,
+              "endMs": 61000
+            },
+            {
+              "word": "that",
+              "startMs": 61000,
+              "endMs": 61320
+            },
+            {
+              "word": "devastated",
+              "startMs": 61320,
+              "endMs": 61960
+            },
+            {
+              "word": "its",
+              "startMs": 61960,
+              "endMs": 62240
+            },
+            {
+              "word": "American",
+              "startMs": 62240,
+              "endMs": 62640
+            },
+            {
+              "word": "prime",
+              "startMs": 62640,
+              "endMs": 62880
+            },
+            {
+              "word": "brokerage",
+              "startMs": 62880,
+              "endMs": 63280
+            },
+            {
+              "word": "division.",
+              "startMs": 63280,
+              "endMs": 63520
+            }
+          ]
+        },
+        {
+          "segmentId": "CH06_SEG012",
+          "text": "And standing dead last at the exit was Credit Suisse.",
+          "startMs": 64400,
+          "endMs": 68520,
+          "linkedSceneIds": [],
+          "words": [
+            {
+              "word": "And",
+              "startMs": 64400,
+              "endMs": 64600
+            },
+            {
+              "word": "standing",
+              "startMs": 64600,
+              "endMs": 65080
+            },
+            {
+              "word": "dead",
+              "startMs": 65080,
+              "endMs": 65360
+            },
+            {
+              "word": "last",
+              "startMs": 65360,
+              "endMs": 65680
+            },
+            {
+              "word": "at",
+              "startMs": 65680,
+              "endMs": 65760
+            },
+            {
+              "word": "the",
+              "startMs": 65760,
+              "endMs": 65920
+            },
+            {
+              "word": "exit",
+              "startMs": 65920,
+              "endMs": 66680
+            },
+            {
+              "word": "was",
+              "startMs": 66680,
+              "endMs": 66920
+            },
+            {
+              "word": "Credit",
+              "startMs": 66920,
+              "endMs": 67200
+            },
+            {
+              "word": "Suisse.",
+              "startMs": 67200,
+              "endMs": 68520
+            }
+          ]
+        },
+        {
+          "segmentId": "CH06_SEG013",
+          "text": "Too slow to cut and blind to its own risk concentration.",
+          "startMs": 68520,
+          "endMs": 72880,
+          "linkedSceneIds": [],
+          "words": [
+            {
+              "word": "Too",
+              "startMs": 68520,
+              "endMs": 68680
+            },
+            {
+              "word": "slow",
+              "startMs": 68680,
+              "endMs": 68960
+            },
+            {
+              "word": "to",
+              "startMs": 68960,
+              "endMs": 69160
+            },
+            {
+              "word": "cut",
+              "startMs": 69160,
+              "endMs": 69680
+            },
+            {
+              "word": "and",
+              "startMs": 69680,
+              "endMs": 69920
+            },
+            {
+              "word": "blind",
+              "startMs": 69920,
+              "endMs": 70360
+            },
+            {
+              "word": "to",
+              "startMs": 70360,
+              "endMs": 70480
+            },
+            {
+              "word": "its",
+              "startMs": 70480,
+              "endMs": 70720
+            },
+            {
+              "word": "own",
+              "startMs": 70720,
+              "endMs": 70920
+            },
+            {
+              "word": "risk",
+              "startMs": 70920,
+              "endMs": 71280
+            },
+            {
+              "word": "concentration.",
+              "startMs": 71280,
+              "endMs": 72880
+            }
+          ]
+        },
+        {
+          "segmentId": "CH06_SEG014",
+          "text": "Zurich's banking titan absorbed a staggering $5.5 billion loss.",
+          "startMs": 72880,
+          "endMs": 77280,
+          "linkedSceneIds": [],
+          "words": [
+            {
+              "word": "Zurich's",
+              "startMs": 72880,
+              "endMs": 73280
+            },
+            {
+              "word": "banking",
+              "startMs": 73280,
+              "endMs": 73600
+            },
+            {
+              "word": "titan",
+              "startMs": 73600,
+              "endMs": 73920
+            },
+            {
+              "word": "absorbed",
+              "startMs": 73920,
+              "endMs": 74400
+            },
+            {
+              "word": "a",
+              "startMs": 74400,
+              "endMs": 74520
+            },
+            {
+              "word": "staggering",
+              "startMs": 74520,
+              "endMs": 75120
+            },
+            {
+              "word": "$5.5",
+              "startMs": 75120,
+              "endMs": 76280
+            },
+            {
+              "word": "billion",
+              "startMs": 76280,
+              "endMs": 77040
+            },
+            {
+              "word": "loss.",
+              "startMs": 77040,
+              "endMs": 77280
+            }
+          ]
+        },
+        {
+          "segmentId": "CH06_SEG015",
+          "text": "Over 4.4 billion Swiss francs incinerated on one client swaps.",
+          "startMs": 77800,
+          "endMs": 83240,
+          "linkedSceneIds": [],
+          "words": [
+            {
+              "word": "Over",
+              "startMs": 77800,
+              "endMs": 78000
+            },
+            {
+              "word": "4.4",
+              "startMs": 78000,
+              "endMs": 78920
+            },
+            {
+              "word": "billion",
+              "startMs": 78920,
+              "endMs": 79360
+            },
+            {
+              "word": "Swiss",
+              "startMs": 79360,
+              "endMs": 79680
+            },
+            {
+              "word": "francs",
+              "startMs": 79680,
+              "endMs": 80080
+            },
+            {
+              "word": "incinerated",
+              "startMs": 80080,
+              "endMs": 80760
+            },
+            {
+              "word": "on",
+              "startMs": 80760,
+              "endMs": 81040
+            },
+            {
+              "word": "one",
+              "startMs": 81040,
+              "endMs": 81400
+            },
+            {
+              "word": "client",
+              "startMs": 81400,
+              "endMs": 81960
+            },
+            {
+              "word": "swaps.",
+              "startMs": 81960,
+              "endMs": 83240
+            }
+          ]
+        },
+        {
+          "segmentId": "CH06_SEG016",
+          "text": "More than half of Wall Street's entire Archegos bill landed on one vault.",
+          "startMs": 83240,
+          "endMs": 87360,
+          "linkedSceneIds": [],
+          "words": [
+            {
+              "word": "More",
+              "startMs": 83240,
+              "endMs": 83400
+            },
+            {
+              "word": "than",
+              "startMs": 83400,
+              "endMs": 83600
+            },
+            {
+              "word": "half",
+              "startMs": 83600,
+              "endMs": 83800
+            },
+            {
+              "word": "of",
+              "startMs": 83800,
+              "endMs": 83920
+            },
+            {
+              "word": "Wall",
+              "startMs": 83920,
+              "endMs": 84080
+            },
+            {
+              "word": "Street's",
+              "startMs": 84080,
+              "endMs": 84480
+            },
+            {
+              "word": "entire",
+              "startMs": 84480,
+              "endMs": 85000
+            },
+            {
+              "word": "Archegos",
+              "startMs": 85000,
+              "endMs": 85520
+            },
+            {
+              "word": "bill",
+              "startMs": 85520,
+              "endMs": 86080
+            },
+            {
+              "word": "landed",
+              "startMs": 86080,
+              "endMs": 86560
+            },
+            {
+              "word": "on",
+              "startMs": 86560,
+              "endMs": 86880
+            },
+            {
+              "word": "one",
+              "startMs": 86880,
+              "endMs": 87200
+            },
+            {
+              "word": "vault.",
+              "startMs": 87200,
+              "endMs": 87360
+            }
+          ]
+        },
+        {
+          "segmentId": "CH06_SEG017",
+          "text": "Five and a half billion didn't bankrupt Credit Suisse that afternoon.",
+          "startMs": 88060,
+          "endMs": 91940,
+          "linkedSceneIds": [],
+          "words": [
+            {
+              "word": "Five",
+              "startMs": 88060,
+              "endMs": 88300
+            },
+            {
+              "word": "and",
+              "startMs": 88300,
+              "endMs": 88420
+            },
+            {
+              "word": "a",
+              "startMs": 88420,
+              "endMs": 88500
+            },
+            {
+              "word": "half",
+              "startMs": 88500,
+              "endMs": 88780
+            },
+            {
+              "word": "billion",
+              "startMs": 88780,
+              "endMs": 89380
+            },
+            {
+              "word": "didn't",
+              "startMs": 89380,
+              "endMs": 89780
+            },
+            {
+              "word": "bankrupt",
+              "startMs": 89780,
+              "endMs": 90260
+            },
+            {
+              "word": "Credit",
+              "startMs": 90260,
+              "endMs": 90580
+            },
+            {
+              "word": "Suisse",
+              "startMs": 90580,
+              "endMs": 90900
+            },
+            {
+              "word": "that",
+              "startMs": 90900,
+              "endMs": 91020
+            },
+            {
+              "word": "afternoon.",
+              "startMs": 91020,
+              "endMs": 91940
+            }
+          ]
+        },
+        {
+          "segmentId": "CH06_SEG018",
+          "text": "It did something far deadlier.",
+          "startMs": 91940,
+          "endMs": 94380,
+          "linkedSceneIds": [],
+          "words": [
+            {
+              "word": "It",
+              "startMs": 91940,
+              "endMs": 92140
+            },
+            {
+              "word": "did",
+              "startMs": 92140,
+              "endMs": 92340
+            },
+            {
+              "word": "something",
+              "startMs": 92340,
+              "endMs": 92860
+            },
+            {
+              "word": "far",
+              "startMs": 92860,
+              "endMs": 93140
+            },
+            {
+              "word": "deadlier.",
+              "startMs": 93140,
+              "endMs": 94380
+            }
+          ]
+        },
+        {
+          "segmentId": "CH06_SEG019",
+          "text": "It shattered the belief that anyone in Zurich was steering the ship.",
+          "startMs": 94380,
+          "endMs": 97700,
+          "linkedSceneIds": [],
+          "words": [
+            {
+              "word": "It",
+              "startMs": 94380,
+              "endMs": 94580
+            },
+            {
+              "word": "shattered",
+              "startMs": 94580,
+              "endMs": 94980
+            },
+            {
+              "word": "the",
+              "startMs": 94980,
+              "endMs": 95140
+            },
+            {
+              "word": "belief",
+              "startMs": 95140,
+              "endMs": 95460
+            },
+            {
+              "word": "that",
+              "startMs": 95460,
+              "endMs": 95700
+            },
+            {
+              "word": "anyone",
+              "startMs": 95700,
+              "endMs": 96140
+            },
+            {
+              "word": "in",
+              "startMs": 96140,
+              "endMs": 96340
+            },
+            {
+              "word": "Zurich",
+              "startMs": 96340,
+              "endMs": 96820
+            },
+            {
+              "word": "was",
+              "startMs": 96820,
+              "endMs": 96940
+            },
+            {
+              "word": "steering",
+              "startMs": 96940,
+              "endMs": 97420
+            },
+            {
+              "word": "the",
+              "startMs": 97420,
+              "endMs": 97540
+            },
+            {
+              "word": "ship.",
+              "startMs": 97540,
+              "endMs": 97700
+            }
+          ]
+        },
+        {
+          "segmentId": "CH06_SEG020",
+          "text": "For two straight years, that Archegos wound refused to clot.",
+          "startMs": 98420,
+          "endMs": 103340,
+          "linkedSceneIds": [],
+          "words": [
+            {
+              "word": "For",
+              "startMs": 98420,
+              "endMs": 98660
+            },
+            {
+              "word": "two",
+              "startMs": 98660,
+              "endMs": 99060
+            },
+            {
+              "word": "straight",
+              "startMs": 99060,
+              "endMs": 99660
+            },
+            {
+              "word": "years,",
+              "startMs": 99660,
+              "endMs": 100300
+            },
+            {
+              "word": "that",
+              "startMs": 100300,
+              "endMs": 100460
+            },
+            {
+              "word": "Archegos",
+              "startMs": 100460,
+              "endMs": 101100
+            },
+            {
+              "word": "wound",
+              "startMs": 101100,
+              "endMs": 101540
+            },
+            {
+              "word": "refused",
+              "startMs": 101540,
+              "endMs": 102100
+            },
+            {
+              "word": "to",
+              "startMs": 102100,
+              "endMs": 102180
+            },
+            {
+              "word": "clot.",
+              "startMs": 102180,
+              "endMs": 103340
+            }
+          ]
+        },
+        {
+          "segmentId": "CH06_SEG021",
+          "text": "Capital thinned, institutional credibility eroded, and nervous depositors began pulling their money out of Zurich.",
+          "startMs": 103340,
+          "endMs": 109900,
+          "linkedSceneIds": [],
+          "words": [
+            {
+              "word": "Capital",
+              "startMs": 103340,
+              "endMs": 103820
+            },
+            {
+              "word": "thinned,",
+              "startMs": 103820,
+              "endMs": 104580
+            },
+            {
+              "word": "institutional",
+              "startMs": 104580,
+              "endMs": 105220
+            },
+            {
+              "word": "credibility",
+              "startMs": 105220,
+              "endMs": 105900
+            },
+            {
+              "word": "eroded,",
+              "startMs": 105900,
+              "endMs": 106940
+            },
+            {
+              "word": "and",
+              "startMs": 106940,
+              "endMs": 107300
+            },
+            {
+              "word": "nervous",
+              "startMs": 107300,
+              "endMs": 107820
+            },
+            {
+              "word": "depositors",
+              "startMs": 107820,
+              "endMs": 108500
+            },
+            {
+              "word": "began",
+              "startMs": 108500,
+              "endMs": 108820
+            },
+            {
+              "word": "pulling",
+              "startMs": 108820,
+              "endMs": 109220
+            },
+            {
+              "word": "their",
+              "startMs": 109220,
+              "endMs": 109420
+            },
+            {
+              "word": "money",
+              "startMs": 109420,
+              "endMs": 109660
+            },
+            {
+              "word": "out",
+              "startMs": 109660,
+              "endMs": 109780
+            },
+            {
+              "word": "of",
+              "startMs": 109780,
+              "endMs": 109860
+            },
+            {
+              "word": "Zurich.",
+              "startMs": 109860,
+              "endMs": 109900
+            }
+          ]
+        },
+        {
+          "segmentId": "CH06_SEG022",
+          "text": "A 167-year-old Swiss banking pillar built on caution and discretion suddenly looked fragile to the entire world.",
+          "startMs": 111400,
+          "endMs": 119540,
+          "linkedSceneIds": [],
+          "words": [
+            {
+              "word": "A",
+              "startMs": 111400,
+              "endMs": 111460
+            },
+            {
+              "word": "167-year-old",
+              "startMs": 111460,
+              "endMs": 113260
+            },
+            {
+              "word": "Swiss",
+              "startMs": 113260,
+              "endMs": 113700
+            },
+            {
+              "word": "banking",
+              "startMs": 113700,
+              "endMs": 114100
+            },
+            {
+              "word": "pillar",
+              "startMs": 114100,
+              "endMs": 114940
+            },
+            {
+              "word": "built",
+              "startMs": 114940,
+              "endMs": 115260
+            },
+            {
+              "word": "on",
+              "startMs": 115260,
+              "endMs": 115500
+            },
+            {
+              "word": "caution",
+              "startMs": 115500,
+              "endMs": 116060
+            },
+            {
+              "word": "and",
+              "startMs": 116060,
+              "endMs": 116260
+            },
+            {
+              "word": "discretion",
+              "startMs": 116260,
+              "endMs": 117220
+            },
+            {
+              "word": "suddenly",
+              "startMs": 117220,
+              "endMs": 117740
+            },
+            {
+              "word": "looked",
+              "startMs": 117740,
+              "endMs": 118020
+            },
+            {
+              "word": "fragile",
+              "startMs": 118020,
+              "endMs": 118460
+            },
+            {
+              "word": "to",
+              "startMs": 118460,
+              "endMs": 118580
+            },
+            {
+              "word": "the",
+              "startMs": 118580,
+              "endMs": 118740
+            },
+            {
+              "word": "entire",
+              "startMs": 118740,
+              "endMs": 119340
+            },
+            {
+              "word": "world.",
+              "startMs": 119340,
+              "endMs": 119540
+            }
+          ]
+        },
+        {
+          "segmentId": "CH06_SEG023",
+          "text": "By March 2023, Credit Suisse ran out of road.",
+          "startMs": 121220,
+          "endMs": 125780,
+          "linkedSceneIds": [],
+          "words": [
+            {
+              "word": "By",
+              "startMs": 121220,
+              "endMs": 121420
+            },
+            {
+              "word": "March",
+              "startMs": 121420,
+              "endMs": 121740
+            },
+            {
+              "word": "2023,",
+              "startMs": 121740,
+              "endMs": 122940
+            },
+            {
+              "word": "Credit",
+              "startMs": 122940,
+              "endMs": 123260
+            },
+            {
+              "word": "Suisse",
+              "startMs": 123260,
+              "endMs": 123780
+            },
+            {
+              "word": "ran",
+              "startMs": 123780,
+              "endMs": 124100
+            },
+            {
+              "word": "out",
+              "startMs": 124100,
+              "endMs": 124260
+            },
+            {
+              "word": "of",
+              "startMs": 124260,
+              "endMs": 124420
+            },
+            {
+              "word": "road.",
+              "startMs": 124420,
+              "endMs": 125780
+            }
+          ]
+        },
+        {
+          "segmentId": "CH06_SEG024",
+          "text": "Over a single panic-stricken weekend, Swiss regulators engineered an emergency rescue.",
+          "startMs": 125780,
+          "endMs": 130620,
+          "linkedSceneIds": [],
+          "words": [
+            {
+              "word": "Over",
+              "startMs": 125780,
+              "endMs": 125980
+            },
+            {
+              "word": "a",
+              "startMs": 125980,
+              "endMs": 126180
+            },
+            {
+              "word": "single",
+              "startMs": 126180,
+              "endMs": 126620
+            },
+            {
+              "word": "panic-stricken",
+              "startMs": 126620,
+              "endMs": 127420
+            },
+            {
+              "word": "weekend,",
+              "startMs": 127420,
+              "endMs": 128220
+            },
+            {
+              "word": "Swiss",
+              "startMs": 128220,
+              "endMs": 128580
+            },
+            {
+              "word": "regulators",
+              "startMs": 128580,
+              "endMs": 129140
+            },
+            {
+              "word": "engineered",
+              "startMs": 129140,
+              "endMs": 129620
+            },
+            {
+              "word": "an",
+              "startMs": 129620,
+              "endMs": 129740
+            },
+            {
+              "word": "emergency",
+              "startMs": 129740,
+              "endMs": 130340
+            },
+            {
+              "word": "rescue.",
+              "startMs": 130340,
+              "endMs": 130620
+            }
+          ]
+        },
+        {
+          "segmentId": "CH06_SEG025",
+          "text": "Archrival UBS swallowed Credit Suisse for just 3 billion Swiss francs, roughly $3.2 billion, less than the bank",
+          "startMs": 131580,
+          "endMs": 139340,
+          "linkedSceneIds": [],
+          "words": [
+            {
+              "word": "Archrival",
+              "startMs": 131580,
+              "endMs": 132220
+            },
+            {
+              "word": "UBS",
+              "startMs": 132220,
+              "endMs": 132780
+            },
+            {
+              "word": "swallowed",
+              "startMs": 132780,
+              "endMs": 133220
+            },
+            {
+              "word": "Credit",
+              "startMs": 133220,
+              "endMs": 133500
+            },
+            {
+              "word": "Suisse",
+              "startMs": 133500,
+              "endMs": 133820
+            },
+            {
+              "word": "for",
+              "startMs": 133820,
+              "endMs": 133940
+            },
+            {
+              "word": "just",
+              "startMs": 133940,
+              "endMs": 134260
+            },
+            {
+              "word": "3",
+              "startMs": 134260,
+              "endMs": 134620
+            },
+            {
+              "word": "billion",
+              "startMs": 134620,
+              "endMs": 134980
+            },
+            {
+              "word": "Swiss",
+              "startMs": 134980,
+              "endMs": 135340
+            },
+            {
+              "word": "francs,",
+              "startMs": 135340,
+              "endMs": 136140
+            },
+            {
+              "word": "roughly",
+              "startMs": 136140,
+              "endMs": 136500
+            },
+            {
+              "word": "$3.2",
+              "startMs": 136500,
+              "endMs": 137220
+            },
+            {
+              "word": "billion,",
+              "startMs": 137220,
+              "endMs": 138580
+            },
+            {
+              "word": "less",
+              "startMs": 138580,
+              "endMs": 138820
+            },
+            {
+              "word": "than",
+              "startMs": 138820,
+              "endMs": 138980
+            },
+            {
+              "word": "the",
+              "startMs": 138980,
+              "endMs": 139100
+            },
+            {
+              "word": "bank",
+              "startMs": 139100,
+              "endMs": 139340
+            }
+          ]
+        },
+        {
+          "segmentId": "CH06_SEG026",
+          "text": "had lost on Bill Hwang alone.",
+          "startMs": 139340,
+          "endMs": 140740,
+          "linkedSceneIds": [],
+          "words": [
+            {
+              "word": "had",
+              "startMs": 139340,
+              "endMs": 139540
+            },
+            {
+              "word": "lost",
+              "startMs": 139540,
+              "endMs": 139820
+            },
+            {
+              "word": "on",
+              "startMs": 139820,
+              "endMs": 139900
+            },
+            {
+              "word": "Bill",
+              "startMs": 139900,
+              "endMs": 140220
+            },
+            {
+              "word": "Hwang",
+              "startMs": 140220,
+              "endMs": 140460
+            },
+            {
+              "word": "alone.",
+              "startMs": 140460,
+              "endMs": 140740
+            }
+          ]
+        },
+        {
+          "segmentId": "CH06_SEG027",
+          "text": "To keep the collapse from freezing global finance, Switzerland wiped 16 billion Swiss francs, about $17.2 billion, of",
+          "startMs": 141300,
+          "endMs": 149220,
+          "linkedSceneIds": [],
+          "words": [
+            {
+              "word": "To",
+              "startMs": 141300,
+              "endMs": 141420
+            },
+            {
+              "word": "keep",
+              "startMs": 141420,
+              "endMs": 141580
+            },
+            {
+              "word": "the",
+              "startMs": 141580,
+              "endMs": 141740
+            },
+            {
+              "word": "collapse",
+              "startMs": 141740,
+              "endMs": 142100
+            },
+            {
+              "word": "from",
+              "startMs": 142100,
+              "endMs": 142340
+            },
+            {
+              "word": "freezing",
+              "startMs": 142340,
+              "endMs": 142780
+            },
+            {
+              "word": "global",
+              "startMs": 142780,
+              "endMs": 143140
+            },
+            {
+              "word": "finance,",
+              "startMs": 143140,
+              "endMs": 143900
+            },
+            {
+              "word": "Switzerland",
+              "startMs": 143900,
+              "endMs": 144460
+            },
+            {
+              "word": "wiped",
+              "startMs": 144460,
+              "endMs": 144820
+            },
+            {
+              "word": "16",
+              "startMs": 144820,
+              "endMs": 145420
+            },
+            {
+              "word": "billion",
+              "startMs": 145420,
+              "endMs": 145780
+            },
+            {
+              "word": "Swiss",
+              "startMs": 145780,
+              "endMs": 146100
+            },
+            {
+              "word": "francs,",
+              "startMs": 146100,
+              "endMs": 146860
+            },
+            {
+              "word": "about",
+              "startMs": 146860,
+              "endMs": 147140
+            },
+            {
+              "word": "$17.2",
+              "startMs": 147140,
+              "endMs": 148140
+            },
+            {
+              "word": "billion,",
+              "startMs": 148140,
+              "endMs": 149060
+            },
+            {
+              "word": "of",
+              "startMs": 149060,
+              "endMs": 149220
+            }
+          ]
+        },
+        {
+          "segmentId": "CH06_SEG028",
+          "text": "Credit Suisse's AT1 bonds straight to zero, erasing bondholders overnight.",
+          "startMs": 149220,
+          "endMs": 153500,
+          "linkedSceneIds": [],
+          "words": [
+            {
+              "word": "Credit",
+              "startMs": 149220,
+              "endMs": 149500
+            },
+            {
+              "word": "Suisse's",
+              "startMs": 149500,
+              "endMs": 149860
+            },
+            {
+              "word": "AT1",
+              "startMs": 149860,
+              "endMs": 150580
+            },
+            {
+              "word": "bonds",
+              "startMs": 150580,
+              "endMs": 151020
+            },
+            {
+              "word": "straight",
+              "startMs": 151020,
+              "endMs": 151460
+            },
+            {
+              "word": "to",
+              "startMs": 151460,
+              "endMs": 151620
+            },
+            {
+              "word": "zero,",
+              "startMs": 151620,
+              "endMs": 152220
+            },
+            {
+              "word": "erasing",
+              "startMs": 152220,
+              "endMs": 152620
+            },
+            {
+              "word": "bondholders",
+              "startMs": 152620,
+              "endMs": 153180
+            },
+            {
+              "word": "overnight.",
+              "startMs": 153180,
+              "endMs": 153500
+            }
+          ]
+        },
+        {
+          "segmentId": "CH06_SEG029",
+          "text": "Behind the emergency takeover stood a 100 billion franc, 104 billion, Swiss National Bank liquidity backstop, a sovereign",
+          "startMs": 154340,
+          "endMs": 161780,
+          "linkedSceneIds": [],
+          "words": [
+            {
+              "word": "Behind",
+              "startMs": 154340,
+              "endMs": 154620
+            },
+            {
+              "word": "the",
+              "startMs": 154620,
+              "endMs": 154740
+            },
+            {
+              "word": "emergency",
+              "startMs": 154740,
+              "endMs": 155260
+            },
+            {
+              "word": "takeover",
+              "startMs": 155260,
+              "endMs": 155740
+            },
+            {
+              "word": "stood",
+              "startMs": 155740,
+              "endMs": 155980
+            },
+            {
+              "word": "a",
+              "startMs": 155980,
+              "endMs": 156140
+            },
+            {
+              "word": "100",
+              "startMs": 156140,
+              "endMs": 156540
+            },
+            {
+              "word": "billion",
+              "startMs": 156540,
+              "endMs": 156900
+            },
+            {
+              "word": "franc,",
+              "startMs": 156900,
+              "endMs": 157500
+            },
+            {
+              "word": "104",
+              "startMs": 157500,
+              "endMs": 158260
+            },
+            {
+              "word": "billion,",
+              "startMs": 158260,
+              "endMs": 158860
+            },
+            {
+              "word": "Swiss",
+              "startMs": 158860,
+              "endMs": 159260
+            },
+            {
+              "word": "National",
+              "startMs": 159260,
+              "endMs": 159620
+            },
+            {
+              "word": "Bank",
+              "startMs": 159620,
+              "endMs": 159820
+            },
+            {
+              "word": "liquidity",
+              "startMs": 159820,
+              "endMs": 160380
+            },
+            {
+              "word": "backstop,",
+              "startMs": 160380,
+              "endMs": 161220
+            },
+            {
+              "word": "a",
+              "startMs": 161220,
+              "endMs": 161380
+            },
+            {
+              "word": "sovereign",
+              "startMs": 161380,
+              "endMs": 161780
+            }
+          ]
+        },
+        {
+          "segmentId": "CH06_SEG030",
+          "text": "state shield deployed to contain the contagion.",
+          "startMs": 161780,
+          "endMs": 163900,
+          "linkedSceneIds": [],
+          "words": [
+            {
+              "word": "state",
+              "startMs": 161780,
+              "endMs": 162140
+            },
+            {
+              "word": "shield",
+              "startMs": 162140,
+              "endMs": 162460
+            },
+            {
+              "word": "deployed",
+              "startMs": 162460,
+              "endMs": 162900
+            },
+            {
+              "word": "to",
+              "startMs": 162900,
+              "endMs": 162980
+            },
+            {
+              "word": "contain",
+              "startMs": 162980,
+              "endMs": 163340
+            },
+            {
+              "word": "the",
+              "startMs": 163340,
+              "endMs": 163500
+            },
+            {
+              "word": "contagion.",
+              "startMs": 163500,
+              "endMs": 163900
+            }
+          ]
+        },
+        {
+          "segmentId": "CH06_SEG031",
+          "text": "Pause on that chain reaction.",
+          "startMs": 164460,
+          "endMs": 166620,
+          "linkedSceneIds": [],
+          "words": [
+            {
+              "word": "Pause",
+              "startMs": 164460,
+              "endMs": 164820
+            },
+            {
+              "word": "on",
+              "startMs": 164820,
+              "endMs": 164980
+            },
+            {
+              "word": "that",
+              "startMs": 164980,
+              "endMs": 165180
+            },
+            {
+              "word": "chain",
+              "startMs": 165180,
+              "endMs": 165420
+            },
+            {
+              "word": "reaction.",
+              "startMs": 165420,
+              "endMs": 166620
+            }
+          ]
+        },
+        {
+          "segmentId": "CH06_SEG032",
+          "text": "One unregistered midtown family office helped topple a 167-year-old global bank and forced a central bank into the",
+          "startMs": 166620,
+          "endMs": 174700,
+          "linkedSceneIds": [],
+          "words": [
+            {
+              "word": "One",
+              "startMs": 166620,
+              "endMs": 167060
+            },
+            {
+              "word": "unregistered",
+              "startMs": 167060,
+              "endMs": 167820
+            },
+            {
+              "word": "midtown",
+              "startMs": 167820,
+              "endMs": 168340
+            },
+            {
+              "word": "family",
+              "startMs": 168340,
+              "endMs": 168700
+            },
+            {
+              "word": "office",
+              "startMs": 168700,
+              "endMs": 169100
+            },
+            {
+              "word": "helped",
+              "startMs": 169100,
+              "endMs": 169380
+            },
+            {
+              "word": "topple",
+              "startMs": 169380,
+              "endMs": 169900
+            },
+            {
+              "word": "a",
+              "startMs": 169900,
+              "endMs": 169980
+            },
+            {
+              "word": "167-year-old",
+              "startMs": 169980,
+              "endMs": 171860
+            },
+            {
+              "word": "global",
+              "startMs": 171860,
+              "endMs": 172340
+            },
+            {
+              "word": "bank",
+              "startMs": 172340,
+              "endMs": 172820
+            },
+            {
+              "word": "and",
+              "startMs": 172820,
+              "endMs": 173020
+            },
+            {
+              "word": "forced",
+              "startMs": 173020,
+              "endMs": 173340
+            },
+            {
+              "word": "a",
+              "startMs": 173340,
+              "endMs": 173580
+            },
+            {
+              "word": "central",
+              "startMs": 173580,
+              "endMs": 174020
+            },
+            {
+              "word": "bank",
+              "startMs": 174020,
+              "endMs": 174300
+            },
+            {
+              "word": "into",
+              "startMs": 174300,
+              "endMs": 174540
+            },
+            {
+              "word": "the",
+              "startMs": 174540,
+              "endMs": 174700
+            }
+          ]
+        },
+        {
+          "segmentId": "CH06_SEG033",
+          "text": "fire.",
+          "startMs": 174700,
+          "endMs": 174860,
+          "linkedSceneIds": [],
+          "words": [
+            {
+              "word": "fire.",
+              "startMs": 174700,
+              "endMs": 174860
+            }
+          ]
+        },
+        {
+          "segmentId": "CH06_SEG034",
+          "text": "Three years after the fire sale, federal prosecutors delivered the courtroom reckoning.",
+          "startMs": 175540,
+          "endMs": 180860,
+          "linkedSceneIds": [],
+          "words": [
+            {
+              "word": "Three",
+              "startMs": 175540,
+              "endMs": 175860
+            },
+            {
+              "word": "years",
+              "startMs": 175860,
+              "endMs": 176140
+            },
+            {
+              "word": "after",
+              "startMs": 176140,
+              "endMs": 176380
+            },
+            {
+              "word": "the",
+              "startMs": 176380,
+              "endMs": 176540
+            },
+            {
+              "word": "fire",
+              "startMs": 176540,
+              "endMs": 176860
+            },
+            {
+              "word": "sale,",
+              "startMs": 176860,
+              "endMs": 177460
+            },
+            {
+              "word": "federal",
+              "startMs": 177460,
+              "endMs": 177860
+            },
+            {
+              "word": "prosecutors",
+              "startMs": 177860,
+              "endMs": 178580
+            },
+            {
+              "word": "delivered",
+              "startMs": 178580,
+              "endMs": 178980
+            },
+            {
+              "word": "the",
+              "startMs": 178980,
+              "endMs": 179100
+            },
+            {
+              "word": "courtroom",
+              "startMs": 179100,
+              "endMs": 179660
+            },
+            {
+              "word": "reckoning.",
+              "startMs": 179660,
+              "endMs": 180860
+            }
+          ]
+        },
+        {
+          "segmentId": "CH06_SEG035",
+          "text": "In July 2024, a New York jury convicted Bill Hwang on 10 federal counts, including racketeering conspiracy, securities",
+          "startMs": 180860,
+          "endMs": 189060,
+          "linkedSceneIds": [],
+          "words": [
+            {
+              "word": "In",
+              "startMs": 180860,
+              "endMs": 181060
+            },
+            {
+              "word": "July",
+              "startMs": 181060,
+              "endMs": 181420
+            },
+            {
+              "word": "2024,",
+              "startMs": 181420,
+              "endMs": 182540
+            },
+            {
+              "word": "a",
+              "startMs": 182540,
+              "endMs": 182700
+            },
+            {
+              "word": "New",
+              "startMs": 182700,
+              "endMs": 182860
+            },
+            {
+              "word": "York",
+              "startMs": 182860,
+              "endMs": 183100
+            },
+            {
+              "word": "jury",
+              "startMs": 183100,
+              "endMs": 183380
+            },
+            {
+              "word": "convicted",
+              "startMs": 183380,
+              "endMs": 183900
+            },
+            {
+              "word": "Bill",
+              "startMs": 183900,
+              "endMs": 184100
+            },
+            {
+              "word": "Hwang",
+              "startMs": 184100,
+              "endMs": 184540
+            },
+            {
+              "word": "on",
+              "startMs": 184540,
+              "endMs": 184780
+            },
+            {
+              "word": "10",
+              "startMs": 184780,
+              "endMs": 185100
+            },
+            {
+              "word": "federal",
+              "startMs": 185100,
+              "endMs": 185460
+            },
+            {
+              "word": "counts,",
+              "startMs": 185460,
+              "endMs": 186340
+            },
+            {
+              "word": "including",
+              "startMs": 186340,
+              "endMs": 186820
+            },
+            {
+              "word": "racketeering",
+              "startMs": 186820,
+              "endMs": 187420
+            },
+            {
+              "word": "conspiracy,",
+              "startMs": 187420,
+              "endMs": 188460
+            },
+            {
+              "word": "securities",
+              "startMs": 188460,
+              "endMs": 189060
+            }
+          ]
+        },
+        {
+          "segmentId": "CH06_SEG036",
+          "text": "fraud, market manipulation, and wire fraud.",
+          "startMs": 189060,
+          "endMs": 191740,
+          "linkedSceneIds": [],
+          "words": [
+            {
+              "word": "fraud,",
+              "startMs": 189060,
+              "endMs": 189780
+            },
+            {
+              "word": "market",
+              "startMs": 189780,
+              "endMs": 190180
+            },
+            {
+              "word": "manipulation,",
+              "startMs": 190180,
+              "endMs": 191060
+            },
+            {
+              "word": "and",
+              "startMs": 191060,
+              "endMs": 191300
+            },
+            {
+              "word": "wire",
+              "startMs": 191300,
+              "endMs": 191580
+            },
+            {
+              "word": "fraud.",
+              "startMs": 191580,
+              "endMs": 191740
+            }
+          ]
+        },
+        {
+          "segmentId": "CH06_SEG037",
+          "text": "On November 20th, 2024, Judge Alvin K.",
+          "startMs": 192800,
+          "endMs": 196100,
+          "linkedSceneIds": [],
+          "words": [
+            {
+              "word": "On",
+              "startMs": 192800,
+              "endMs": 192900
+            },
+            {
+              "word": "November",
+              "startMs": 192900,
+              "endMs": 193300
+            },
+            {
+              "word": "20th,",
+              "startMs": 193300,
+              "endMs": 193860
+            },
+            {
+              "word": "2024,",
+              "startMs": 193860,
+              "endMs": 195100
+            },
+            {
+              "word": "Judge",
+              "startMs": 195100,
+              "endMs": 195420
+            },
+            {
+              "word": "Alvin",
+              "startMs": 195420,
+              "endMs": 195860
+            },
+            {
+              "word": "K.",
+              "startMs": 195860,
+              "endMs": 196100
+            }
+          ]
+        },
+        {
+          "segmentId": "CH06_SEG038",
+          "text": "Hellerstein sentenced him to 18 years in federal prison, closing the criminal file while leaving the broader Wall",
+          "startMs": 196100,
+          "endMs": 202700,
+          "linkedSceneIds": [],
+          "words": [
+            {
+              "word": "Hellerstein",
+              "startMs": 196100,
+              "endMs": 196820
+            },
+            {
+              "word": "sentenced",
+              "startMs": 196820,
+              "endMs": 197260
+            },
+            {
+              "word": "him",
+              "startMs": 197260,
+              "endMs": 197460
+            },
+            {
+              "word": "to",
+              "startMs": 197460,
+              "endMs": 197660
+            },
+            {
+              "word": "18",
+              "startMs": 197660,
+              "endMs": 198260
+            },
+            {
+              "word": "years",
+              "startMs": 198260,
+              "endMs": 198620
+            },
+            {
+              "word": "in",
+              "startMs": 198620,
+              "endMs": 198740
+            },
+            {
+              "word": "federal",
+              "startMs": 198740,
+              "endMs": 199100
+            },
+            {
+              "word": "prison,",
+              "startMs": 199100,
+              "endMs": 200020
+            },
+            {
+              "word": "closing",
+              "startMs": 200020,
+              "endMs": 200420
+            },
+            {
+              "word": "the",
+              "startMs": 200420,
+              "endMs": 200540
+            },
+            {
+              "word": "criminal",
+              "startMs": 200540,
+              "endMs": 200980
+            },
+            {
+              "word": "file",
+              "startMs": 200980,
+              "endMs": 201460
+            },
+            {
+              "word": "while",
+              "startMs": 201460,
+              "endMs": 201780
+            },
+            {
+              "word": "leaving",
+              "startMs": 201780,
+              "endMs": 202060
+            },
+            {
+              "word": "the",
+              "startMs": 202060,
+              "endMs": 202180
+            },
+            {
+              "word": "broader",
+              "startMs": 202180,
+              "endMs": 202540
+            },
+            {
+              "word": "Wall",
+              "startMs": 202540,
+              "endMs": 202700
+            }
+          ]
+        },
+        {
+          "segmentId": "CH06_SEG039",
+          "text": "Street machinery untouched.",
+          "startMs": 202700,
+          "endMs": 204000,
+          "linkedSceneIds": [],
+          "words": [
+            {
+              "word": "Street",
+              "startMs": 202700,
+              "endMs": 203060
+            },
+            {
+              "word": "machinery",
+              "startMs": 203060,
+              "endMs": 203620
+            },
+            {
+              "word": "untouched.",
+              "startMs": 203620,
+              "endMs": 204000
+            }
+          ]
+        },
+        {
+          "segmentId": "CH06_SEG040",
+          "text": "Wall Street exhaled and labeled Bill Hwang a once in a generation freak accident.",
+          "startMs": 204540,
+          "endMs": 209820,
+          "linkedSceneIds": [],
+          "words": [
+            {
+              "word": "Wall",
+              "startMs": 204540,
+              "endMs": 204740
+            },
+            {
+              "word": "Street",
+              "startMs": 204740,
+              "endMs": 205060
+            },
+            {
+              "word": "exhaled",
+              "startMs": 205060,
+              "endMs": 205660
+            },
+            {
+              "word": "and",
+              "startMs": 205660,
+              "endMs": 205860
+            },
+            {
+              "word": "labeled",
+              "startMs": 205860,
+              "endMs": 206260
+            },
+            {
+              "word": "Bill",
+              "startMs": 206260,
+              "endMs": 206460
+            },
+            {
+              "word": "Hwang",
+              "startMs": 206460,
+              "endMs": 206980
+            },
+            {
+              "word": "a",
+              "startMs": 206980,
+              "endMs": 207140
+            },
+            {
+              "word": "once",
+              "startMs": 207140,
+              "endMs": 207420
+            },
+            {
+              "word": "in",
+              "startMs": 207420,
+              "endMs": 207620
+            },
+            {
+              "word": "a",
+              "startMs": 207620,
+              "endMs": 207740
+            },
+            {
+              "word": "generation",
+              "startMs": 207740,
+              "endMs": 208420
+            },
+            {
+              "word": "freak",
+              "startMs": 208420,
+              "endMs": 208820
+            },
+            {
+              "word": "accident.",
+              "startMs": 208820,
+              "endMs": 209820
+            }
+          ]
+        },
+        {
+          "segmentId": "CH06_SEG041",
+          "text": "Except, open the history books and a colder truth stares back.",
+          "startMs": 209820,
+          "endMs": 213900,
+          "linkedSceneIds": [],
+          "words": [
+            {
+              "word": "Except,",
+              "startMs": 209820,
+              "endMs": 210500
+            },
+            {
+              "word": "open",
+              "startMs": 210500,
+              "endMs": 210740
+            },
+            {
+              "word": "the",
+              "startMs": 210740,
+              "endMs": 210860
+            },
+            {
+              "word": "history",
+              "startMs": 210860,
+              "endMs": 211140
+            },
+            {
+              "word": "books",
+              "startMs": 211140,
+              "endMs": 211620
+            },
+            {
+              "word": "and",
+              "startMs": 211620,
+              "endMs": 211820
+            },
+            {
+              "word": "a",
+              "startMs": 211820,
+              "endMs": 211900
+            },
+            {
+              "word": "colder",
+              "startMs": 211900,
+              "endMs": 212340
+            },
+            {
+              "word": "truth",
+              "startMs": 212340,
+              "endMs": 212620
+            },
+            {
+              "word": "stares",
+              "startMs": 212620,
+              "endMs": 213100
+            },
+            {
+              "word": "back.",
+              "startMs": 213100,
+              "endMs": 213900
+            }
+          ]
+        },
+        {
+          "segmentId": "CH06_SEG042",
+          "text": "This bomb goes off every decade.",
+          "startMs": 213900,
+          "endMs": 215380,
+          "linkedSceneIds": [],
+          "words": [
+            {
+              "word": "This",
+              "startMs": 213900,
+              "endMs": 214140
+            },
+            {
+              "word": "bomb",
+              "startMs": 214140,
+              "endMs": 214380
+            },
+            {
+              "word": "goes",
+              "startMs": 214380,
+              "endMs": 214580
+            },
+            {
+              "word": "off",
+              "startMs": 214580,
+              "endMs": 214820
+            },
+            {
+              "word": "every",
+              "startMs": 214820,
+              "endMs": 215180
+            },
+            {
+              "word": "decade.",
+              "startMs": 215180,
+              "endMs": 215380
+            }
+          ]
+        }
+      ],
+      "status": "completed"
+    }
+  ],
+  "totalActualDurationMs": 215540,
+  "meta": {
+    "schemaVersion": "1.0.0",
+    "version": 1,
+    "parentVersion": null,
+    "updatedAt": "2026-12-31T14:28:41.593678+00:00",
+    "updatedBy": "process_audio.py"
+  }
+}

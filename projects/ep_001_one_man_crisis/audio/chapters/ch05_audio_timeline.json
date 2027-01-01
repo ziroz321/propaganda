@@ -1,0 +1,3159 @@
+{
+  "projectId": "ep_001_one_man_crisis",
+  "chapters": [
+    {
+      "chapterId": "CH05",
+      "mode": "automatic_tts",
+      "rawAudioPath": "C:\\Users\\moh15\\propaganda\\projects\\ep_001_one_man_crisis\\audio\\chapters\\ch05_vo_raw.wav",
+      "processedAudioPath": "C:\\Users\\moh15\\propaganda\\projects\\ep_001_one_man_crisis\\audio\\chapters\\ch05_vo.wav",
+      "audioSha256": "848b5c2cce53172cb3420eea5921a6982287d94947c95a429156ac597ee0e456",
+      "actualDurationMs": 183000,
+      "silences": [
+        {
+          "startMs": 2710,
+          "endMs": 3230,
+          "classification": "natural_pause",
+          "removed": false
+        },
+        {
+          "startMs": 8200,
+          "endMs": 8590,
+          "classification": "natural_pause",
+          "removed": false
+        },
+        {
+          "startMs": 12740,
+          "endMs": 13390,
+          "classification": "dramatic_pause",
+          "removed": false
+        },
+        {
+          "startMs": 17310,
+          "endMs": 17730,
+          "classification": "natural_pause",
+          "removed": false
+        },
+        {
+          "startMs": 23320,
+          "endMs": 24120,
+          "classification": "dramatic_pause",
+          "removed": false
+        },
+        {
+          "startMs": 25760,
+          "endMs": 26040,
+          "classification": "natural_pause",
+          "removed": false
+        },
+        {
+          "startMs": 27800,
+          "endMs": 28330,
+          "classification": "natural_pause",
+          "removed": false
+        },
+        {
+          "startMs": 32420,
+          "endMs": 32970,
+          "classification": "natural_pause",
+          "removed": false
+        },
+        {
+          "startMs": 39070,
+          "endMs": 39410,
+          "classification": "natural_pause",
+          "removed": false
+        },
+        {
+          "startMs": 40950,
+          "endMs": 41580,
+          "classification": "natural_pause",
+          "removed": false
+        },
+        {
+          "startMs": 43670,
+          "endMs": 44010,
+          "classification": "natural_pause",
+          "removed": false
+        },
+        {
+          "startMs": 46910,
+          "endMs": 47550,
+          "classification": "natural_pause",
+          "removed": false
+        },
+        {
+          "startMs": 48520,
+          "endMs": 48860,
+          "classification": "natural_pause",
+          "removed": false
+        },
+        {
+          "startMs": 51000,
+          "endMs": 51530,
+          "classification": "natural_pause",
+          "removed": false
+        },
+        {
+          "startMs": 54430,
+          "endMs": 54750,
+          "classification": "natural_pause",
+          "removed": false
+        },
+        {
+          "startMs": 58350,
+          "endMs": 59060,
+          "classification": "dramatic_pause",
+          "removed": false
+        },
+        {
+          "startMs": 60930,
+          "endMs": 61440,
+          "classification": "natural_pause",
+          "removed": false
+        },
+        {
+          "startMs": 64590,
+          "endMs": 65270,
+          "classification": "dramatic_pause",
+          "removed": false
+        },
+        {
+          "startMs": 67630,
+          "endMs": 68110,
+          "classification": "natural_pause",
+          "removed": false
+        },
+        {
+          "startMs": 69730,
+          "endMs": 70400,
+          "classification": "dramatic_pause",
+          "removed": false
+        },
+        {
+          "startMs": 73280,
+          "endMs": 74050,
+          "classification": "dramatic_pause",
+          "removed": false
+        },
+        {
+          "startMs": 74850,
+          "endMs": 75170,
+          "classification": "natural_pause",
+          "removed": false
+        },
+        {
+          "startMs": 79230,
+          "endMs": 79810,
+          "classification": "natural_pause",
+          "removed": false
+        },
+        {
+          "startMs": 81360,
+          "endMs": 82160,
+          "classification": "dramatic_pause",
+          "removed": false
+        },
+        {
+          "startMs": 82810,
+          "endMs": 83070,
+          "classification": "natural_pause",
+          "removed": false
+        },
+        {
+          "startMs": 83720,
+          "endMs": 84110,
+          "classification": "natural_pause",
+          "removed": false
+        },
+        {
+          "startMs": 85530,
+          "endMs": 85780,
+          "classification": "natural_pause",
+          "removed": false
+        },
+        {
+          "startMs": 87460,
+          "endMs": 88110,
+          "classification": "dramatic_pause",
+          "removed": false
+        },
+        {
+          "startMs": 88720,
+          "endMs": 89620,
+          "classification": "dramatic_pause",
+          "removed": false
+        },
+        {
+          "startMs": 93830,
+          "endMs": 94510,
+          "classification": "dramatic_pause",
+          "removed": false
+        },
+        {
+          "startMs": 95380,
+          "endMs": 95800,
+          "classification": "natural_pause",
+          "removed": false
+        },
+        {
+          "startMs": 96290,
+          "endMs": 96790,
+          "classification": "natural_pause",
+          "removed": false
+        },
+        {
+          "startMs": 97140,
+          "endMs": 97640,
+          "classification": "natural_pause",
+          "removed": false
+        },
+        {
+          "startMs": 99700,
+          "endMs": 100320,
+          "classification": "natural_pause",
+          "removed": false
+        },
+        {
+          "startMs": 100670,
+          "endMs": 101200,
+          "classification": "natural_pause",
+          "removed": false
+        },
+        {
+          "startMs": 103820,
+          "endMs": 104420,
+          "classification": "natural_pause",
+          "removed": false
+        },
+        {
+          "startMs": 105690,
+          "endMs": 106190,
+          "classification": "natural_pause",
+          "removed": false
+        },
+        {
+          "startMs": 109560,
+          "endMs": 110080,
+          "classification": "natural_pause",
+          "removed": false
+        },
+        {
+          "startMs": 112060,
+          "endMs": 112680,
+          "classification": "natural_pause",
+          "removed": false
+        },
+        {
+          "startMs": 113760,
+          "endMs": 114080,
+          "classification": "natural_pause",
+          "removed": false
+        },
+        {
+          "startMs": 115220,
+          "endMs": 115560,
+          "classification": "natural_pause",
+          "removed": false
+        },
+        {
+          "startMs": 116550,
+          "endMs": 117160,
+          "classification": "natural_pause",
+          "removed": false
+        },
+        {
+          "startMs": 118780,
+          "endMs": 119210,
+          "classification": "natural_pause",
+          "removed": false
+        },
+        {
+          "startMs": 120170,
+          "endMs": 120780,
+          "classification": "natural_pause",
+          "removed": false
+        },
+        {
+          "startMs": 121420,
+          "endMs": 121700,
+          "classification": "natural_pause",
+          "removed": false
+        },
+        {
+          "startMs": 123320,
+          "endMs": 124260,
+          "classification": "dramatic_pause",
+          "removed": false
+        },
+        {
+          "startMs": 125960,
+          "endMs": 126390,
+          "classification": "natural_pause",
+          "removed": false
+        },
+        {
+          "startMs": 127450,
+          "endMs": 128310,
+          "classification": "dramatic_pause",
+          "removed": false
+        },
+        {
+          "startMs": 130980,
+          "endMs": 131230,
+          "classification": "natural_pause",
+          "removed": false
+        },
+        {
+          "startMs": 134930,
+          "endMs": 135760,
+          "classification": "dramatic_pause",
+          "removed": false
+        },
+        {
+          "startMs": 139230,
+          "endMs": 139930,
+          "classification": "dramatic_pause",
+          "removed": false
+        },
+        {
+          "startMs": 142000,
+          "endMs": 142750,
+          "classification": "dramatic_pause",
+          "removed": false
+        },
+        {
+          "startMs": 145690,
+          "endMs": 145980,
+          "classification": "natural_pause",
+          "removed": false
+        },
+        {
+          "startMs": 147920,
+          "endMs": 148400,
+          "classification": "natural_pause",
+          "removed": false
+        },
+        {
+          "startMs": 151020,
+          "endMs": 151570,
+          "classification": "natural_pause",
+          "removed": false
+        },
+        {
+          "startMs": 153680,
+          "endMs": 154010,
+          "classification": "natural_pause",
+          "removed": false
+        },
+        {
+          "startMs": 156660,
+          "endMs": 157340,
+          "classification": "dramatic_pause",
+          "removed": false
+        },
+        {
+          "startMs": 163040,
+          "endMs": 163860,
+          "classification": "dramatic_pause",
+          "removed": false
+        },
+        {
+          "startMs": 165750,
+          "endMs": 166200,
+          "classification": "natural_pause",
+          "removed": false
+        },
+        {
+          "startMs": 169860,
+          "endMs": 170300,
+          "classification": "natural_pause",
+          "removed": false
+        },
+        {
+          "startMs": 173360,
+          "endMs": 174020,
+          "classification": "dramatic_pause",
+          "removed": false
+        },
+        {
+          "startMs": 177360,
+          "endMs": 177840,
+          "classification": "natural_pause",
+          "removed": false
+        },
+        {
+          "startMs": 180030,
+          "endMs": 180530,
+          "classification": "natural_pause",
+          "removed": false
+        }
+      ],
+      "segments": [
+        {
+          "segmentId": "CH05_SEG001",
+          "text": "Monday night, March 22nd, 2021, ViacomCBS looks at its soaring stock price and makes the most ordinary move",
+          "startMs": 120,
+          "endMs": 7320,
+          "linkedSceneIds": [],
+          "words": [
+            {
+              "word": "Monday",
+              "startMs": 120,
+              "endMs": 400
+            },
+            {
+              "word": "night,",
+              "startMs": 400,
+              "endMs": 800
+            },
+            {
+              "word": "March",
+              "startMs": 800,
+              "endMs": 1000
+            },
+            {
+              "word": "22nd,",
+              "startMs": 1000,
+              "endMs": 1960
+            },
+            {
+              "word": "2021,",
+              "startMs": 1960,
+              "endMs": 3160
+            },
+            {
+              "word": "ViacomCBS",
+              "startMs": 3160,
+              "endMs": 4360
+            },
+            {
+              "word": "looks",
+              "startMs": 4360,
+              "endMs": 4600
+            },
+            {
+              "word": "at",
+              "startMs": 4600,
+              "endMs": 4680
+            },
+            {
+              "word": "its",
+              "startMs": 4680,
+              "endMs": 4920
+            },
+            {
+              "word": "soaring",
+              "startMs": 4920,
+              "endMs": 5360
+            },
+            {
+              "word": "stock",
+              "startMs": 5360,
+              "endMs": 5600
+            },
+            {
+              "word": "price",
+              "startMs": 5600,
+              "endMs": 5920
+            },
+            {
+              "word": "and",
+              "startMs": 5920,
+              "endMs": 6040
+            },
+            {
+              "word": "makes",
+              "startMs": 6040,
+              "endMs": 6240
+            },
+            {
+              "word": "the",
+              "startMs": 6240,
+              "endMs": 6400
+            },
+            {
+              "word": "most",
+              "startMs": 6400,
+              "endMs": 6640
+            },
+            {
+              "word": "ordinary",
+              "startMs": 6640,
+              "endMs": 7120
+            },
+            {
+              "word": "move",
+              "startMs": 7120,
+              "endMs": 7320
+            }
+          ]
+        },
+        {
+          "segmentId": "CH05_SEG002",
+          "text": "in corporate finance.",
+          "startMs": 7320,
+          "endMs": 8560,
+          "linkedSceneIds": [],
+          "words": [
+            {
+              "word": "in",
+              "startMs": 7320,
+              "endMs": 7440
+            },
+            {
+              "word": "corporate",
+              "startMs": 7440,
+              "endMs": 7760
+            },
+            {
+              "word": "finance.",
+              "startMs": 7760,
+              "endMs": 8560
+            }
+          ]
+        },
+        {
+          "segmentId": "CH05_SEG003",
+          "text": "It announces a $3 billion offering of new stock and convertible preferred shares.",
+          "startMs": 8560,
+          "endMs": 12640,
+          "linkedSceneIds": [],
+          "words": [
+            {
+              "word": "It",
+              "startMs": 8560,
+              "endMs": 8720
+            },
+            {
+              "word": "announces",
+              "startMs": 8720,
+              "endMs": 9160
+            },
+            {
+              "word": "a",
+              "startMs": 9160,
+              "endMs": 9240
+            },
+            {
+              "word": "$3",
+              "startMs": 9240,
+              "endMs": 9640
+            },
+            {
+              "word": "billion",
+              "startMs": 9640,
+              "endMs": 10240
+            },
+            {
+              "word": "offering",
+              "startMs": 10240,
+              "endMs": 10640
+            },
+            {
+              "word": "of",
+              "startMs": 10640,
+              "endMs": 10760
+            },
+            {
+              "word": "new",
+              "startMs": 10760,
+              "endMs": 11000
+            },
+            {
+              "word": "stock",
+              "startMs": 11000,
+              "endMs": 11280
+            },
+            {
+              "word": "and",
+              "startMs": 11280,
+              "endMs": 11440
+            },
+            {
+              "word": "convertible",
+              "startMs": 11440,
+              "endMs": 12000
+            },
+            {
+              "word": "preferred",
+              "startMs": 12000,
+              "endMs": 12440
+            },
+            {
+              "word": "shares.",
+              "startMs": 12440,
+              "endMs": 12640
+            }
+          ]
+        },
+        {
+          "segmentId": "CH05_SEG004",
+          "text": "Management isn't trying to trigger a panic.",
+          "startMs": 13440,
+          "endMs": 15160,
+          "linkedSceneIds": [],
+          "words": [
+            {
+              "word": "Management",
+              "startMs": 13440,
+              "endMs": 13840
+            },
+            {
+              "word": "isn't",
+              "startMs": 13840,
+              "endMs": 14040
+            },
+            {
+              "word": "trying",
+              "startMs": 14040,
+              "endMs": 14240
+            },
+            {
+              "word": "to",
+              "startMs": 14240,
+              "endMs": 14360
+            },
+            {
+              "word": "trigger",
+              "startMs": 14360,
+              "endMs": 14640
+            },
+            {
+              "word": "a",
+              "startMs": 14640,
+              "endMs": 14800
+            },
+            {
+              "word": "panic.",
+              "startMs": 14800,
+              "endMs": 15160
+            }
+          ]
+        },
+        {
+          "segmentId": "CH05_SEG005",
+          "text": "They're simply raising cash while shares look hot, completely unaware that one secretive client already controls over half",
+          "startMs": 15160,
+          "endMs": 21440,
+          "linkedSceneIds": [],
+          "words": [
+            {
+              "word": "They're",
+              "startMs": 15160,
+              "endMs": 15400
+            },
+            {
+              "word": "simply",
+              "startMs": 15400,
+              "endMs": 15760
+            },
+            {
+              "word": "raising",
+              "startMs": 15760,
+              "endMs": 16200
+            },
+            {
+              "word": "cash",
+              "startMs": 16200,
+              "endMs": 16400
+            },
+            {
+              "word": "while",
+              "startMs": 16400,
+              "endMs": 16680
+            },
+            {
+              "word": "shares",
+              "startMs": 16680,
+              "endMs": 17000
+            },
+            {
+              "word": "look",
+              "startMs": 17000,
+              "endMs": 17160
+            },
+            {
+              "word": "hot,",
+              "startMs": 17160,
+              "endMs": 17760
+            },
+            {
+              "word": "completely",
+              "startMs": 17760,
+              "endMs": 18360
+            },
+            {
+              "word": "unaware",
+              "startMs": 18360,
+              "endMs": 18800
+            },
+            {
+              "word": "that",
+              "startMs": 18800,
+              "endMs": 19000
+            },
+            {
+              "word": "one",
+              "startMs": 19000,
+              "endMs": 19240
+            },
+            {
+              "word": "secretive",
+              "startMs": 19240,
+              "endMs": 19680
+            },
+            {
+              "word": "client",
+              "startMs": 19680,
+              "endMs": 20160
+            },
+            {
+              "word": "already",
+              "startMs": 20160,
+              "endMs": 20520
+            },
+            {
+              "word": "controls",
+              "startMs": 20520,
+              "endMs": 21000
+            },
+            {
+              "word": "over",
+              "startMs": 21000,
+              "endMs": 21200
+            },
+            {
+              "word": "half",
+              "startMs": 21200,
+              "endMs": 21440
+            }
+          ]
+        },
+        {
+          "segmentId": "CH05_SEG006",
+          "text": "their outstanding shares through hidden swaps.",
+          "startMs": 21440,
+          "endMs": 23200,
+          "linkedSceneIds": [],
+          "words": [
+            {
+              "word": "their",
+              "startMs": 21440,
+              "endMs": 21640
+            },
+            {
+              "word": "outstanding",
+              "startMs": 21640,
+              "endMs": 22160
+            },
+            {
+              "word": "shares",
+              "startMs": 22160,
+              "endMs": 22480
+            },
+            {
+              "word": "through",
+              "startMs": 22480,
+              "endMs": 22680
+            },
+            {
+              "word": "hidden",
+              "startMs": 22680,
+              "endMs": 22960
+            },
+            {
+              "word": "swaps.",
+              "startMs": 22960,
+              "endMs": 23200
+            }
+          ]
+        },
+        {
+          "segmentId": "CH05_SEG007",
+          "text": "The instant new supply hits the market, that artificial price floor cracks.",
+          "startMs": 24040,
+          "endMs": 28280,
+          "linkedSceneIds": [],
+          "words": [
+            {
+              "word": "The",
+              "startMs": 24040,
+              "endMs": 24280
+            },
+            {
+              "word": "instant",
+              "startMs": 24280,
+              "endMs": 24640
+            },
+            {
+              "word": "new",
+              "startMs": 24640,
+              "endMs": 24800
+            },
+            {
+              "word": "supply",
+              "startMs": 24800,
+              "endMs": 25120
+            },
+            {
+              "word": "hits",
+              "startMs": 25120,
+              "endMs": 25360
+            },
+            {
+              "word": "the",
+              "startMs": 25360,
+              "endMs": 25480
+            },
+            {
+              "word": "market,",
+              "startMs": 25480,
+              "endMs": 26000
+            },
+            {
+              "word": "that",
+              "startMs": 26000,
+              "endMs": 26160
+            },
+            {
+              "word": "artificial",
+              "startMs": 26160,
+              "endMs": 26720
+            },
+            {
+              "word": "price",
+              "startMs": 26720,
+              "endMs": 26960
+            },
+            {
+              "word": "floor",
+              "startMs": 26960,
+              "endMs": 27320
+            },
+            {
+              "word": "cracks.",
+              "startMs": 27320,
+              "endMs": 28280
+            }
+          ]
+        },
+        {
+          "segmentId": "CH05_SEG008",
+          "text": "At 5 to 1 leverage, a routine dip isn't a bruise, it's a hemorrhage.",
+          "startMs": 28280,
+          "endMs": 32320,
+          "linkedSceneIds": [],
+          "words": [
+            {
+              "word": "At",
+              "startMs": 28280,
+              "endMs": 28560
+            },
+            {
+              "word": "5",
+              "startMs": 28560,
+              "endMs": 28760
+            },
+            {
+              "word": "to",
+              "startMs": 28760,
+              "endMs": 28920
+            },
+            {
+              "word": "1",
+              "startMs": 28920,
+              "endMs": 29080
+            },
+            {
+              "word": "leverage,",
+              "startMs": 29080,
+              "endMs": 29680
+            },
+            {
+              "word": "a",
+              "startMs": 29680,
+              "endMs": 29800
+            },
+            {
+              "word": "routine",
+              "startMs": 29800,
+              "endMs": 30320
+            },
+            {
+              "word": "dip",
+              "startMs": 30320,
+              "endMs": 30560
+            },
+            {
+              "word": "isn't",
+              "startMs": 30560,
+              "endMs": 30800
+            },
+            {
+              "word": "a",
+              "startMs": 30800,
+              "endMs": 30960
+            },
+            {
+              "word": "bruise,",
+              "startMs": 30960,
+              "endMs": 31520
+            },
+            {
+              "word": "it's",
+              "startMs": 31520,
+              "endMs": 31760
+            },
+            {
+              "word": "a",
+              "startMs": 31760,
+              "endMs": 31880
+            },
+            {
+              "word": "hemorrhage.",
+              "startMs": 31880,
+              "endMs": 32320
+            }
+          ]
+        },
+        {
+          "segmentId": "CH05_SEG009",
+          "text": "The exact same borrowed firepower that multiplied $1.5 billion into $36 billion in a single year now runs",
+          "startMs": 32900,
+          "endMs": 40000,
+          "linkedSceneIds": [],
+          "words": [
+            {
+              "word": "The",
+              "startMs": 32900,
+              "endMs": 33040
+            },
+            {
+              "word": "exact",
+              "startMs": 33040,
+              "endMs": 33440
+            },
+            {
+              "word": "same",
+              "startMs": 33440,
+              "endMs": 33680
+            },
+            {
+              "word": "borrowed",
+              "startMs": 33680,
+              "endMs": 34040
+            },
+            {
+              "word": "firepower",
+              "startMs": 34040,
+              "endMs": 34560
+            },
+            {
+              "word": "that",
+              "startMs": 34560,
+              "endMs": 34760
+            },
+            {
+              "word": "multiplied",
+              "startMs": 34760,
+              "endMs": 35240
+            },
+            {
+              "word": "$1.5",
+              "startMs": 35240,
+              "endMs": 35960
+            },
+            {
+              "word": "billion",
+              "startMs": 35960,
+              "endMs": 36640
+            },
+            {
+              "word": "into",
+              "startMs": 36640,
+              "endMs": 36840
+            },
+            {
+              "word": "$36",
+              "startMs": 36840,
+              "endMs": 37560
+            },
+            {
+              "word": "billion",
+              "startMs": 37560,
+              "endMs": 38200
+            },
+            {
+              "word": "in",
+              "startMs": 38200,
+              "endMs": 38320
+            },
+            {
+              "word": "a",
+              "startMs": 38320,
+              "endMs": 38480
+            },
+            {
+              "word": "single",
+              "startMs": 38480,
+              "endMs": 38840
+            },
+            {
+              "word": "year",
+              "startMs": 38840,
+              "endMs": 39400
+            },
+            {
+              "word": "now",
+              "startMs": 39400,
+              "endMs": 39600
+            },
+            {
+              "word": "runs",
+              "startMs": 39600,
+              "endMs": 40000
+            }
+          ]
+        },
+        {
+          "segmentId": "CH05_SEG010",
+          "text": "violently in reverse.",
+          "startMs": 40000,
+          "endMs": 41560,
+          "linkedSceneIds": [],
+          "words": [
+            {
+              "word": "violently",
+              "startMs": 40000,
+              "endMs": 40400
+            },
+            {
+              "word": "in",
+              "startMs": 40400,
+              "endMs": 40520
+            },
+            {
+              "word": "reverse.",
+              "startMs": 40520,
+              "endMs": 41560
+            }
+          ]
+        },
+        {
+          "segmentId": "CH05_SEG011",
+          "text": "Tuesday morning, ViacomCBS slides and the first margin calls slam into Archegos's midtown desk.",
+          "startMs": 41560,
+          "endMs": 46800,
+          "linkedSceneIds": [],
+          "words": [
+            {
+              "word": "Tuesday",
+              "startMs": 41560,
+              "endMs": 41920
+            },
+            {
+              "word": "morning,",
+              "startMs": 41920,
+              "endMs": 42240
+            },
+            {
+              "word": "ViacomCBS",
+              "startMs": 42240,
+              "endMs": 43240
+            },
+            {
+              "word": "slides",
+              "startMs": 43240,
+              "endMs": 43920
+            },
+            {
+              "word": "and",
+              "startMs": 43920,
+              "endMs": 44080
+            },
+            {
+              "word": "the",
+              "startMs": 44080,
+              "endMs": 44240
+            },
+            {
+              "word": "first",
+              "startMs": 44240,
+              "endMs": 44520
+            },
+            {
+              "word": "margin",
+              "startMs": 44520,
+              "endMs": 44840
+            },
+            {
+              "word": "calls",
+              "startMs": 44840,
+              "endMs": 45160
+            },
+            {
+              "word": "slam",
+              "startMs": 45160,
+              "endMs": 45520
+            },
+            {
+              "word": "into",
+              "startMs": 45520,
+              "endMs": 45680
+            },
+            {
+              "word": "Archegos's",
+              "startMs": 45680,
+              "endMs": 46240
+            },
+            {
+              "word": "midtown",
+              "startMs": 46240,
+              "endMs": 46640
+            },
+            {
+              "word": "desk.",
+              "startMs": 46640,
+              "endMs": 46800
+            }
+          ]
+        },
+        {
+          "segmentId": "CH05_SEG012",
+          "text": "By Wednesday and Thursday, those cash demands swell into the billions.",
+          "startMs": 47540,
+          "endMs": 51460,
+          "linkedSceneIds": [],
+          "words": [
+            {
+              "word": "By",
+              "startMs": 47540,
+              "endMs": 47660
+            },
+            {
+              "word": "Wednesday",
+              "startMs": 47660,
+              "endMs": 48020
+            },
+            {
+              "word": "and",
+              "startMs": 48020,
+              "endMs": 48180
+            },
+            {
+              "word": "Thursday,",
+              "startMs": 48180,
+              "endMs": 48820
+            },
+            {
+              "word": "those",
+              "startMs": 48820,
+              "endMs": 49140
+            },
+            {
+              "word": "cash",
+              "startMs": 49140,
+              "endMs": 49420
+            },
+            {
+              "word": "demands",
+              "startMs": 49420,
+              "endMs": 49780
+            },
+            {
+              "word": "swell",
+              "startMs": 49780,
+              "endMs": 50140
+            },
+            {
+              "word": "into",
+              "startMs": 50140,
+              "endMs": 50300
+            },
+            {
+              "word": "the",
+              "startMs": 50300,
+              "endMs": 50500
+            },
+            {
+              "word": "billions.",
+              "startMs": 50500,
+              "endMs": 51460
+            }
+          ]
+        },
+        {
+          "segmentId": "CH05_SEG013",
+          "text": "Bill Hwang empties his remaining reserves trying to prop up the trade, watching a $36 billion paper fortune",
+          "startMs": 51460,
+          "endMs": 56940,
+          "linkedSceneIds": [],
+          "words": [
+            {
+              "word": "Bill",
+              "startMs": 51460,
+              "endMs": 51660
+            },
+            {
+              "word": "Hwang",
+              "startMs": 51660,
+              "endMs": 51980
+            },
+            {
+              "word": "empties",
+              "startMs": 51980,
+              "endMs": 52300
+            },
+            {
+              "word": "his",
+              "startMs": 52300,
+              "endMs": 52420
+            },
+            {
+              "word": "remaining",
+              "startMs": 52420,
+              "endMs": 52820
+            },
+            {
+              "word": "reserves",
+              "startMs": 52820,
+              "endMs": 53180
+            },
+            {
+              "word": "trying",
+              "startMs": 53180,
+              "endMs": 53380
+            },
+            {
+              "word": "to",
+              "startMs": 53380,
+              "endMs": 53500
+            },
+            {
+              "word": "prop",
+              "startMs": 53500,
+              "endMs": 53860
+            },
+            {
+              "word": "up",
+              "startMs": 53860,
+              "endMs": 54020
+            },
+            {
+              "word": "the",
+              "startMs": 54020,
+              "endMs": 54180
+            },
+            {
+              "word": "trade,",
+              "startMs": 54180,
+              "endMs": 54740
+            },
+            {
+              "word": "watching",
+              "startMs": 54740,
+              "endMs": 54980
+            },
+            {
+              "word": "a",
+              "startMs": 54980,
+              "endMs": 55140
+            },
+            {
+              "word": "$36",
+              "startMs": 55140,
+              "endMs": 55780
+            },
+            {
+              "word": "billion",
+              "startMs": 55780,
+              "endMs": 56340
+            },
+            {
+              "word": "paper",
+              "startMs": 56340,
+              "endMs": 56620
+            },
+            {
+              "word": "fortune",
+              "startMs": 56620,
+              "endMs": 56940
+            }
+          ]
+        },
+        {
+          "segmentId": "CH05_SEG014",
+          "text": "bleed out hour by hour.",
+          "startMs": 56940,
+          "endMs": 58300,
+          "linkedSceneIds": [],
+          "words": [
+            {
+              "word": "bleed",
+              "startMs": 56940,
+              "endMs": 57260
+            },
+            {
+              "word": "out",
+              "startMs": 57260,
+              "endMs": 57500
+            },
+            {
+              "word": "hour",
+              "startMs": 57500,
+              "endMs": 57860
+            },
+            {
+              "word": "by",
+              "startMs": 57860,
+              "endMs": 58100
+            },
+            {
+              "word": "hour.",
+              "startMs": 58100,
+              "endMs": 58300
+            }
+          ]
+        },
+        {
+          "segmentId": "CH05_SEG015",
+          "text": "Here is the flaw nobody priced in.",
+          "startMs": 59100,
+          "endMs": 61300,
+          "linkedSceneIds": [],
+          "words": [
+            {
+              "word": "Here",
+              "startMs": 59100,
+              "endMs": 59380
+            },
+            {
+              "word": "is",
+              "startMs": 59380,
+              "endMs": 59460
+            },
+            {
+              "word": "the",
+              "startMs": 59460,
+              "endMs": 59620
+            },
+            {
+              "word": "flaw",
+              "startMs": 59620,
+              "endMs": 60020
+            },
+            {
+              "word": "nobody",
+              "startMs": 60020,
+              "endMs": 60460
+            },
+            {
+              "word": "priced",
+              "startMs": 60460,
+              "endMs": 60820
+            },
+            {
+              "word": "in.",
+              "startMs": 60820,
+              "endMs": 61300
+            }
+          ]
+        },
+        {
+          "segmentId": "CH05_SEG016",
+          "text": "When a normal fund fails, one lender quietly sells its shares.",
+          "startMs": 61300,
+          "endMs": 65260,
+          "linkedSceneIds": [],
+          "words": [
+            {
+              "word": "When",
+              "startMs": 61300,
+              "endMs": 61500
+            },
+            {
+              "word": "a",
+              "startMs": 61500,
+              "endMs": 61620
+            },
+            {
+              "word": "normal",
+              "startMs": 61620,
+              "endMs": 61940
+            },
+            {
+              "word": "fund",
+              "startMs": 61940,
+              "endMs": 62260
+            },
+            {
+              "word": "fails,",
+              "startMs": 62260,
+              "endMs": 62780
+            },
+            {
+              "word": "one",
+              "startMs": 62780,
+              "endMs": 63060
+            },
+            {
+              "word": "lender",
+              "startMs": 63060,
+              "endMs": 63420
+            },
+            {
+              "word": "quietly",
+              "startMs": 63420,
+              "endMs": 63820
+            },
+            {
+              "word": "sells",
+              "startMs": 63820,
+              "endMs": 64060
+            },
+            {
+              "word": "its",
+              "startMs": 64060,
+              "endMs": 64260
+            },
+            {
+              "word": "shares.",
+              "startMs": 64260,
+              "endMs": 65260
+            }
+          ]
+        },
+        {
+          "segmentId": "CH05_SEG017",
+          "text": "Archegos wasn't financed by one bank.",
+          "startMs": 65260,
+          "endMs": 67580,
+          "linkedSceneIds": [],
+          "words": [
+            {
+              "word": "Archegos",
+              "startMs": 65260,
+              "endMs": 65940
+            },
+            {
+              "word": "wasn't",
+              "startMs": 65940,
+              "endMs": 66260
+            },
+            {
+              "word": "financed",
+              "startMs": 66260,
+              "endMs": 66860
+            },
+            {
+              "word": "by",
+              "startMs": 66860,
+              "endMs": 67100
+            },
+            {
+              "word": "one",
+              "startMs": 67100,
+              "endMs": 67380
+            },
+            {
+              "word": "bank.",
+              "startMs": 67380,
+              "endMs": 67580
+            }
+          ]
+        },
+        {
+          "segmentId": "CH05_SEG018",
+          "text": "Thursday night, March 25th.",
+          "startMs": 68140,
+          "endMs": 70340,
+          "linkedSceneIds": [],
+          "words": [
+            {
+              "word": "Thursday",
+              "startMs": 68140,
+              "endMs": 68500
+            },
+            {
+              "word": "night,",
+              "startMs": 68500,
+              "endMs": 68860
+            },
+            {
+              "word": "March",
+              "startMs": 68860,
+              "endMs": 69100
+            },
+            {
+              "word": "25th.",
+              "startMs": 69100,
+              "endMs": 70340
+            }
+          ]
+        },
+        {
+          "segmentId": "CH05_SEG019",
+          "text": "Archegos runs out of cash and misses its margin calls.",
+          "startMs": 70340,
+          "endMs": 73980,
+          "linkedSceneIds": [],
+          "words": [
+            {
+              "word": "Archegos",
+              "startMs": 70340,
+              "endMs": 70900
+            },
+            {
+              "word": "runs",
+              "startMs": 70900,
+              "endMs": 71100
+            },
+            {
+              "word": "out",
+              "startMs": 71100,
+              "endMs": 71220
+            },
+            {
+              "word": "of",
+              "startMs": 71220,
+              "endMs": 71420
+            },
+            {
+              "word": "cash",
+              "startMs": 71420,
+              "endMs": 71900
+            },
+            {
+              "word": "and",
+              "startMs": 71900,
+              "endMs": 72140
+            },
+            {
+              "word": "misses",
+              "startMs": 72140,
+              "endMs": 72500
+            },
+            {
+              "word": "its",
+              "startMs": 72500,
+              "endMs": 72740
+            },
+            {
+              "word": "margin",
+              "startMs": 72740,
+              "endMs": 73060
+            },
+            {
+              "word": "calls.",
+              "startMs": 73060,
+              "endMs": 73980
+            }
+          ]
+        },
+        {
+          "segmentId": "CH05_SEG020",
+          "text": "For the first time, the six competing prime brokers do the one thing they never did while collecting",
+          "startMs": 73980,
+          "endMs": 78980,
+          "linkedSceneIds": [],
+          "words": [
+            {
+              "word": "For",
+              "startMs": 73980,
+              "endMs": 74100
+            },
+            {
+              "word": "the",
+              "startMs": 74100,
+              "endMs": 74300
+            },
+            {
+              "word": "first",
+              "startMs": 74300,
+              "endMs": 74580
+            },
+            {
+              "word": "time,",
+              "startMs": 74580,
+              "endMs": 75140
+            },
+            {
+              "word": "the",
+              "startMs": 75140,
+              "endMs": 75340
+            },
+            {
+              "word": "six",
+              "startMs": 75340,
+              "endMs": 75620
+            },
+            {
+              "word": "competing",
+              "startMs": 75620,
+              "endMs": 76100
+            },
+            {
+              "word": "prime",
+              "startMs": 76100,
+              "endMs": 76380
+            },
+            {
+              "word": "brokers",
+              "startMs": 76380,
+              "endMs": 76740
+            },
+            {
+              "word": "do",
+              "startMs": 76740,
+              "endMs": 76860
+            },
+            {
+              "word": "the",
+              "startMs": 76860,
+              "endMs": 77060
+            },
+            {
+              "word": "one",
+              "startMs": 77060,
+              "endMs": 77260
+            },
+            {
+              "word": "thing",
+              "startMs": 77260,
+              "endMs": 77700
+            },
+            {
+              "word": "they",
+              "startMs": 77700,
+              "endMs": 77900
+            },
+            {
+              "word": "never",
+              "startMs": 77900,
+              "endMs": 78180
+            },
+            {
+              "word": "did",
+              "startMs": 78180,
+              "endMs": 78300
+            },
+            {
+              "word": "while",
+              "startMs": 78300,
+              "endMs": 78540
+            },
+            {
+              "word": "collecting",
+              "startMs": 78540,
+              "endMs": 78980
+            }
+          ]
+        },
+        {
+          "segmentId": "CH05_SEG021",
+          "text": "fees.",
+          "startMs": 78980,
+          "endMs": 79200,
+          "linkedSceneIds": [],
+          "words": [
+            {
+              "word": "fees.",
+              "startMs": 78980,
+              "endMs": 79200
+            }
+          ]
+        },
+        {
+          "segmentId": "CH05_SEG022",
+          "text": "They get on the same emergency call.",
+          "startMs": 79740,
+          "endMs": 82100,
+          "linkedSceneIds": [],
+          "words": [
+            {
+              "word": "They",
+              "startMs": 79740,
+              "endMs": 79900
+            },
+            {
+              "word": "get",
+              "startMs": 79900,
+              "endMs": 80100
+            },
+            {
+              "word": "on",
+              "startMs": 80100,
+              "endMs": 80220
+            },
+            {
+              "word": "the",
+              "startMs": 80220,
+              "endMs": 80380
+            },
+            {
+              "word": "same",
+              "startMs": 80380,
+              "endMs": 80700
+            },
+            {
+              "word": "emergency",
+              "startMs": 80700,
+              "endMs": 81260
+            },
+            {
+              "word": "call.",
+              "startMs": 81260,
+              "endMs": 82100
+            }
+          ]
+        },
+        {
+          "segmentId": "CH05_SEG023",
+          "text": "Goldman Sachs, Morgan Stanley, Credit Suisse, Nomura, UBS, and Deutsche Bank dial in and freeze.",
+          "startMs": 82100,
+          "endMs": 88620,
+          "linkedSceneIds": [],
+          "words": [
+            {
+              "word": "Goldman",
+              "startMs": 82100,
+              "endMs": 82500
+            },
+            {
+              "word": "Sachs,",
+              "startMs": 82500,
+              "endMs": 83020
+            },
+            {
+              "word": "Morgan",
+              "startMs": 83020,
+              "endMs": 83340
+            },
+            {
+              "word": "Stanley,",
+              "startMs": 83340,
+              "endMs": 84060
+            },
+            {
+              "word": "Credit",
+              "startMs": 84060,
+              "endMs": 84380
+            },
+            {
+              "word": "Suisse,",
+              "startMs": 84380,
+              "endMs": 84940
+            },
+            {
+              "word": "Nomura,",
+              "startMs": 84940,
+              "endMs": 85860
+            },
+            {
+              "word": "UBS,",
+              "startMs": 85860,
+              "endMs": 86300
+            },
+            {
+              "word": "and",
+              "startMs": 86300,
+              "endMs": 86460
+            },
+            {
+              "word": "Deutsche",
+              "startMs": 86460,
+              "endMs": 86820
+            },
+            {
+              "word": "Bank",
+              "startMs": 86820,
+              "endMs": 87060
+            },
+            {
+              "word": "dial",
+              "startMs": 87060,
+              "endMs": 87340
+            },
+            {
+              "word": "in",
+              "startMs": 87340,
+              "endMs": 87940
+            },
+            {
+              "word": "and",
+              "startMs": 87940,
+              "endMs": 88340
+            },
+            {
+              "word": "freeze.",
+              "startMs": 88340,
+              "endMs": 88620
+            }
+          ]
+        },
+        {
+          "segmentId": "CH05_SEG024",
+          "text": "Every rival in that room realizes they're holding the exact same concentrated collateral.",
+          "startMs": 89640,
+          "endMs": 94360,
+          "linkedSceneIds": [],
+          "words": [
+            {
+              "word": "Every",
+              "startMs": 89640,
+              "endMs": 89960
+            },
+            {
+              "word": "rival",
+              "startMs": 89960,
+              "endMs": 90240
+            },
+            {
+              "word": "in",
+              "startMs": 90240,
+              "endMs": 90360
+            },
+            {
+              "word": "that",
+              "startMs": 90360,
+              "endMs": 90560
+            },
+            {
+              "word": "room",
+              "startMs": 90560,
+              "endMs": 90800
+            },
+            {
+              "word": "realizes",
+              "startMs": 90800,
+              "endMs": 91280
+            },
+            {
+              "word": "they're",
+              "startMs": 91280,
+              "endMs": 91440
+            },
+            {
+              "word": "holding",
+              "startMs": 91440,
+              "endMs": 91800
+            },
+            {
+              "word": "the",
+              "startMs": 91800,
+              "endMs": 92040
+            },
+            {
+              "word": "exact",
+              "startMs": 92040,
+              "endMs": 92520
+            },
+            {
+              "word": "same",
+              "startMs": 92520,
+              "endMs": 92800
+            },
+            {
+              "word": "concentrated",
+              "startMs": 92800,
+              "endMs": 93440
+            },
+            {
+              "word": "collateral.",
+              "startMs": 93440,
+              "endMs": 94360
+            }
+          ]
+        },
+        {
+          "segmentId": "CH05_SEG025",
+          "text": "ViacomCBS, Discovery, Baidu, Tencent Music, and GSX Techedu.",
+          "startMs": 94360,
+          "endMs": 99640,
+          "linkedSceneIds": [],
+          "words": [
+            {
+              "word": "ViacomCBS,",
+              "startMs": 94360,
+              "endMs": 95800
+            },
+            {
+              "word": "Discovery,",
+              "startMs": 95800,
+              "endMs": 96680
+            },
+            {
+              "word": "Baidu,",
+              "startMs": 96680,
+              "endMs": 97520
+            },
+            {
+              "word": "Tencent",
+              "startMs": 97520,
+              "endMs": 98080
+            },
+            {
+              "word": "Music,",
+              "startMs": 98080,
+              "endMs": 98520
+            },
+            {
+              "word": "and",
+              "startMs": 98520,
+              "endMs": 98760
+            },
+            {
+              "word": "GSX",
+              "startMs": 98760,
+              "endMs": 99360
+            },
+            {
+              "word": "Techedu.",
+              "startMs": 99360,
+              "endMs": 99640
+            }
+          ]
+        },
+        {
+          "segmentId": "CH05_SEG026",
+          "text": "Together, they're wired to a $160 billion time bomb.",
+          "startMs": 100320,
+          "endMs": 104440,
+          "linkedSceneIds": [],
+          "words": [
+            {
+              "word": "Together,",
+              "startMs": 100320,
+              "endMs": 101120
+            },
+            {
+              "word": "they're",
+              "startMs": 101120,
+              "endMs": 101400
+            },
+            {
+              "word": "wired",
+              "startMs": 101400,
+              "endMs": 101680
+            },
+            {
+              "word": "to",
+              "startMs": 101680,
+              "endMs": 101800
+            },
+            {
+              "word": "a",
+              "startMs": 101800,
+              "endMs": 101880
+            },
+            {
+              "word": "$160",
+              "startMs": 101880,
+              "endMs": 102760
+            },
+            {
+              "word": "billion",
+              "startMs": 102760,
+              "endMs": 103440
+            },
+            {
+              "word": "time",
+              "startMs": 103440,
+              "endMs": 103680
+            },
+            {
+              "word": "bomb.",
+              "startMs": 103680,
+              "endMs": 104440
+            }
+          ]
+        },
+        {
+          "segmentId": "CH05_SEG027",
+          "text": "Someone proposes a truce.",
+          "startMs": 104440,
+          "endMs": 106200,
+          "linkedSceneIds": [],
+          "words": [
+            {
+              "word": "Someone",
+              "startMs": 104440,
+              "endMs": 104880
+            },
+            {
+              "word": "proposes",
+              "startMs": 104880,
+              "endMs": 105320
+            },
+            {
+              "word": "a",
+              "startMs": 105320,
+              "endMs": 105400
+            },
+            {
+              "word": "truce.",
+              "startMs": 105400,
+              "endMs": 106200
+            }
+          ]
+        },
+        {
+          "segmentId": "CH05_SEG028",
+          "text": "Coordinate a slow, orderly unwind so nobody craters the price.",
+          "startMs": 106200,
+          "endMs": 109520,
+          "linkedSceneIds": [],
+          "words": [
+            {
+              "word": "Coordinate",
+              "startMs": 106200,
+              "endMs": 106720
+            },
+            {
+              "word": "a",
+              "startMs": 106720,
+              "endMs": 106960
+            },
+            {
+              "word": "slow,",
+              "startMs": 106960,
+              "endMs": 107320
+            },
+            {
+              "word": "orderly",
+              "startMs": 107320,
+              "endMs": 107880
+            },
+            {
+              "word": "unwind",
+              "startMs": 107880,
+              "endMs": 108360
+            },
+            {
+              "word": "so",
+              "startMs": 108360,
+              "endMs": 108560
+            },
+            {
+              "word": "nobody",
+              "startMs": 108560,
+              "endMs": 108840
+            },
+            {
+              "word": "craters",
+              "startMs": 108840,
+              "endMs": 109200
+            },
+            {
+              "word": "the",
+              "startMs": 109200,
+              "endMs": 109360
+            },
+            {
+              "word": "price.",
+              "startMs": 109360,
+              "endMs": 109520
+            }
+          ]
+        },
+        {
+          "segmentId": "CH05_SEG029",
+          "text": "That truce didn't survive the night.",
+          "startMs": 110080,
+          "endMs": 112560,
+          "linkedSceneIds": [],
+          "words": [
+            {
+              "word": "That",
+              "startMs": 110080,
+              "endMs": 110360
+            },
+            {
+              "word": "truce",
+              "startMs": 110360,
+              "endMs": 110920
+            },
+            {
+              "word": "didn't",
+              "startMs": 110920,
+              "endMs": 111200
+            },
+            {
+              "word": "survive",
+              "startMs": 111200,
+              "endMs": 111600
+            },
+            {
+              "word": "the",
+              "startMs": 111600,
+              "endMs": 111760
+            },
+            {
+              "word": "night.",
+              "startMs": 111760,
+              "endMs": 112560
+            }
+          ]
+        },
+        {
+          "segmentId": "CH05_SEG030",
+          "text": "In a prisoner's dilemma, if everyone holds, everyone survives.",
+          "startMs": 112560,
+          "endMs": 117080,
+          "linkedSceneIds": [],
+          "words": [
+            {
+              "word": "In",
+              "startMs": 112560,
+              "endMs": 112760
+            },
+            {
+              "word": "a",
+              "startMs": 112760,
+              "endMs": 112920
+            },
+            {
+              "word": "prisoner's",
+              "startMs": 112920,
+              "endMs": 113400
+            },
+            {
+              "word": "dilemma,",
+              "startMs": 113400,
+              "endMs": 114000
+            },
+            {
+              "word": "if",
+              "startMs": 114000,
+              "endMs": 114240
+            },
+            {
+              "word": "everyone",
+              "startMs": 114240,
+              "endMs": 114720
+            },
+            {
+              "word": "holds,",
+              "startMs": 114720,
+              "endMs": 115560
+            },
+            {
+              "word": "everyone",
+              "startMs": 115560,
+              "endMs": 116000
+            },
+            {
+              "word": "survives.",
+              "startMs": 116000,
+              "endMs": 117080
+            }
+          ]
+        },
+        {
+          "segmentId": "CH05_SEG031",
+          "text": "If one bank bolts first, it walks away whole.",
+          "startMs": 117080,
+          "endMs": 120040,
+          "linkedSceneIds": [],
+          "words": [
+            {
+              "word": "If",
+              "startMs": 117080,
+              "endMs": 117400
+            },
+            {
+              "word": "one",
+              "startMs": 117400,
+              "endMs": 117680
+            },
+            {
+              "word": "bank",
+              "startMs": 117680,
+              "endMs": 117920
+            },
+            {
+              "word": "bolts",
+              "startMs": 117920,
+              "endMs": 118480
+            },
+            {
+              "word": "first,",
+              "startMs": 118480,
+              "endMs": 119200
+            },
+            {
+              "word": "it",
+              "startMs": 119200,
+              "endMs": 119440
+            },
+            {
+              "word": "walks",
+              "startMs": 119440,
+              "endMs": 119720
+            },
+            {
+              "word": "away",
+              "startMs": 119720,
+              "endMs": 119920
+            },
+            {
+              "word": "whole.",
+              "startMs": 119920,
+              "endMs": 120040
+            }
+          ]
+        },
+        {
+          "segmentId": "CH05_SEG032",
+          "text": "Friday morning, March 26th, 2021.",
+          "startMs": 120760,
+          "endMs": 124240,
+          "linkedSceneIds": [],
+          "words": [
+            {
+              "word": "Friday",
+              "startMs": 120760,
+              "endMs": 121160
+            },
+            {
+              "word": "morning,",
+              "startMs": 121160,
+              "endMs": 121720
+            },
+            {
+              "word": "March",
+              "startMs": 121720,
+              "endMs": 121960
+            },
+            {
+              "word": "26th,",
+              "startMs": 121960,
+              "endMs": 122720
+            },
+            {
+              "word": "2021.",
+              "startMs": 122720,
+              "endMs": 124240
+            }
+          ]
+        },
+        {
+          "segmentId": "CH05_SEG033",
+          "text": "Before New York finishes its coffee, the pact shatters.",
+          "startMs": 124240,
+          "endMs": 128320,
+          "linkedSceneIds": [],
+          "words": [
+            {
+              "word": "Before",
+              "startMs": 124240,
+              "endMs": 124560
+            },
+            {
+              "word": "New",
+              "startMs": 124560,
+              "endMs": 124720
+            },
+            {
+              "word": "York",
+              "startMs": 124720,
+              "endMs": 125000
+            },
+            {
+              "word": "finishes",
+              "startMs": 125000,
+              "endMs": 125360
+            },
+            {
+              "word": "its",
+              "startMs": 125360,
+              "endMs": 125640
+            },
+            {
+              "word": "coffee,",
+              "startMs": 125640,
+              "endMs": 126320
+            },
+            {
+              "word": "the",
+              "startMs": 126320,
+              "endMs": 126440
+            },
+            {
+              "word": "pact",
+              "startMs": 126440,
+              "endMs": 126920
+            },
+            {
+              "word": "shatters.",
+              "startMs": 126920,
+              "endMs": 128320
+            }
+          ]
+        },
+        {
+          "segmentId": "CH05_SEG034",
+          "text": "Goldman Sachs and Morgan Stanley break ranks first, slamming the New York Stock Exchange with massive forced block",
+          "startMs": 128320,
+          "endMs": 134560,
+          "linkedSceneIds": [],
+          "words": [
+            {
+              "word": "Goldman",
+              "startMs": 128320,
+              "endMs": 128760
+            },
+            {
+              "word": "Sachs",
+              "startMs": 128760,
+              "endMs": 129000
+            },
+            {
+              "word": "and",
+              "startMs": 129000,
+              "endMs": 129160
+            },
+            {
+              "word": "Morgan",
+              "startMs": 129160,
+              "endMs": 129480
+            },
+            {
+              "word": "Stanley",
+              "startMs": 129480,
+              "endMs": 129960
+            },
+            {
+              "word": "break",
+              "startMs": 129960,
+              "endMs": 130200
+            },
+            {
+              "word": "ranks",
+              "startMs": 130200,
+              "endMs": 130640
+            },
+            {
+              "word": "first,",
+              "startMs": 130640,
+              "endMs": 131240
+            },
+            {
+              "word": "slamming",
+              "startMs": 131240,
+              "endMs": 131640
+            },
+            {
+              "word": "the",
+              "startMs": 131640,
+              "endMs": 131760
+            },
+            {
+              "word": "New",
+              "startMs": 131760,
+              "endMs": 131920
+            },
+            {
+              "word": "York",
+              "startMs": 131920,
+              "endMs": 132200
+            },
+            {
+              "word": "Stock",
+              "startMs": 132200,
+              "endMs": 132480
+            },
+            {
+              "word": "Exchange",
+              "startMs": 132480,
+              "endMs": 133040
+            },
+            {
+              "word": "with",
+              "startMs": 133040,
+              "endMs": 133360
+            },
+            {
+              "word": "massive",
+              "startMs": 133360,
+              "endMs": 133800
+            },
+            {
+              "word": "forced",
+              "startMs": 133800,
+              "endMs": 134200
+            },
+            {
+              "word": "block",
+              "startMs": 134200,
+              "endMs": 134560
+            }
+          ]
+        },
+        {
+          "segmentId": "CH05_SEG035",
+          "text": "trades.",
+          "startMs": 134560,
+          "endMs": 134880,
+          "linkedSceneIds": [],
+          "words": [
+            {
+              "word": "trades.",
+              "startMs": 134560,
+              "endMs": 134880
+            }
+          ]
+        },
+        {
+          "segmentId": "CH05_SEG036",
+          "text": "$20 to $30 billion of stock gets dumped before lunch.",
+          "startMs": 135780,
+          "endMs": 139900,
+          "linkedSceneIds": [],
+          "words": [
+            {
+              "word": "$20",
+              "startMs": 135780,
+              "endMs": 136180
+            },
+            {
+              "word": "to",
+              "startMs": 136180,
+              "endMs": 136260
+            },
+            {
+              "word": "$30",
+              "startMs": 136260,
+              "endMs": 136780
+            },
+            {
+              "word": "billion",
+              "startMs": 136780,
+              "endMs": 137500
+            },
+            {
+              "word": "of",
+              "startMs": 137500,
+              "endMs": 137660
+            },
+            {
+              "word": "stock",
+              "startMs": 137660,
+              "endMs": 137980
+            },
+            {
+              "word": "gets",
+              "startMs": 137980,
+              "endMs": 138260
+            },
+            {
+              "word": "dumped",
+              "startMs": 138260,
+              "endMs": 138620
+            },
+            {
+              "word": "before",
+              "startMs": 138620,
+              "endMs": 138980
+            },
+            {
+              "word": "lunch.",
+              "startMs": 138980,
+              "endMs": 139900
+            }
+          ]
+        },
+        {
+          "segmentId": "CH05_SEG037",
+          "text": "No bad earnings, no corporate scandal, just the fastest desks sprinting for the only fire exit and slamming",
+          "startMs": 139900,
+          "endMs": 146500,
+          "linkedSceneIds": [],
+          "words": [
+            {
+              "word": "No",
+              "startMs": 139900,
+              "endMs": 140100
+            },
+            {
+              "word": "bad",
+              "startMs": 140100,
+              "endMs": 140300
+            },
+            {
+              "word": "earnings,",
+              "startMs": 140300,
+              "endMs": 140980
+            },
+            {
+              "word": "no",
+              "startMs": 140980,
+              "endMs": 141220
+            },
+            {
+              "word": "corporate",
+              "startMs": 141220,
+              "endMs": 141580
+            },
+            {
+              "word": "scandal,",
+              "startMs": 141580,
+              "endMs": 142700
+            },
+            {
+              "word": "just",
+              "startMs": 142700,
+              "endMs": 142940
+            },
+            {
+              "word": "the",
+              "startMs": 142940,
+              "endMs": 143100
+            },
+            {
+              "word": "fastest",
+              "startMs": 143100,
+              "endMs": 143740
+            },
+            {
+              "word": "desks",
+              "startMs": 143740,
+              "endMs": 144100
+            },
+            {
+              "word": "sprinting",
+              "startMs": 144100,
+              "endMs": 144540
+            },
+            {
+              "word": "for",
+              "startMs": 144540,
+              "endMs": 144620
+            },
+            {
+              "word": "the",
+              "startMs": 144620,
+              "endMs": 144780
+            },
+            {
+              "word": "only",
+              "startMs": 144780,
+              "endMs": 145060
+            },
+            {
+              "word": "fire",
+              "startMs": 145060,
+              "endMs": 145380
+            },
+            {
+              "word": "exit",
+              "startMs": 145380,
+              "endMs": 145900
+            },
+            {
+              "word": "and",
+              "startMs": 145900,
+              "endMs": 146140
+            },
+            {
+              "word": "slamming",
+              "startMs": 146140,
+              "endMs": 146500
+            }
+          ]
+        },
+        {
+          "segmentId": "CH05_SEG038",
+          "text": "the door on everyone behind them.",
+          "startMs": 146500,
+          "endMs": 147900,
+          "linkedSceneIds": [],
+          "words": [
+            {
+              "word": "the",
+              "startMs": 146500,
+              "endMs": 146660
+            },
+            {
+              "word": "door",
+              "startMs": 146660,
+              "endMs": 146900
+            },
+            {
+              "word": "on",
+              "startMs": 146900,
+              "endMs": 147060
+            },
+            {
+              "word": "everyone",
+              "startMs": 147060,
+              "endMs": 147540
+            },
+            {
+              "word": "behind",
+              "startMs": 147540,
+              "endMs": 147820
+            },
+            {
+              "word": "them.",
+              "startMs": 147820,
+              "endMs": 147900
+            }
+          ]
+        },
+        {
+          "segmentId": "CH05_SEG039",
+          "text": "The stampede turns a slide into a free fall.",
+          "startMs": 148400,
+          "endMs": 151580,
+          "linkedSceneIds": [],
+          "words": [
+            {
+              "word": "The",
+              "startMs": 148400,
+              "endMs": 148460
+            },
+            {
+              "word": "stampede",
+              "startMs": 148460,
+              "endMs": 149140
+            },
+            {
+              "word": "turns",
+              "startMs": 149140,
+              "endMs": 149420
+            },
+            {
+              "word": "a",
+              "startMs": 149420,
+              "endMs": 149540
+            },
+            {
+              "word": "slide",
+              "startMs": 149540,
+              "endMs": 149980
+            },
+            {
+              "word": "into",
+              "startMs": 149980,
+              "endMs": 150220
+            },
+            {
+              "word": "a",
+              "startMs": 150220,
+              "endMs": 150460
+            },
+            {
+              "word": "free",
+              "startMs": 150460,
+              "endMs": 150780
+            },
+            {
+              "word": "fall.",
+              "startMs": 150780,
+              "endMs": 151580
+            }
+          ]
+        },
+        {
+          "segmentId": "CH05_SEG040",
+          "text": "Within one week of its March 19 close, ViacomCBS plunges more than 50%.",
+          "startMs": 151580,
+          "endMs": 157300,
+          "linkedSceneIds": [],
+          "words": [
+            {
+              "word": "Within",
+              "startMs": 151580,
+              "endMs": 151900
+            },
+            {
+              "word": "one",
+              "startMs": 151900,
+              "endMs": 152100
+            },
+            {
+              "word": "week",
+              "startMs": 152100,
+              "endMs": 152380
+            },
+            {
+              "word": "of",
+              "startMs": 152380,
+              "endMs": 152460
+            },
+            {
+              "word": "its",
+              "startMs": 152460,
+              "endMs": 152660
+            },
+            {
+              "word": "March",
+              "startMs": 152660,
+              "endMs": 152900
+            },
+            {
+              "word": "19",
+              "startMs": 152900,
+              "endMs": 153340
+            },
+            {
+              "word": "close,",
+              "startMs": 153340,
+              "endMs": 153900
+            },
+            {
+              "word": "ViacomCBS",
+              "startMs": 153900,
+              "endMs": 154980
+            },
+            {
+              "word": "plunges",
+              "startMs": 154980,
+              "endMs": 155460
+            },
+            {
+              "word": "more",
+              "startMs": 155460,
+              "endMs": 155620
+            },
+            {
+              "word": "than",
+              "startMs": 155620,
+              "endMs": 155940
+            },
+            {
+              "word": "50%.",
+              "startMs": 155940,
+              "endMs": 157300
+            }
+          ]
+        },
+        {
+          "segmentId": "CH05_SEG041",
+          "text": "Roughly $100 billion in market capitalization evaporates in broad daylight across Hwang's favorite names.",
+          "startMs": 157300,
+          "endMs": 162900,
+          "linkedSceneIds": [],
+          "words": [
+            {
+              "word": "Roughly",
+              "startMs": 157300,
+              "endMs": 157660
+            },
+            {
+              "word": "$100",
+              "startMs": 157660,
+              "endMs": 158220
+            },
+            {
+              "word": "billion",
+              "startMs": 158220,
+              "endMs": 158820
+            },
+            {
+              "word": "in",
+              "startMs": 158820,
+              "endMs": 158940
+            },
+            {
+              "word": "market",
+              "startMs": 158940,
+              "endMs": 159220
+            },
+            {
+              "word": "capitalization",
+              "startMs": 159220,
+              "endMs": 160100
+            },
+            {
+              "word": "evaporates",
+              "startMs": 160100,
+              "endMs": 160780
+            },
+            {
+              "word": "in",
+              "startMs": 160780,
+              "endMs": 160860
+            },
+            {
+              "word": "broad",
+              "startMs": 160860,
+              "endMs": 161180
+            },
+            {
+              "word": "daylight",
+              "startMs": 161180,
+              "endMs": 161580
+            },
+            {
+              "word": "across",
+              "startMs": 161580,
+              "endMs": 161940
+            },
+            {
+              "word": "Hwang's",
+              "startMs": 161940,
+              "endMs": 162380
+            },
+            {
+              "word": "favorite",
+              "startMs": 162380,
+              "endMs": 162700
+            },
+            {
+              "word": "names.",
+              "startMs": 162700,
+              "endMs": 162900
+            }
+          ]
+        },
+        {
+          "segmentId": "CH05_SEG042",
+          "text": "48 hours after the banks picked up the phone, Bill Hwang's entire $36 billion fortune is reduced to",
+          "startMs": 163820,
+          "endMs": 169500,
+          "linkedSceneIds": [],
+          "words": [
+            {
+              "word": "48",
+              "startMs": 163820,
+              "endMs": 164260
+            },
+            {
+              "word": "hours",
+              "startMs": 164260,
+              "endMs": 164540
+            },
+            {
+              "word": "after",
+              "startMs": 164540,
+              "endMs": 164740
+            },
+            {
+              "word": "the",
+              "startMs": 164740,
+              "endMs": 164860
+            },
+            {
+              "word": "banks",
+              "startMs": 164860,
+              "endMs": 165060
+            },
+            {
+              "word": "picked",
+              "startMs": 165060,
+              "endMs": 165260
+            },
+            {
+              "word": "up",
+              "startMs": 165260,
+              "endMs": 165380
+            },
+            {
+              "word": "the",
+              "startMs": 165380,
+              "endMs": 165500
+            },
+            {
+              "word": "phone,",
+              "startMs": 165500,
+              "endMs": 166180
+            },
+            {
+              "word": "Bill",
+              "startMs": 166180,
+              "endMs": 166380
+            },
+            {
+              "word": "Hwang's",
+              "startMs": 166380,
+              "endMs": 166780
+            },
+            {
+              "word": "entire",
+              "startMs": 166780,
+              "endMs": 167260
+            },
+            {
+              "word": "$36",
+              "startMs": 167260,
+              "endMs": 167860
+            },
+            {
+              "word": "billion",
+              "startMs": 167860,
+              "endMs": 168420
+            },
+            {
+              "word": "fortune",
+              "startMs": 168420,
+              "endMs": 168820
+            },
+            {
+              "word": "is",
+              "startMs": 168820,
+              "endMs": 168940
+            },
+            {
+              "word": "reduced",
+              "startMs": 168940,
+              "endMs": 169300
+            },
+            {
+              "word": "to",
+              "startMs": 169300,
+              "endMs": 169500
+            }
+          ]
+        },
+        {
+          "segmentId": "CH05_SEG043",
+          "text": "ash, leaving Wall Street scrambling to figure out who was still holding the bag.",
+          "startMs": 169500,
+          "endMs": 173220,
+          "linkedSceneIds": [],
+          "words": [
+            {
+              "word": "ash,",
+              "startMs": 169500,
+              "endMs": 170300
+            },
+            {
+              "word": "leaving",
+              "startMs": 170300,
+              "endMs": 170620
+            },
+            {
+              "word": "Wall",
+              "startMs": 170620,
+              "endMs": 170820
+            },
+            {
+              "word": "Street",
+              "startMs": 170820,
+              "endMs": 171100
+            },
+            {
+              "word": "scrambling",
+              "startMs": 171100,
+              "endMs": 171500
+            },
+            {
+              "word": "to",
+              "startMs": 171500,
+              "endMs": 171620
+            },
+            {
+              "word": "figure",
+              "startMs": 171620,
+              "endMs": 171900
+            },
+            {
+              "word": "out",
+              "startMs": 171900,
+              "endMs": 172060
+            },
+            {
+              "word": "who",
+              "startMs": 172060,
+              "endMs": 172300
+            },
+            {
+              "word": "was",
+              "startMs": 172300,
+              "endMs": 172460
+            },
+            {
+              "word": "still",
+              "startMs": 172460,
+              "endMs": 172660
+            },
+            {
+              "word": "holding",
+              "startMs": 172660,
+              "endMs": 173020
+            },
+            {
+              "word": "the",
+              "startMs": 173020,
+              "endMs": 173180
+            },
+            {
+              "word": "bag.",
+              "startMs": 173180,
+              "endMs": 173220
+            }
+          ]
+        },
+        {
+          "segmentId": "CH05_SEG044",
+          "text": "48 hours erased one man's fortune in New York, but the real shock wave didn't stop at midtown.",
+          "startMs": 174060,
+          "endMs": 180460,
+          "linkedSceneIds": [],
+          "words": [
+            {
+              "word": "48",
+              "startMs": 174060,
+              "endMs": 174660
+            },
+            {
+              "word": "hours",
+              "startMs": 174660,
+              "endMs": 175180
+            },
+            {
+              "word": "erased",
+              "startMs": 175180,
+              "endMs": 175780
+            },
+            {
+              "word": "one",
+              "startMs": 175780,
+              "endMs": 176020
+            },
+            {
+              "word": "man's",
+              "startMs": 176020,
+              "endMs": 176380
+            },
+            {
+              "word": "fortune",
+              "startMs": 176380,
+              "endMs": 176780
+            },
+            {
+              "word": "in",
+              "startMs": 176780,
+              "endMs": 176900
+            },
+            {
+              "word": "New",
+              "startMs": 176900,
+              "endMs": 177060
+            },
+            {
+              "word": "York,",
+              "startMs": 177060,
+              "endMs": 177780
+            },
+            {
+              "word": "but",
+              "startMs": 177780,
+              "endMs": 177900
+            },
+            {
+              "word": "the",
+              "startMs": 177900,
+              "endMs": 178060
+            },
+            {
+              "word": "real",
+              "startMs": 178060,
+              "endMs": 178300
+            },
+            {
+              "word": "shock",
+              "startMs": 178300,
+              "endMs": 178620
+            },
+            {
+              "word": "wave",
+              "startMs": 178620,
+              "endMs": 178940
+            },
+            {
+              "word": "didn't",
+              "startMs": 178940,
+              "endMs": 179220
+            },
+            {
+              "word": "stop",
+              "startMs": 179220,
+              "endMs": 179500
+            },
+            {
+              "word": "at",
+              "startMs": 179500,
+              "endMs": 179620
+            },
+            {
+              "word": "midtown.",
+              "startMs": 179620,
+              "endMs": 180460
+            }
+          ]
+        },
+        {
+          "segmentId": "CH05_SEG045",
+          "text": "It ripped straight into the vaults of Tokyo and Zurich.",
+          "startMs": 180460,
+          "endMs": 182580,
+          "linkedSceneIds": [],
+          "words": [
+            {
+              "word": "It",
+              "startMs": 180460,
+              "endMs": 180660
+            },
+            {
+              "word": "ripped",
+              "startMs": 180660,
+              "endMs": 180980
+            },
+            {
+              "word": "straight",
+              "startMs": 180980,
+              "endMs": 181380
+            },
+            {
+              "word": "into",
+              "startMs": 181380,
+              "endMs": 181580
+            },
+            {
+              "word": "the",
+              "startMs": 181580,
+              "endMs": 181740
+            },
+            {
+              "word": "vaults",
+              "startMs": 181740,
+              "endMs": 182020
+            },
+            {
+              "word": "of",
+              "startMs": 182020,
+              "endMs": 182140
+            },
+            {
+              "word": "Tokyo",
+              "startMs": 182140,
+              "endMs": 182460
+            },
+            {
+              "word": "and",
+              "startMs": 182460,
+              "endMs": 182540
+            },
+            {
+              "word": "Zurich.",
+              "startMs": 182540,
+              "endMs": 182580
+            }
+          ]
+        }
+      ],
+      "status": "completed"
+    }
+  ],
+  "totalActualDurationMs": 183000,
+  "meta": {
+    "schemaVersion": "1.0.0",
+    "version": 1,
+    "parentVersion": null,
+    "updatedAt": "2026-12-31T14:26:52.750456+00:00",
+    "updatedBy": "process_audio.py"
+  }
+}

@@ -1,0 +1,26 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Split Text Stagger Config",
+  "type": "object",
+  "required": ["headline", "durationSec"],
+  "properties": {
+    "headline": {
+      "type": "string",
+      "description": "Crisp uppercase documentary headline (10-18 characters ideal)."
+    },
+    "kicker": {
+      "type": "string",
+      "description": "Optional subtle monospace caption revealed beneath the crimson baseline."
+    },
+    "accentColor": {
+      "type": "string",
+      "description": "Baseline accent color (default crimson #DC2626)."
+    },
+    "durationSec": {
+      "type": "number",
+      "minimum": 2.0,
+      "maximum": 8.0,
+      "description": "Total duration in seconds (default 4.3s)."
+    }
+  }
+}

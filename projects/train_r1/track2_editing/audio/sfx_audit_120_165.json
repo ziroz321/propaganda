@@ -1,0 +1,49 @@
+{
+  "output": "C:\\Users\\moh15\\propaganda\\projects\\train_r1\\track2_editing\\audio\\master_120_165.wav",
+  "sfx_stem": "C:\\Users\\moh15\\propaganda\\projects\\train_r1\\track2_editing\\audio\\sfx_stem_120_165.wav",
+  "sfx_events_mixed": 12,
+  "align_to_peak": true,
+  "zero_music": true,
+  "loudnorm": {
+    "output_i": "-14.00",
+    "output_tp": "-1.50",
+    "output_lra": "2.10"
+  },
+  "listening_checkpoints_top5": [
+    {
+      "rank": 1,
+      "reason": "loudest_impact_peak",
+      "timestamp_sec": 41.9,
+      "sfx_id": "trans_whoosh_fast_ov_01",
+      "note": "Verify punch clarity & no clipping at -7.0 dB (peak-shifted 755ms)"
+    },
+    {
+      "rank": 2,
+      "reason": "densest_sfx_cluster",
+      "timestamp_sec": 9.73,
+      "sfx_id": "cam_air_pan_ov_01",
+      "note": "3 SFX cues within a 3.0s window \u2014 check that narration stays clean"
+    },
+    {
+      "rank": 3,
+      "reason": "largest_peak_alignment_shift",
+      "timestamp_sec": 5.4,
+      "sfx_id": "paper_turn_real_ov_01",
+      "note": "SFX pre-rolled by -855ms so peak hits visual cut frame"
+    },
+    {
+      "rank": 4,
+      "reason": "opening_sfx_entry",
+      "timestamp_sec": 0.33,
+      "sfx_id": "cam_air_pan_ov_01",
+      "note": "Check clean hook entry & ambient floor transition"
+    },
+    {
+      "rank": 5,
+      "reason": "closing_sfx_tail",
+      "timestamp_sec": 41.9,
+      "sfx_id": "trans_whoosh_fast_ov_01",
+      "note": "Verify clean ending tail without abrupt cutoff"
+    }
+  ]
+}

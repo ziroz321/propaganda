@@ -1,0 +1,761 @@
+{
+  "projectId": "ref_en_001",
+  "detector": {
+    "name": "PySceneDetect.ContentDetector",
+    "threshold": 27.0
+  },
+  "totalShots": 124,
+  "shots": [
+    {
+      "shotId": "SHOT_001",
+      "startSec": 0.0,
+      "endSec": 19.553,
+      "durationSec": 19.553
+    },
+    {
+      "shotId": "SHOT_002",
+      "startSec": 19.553,
+      "endSec": 35.702,
+      "durationSec": 16.149
+    },
+    {
+      "shotId": "SHOT_003",
+      "startSec": 35.702,
+      "endSec": 39.439,
+      "durationSec": 3.737
+    },
+    {
+      "shotId": "SHOT_004",
+      "startSec": 39.439,
+      "endSec": 41.842,
+      "durationSec": 2.403
+    },
+    {
+      "shotId": "SHOT_005",
+      "startSec": 41.842,
+      "endSec": 55.455,
+      "durationSec": 13.613
+    },
+    {
+      "shotId": "SHOT_006",
+      "startSec": 55.455,
+      "endSec": 67.868,
+      "durationSec": 12.413
+    },
+    {
+      "shotId": "SHOT_007",
+      "startSec": 67.868,
+      "endSec": 70.07,
+      "durationSec": 2.202
+    },
+    {
+      "shotId": "SHOT_008",
+      "startSec": 70.07,
+      "endSec": 73.24,
+      "durationSec": 3.17
+    },
+    {
+      "shotId": "SHOT_009",
+      "startSec": 73.24,
+      "endSec": 76.109,
+      "durationSec": 2.869
+    },
+    {
+      "shotId": "SHOT_010",
+      "startSec": 76.109,
+      "endSec": 77.077,
+      "durationSec": 0.968
+    },
+    {
+      "shotId": "SHOT_011",
+      "startSec": 77.077,
+      "endSec": 79.646,
+      "durationSec": 2.569
+    },
+    {
+      "shotId": "SHOT_012",
+      "startSec": 79.646,
+      "endSec": 82.849,
+      "durationSec": 3.203
+    },
+    {
+      "shotId": "SHOT_013",
+      "startSec": 82.849,
+      "endSec": 84.918,
+      "durationSec": 2.069
+    },
+    {
+      "shotId": "SHOT_014",
+      "startSec": 84.918,
+      "endSec": 85.419,
+      "durationSec": 0.501
+    },
+    {
+      "shotId": "SHOT_015",
+      "startSec": 85.419,
+      "endSec": 89.823,
+      "durationSec": 4.404
+    },
+    {
+      "shotId": "SHOT_016",
+      "startSec": 89.823,
+      "endSec": 91.124,
+      "durationSec": 1.301
+    },
+    {
+      "shotId": "SHOT_017",
+      "startSec": 91.124,
+      "endSec": 95.462,
+      "durationSec": 4.338
+    },
+    {
+      "shotId": "SHOT_018",
+      "startSec": 95.462,
+      "endSec": 109.142,
+      "durationSec": 13.68
+    },
+    {
+      "shotId": "SHOT_019",
+      "startSec": 109.142,
+      "endSec": 111.645,
+      "durationSec": 2.503
+    },
+    {
+      "shotId": "SHOT_020",
+      "startSec": 111.645,
+      "endSec": 119.987,
+      "durationSec": 8.342
+    },
+    {
+      "shotId": "SHOT_021",
+      "startSec": 119.987,
+      "endSec": 135.502,
+      "durationSec": 15.515
+    },
+    {
+      "shotId": "SHOT_022",
+      "startSec": 135.502,
+      "endSec": 152.119,
+      "durationSec": 16.617
+    },
+    {
+      "shotId": "SHOT_023",
+      "startSec": 152.119,
+      "endSec": 157.124,
+      "durationSec": 5.005
+    },
+    {
+      "shotId": "SHOT_024",
+      "startSec": 157.124,
+      "endSec": 191.525,
+      "durationSec": 34.401
+    },
+    {
+      "shotId": "SHOT_025",
+      "startSec": 191.525,
+      "endSec": 192.125,
+      "durationSec": 0.6
+    },
+    {
+      "shotId": "SHOT_026",
+      "startSec": 192.125,
+      "endSec": 194.061,
+      "durationSec": 1.936
+    },
+    {
+      "shotId": "SHOT_027",
+      "startSec": 194.061,
+      "endSec": 195.862,
+      "durationSec": 1.801
+    },
+    {
+      "shotId": "SHOT_028",
+      "startSec": 195.862,
+      "endSec": 197.097,
+      "durationSec": 1.235
+    },
+    {
+      "shotId": "SHOT_029",
+      "startSec": 197.097,
+      "endSec": 214.681,
+      "durationSec": 17.584
+    },
+    {
+      "shotId": "SHOT_030",
+      "startSec": 214.681,
+      "endSec": 219.386,
+      "durationSec": 4.705
+    },
+    {
+      "shotId": "SHOT_031",
+      "startSec": 219.386,
+      "endSec": 231.264,
+      "durationSec": 11.878
+    },
+    {
+      "shotId": "SHOT_032",
+      "startSec": 231.264,
+      "endSec": 238.738,
+      "durationSec": 7.474
+    },
+    {
+      "shotId": "SHOT_033",
+      "startSec": 238.738,
+      "endSec": 252.719,
+      "durationSec": 13.981
+    },
+    {
+      "shotId": "SHOT_034",
+      "startSec": 252.719,
+      "endSec": 255.722,
+      "durationSec": 3.003
+    },
+    {
+      "shotId": "SHOT_035",
+      "startSec": 255.722,
+      "endSec": 260.327,
+      "durationSec": 4.605
+    },
+    {
+      "shotId": "SHOT_036",
+      "startSec": 260.327,
+      "endSec": 265.098,
+      "durationSec": 4.771
+    },
+    {
+      "shotId": "SHOT_037",
+      "startSec": 265.098,
+      "endSec": 270.57,
+      "durationSec": 5.472
+    },
+    {
+      "shotId": "SHOT_038",
+      "startSec": 270.57,
+      "endSec": 272.405,
+      "durationSec": 1.835
+    },
+    {
+      "shotId": "SHOT_039",
+      "startSec": 272.405,
+      "endSec": 275.275,
+      "durationSec": 2.87
+    },
+    {
+      "shotId": "SHOT_040",
+      "startSec": 275.275,
+      "endSec": 278.578,
+      "durationSec": 3.303
+    },
+    {
+      "shotId": "SHOT_041",
+      "startSec": 278.578,
+      "endSec": 281.014,
+      "durationSec": 2.436
+    },
+    {
+      "shotId": "SHOT_042",
+      "startSec": 281.014,
+      "endSec": 286.419,
+      "durationSec": 5.405
+    },
+    {
+      "shotId": "SHOT_043",
+      "startSec": 286.419,
+      "endSec": 290.457,
+      "durationSec": 4.038
+    },
+    {
+      "shotId": "SHOT_044",
+      "startSec": 290.457,
+      "endSec": 294.661,
+      "durationSec": 4.204
+    },
+    {
+      "shotId": "SHOT_045",
+      "startSec": 294.661,
+      "endSec": 299.9,
+      "durationSec": 5.239
+    },
+    {
+      "shotId": "SHOT_046",
+      "startSec": 299.9,
+      "endSec": 308.942,
+      "durationSec": 9.042
+    },
+    {
+      "shotId": "SHOT_047",
+      "startSec": 308.942,
+      "endSec": 333.5,
+      "durationSec": 24.558
+    },
+    {
+      "shotId": "SHOT_048",
+      "startSec": 333.5,
+      "endSec": 341.074,
+      "durationSec": 7.574
+    },
+    {
+      "shotId": "SHOT_049",
+      "startSec": 341.074,
+      "endSec": 352.919,
+      "durationSec": 11.845
+    },
+    {
+      "shotId": "SHOT_050",
+      "startSec": 352.919,
+      "endSec": 360.126,
+      "durationSec": 7.207
+    },
+    {
+      "shotId": "SHOT_051",
+      "startSec": 360.126,
+      "endSec": 363.73,
+      "durationSec": 3.604
+    },
+    {
+      "shotId": "SHOT_052",
+      "startSec": 363.73,
+      "endSec": 434.401,
+      "durationSec": 70.671
+    },
+    {
+      "shotId": "SHOT_053",
+      "startSec": 434.401,
+      "endSec": 438.371,
+      "durationSec": 3.97
+    },
+    {
+      "shotId": "SHOT_054",
+      "startSec": 438.371,
+      "endSec": 440.807,
+      "durationSec": 2.436
+    },
+    {
+      "shotId": "SHOT_055",
+      "startSec": 440.807,
+      "endSec": 475.642,
+      "durationSec": 34.835
+    },
+    {
+      "shotId": "SHOT_056",
+      "startSec": 475.642,
+      "endSec": 489.622,
+      "durationSec": 13.98
+    },
+    {
+      "shotId": "SHOT_057",
+      "startSec": 489.622,
+      "endSec": 492.025,
+      "durationSec": 2.403
+    },
+    {
+      "shotId": "SHOT_058",
+      "startSec": 492.025,
+      "endSec": 500.5,
+      "durationSec": 8.475
+    },
+    {
+      "shotId": "SHOT_059",
+      "startSec": 500.5,
+      "endSec": 502.435,
+      "durationSec": 1.935
+    },
+    {
+      "shotId": "SHOT_060",
+      "startSec": 502.435,
+      "endSec": 516.549,
+      "durationSec": 14.114
+    },
+    {
+      "shotId": "SHOT_061",
+      "startSec": 516.549,
+      "endSec": 543.276,
+      "durationSec": 26.727
+    },
+    {
+      "shotId": "SHOT_062",
+      "startSec": 543.276,
+      "endSec": 563.463,
+      "durationSec": 20.187
+    },
+    {
+      "shotId": "SHOT_063",
+      "startSec": 563.463,
+      "endSec": 589.889,
+      "durationSec": 26.426
+    },
+    {
+      "shotId": "SHOT_064",
+      "startSec": 589.889,
+      "endSec": 601.234,
+      "durationSec": 11.345
+    },
+    {
+      "shotId": "SHOT_065",
+      "startSec": 601.234,
+      "endSec": 602.001,
+      "durationSec": 0.767
+    },
+    {
+      "shotId": "SHOT_066",
+      "startSec": 602.001,
+      "endSec": 604.337,
+      "durationSec": 2.336
+    },
+    {
+      "shotId": "SHOT_067",
+      "startSec": 604.337,
+      "endSec": 607.74,
+      "durationSec": 3.403
+    },
+    {
+      "shotId": "SHOT_068",
+      "startSec": 607.74,
+      "endSec": 620.587,
+      "durationSec": 12.847
+    },
+    {
+      "shotId": "SHOT_069",
+      "startSec": 620.587,
+      "endSec": 623.756,
+      "durationSec": 3.169
+    },
+    {
+      "shotId": "SHOT_070",
+      "startSec": 623.756,
+      "endSec": 628.828,
+      "durationSec": 5.072
+    },
+    {
+      "shotId": "SHOT_071",
+      "startSec": 628.828,
+      "endSec": 633.166,
+      "durationSec": 4.338
+    },
+    {
+      "shotId": "SHOT_072",
+      "startSec": 633.166,
+      "endSec": 633.933,
+      "durationSec": 0.767
+    },
+    {
+      "shotId": "SHOT_073",
+      "startSec": 633.933,
+      "endSec": 634.868,
+      "durationSec": 0.935
+    },
+    {
+      "shotId": "SHOT_074",
+      "startSec": 634.868,
+      "endSec": 635.668,
+      "durationSec": 0.8
+    },
+    {
+      "shotId": "SHOT_075",
+      "startSec": 635.668,
+      "endSec": 637.47,
+      "durationSec": 1.802
+    },
+    {
+      "shotId": "SHOT_076",
+      "startSec": 637.47,
+      "endSec": 638.304,
+      "durationSec": 0.834
+    },
+    {
+      "shotId": "SHOT_077",
+      "startSec": 638.304,
+      "endSec": 639.205,
+      "durationSec": 0.901
+    },
+    {
+      "shotId": "SHOT_078",
+      "startSec": 639.205,
+      "endSec": 643.009,
+      "durationSec": 3.804
+    },
+    {
+      "shotId": "SHOT_079",
+      "startSec": 643.009,
+      "endSec": 655.388,
+      "durationSec": 12.379
+    },
+    {
+      "shotId": "SHOT_080",
+      "startSec": 655.388,
+      "endSec": 665.331,
+      "durationSec": 9.943
+    },
+    {
+      "shotId": "SHOT_081",
+      "startSec": 665.331,
+      "endSec": 674.274,
+      "durationSec": 8.943
+    },
+    {
+      "shotId": "SHOT_082",
+      "startSec": 674.274,
+      "endSec": 678.411,
+      "durationSec": 4.137
+    },
+    {
+      "shotId": "SHOT_083",
+      "startSec": 678.411,
+      "endSec": 686.753,
+      "durationSec": 8.342
+    },
+    {
+      "shotId": "SHOT_084",
+      "startSec": 686.753,
+      "endSec": 699.365,
+      "durationSec": 12.612
+    },
+    {
+      "shotId": "SHOT_085",
+      "startSec": 699.365,
+      "endSec": 701.901,
+      "durationSec": 2.536
+    },
+    {
+      "shotId": "SHOT_086",
+      "startSec": 701.901,
+      "endSec": 704.304,
+      "durationSec": 2.403
+    },
+    {
+      "shotId": "SHOT_087",
+      "startSec": 704.304,
+      "endSec": 704.971,
+      "durationSec": 0.667
+    },
+    {
+      "shotId": "SHOT_088",
+      "startSec": 704.971,
+      "endSec": 705.972,
+      "durationSec": 1.001
+    },
+    {
+      "shotId": "SHOT_089",
+      "startSec": 705.972,
+      "endSec": 706.973,
+      "durationSec": 1.001
+    },
+    {
+      "shotId": "SHOT_090",
+      "startSec": 706.973,
+      "endSec": 708.408,
+      "durationSec": 1.435
+    },
+    {
+      "shotId": "SHOT_091",
+      "startSec": 708.408,
+      "endSec": 711.044,
+      "durationSec": 2.636
+    },
+    {
+      "shotId": "SHOT_092",
+      "startSec": 711.044,
+      "endSec": 722.989,
+      "durationSec": 11.945
+    },
+    {
+      "shotId": "SHOT_093",
+      "startSec": 722.989,
+      "endSec": 727.06,
+      "durationSec": 4.071
+    },
+    {
+      "shotId": "SHOT_094",
+      "startSec": 727.06,
+      "endSec": 733.499,
+      "durationSec": 6.439
+    },
+    {
+      "shotId": "SHOT_095",
+      "startSec": 733.499,
+      "endSec": 736.769,
+      "durationSec": 3.27
+    },
+    {
+      "shotId": "SHOT_096",
+      "startSec": 736.769,
+      "endSec": 743.776,
+      "durationSec": 7.007
+    },
+    {
+      "shotId": "SHOT_097",
+      "startSec": 743.776,
+      "endSec": 761.594,
+      "durationSec": 17.818
+    },
+    {
+      "shotId": "SHOT_098",
+      "startSec": 761.594,
+      "endSec": 771.237,
+      "durationSec": 9.643
+    },
+    {
+      "shotId": "SHOT_099",
+      "startSec": 771.237,
+      "endSec": 774.707,
+      "durationSec": 3.47
+    },
+    {
+      "shotId": "SHOT_100",
+      "startSec": 774.707,
+      "endSec": 779.312,
+      "durationSec": 4.605
+    },
+    {
+      "shotId": "SHOT_101",
+      "startSec": 779.312,
+      "endSec": 783.249,
+      "durationSec": 3.937
+    },
+    {
+      "shotId": "SHOT_102",
+      "startSec": 783.249,
+      "endSec": 787.62,
+      "durationSec": 4.371
+    },
+    {
+      "shotId": "SHOT_103",
+      "startSec": 787.62,
+      "endSec": 788.454,
+      "durationSec": 0.834
+    },
+    {
+      "shotId": "SHOT_104",
+      "startSec": 788.454,
+      "endSec": 812.712,
+      "durationSec": 24.258
+    },
+    {
+      "shotId": "SHOT_105",
+      "startSec": 812.712,
+      "endSec": 817.35,
+      "durationSec": 4.638
+    },
+    {
+      "shotId": "SHOT_106",
+      "startSec": 817.35,
+      "endSec": 829.328,
+      "durationSec": 11.978
+    },
+    {
+      "shotId": "SHOT_107",
+      "startSec": 829.328,
+      "endSec": 855.288,
+      "durationSec": 25.96
+    },
+    {
+      "shotId": "SHOT_108",
+      "startSec": 855.288,
+      "endSec": 874.34,
+      "durationSec": 19.052
+    },
+    {
+      "shotId": "SHOT_109",
+      "startSec": 874.34,
+      "endSec": 875.408,
+      "durationSec": 1.068
+    },
+    {
+      "shotId": "SHOT_110",
+      "startSec": 875.408,
+      "endSec": 905.805,
+      "durationSec": 30.397
+    },
+    {
+      "shotId": "SHOT_111",
+      "startSec": 905.805,
+      "endSec": 906.439,
+      "durationSec": 0.634
+    },
+    {
+      "shotId": "SHOT_112",
+      "startSec": 906.439,
+      "endSec": 913.88,
+      "durationSec": 7.441
+    },
+    {
+      "shotId": "SHOT_113",
+      "startSec": 913.88,
+      "endSec": 919.352,
+      "durationSec": 5.472
+    },
+    {
+      "shotId": "SHOT_114",
+      "startSec": 919.352,
+      "endSec": 920.153,
+      "durationSec": 0.801
+    },
+    {
+      "shotId": "SHOT_115",
+      "startSec": 920.153,
+      "endSec": 920.92,
+      "durationSec": 0.767
+    },
+    {
+      "shotId": "SHOT_116",
+      "startSec": 920.92,
+      "endSec": 921.821,
+      "durationSec": 0.901
+    },
+    {
+      "shotId": "SHOT_117",
+      "startSec": 921.821,
+      "endSec": 922.455,
+      "durationSec": 0.634
+    },
+    {
+      "shotId": "SHOT_118",
+      "startSec": 922.455,
+      "endSec": 924.056,
+      "durationSec": 1.601
+    },
+    {
+      "shotId": "SHOT_119",
+      "startSec": 924.056,
+      "endSec": 925.291,
+      "durationSec": 1.235
+    },
+    {
+      "shotId": "SHOT_120",
+      "startSec": 925.291,
+      "endSec": 931.731,
+      "durationSec": 6.44
+    },
+    {
+      "shotId": "SHOT_121",
+      "startSec": 931.731,
+      "endSec": 944.677,
+      "durationSec": 12.946
+    },
+    {
+      "shotId": "SHOT_122",
+      "startSec": 944.677,
+      "endSec": 950.049,
+      "durationSec": 5.372
+    },
+    {
+      "shotId": "SHOT_123",
+      "startSec": 950.049,
+      "endSec": 962.295,
+      "durationSec": 12.246
+    },
+    {
+      "shotId": "SHOT_124",
+      "startSec": 962.295,
+      "endSec": 983.316,
+      "durationSec": 21.021
+    }
+  ],
+  "meta": {
+    "schemaVersion": "1.0.0",
+    "version": 1,
+    "parentVersion": null,
+    "updatedAt": "2026-12-30T13:45:48.633653+00:00",
+    "updatedBy": "analyze_reference.py"
+  }
+}

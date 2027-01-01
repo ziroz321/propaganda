@@ -1,0 +1,17 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "type": "object",
+  "required": ["posePath", "durationSec"],
+  "properties": {
+    "posePath": {
+      "type": "string",
+      "description": "16:9 TV-Head pose path (e.g. @brand-kit/tv-head/sitting/SIT_03.png). CRT glass remains clean and blank."
+    },
+    "subtitle": {
+      "type": "string",
+      "description": "Optional concise English lower-third floating statement"
+    },
+    "accentColor": { "type": "string", "default": "#DC2626" },
+    "durationSec": { "type": "number", "minimum": 1.5, "maximum": 12, "default": 6 }
+  }
+}

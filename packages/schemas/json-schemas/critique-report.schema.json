@@ -1,0 +1,49 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "type": "object",
+  "properties": {
+    "schemaVersion": {
+      "default": "propaganda.critique-report.v1",
+      "type": "string",
+      "const": "propaganda.critique-report.v1"
+    },
+    "sceneId": {
+      "type": "string",
+      "minLength": 1
+    },
+    "score": {
+      "type": "number",
+      "minimum": 0,
+      "maximum": 100
+    },
+    "passed": {
+      "type": "boolean"
+    },
+    "criticModel": {
+      "type": "string"
+    },
+    "issues": {
+      "default": [],
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "fixInstructions": {
+      "default": [],
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    }
+  },
+  "required": [
+    "schemaVersion",
+    "sceneId",
+    "score",
+    "passed",
+    "issues",
+    "fixInstructions"
+  ],
+  "additionalProperties": false
+}

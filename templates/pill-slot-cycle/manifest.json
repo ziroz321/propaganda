@@ -1,0 +1,14 @@
+{
+  "id": "pill-slot-cycle",
+  "name": "Pill Slot Cycle",
+  "version": "1.0.0",
+  "category": "kinetic_typography",
+  "engine": "hyperframes",
+  "entryFile": "template.html",
+  "schemaFile": "schema.json",
+  "defaultConfigFile": "default.config.json",
+  "contactSheetPath": "preview/contact-sheet.png",
+  "supportsDynamicDuration": true,
+  "description": "Fixed left-anchored sentence stem paired with a slot-machine pill roller cycling verb phrases with 3D drum rotateX flips and directional vertical motion blur, concluding with an overshooting finale phrase that smoothly centers the complete statement.",
+  "tags": ["shotcraft", "slot-cycle", "pill", "3d-flip", "enumeration", "headline"]
+}

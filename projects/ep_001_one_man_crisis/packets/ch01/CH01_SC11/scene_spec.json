@@ -1,0 +1,143 @@
+{
+  "schemaVersion": "propaganda.scene-spec.v1",
+  "sceneId": "CH01_SC11",
+  "chapterId": "CH01",
+  "orderIndex": 10,
+  "isHook": false,
+  "startSec": 82.74,
+  "endSec": 96,
+  "durationSec": 13.26,
+  "narrationText": "Almost nobody outside a tight circle of bankers had ever heard his name. Yet somehow, this one private trader had quietly built more than $160 billion in stock market exposure.",
+  "clauses": [
+    {
+      "clauseIndex": 15,
+      "text": "Almost nobody outside a tight circle of bankers had ever heard his name.",
+      "startSec": 82.74,
+      "endSec": 86.1,
+      "wordCount": 13
+    },
+    {
+      "clauseIndex": 16,
+      "text": "Yet somehow, this one private trader had quietly built more than $160 billion in stock market exposure.",
+      "startSec": 86.88,
+      "endSec": 96,
+      "wordCount": 17
+    }
+  ],
+  "entities": [
+    {
+      "text": "one",
+      "label": "CARDINAL",
+      "startSec": 88.48,
+      "endSec": 89
+    },
+    {
+      "text": "more than $160 billion",
+      "label": "MONEY",
+      "startSec": 91.36,
+      "endSec": 94.04
+    }
+  ],
+  "rawTriggers": [
+    {
+      "triggerId": "CH01_SC11_TR03",
+      "timeSec": 83.14,
+      "localTimeSec": 0.4,
+      "word": "nobody",
+      "source": "contrast_pivot",
+      "weight": 0.85
+    },
+    {
+      "triggerId": "CH01_SC11_TR04",
+      "timeSec": 86.88,
+      "localTimeSec": 4.14,
+      "word": "Yet",
+      "source": "contrast_pivot",
+      "weight": 0.85
+    },
+    {
+      "triggerId": "CH01_SC11_TR01",
+      "timeSec": 88.48,
+      "localTimeSec": 5.74,
+      "word": "one",
+      "source": "numeric_fact",
+      "weight": 0.8,
+      "entityLabel": "CARDINAL"
+    },
+    {
+      "triggerId": "CH01_SC11_TR02",
+      "timeSec": 91.36,
+      "localTimeSec": 8.62,
+      "word": "more than $160 billion",
+      "source": "numeric_fact",
+      "weight": 0.95,
+      "entityLabel": "MONEY"
+    },
+    {
+      "triggerId": "CH01_SC11_TR05",
+      "timeSec": 91.64,
+      "localTimeSec": 8.9,
+      "word": "$160",
+      "source": "numeric_fact",
+      "weight": 0.92,
+      "entityLabel": "NUMBER"
+    },
+    {
+      "triggerId": "CH01_SC11_TR06",
+      "timeSec": 95.2,
+      "localTimeSec": 12.46,
+      "word": "[PAUSE]",
+      "source": "dramatic_pause",
+      "weight": 0.88
+    }
+  ],
+  "activeTriggers": [
+    {
+      "triggerId": "CH01_SC11_TR03",
+      "timeSec": 83.14,
+      "localTimeSec": 0.4,
+      "word": "nobody",
+      "source": "contrast_pivot",
+      "weight": 0.85,
+      "kind": "in_scene_motion",
+      "motionHint": "camera_push_or_callout_highlight"
+    },
+    {
+      "triggerId": "CH01_SC11_TR04",
+      "timeSec": 86.88,
+      "localTimeSec": 4.14,
+      "word": "Yet",
+      "source": "contrast_pivot",
+      "weight": 0.85,
+      "kind": "in_scene_motion",
+      "motionHint": "camera_push_or_callout_highlight"
+    },
+    {
+      "triggerId": "CH01_SC11_TR02",
+      "timeSec": 91.36,
+      "localTimeSec": 8.62,
+      "word": "more than $160 billion",
+      "source": "numeric_fact",
+      "weight": 0.95,
+      "entityLabel": "MONEY",
+      "kind": "shot_cut",
+      "motionHint": "switch_angle_or_broll"
+    },
+    {
+      "triggerId": "CH01_SC11_TR06",
+      "timeSec": 95.2,
+      "localTimeSec": 12.46,
+      "word": "[PAUSE]",
+      "source": "dramatic_pause",
+      "weight": 0.88,
+      "kind": "in_scene_motion",
+      "motionHint": "camera_push_or_callout_highlight"
+    }
+  ],
+  "pauseAfterMs": 0,
+  "sceneType": "data_chart_crash",
+  "selectedTemplateId": "financial-chart-animated",
+  "buildMode": "template",
+  "activationRatio": 0.75,
+  "cutRatio": 0.35
+}

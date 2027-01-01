@@ -1,0 +1,20 @@
+{
+  "schemaVersion": "propaganda.scene-module.v1",
+  "sceneId": "CH02_SC06",
+  "mode": "template",
+  "templateId": "a-roll-tv-presenter",
+  "templateConfig": {
+    "posePath": "@brand-kit/tv-head/sitting/SIT_03.png",
+    "subtitle": "A RECORD THAT SHOULD END A CAREER — SO WHY DO BANKS WANT HIM?",
+    "accentColor": "#DC2626",
+    "durationSec": 7.64
+  },
+  "templateOffsetSec": 0.15,
+  "templateSpeed": 1,
+  "cameraPreset": "wide_push",
+  "openingVisual": "TV-head presenter seated in studio, clean blank CRT glass, wide framing",
+  "closingVisual": "Same presenter with subtle camera push as lower-third statement holds",
+  "appliedTriggerIds": [
+    "CH02_SC06_TR01"
+  ]
+}

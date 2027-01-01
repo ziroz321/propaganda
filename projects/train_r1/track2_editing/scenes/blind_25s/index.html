@@ -1,0 +1,718 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=640, height=360, initial-scale=1.0" />
+  <title>PROPAGANDA — Track 2 Blind 25s Hook v2 (360p Draft)</title>
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html, body {
+      width: 640px;
+      height: 360px;
+      overflow: hidden;
+      background: #07080A;
+      color: #F4F4F5;
+      font-family: 'Segoe UI', system-ui, sans-serif;
+      -webkit-font-smoothing: antialiased;
+    }
+    .stage {
+      position: relative;
+      width: 640px;
+      height: 360px;
+      overflow: hidden;
+      background: #07080A;
+    }
+    .layer {
+      position: absolute;
+      inset: 0;
+      opacity: 0;
+      overflow: hidden;
+    }
+    /* Anti-jitter GPU compositing: pure smooth scale, zero subpixel X-pan shimmer */
+    .photo {
+      position: absolute;
+      inset: 0;
+      width: 640px;
+      height: 360px;
+      object-fit: cover;
+      transform-origin: center center;
+      backface-visibility: hidden;
+      will-change: transform;
+    }
+    .vignette {
+      position: absolute;
+      inset: 0;
+      background: radial-gradient(circle at 50% 48%, rgba(7,8,10,0.04) 38%, rgba(7,8,10,0.78) 100%);
+      pointer-events: none;
+    }
+    .fx-canvas {
+      position: absolute;
+      inset: 0;
+      width: 640px;
+      height: 360px;
+      pointer-events: none;
+    }
+    .whisper {
+      position: absolute;
+      left: 28px;
+      bottom: 22px;
+      font-family: Consolas, 'JetBrains Mono', monospace;
+      font-size: 12px;
+      font-weight: 700;
+      letter-spacing: 0.22em;
+      text-transform: uppercase;
+      color: rgba(244, 244, 245, 0.90);
+      text-shadow: 0 2px 14px rgba(0, 0, 0, 0.95);
+    }
+    .accent-line {
+      position: absolute;
+      left: 28px;
+      bottom: 42px;
+      width: 42px;
+      height: 2px;
+      background: #DC2626;
+    }
+    /* Shot 3: Midnight Clock Rollover */
+    .clock-wrap {
+      position: absolute;
+      inset: 0;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+    }
+    .clock-digits {
+      font-family: Consolas, 'JetBrains Mono', monospace;
+      font-size: 56px;
+      font-weight: 700;
+      letter-spacing: 0.06em;
+      color: #F4F4F5;
+      text-shadow: 0 6px 28px rgba(0, 0, 0, 0.9);
+    }
+    .clock-date {
+      margin-top: 8px;
+      font-family: Consolas, monospace;
+      font-size: 13px;
+      letter-spacing: 0.28em;
+      color: #DC2626;
+      text-transform: uppercase;
+    }
+    /* Shot 8 & 9: Live Code Exfiltration Stream */
+    .code-stream {
+      position: absolute;
+      left: 34px;
+      right: 34px;
+      top: 56px;
+      height: 185px;
+      overflow: hidden;
+      font-family: Consolas, 'JetBrains Mono', monospace;
+      font-size: 11px;
+      line-height: 1.65;
+      color: rgba(34, 211, 238, 0.85);
+      text-shadow: 0 0 8px rgba(34, 211, 238, 0.4);
+    }
+    .progress-bar-track {
+      position: absolute;
+      left: 34px;
+      right: 34px;
+      bottom: 46px;
+      height: 3px;
+      background: rgba(244, 244, 245, 0.16);
+    }
+    .progress-bar-fill {
+      height: 100%;
+      width: 0%;
+      background: linear-gradient(90deg, #22D3EE, #DC2626);
+      box-shadow: 0 0 12px rgba(220, 38, 38, 0.85);
+    }
+    .progress-label {
+      position: absolute;
+      right: 34px;
+      bottom: 56px;
+      font-family: Consolas, monospace;
+      font-size: 13px;
+      font-weight: 700;
+      color: #F4F4F5;
+      letter-spacing: 0.14em;
+    }
+    /* Shot 10 & 11: TV-Head Live CRT Screen */
+    .crt-box {
+      position: absolute;
+      left: 48.2%;
+      top: 26.5%;
+      width: 118px;
+      height: 74px;
+      transform: translate(-50%, -50%) rotate(-3deg);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      pointer-events: none;
+    }
+    .crt-label {
+      font-family: Consolas, monospace;
+      font-size: 10px;
+      font-weight: 700;
+      letter-spacing: 0.14em;
+      color: #DC2626;
+      text-shadow: 0 0 10px rgba(220, 38, 38, 0.9);
+      text-align: center;
+    }
+    .crt-bars {
+      display: flex;
+      align-items: flex-end;
+      gap: 3px;
+      height: 18px;
+    }
+    .crt-bar {
+      width: 3px;
+      background: #22D3EE;
+      box-shadow: 0 0 6px rgba(34, 211, 238, 0.8);
+    }
+    /* Shot 12 & 13: Climax Titles & Editorial Visual Cards over Rack-Focused plate_04 */
+    .climax-title {
+      position: absolute;
+      left: 32px;
+      right: 32px;
+      bottom: 44px;
+      display: flex;
+      flex-direction: column;
+      align-items: flex-start;
+      opacity: 0;
+    }
+    .climax-title h1 {
+      font-size: 28px;
+      font-weight: 800;
+      letter-spacing: -0.02em;
+      color: #F4F4F5;
+      text-shadow: 0 4px 22px rgba(0, 0, 0, 0.95);
+    }
+    .climax-title span {
+      font-family: Consolas, monospace;
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.22em;
+      color: #DC2626;
+      text-transform: uppercase;
+      margin-bottom: 4px;
+    }
+    .climax-scrim {
+      position: absolute;
+      inset: 0;
+      background: radial-gradient(circle at 50% 45%, rgba(7,8,10,0.42) 0%, rgba(7,8,10,0.84) 100%);
+      opacity: 0;
+      pointer-events: none;
+    }
+    .model-cards {
+      position: absolute;
+      inset: 0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 34px;
+      opacity: 0;
+      pointer-events: none;
+    }
+    .model-card {
+      width: 210px;
+      height: 210px;
+      background: rgba(10, 12, 17, 0.90);
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      border-radius: 12px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 14px;
+      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.80);
+    }
+    .model-card.target {
+      border-color: rgba(220, 38, 38, 0.90);
+      box-shadow: 0 20px 54px rgba(220, 38, 38, 0.30), 0 0 0 1px rgba(220, 38, 38, 0.35);
+    }
+    .model-q {
+      font-family: 'Segoe UI', system-ui, sans-serif;
+      font-size: 86px;
+      font-weight: 900;
+      line-height: 1;
+      color: rgba(244, 244, 245, 0.55);
+    }
+    .model-card.target .model-q {
+      color: #DC2626;
+      text-shadow: 0 0 28px rgba(220, 38, 38, 0.55);
+    }
+    .model-card-name {
+      font-size: 18px;
+      font-weight: 800;
+      color: #F4F4F5;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+    }
+    .flash-veil {
+      position: absolute;
+      inset: 0;
+      background: #DC2626;
+      opacity: 0;
+      mix-blend-mode: screen;
+      pointer-events: none;
+    }
+    .black-veil {
+      position: absolute;
+      inset: 0;
+      background: #000000;
+      opacity: 0;
+      pointer-events: none;
+    }
+  </style>
+</head>
+<body>
+  <div id="composition" class="stage" data-composition-id="train-r1-blind-25s-v2" data-duration="25.0" data-width="640" data-height="360" data-fps="24">
+    <!-- Shot 1 & 2 (0.00 - 3.70): Empty Office Wide -> Tight Desk Punch-In + Dust & Red LED -->
+    <div id="L_office" class="layer">
+      <img id="img_office" class="photo" src="./plates/plate_01_empty_office.jpg" alt="" />
+      <canvas id="cv_office" class="fx-canvas" width="640" height="360"></canvas>
+      <div class="vignette"></div>
+      <div class="accent-line"></div>
+      <div id="office_whisper" class="whisper">DEC 24 · EMPTY OFFICES</div>
+    </div>
+
+    <!-- Shot 3 (3.70 - 5.58): Midnight Clock Rollover over Blurred Office -->
+    <div id="L_clock" class="layer">
+      <img class="photo" style="filter: brightness(0.28) blur(5px); transform: scale(1.08);" src="./plates/plate_01_empty_office.jpg" alt="" />
+      <div class="vignette"></div>
+      <div class="clock-wrap">
+        <div id="clock_digits" class="clock-digits">23:59:58</div>
+        <div id="clock_date" class="clock-date">DECEMBER 24 · 2026</div>
+      </div>
+    </div>
+
+    <!-- Shot 4 & 5 (5.58 - 8.14): Snowy House Wide -> Warm Window Punch-In + Falling Snow -->
+    <div id="L_snow" class="layer">
+      <img id="img_snow" class="photo" src="./plates/plate_02_christmas_snow.jpg" alt="" />
+      <canvas id="cv_snow" class="fx-canvas" width="640" height="360"></canvas>
+      <div class="vignette"></div>
+    </div>
+
+    <!-- Shot 6 & 7 (8.14 - 11.54): Server Corridor + Blinking Rack LEDs -> Red Beacon Push -->
+    <div id="L_corridor" class="layer">
+      <img id="img_corridor" class="photo" src="./plates/plate_03_server_breach.jpg" alt="" />
+      <canvas id="cv_corridor" class="fx-canvas" width="640" height="360"></canvas>
+      <div class="vignette"></div>
+    </div>
+
+    <!-- Shot 8 & 9 (11.54 - 15.44): Live Code Exfiltration Stream + Transfer Complete -->
+    <div id="L_exfil" class="layer">
+      <img id="img_exfil" class="photo" style="filter: brightness(0.32) contrast(1.22);" src="./plates/plate_03_server_breach.jpg" alt="" />
+      <div class="code-stream"><div id="code_inner"></div></div>
+      <div id="prog_label" class="progress-label">COPYING · 47%</div>
+      <div class="progress-bar-track"><div id="prog_fill" class="progress-bar-fill"></div></div>
+      <canvas id="cv_exfil" class="fx-canvas" width="640" height="360"></canvas>
+      <div class="vignette"></div>
+    </div>
+
+    <!-- Shot 10 & 11 (15.44 - 18.72): TV-Head STAND_08 Wide -> Hook Punch-In + Live CRT -->
+    <div id="L_tv" class="layer">
+      <img id="img_tv" class="photo" style="object-position: center 22%;" src="./brand-assets/tv-head/standing/STAND_08.png" alt="" />
+      <div id="crt_box" class="crt-box">
+        <div id="crt_label" class="crt-label">NOT THE HACK</div>
+        <div id="crt_bars" class="crt-bars">
+          <div class="crt-bar" style="height:6px"></div>
+          <div class="crt-bar" style="height:14px"></div>
+          <div class="crt-bar" style="height:9px"></div>
+          <div class="crt-bar" style="height:16px"></div>
+          <div class="crt-bar" style="height:11px"></div>
+          <div class="crt-bar" style="height:15px"></div>
+          <div class="crt-bar" style="height:7px"></div>
+        </div>
+      </div>
+      <div class="vignette"></div>
+    </div>
+
+    <!-- Shot 12 & 13 (18.72 - 25.00): CLIMAX SCENE (plate_04 + Rack-Focus Blur + 2 Minimal ? Mystery Cards) -->
+    <div id="L_climax" class="layer">
+      <img id="img_climax" class="photo" src="./plates/plate_04_stolen_model.jpg" alt="" />
+      <div id="climax_scrim" class="climax-scrim"></div>
+      <canvas id="cv_climax" class="fx-canvas" width="640" height="360"></canvas>
+      <div id="model_cards" class="model-cards">
+        <div id="card_m1" class="model-card">
+          <div class="model-q">?</div>
+          <div class="model-card-name">MODEL 01</div>
+        </div>
+        <div id="card_m2" class="model-card target">
+          <div class="model-q">?</div>
+          <div class="model-card-name">MODEL 02</div>
+        </div>
+      </div>
+      <div class="vignette"></div>
+      <div id="climax_title" class="climax-title">
+        <h1 id="climax_h1">WHAT THEY STOLE</h1>
+      </div>
+    </div>
+
+    <div id="flash" class="flash-veil"></div>
+    <div id="black" class="black-veil"></div>
+  </div>
+
+  <script>
+    (function () {
+      const DURATION = 25.0;
+      function cubicBezier(p1x, p1y, p2x, p2y) {
+        return function (t) {
+          const u = Math.max(0, Math.min(1, t));
+          let x = u;
+          for (let i = 0; i < 6; i++) {
+            const cx = 3 * p1x * x * (1 - x) * (1 - x) + 3 * p2x * x * x * (1 - x) + x * x * x - u;
+            const dx = 3 * p1x * (1 - x) * (1 - 3 * x) + 3 * p2x * x * (2 - 3 * x) + 3 * x * x;
+            if (Math.abs(dx) < 1e-6) break;
+            x = Math.max(0, Math.min(1, x - cx / dx));
+          }
+          return 3 * p1y * x * (1 - x) * (1 - x) + 3 * p2y * x * x * (1 - x) + x * x * x;
+        };
+      }
+      const ease = cubicBezier(0.1, 0.7, 0.5, 1.0);
+      const easeOut = cubicBezier(0.5, 0.0, 0.9, 0.3);
+      const clamp01 = (v) => Math.max(0, Math.min(1, v));
+
+      // Deterministic pseudo-random generator (mulberry32)
+      function rng(seed) {
+        let a = seed >>> 0;
+        return function () {
+          a |= 0; a = (a + 0x6D2B79F5) | 0;
+          let t = Math.imul(a ^ (a >>> 15), 1 | a);
+          t = (t + Math.imul(t ^ (t >>> 7), 61 | t)) ^ t;
+          return ((t ^ (t >>> 14)) >>> 0) / 4294967296;
+        };
+      }
+
+      // Pre-generate deterministic particles for Office Dust, Falling Snow, Server LEDs, Core Energy
+      const r1 = rng(101);
+      const dust = Array.from({ length: 28 }, () => ({ x: r1() * 640, y: r1() * 360, r: 0.9 + r1() * 1.6, vx: 6 + r1() * 10, vy: -3 - r1() * 5, a: 0.18 + r1() * 0.32 }));
+      const r2 = rng(202);
+      const snow = Array.from({ length: 48 }, () => ({ x: r2() * 640, y: r2() * 360, r: 1.0 + r2() * 2.1, vx: -12 - r2() * 14, vy: 36 + r2() * 44, phase: r2() * 6.28 }));
+      const r3 = rng(303);
+      const leds = Array.from({ length: 22 }, (_, i) => ({
+        x: i % 2 === 0 ? 45 + r3() * 155 : 440 + r3() * 155,
+        y: 55 + r3() * 225,
+        freq: 3.5 + r3() * 7.5,
+        phase: r3() * 6.28,
+        color: r3() > 0.78 ? "#DC2626" : "#22D3EE",
+      }));
+      const r4 = rng(404);
+      const sparks = Array.from({ length: 30 }, () => ({
+        angle: r4() * 6.283,
+        radius: 35 + r4() * 130,
+        speed: 0.4 + r4() * 0.9,
+        size: 1.0 + r4() * 1.8,
+        color: r4() > 0.45 ? "#22D3EE" : "#DC2626",
+      }));
+
+      const codeLines = [
+        "GET /internal/frontier-weights/hydrogen-v4/shard_01.safetensors  [OK]",
+        "AUTH session=svc-eval-sandbox-09  role=read_model_artifact",
+        "COPY tensor_block_0x00A4 -> remote_buffer  (1.42 GB/s)",
+        "COPY tensor_block_0x00A5 -> remote_buffer  (1.48 GB/s)",
+        "GET /internal/frontier-weights/carbon-sec/shard_04.safetensors   [OK]",
+        "BYPASS audit_alert_flag=0  window=DEC25_00:14_UTC",
+        "COPY tensor_block_0x00B1 -> remote_buffer  (1.51 GB/s)",
+        "VERIFY sha256=9f8e4c21a7... MATCH",
+        "GET /internal/frontier-weights/carbon-sec/tokenizer.model        [OK]",
+        "EXPORT complete: 2 frontier model packages archived.",
+      ];
+      document.getElementById("code_inner").innerHTML = [...codeLines, ...codeLines].join("<br/>");
+
+      const L = {
+        office: document.getElementById("L_office"),
+        clock: document.getElementById("L_clock"),
+        snow: document.getElementById("L_snow"),
+        corridor: document.getElementById("L_corridor"),
+        exfil: document.getElementById("L_exfil"),
+        tv: document.getElementById("L_tv"),
+        climax: document.getElementById("L_climax"),
+      };
+      const imgOffice = document.getElementById("img_office");
+      const officeWhisper = document.getElementById("office_whisper");
+      const clockDigits = document.getElementById("clock_digits");
+      const clockDate = document.getElementById("clock_date");
+      const imgSnow = document.getElementById("img_snow");
+      const imgCorridor = document.getElementById("img_corridor");
+      const imgExfil = document.getElementById("img_exfil");
+      const codeInner = document.getElementById("code_inner");
+      const progFill = document.getElementById("prog_fill");
+      const progLabel = document.getElementById("prog_label");
+      const imgTv = document.getElementById("img_tv");
+      const crtBox = document.getElementById("crt_box");
+      const crtLabel = document.getElementById("crt_label");
+      const crtBars = Array.from(document.querySelectorAll(".crt-bar"));
+      const imgClimax = document.getElementById("img_climax");
+      const climaxScrim = document.getElementById("climax_scrim");
+      const modelCards = document.getElementById("model_cards");
+      const cardM1 = document.getElementById("card_m1");
+      const cardM2 = document.getElementById("card_m2");
+      const climaxTitle = document.getElementById("climax_title");
+      const climaxH1 = document.getElementById("climax_h1");
+      const flash = document.getElementById("flash");
+      const black = document.getElementById("black");
+
+      const ctxOffice = document.getElementById("cv_office").getContext("2d");
+      const ctxSnow = document.getElementById("cv_snow").getContext("2d");
+      const ctxCorridor = document.getElementById("cv_corridor").getContext("2d");
+      const ctxExfil = document.getElementById("cv_exfil").getContext("2d");
+      const ctxClimax = document.getElementById("cv_climax").getContext("2d");
+
+      function renderAt(tRaw) {
+        const t = Math.max(0, Math.min(DURATION, Number(tRaw) || 0));
+
+        L.office.style.opacity = (t < 3.70) ? 1 : 0;
+        L.clock.style.opacity = (t >= 3.70 && t < 5.58) ? 1 : 0;
+        L.snow.style.opacity = (t >= 5.58 && t < 8.14) ? 1 : 0;
+        L.corridor.style.opacity = (t >= 8.14 && t < 11.54) ? 1 : 0;
+        L.exfil.style.opacity = (t >= 11.54 && t < 15.44) ? 1 : 0;
+        L.tv.style.opacity = (t >= 15.44 && t < 18.72) ? 1 : 0;
+        L.climax.style.opacity = (t >= 18.72) ? 1 : 0;
+
+        // SHOTS 1 & 2 (0.00 - 3.70): Empty Office Wide -> Tight Desk Punch-In (ZERO X-pan jitter!)
+        if (t < 3.70) {
+          ctxOffice.clearRect(0, 0, 640, 360);
+          if (t < 1.80) {
+            const p = ease(clamp01(t / 1.80));
+            imgOffice.style.transformOrigin = "50% 50%";
+            imgOffice.style.transform = `scale(${(1.0 + 0.045 * p).toFixed(4)}) translateZ(0)`;
+            officeWhisper.textContent = "DEC 24 · EMPTY OFFICES";
+          } else {
+            const p = ease(clamp01((t - 1.80) / 1.90));
+            imgOffice.style.transformOrigin = "82% 58%";
+            imgOffice.style.transform = `scale(${(1.22 + 0.06 * p).toFixed(4)}) translateZ(0)`;
+            officeWhisper.textContent = "ZERO ENGINEERS ON FLOOR";
+          }
+          // Alive: sweeping cold moonlight shaft + drifting dust motes + blinking red security LED
+          const sweepX = -120 + (t / 3.70) * 840;
+          const grad = ctxOffice.createLinearGradient(sweepX - 90, 0, sweepX + 90, 360);
+          grad.addColorStop(0, "rgba(34,211,238,0)");
+          grad.addColorStop(0.5, "rgba(34,211,238,0.09)");
+          grad.addColorStop(1, "rgba(34,211,238,0)");
+          ctxOffice.fillStyle = grad;
+          ctxOffice.fillRect(0, 0, 640, 360);
+
+          for (const d of dust) {
+            const x = (d.x + d.vx * t) % 640;
+            const y = (d.y + d.vy * t + 360) % 360;
+            ctxOffice.fillStyle = `rgba(220,235,255,${d.a.toFixed(2)})`;
+            ctxOffice.beginPath();
+            ctxOffice.arc(x, y, d.r, 0, 6.283);
+            ctxOffice.fill();
+          }
+          // Blinking crimson security indicator
+          const ledA = 0.25 + 0.75 * Math.pow(Math.max(0, Math.sin(t * 5.2)), 2);
+          const lx = t < 1.80 ? 608 : 548;
+          const ly = t < 1.80 ? 156 : 140;
+          ctxOffice.fillStyle = `rgba(220,38,38,${ledA.toFixed(2)})`;
+          ctxOffice.beginPath();
+          ctxOffice.arc(lx, ly, 4.5, 0, 6.283);
+          ctxOffice.fill();
+        }
+
+        // SHOT 3 (3.70 - 5.58): Midnight Clock Rollover
+        if (t >= 3.70 && t < 5.58) {
+          const lt = t - 3.70;
+          if (lt < 0.65) {
+            clockDigits.textContent = "23:59:58";
+            clockDigits.style.color = "#F4F4F5";
+            clockDate.textContent = "DECEMBER 24 · 2026";
+          } else if (lt < 1.25) {
+            clockDigits.textContent = "23:59:59";
+            clockDigits.style.color = "#F4F4F5";
+            clockDate.textContent = "DECEMBER 24 · 2026";
+          } else {
+            clockDigits.textContent = "00:00:00";
+            clockDigits.style.color = "#DC2626";
+            clockDate.textContent = "DECEMBER 25 · BREACH WINDOW";
+          }
+        }
+
+        // SHOTS 4 & 5 (5.58 - 8.14): Snowy House Wide -> Warm Window Punch-In + REAL FALLING SNOW
+        if (t >= 5.58 && t < 8.14) {
+          ctxSnow.clearRect(0, 0, 640, 360);
+          if (t < 6.90) {
+            const p = ease(clamp01((t - 5.58) / 1.32));
+            imgSnow.style.transformOrigin = "50% 50%";
+            imgSnow.style.transform = `scale(${(1.0 + 0.05 * p).toFixed(4)}) translateZ(0)`;
+          } else {
+            const p = ease(clamp01((t - 6.90) / 1.24));
+            imgSnow.style.transformOrigin = "46% 60%";
+            imgSnow.style.transform = `scale(${(1.30 + 0.07 * p).toFixed(4)}) translateZ(0)`;
+          }
+          // Warm flickering window light glow
+          const glow = 0.08 + 0.06 * Math.sin(t * 9.0);
+          const wg = ctxSnow.createRadialGradient(292, 214, 10, 292, 214, 120);
+          wg.addColorStop(0, `rgba(245,158,11,${glow.toFixed(3)})`);
+          wg.addColorStop(1, "rgba(245,158,11,0)");
+          ctxSnow.fillStyle = wg;
+          ctxSnow.fillRect(0, 0, 640, 360);
+
+          // 48 falling snow particles
+          const st = t - 5.58;
+          for (const s of snow) {
+            const x = ((s.x + s.vx * st + Math.sin(st * 2.5 + s.phase) * 10) % 640 + 640) % 640;
+            const y = ((s.y + s.vy * st) % 360 + 360) % 360;
+            ctxSnow.fillStyle = "rgba(235,244,255,0.68)";
+            ctxSnow.beginPath();
+            ctxSnow.arc(x, y, s.r, 0, 6.283);
+            ctxSnow.fill();
+          }
+        }
+
+        // SHOTS 6 & 7 (8.14 - 11.54): Server Corridor + Blinking Rack LEDs -> Red Beacon Push
+        if (t >= 8.14 && t < 11.54) {
+          ctxCorridor.clearRect(0, 0, 640, 360);
+          if (t < 10.10) {
+            const p = ease(clamp01((t - 8.14) / 1.96));
+            imgCorridor.style.transformOrigin = "50% 48%";
+            imgCorridor.style.transform = `scale(${(1.0 + 0.07 * p).toFixed(4)}) translateZ(0)`;
+          } else {
+            const p = ease(clamp01((t - 10.10) / 1.44));
+            imgCorridor.style.transformOrigin = "50% 46%";
+            imgCorridor.style.transform = `scale(${(1.18 + 0.10 * p).toFixed(4)}) translateZ(0)`;
+          }
+          for (const l of leds) {
+            const on = Math.sin(t * l.freq + l.phase) > 0.15;
+            if (on) {
+              ctxCorridor.fillStyle = l.color;
+              ctxCorridor.beginPath();
+              ctxCorridor.arc(l.x, l.y, 2.0, 0, 6.283);
+              ctxCorridor.fill();
+            }
+          }
+          // Pulsing center red beacon halo
+          const bA = 0.25 + 0.45 * Math.abs(Math.sin(t * 4.5));
+          const bg = ctxCorridor.createRadialGradient(320, 162, 2, 320, 162, 42);
+          bg.addColorStop(0, `rgba(220,38,38,${bA.toFixed(2)})`);
+          bg.addColorStop(1, "rgba(220,38,38,0)");
+          ctxCorridor.fillStyle = bg;
+          ctxCorridor.fillRect(260, 110, 120, 110);
+        }
+
+        // SHOTS 8 & 9 (11.54 - 15.44): Live Code Exfiltration Stream -> 100% COPIED
+        if (t >= 11.54 && t < 15.44) {
+          const lt = t - 11.54;
+          const p = ease(clamp01(lt / 3.90));
+          imgExfil.style.transform = `scale(${(1.08 + 0.08 * p).toFixed(4)}) translateZ(0)`;
+          codeInner.style.transform = `translate3d(0, ${(-lt * 46).toFixed(1)}px, 0)`;
+          const pct = Math.min(100, Math.round(14 + p * 86));
+          progFill.style.width = pct + "%";
+          progLabel.textContent = pct >= 99 ? "100% · MODEL WEIGHTS COPIED" : `COPYING WEIGHTS · ${pct}%`;
+          progLabel.style.color = pct >= 99 ? "#DC2626" : "#F4F4F5";
+
+          ctxExfil.clearRect(0, 0, 640, 360);
+          const scanY = 48 + ((lt * 130) % 240);
+          const sg = ctxExfil.createLinearGradient(0, scanY - 12, 0, scanY + 12);
+          sg.addColorStop(0, "rgba(34,211,238,0)");
+          sg.addColorStop(0.5, "rgba(220,38,38,0.45)");
+          sg.addColorStop(1, "rgba(34,211,238,0)");
+          ctxExfil.fillStyle = sg;
+          ctxExfil.fillRect(0, scanY - 12, 640, 24);
+        }
+
+        // SHOTS 10 & 11 (15.44 - 18.72): TV-Head STAND_08 Wide -> Hook Punch-In + Live CRT
+        if (t >= 15.44 && t < 18.72) {
+          const isPunch = t >= 17.10;
+          if (!isPunch) {
+            const p = ease(clamp01((t - 15.44) / 1.66));
+            imgTv.style.transformOrigin = "50% 34%";
+            imgTv.style.transform = `scale(${(1.0 + 0.04 * p).toFixed(4)}) translateZ(0)`;
+            crtBox.style.transform = "translate(-50%, -50%) rotate(-3deg) scale(1)";
+            crtLabel.textContent = "NOT THE HACK";
+            crtLabel.style.color = "#DC2626";
+          } else {
+            const p = ease(clamp01((t - 17.10) / 1.62));
+            imgTv.style.transformOrigin = "50% 34%";
+            imgTv.style.transform = `scale(${(1.16 + 0.04 * p).toFixed(4)}) translateZ(0)`;
+            crtBox.style.transform = "translate(-50%, -50%) rotate(-3deg) scale(1.16)";
+            crtLabel.textContent = "WHAT THEY STOLE?";
+            crtLabel.style.color = "#22D3EE";
+          }
+          // Alive animated CRT audio waveform bars
+          crtBars.forEach((b, i) => {
+            const h = 4 + Math.round(13 * Math.abs(Math.sin(t * 9.5 + i * 0.9)));
+            b.style.height = h + "px";
+          });
+        }
+
+        // SHOTS 12 & 13 (18.72 - 25.00): BRAND-NEW CLIMAX SCENE (plate_04 + Rack-Focus Blur + 2 Editorial Cards)
+        if (t >= 18.72) {
+          const lt = t - 18.72;
+          ctxClimax.clearRect(0, 0, 640, 360);
+          if (t < 21.18) {
+            const p = ease(clamp01(lt / 2.46));
+            imgClimax.style.transformOrigin = "50% 50%";
+            imgClimax.style.transform = `scale(${(1.0 + 0.06 * p).toFixed(4)}) translateZ(0)`;
+            imgClimax.style.filter = "brightness(0.92) blur(0px)";
+            climaxScrim.style.opacity = "0";
+            modelCards.style.opacity = "0";
+            climaxH1.textContent = "WHAT THEY STOLE";
+            climaxTitle.style.opacity = ease(clamp01(lt / 0.35)).toFixed(3);
+          } else {
+            const dt = t - 21.18;
+            const rackP = ease(clamp01(dt / 0.45));
+            const p = ease(clamp01(dt / 3.82));
+            // Rack-focus depth separation: blur + shade background so foreground ? cards pop cleanly
+            imgClimax.style.transformOrigin = "50% 48%";
+            imgClimax.style.transform = `scale(${(1.06 + 0.06 * p).toFixed(4)}) translateZ(0)`;
+            imgClimax.style.filter = `brightness(${(0.92 - 0.58 * rackP).toFixed(2)}) blur(${(8.5 * rackP).toFixed(1)}px)`;
+            climaxScrim.style.opacity = (0.94 * rackP).toFixed(3);
+
+            // Staggered entrance of the 2 minimal ? mystery cards — zero bottom clutter
+            const c1In = ease(clamp01((dt - 0.10) / 0.40));
+            const c2In = ease(clamp01((dt - 0.38) / 0.42));
+            modelCards.style.opacity = "1";
+            cardM1.style.opacity = (c1In * (dt > 1.35 ? 0.52 : 1.0)).toFixed(3);
+            cardM1.style.transform = `translate3d(0, ${(22 * (1 - c1In)).toFixed(1)}px, 0) scale(${(0.95 + 0.05 * c1In - (dt > 1.35 ? 0.04 : 0)).toFixed(3)})`;
+            cardM2.style.opacity = c2In.toFixed(3);
+            const focusBoost = dt > 1.35 ? 0.05 * ease(clamp01((dt - 1.35) / 0.45)) : 0;
+            cardM2.style.transform = `translate3d(0, ${(24 * (1 - c2In)).toFixed(1)}px, 0) scale(${(0.95 + 0.05 * c2In + focusBoost).toFixed(3)})`;
+
+            climaxTitle.style.opacity = "0";
+          }
+
+          // Orbiting luminous energy motes around the neural core
+          for (const sp of sparks) {
+            const ang = sp.angle + lt * sp.speed;
+            const x = 320 + Math.cos(ang) * sp.radius;
+            const y = 168 + Math.sin(ang) * (sp.radius * 0.56);
+            ctxClimax.fillStyle = sp.color;
+            ctxClimax.globalAlpha = t < 21.18 ? 0.52 : 0.22;
+            ctxClimax.beginPath();
+            ctxClimax.arc(x, y, sp.size, 0, 6.283);
+            ctxClimax.fill();
+          }
+          ctxClimax.globalAlpha = 1.0;
+        }
+
+        // Restrained flash cuts (2 tight crimson accents: 15.44s & 21.18s)
+        const f1 = Math.max(0, 1 - Math.abs(t - 15.44) / 0.13) * 0.42;
+        const f2 = Math.max(0, 1 - Math.abs(t - 21.18) / 0.12) * 0.34;
+        flash.style.opacity = Math.max(f1, f2).toFixed(4);
+
+        const fadeIn = t < 0.28 ? 1 - ease(t / 0.28) : 0;
+        const fadeOut = t > DURATION - 0.55 ? easeOut(clamp01((t - (DURATION - 0.55)) / 0.55)) : 0;
+        black.style.opacity = Math.max(fadeIn, fadeOut).toFixed(4);
+      }
+
+      let curTime = 0;
+      const timeline = {
+        duration: () => DURATION,
+        totalDuration: () => DURATION,
+        time: (v) => { if (typeof v === "number") { curTime = v; renderAt(v); } return curTime; },
+        progress: (p) => { if (typeof p === "number") { curTime = p * DURATION; renderAt(curTime); } return curTime / DURATION; },
+        seek: (t) => { curTime = t; renderAt(t); return timeline; },
+        pause: () => timeline,
+        paused: () => true,
+      };
+      window.__timelines = window.__timelines || {};
+      window.__timelines["train-r1-blind-25s-v2"] = timeline;
+      window.__hf = { seek: (t) => timeline.seek(t) };
+      renderAt(0);
+    })();
+  </script>
+</body>
+</html>

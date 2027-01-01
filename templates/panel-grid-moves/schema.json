@@ -1,0 +1,20 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "type": "object",
+  "required": ["durationSec", "lensEngraving", "accentColor", "caption1Kicker", "caption1Text", "caption2Kicker", "caption2Text", "caption3Kicker", "caption3Text", "posterKicker", "posterLine1", "posterLine2", "posterSubtitle"],
+  "properties": {
+    "durationSec": { "type": "number", "minimum": 3.0, "maximum": 10, "default": 5.2 },
+    "lensEngraving": { "type": "string", "default": "OPTICS 35mm 1:1.2 · SURVEILLANCE ARCHIVE · EVERY FRAME RECORDED" },
+    "accentColor": { "type": "string", "default": "#DC2626" },
+    "caption1Kicker": { "type": "string", "default": "ANGLE 01 · WIDE" },
+    "caption1Text": { "type": "string", "default": "Under watch." },
+    "caption2Kicker": { "type": "string", "default": "ANGLE 02 · FOCUS" },
+    "caption2Text": { "type": "string", "default": "0.3 m → ∞" },
+    "caption3Kicker": { "type": "string", "default": "ANGLE 03 · MACRO" },
+    "caption3Text": { "type": "string", "default": "f/1.2" },
+    "posterKicker": { "type": "string", "default": "INVESTIGATIVE DOSSIER" },
+    "posterLine1": { "type": "string", "default": "Behind" },
+    "posterLine2": { "type": "string", "default": "the lens." },
+    "posterSubtitle": { "type": "string", "default": "Three angles on the corporate surveillance economy." }
+  }
+}

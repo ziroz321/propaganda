@@ -1,0 +1,25 @@
+{
+  "schemaVersion": "propaganda.scene-module.v1",
+  "sceneId": "CH01_SC09",
+  "mode": "template",
+  "templateId": "document-highlight-reveal",
+  "templateConfig": {
+    "backgroundPath": "@brand-kit/backgrounds/landscape-16x9/slate-scratched-concrete-1080p.jpg",
+    "sourceLabel": "MANHATTAN",
+    "lines": [
+      {
+        "text": "It radiated out of one quiet, unmarked midtown Manhattan office, a tiny ",
+        "highlight": true,
+        "appearAtMs": 200
+      }
+    ],
+    "highlightColor": "#DC2626",
+    "durationSec": 7
+  },
+  "cameraPreset": "wide_push",
+  "openingVisual": "It radiated out of one quiet, unmarked midtown Manhattan office, a tiny ",
+  "closingVisual": "It radiated out of one quiet, unmarked midtown Manhattan office, a tiny ",
+  "appliedTriggerIds": [
+    "CH01_SC09_TR01"
+  ]
+}

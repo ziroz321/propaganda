@@ -1,0 +1,32 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "type": "object",
+  "required": ["durationSec", "accentColor", "columnLoopsSec"],
+  "properties": {
+    "durationSec": {
+      "type": "number",
+      "minimum": 2.5,
+      "maximum": 20,
+      "default": 5.0
+    },
+    "accentColor": {
+      "type": "string",
+      "default": "#DC2626"
+    },
+    "secondaryAccent": {
+      "type": "string",
+      "default": "#22D3EE"
+    },
+    "bgColor": {
+      "type": "string",
+      "default": "#07080A"
+    },
+    "columnLoopsSec": {
+      "type": "array",
+      "minItems": 3,
+      "maxItems": 3,
+      "items": { "type": "number" },
+      "default": [12, 9, 14]
+    }
+  }
+}

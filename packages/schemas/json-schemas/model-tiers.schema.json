@@ -1,0 +1,1029 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "type": "object",
+  "properties": {
+    "schemaVersion": {
+      "type": "string",
+      "const": "propaganda.model-tiers.v1"
+    },
+    "lastResearched": {
+      "type": "string",
+      "minLength": 1
+    },
+    "gateway": {
+      "type": "object",
+      "properties": {
+        "omnirouteBaseUrl": {
+          "type": "string",
+          "minLength": 1
+        },
+        "fallbackToDirectEnvKeys": {
+          "default": true,
+          "type": "boolean"
+        },
+        "directEndpoints": {
+          "type": "object",
+          "propertyNames": {
+            "type": "string"
+          },
+          "additionalProperties": {
+            "type": "string"
+          }
+        },
+        "governanceDefaults": {
+          "type": "object",
+          "properties": {
+            "rpmCooldownSeconds": {
+              "default": 65,
+              "type": "integer",
+              "exclusiveMinimum": 0,
+              "maximum": 9007199254740991
+            },
+            "nvidiaSafeClientRpmCap": {
+              "default": 35,
+              "type": "integer",
+              "exclusiveMinimum": 0,
+              "maximum": 9007199254740991
+            },
+            "openrouterRpdResetUtc": {
+              "default": "00:00",
+              "type": "string"
+            },
+            "escalateToTier3AfterGatekeeperFailures": {
+              "default": 2,
+              "type": "integer",
+              "exclusiveMinimum": 0,
+              "maximum": 9007199254740991
+            }
+          },
+          "required": [
+            "rpmCooldownSeconds",
+            "nvidiaSafeClientRpmCap",
+            "openrouterRpdResetUtc",
+            "escalateToTier3AfterGatekeeperFailures"
+          ],
+          "additionalProperties": false
+        }
+      },
+      "required": [
+        "omnirouteBaseUrl",
+        "fallbackToDirectEnvKeys",
+        "directEndpoints",
+        "governanceDefaults"
+      ],
+      "additionalProperties": false
+    },
+    "tiers": {
+      "type": "object",
+      "properties": {
+        "tier1_fast_router": {
+          "type": "object",
+          "properties": {
+            "roles": {
+              "minItems": 1,
+              "type": "array",
+              "items": {
+                "type": "string"
+              }
+            },
+            "maxParallel": {
+              "type": "integer",
+              "exclusiveMinimum": 0,
+              "maximum": 9007199254740991
+            },
+            "bestOfN": {
+              "type": "integer",
+              "exclusiveMinimum": 0,
+              "maximum": 9007199254740991
+            },
+            "requireJson": {
+              "type": "boolean"
+            },
+            "requireVision": {
+              "type": "boolean"
+            },
+            "models": {
+              "minItems": 1,
+              "type": "array",
+              "items": {
+                "type": "object",
+                "properties": {
+                  "provider": {
+                    "type": "string",
+                    "enum": [
+                      "nvidia",
+                      "gemini_direct",
+                      "openrouter",
+                      "groq",
+                      "huggingface",
+                      "ollama"
+                    ]
+                  },
+                  "routeVia": {
+                    "type": "string",
+                    "enum": [
+                      "omniroute_or_direct",
+                      "omniroute_only",
+                      "direct_sdk_recommended"
+                    ]
+                  },
+                  "role": {
+                    "type": "string"
+                  },
+                  "model": {
+                    "type": "string",
+                    "minLength": 1
+                  },
+                  "rpm": {
+                    "anyOf": [
+                      {
+                        "type": "integer",
+                        "exclusiveMinimum": 0,
+                        "maximum": 9007199254740991
+                      },
+                      {
+                        "type": "null"
+                      }
+                    ]
+                  },
+                  "rpd": {
+                    "anyOf": [
+                      {
+                        "type": "integer",
+                        "exclusiveMinimum": 0,
+                        "maximum": 9007199254740991
+                      },
+                      {
+                        "type": "null"
+                      }
+                    ]
+                  },
+                  "rpdWith10UsdCredit": {
+                    "anyOf": [
+                      {
+                        "type": "integer",
+                        "exclusiveMinimum": 0,
+                        "maximum": 9007199254740991
+                      },
+                      {
+                        "type": "null"
+                      }
+                    ]
+                  },
+                  "tpm": {
+                    "anyOf": [
+                      {
+                        "type": "integer",
+                        "exclusiveMinimum": 0,
+                        "maximum": 9007199254740991
+                      },
+                      {
+                        "type": "null"
+                      }
+                    ]
+                  },
+                  "tpd": {
+                    "anyOf": [
+                      {
+                        "type": "integer",
+                        "exclusiveMinimum": 0,
+                        "maximum": 9007199254740991
+                      },
+                      {
+                        "type": "null"
+                      }
+                    ]
+                  },
+                  "contextWindow": {
+                    "type": "integer",
+                    "exclusiveMinimum": 0,
+                    "maximum": 9007199254740991
+                  },
+                  "jsonMode": {
+                    "type": "string",
+                    "enum": [
+                      "strict",
+                      "verify_on_ping",
+                      "response_format_only"
+                    ]
+                  },
+                  "plugins": {
+                    "type": "array",
+                    "items": {
+                      "type": "string"
+                    }
+                  },
+                  "defaultParams": {
+                    "type": "object",
+                    "propertyNames": {
+                      "type": "string"
+                    },
+                    "additionalProperties": {}
+                  },
+                  "vision": {
+                    "type": "boolean"
+                  },
+                  "audio": {
+                    "type": "string",
+                    "enum": [
+                      "tts",
+                      "stt"
+                    ]
+                  },
+                  "priority": {
+                    "type": "integer",
+                    "exclusiveMinimum": 0,
+                    "maximum": 9007199254740991
+                  },
+                  "alive": {
+                    "type": [
+                      "boolean",
+                      "null"
+                    ]
+                  },
+                  "notes": {
+                    "type": "string"
+                  }
+                },
+                "required": [
+                  "provider",
+                  "routeVia",
+                  "model",
+                  "priority"
+                ],
+                "additionalProperties": false
+              }
+            }
+          },
+          "required": [
+            "roles",
+            "models"
+          ],
+          "additionalProperties": false
+        },
+        "tier2_scene_workers": {
+          "type": "object",
+          "properties": {
+            "roles": {
+              "minItems": 1,
+              "type": "array",
+              "items": {
+                "type": "string"
+              }
+            },
+            "maxParallel": {
+              "type": "integer",
+              "exclusiveMinimum": 0,
+              "maximum": 9007199254740991
+            },
+            "bestOfN": {
+              "type": "integer",
+              "exclusiveMinimum": 0,
+              "maximum": 9007199254740991
+            },
+            "requireJson": {
+              "type": "boolean"
+            },
+            "requireVision": {
+              "type": "boolean"
+            },
+            "models": {
+              "minItems": 1,
+              "type": "array",
+              "items": {
+                "type": "object",
+                "properties": {
+                  "provider": {
+                    "type": "string",
+                    "enum": [
+                      "nvidia",
+                      "gemini_direct",
+                      "openrouter",
+                      "groq",
+                      "huggingface",
+                      "ollama"
+                    ]
+                  },
+                  "routeVia": {
+                    "type": "string",
+                    "enum": [
+                      "omniroute_or_direct",
+                      "omniroute_only",
+                      "direct_sdk_recommended"
+                    ]
+                  },
+                  "role": {
+                    "type": "string"
+                  },
+                  "model": {
+                    "type": "string",
+                    "minLength": 1
+                  },
+                  "rpm": {
+                    "anyOf": [
+                      {
+                        "type": "integer",
+                        "exclusiveMinimum": 0,
+                        "maximum": 9007199254740991
+                      },
+                      {
+                        "type": "null"
+                      }
+                    ]
+                  },
+                  "rpd": {
+                    "anyOf": [
+                      {
+                        "type": "integer",
+                        "exclusiveMinimum": 0,
+                        "maximum": 9007199254740991
+                      },
+                      {
+                        "type": "null"
+                      }
+                    ]
+                  },
+                  "rpdWith10UsdCredit": {
+                    "anyOf": [
+                      {
+                        "type": "integer",
+                        "exclusiveMinimum": 0,
+                        "maximum": 9007199254740991
+                      },
+                      {
+                        "type": "null"
+                      }
+                    ]
+                  },
+                  "tpm": {
+                    "anyOf": [
+                      {
+                        "type": "integer",
+                        "exclusiveMinimum": 0,
+                        "maximum": 9007199254740991
+                      },
+                      {
+                        "type": "null"
+                      }
+                    ]
+                  },
+                  "tpd": {
+                    "anyOf": [
+                      {
+                        "type": "integer",
+                        "exclusiveMinimum": 0,
+                        "maximum": 9007199254740991
+                      },
+                      {
+                        "type": "null"
+                      }
+                    ]
+                  },
+                  "contextWindow": {
+                    "type": "integer",
+                    "exclusiveMinimum": 0,
+                    "maximum": 9007199254740991
+                  },
+                  "jsonMode": {
+                    "type": "string",
+                    "enum": [
+                      "strict",
+                      "verify_on_ping",
+                      "response_format_only"
+                    ]
+                  },
+                  "plugins": {
+                    "type": "array",
+                    "items": {
+                      "type": "string"
+                    }
+                  },
+                  "defaultParams": {
+                    "type": "object",
+                    "propertyNames": {
+                      "type": "string"
+                    },
+                    "additionalProperties": {}
+                  },
+                  "vision": {
+                    "type": "boolean"
+                  },
+                  "audio": {
+                    "type": "string",
+                    "enum": [
+                      "tts",
+                      "stt"
+                    ]
+                  },
+                  "priority": {
+                    "type": "integer",
+                    "exclusiveMinimum": 0,
+                    "maximum": 9007199254740991
+                  },
+                  "alive": {
+                    "type": [
+                      "boolean",
+                      "null"
+                    ]
+                  },
+                  "notes": {
+                    "type": "string"
+                  }
+                },
+                "required": [
+                  "provider",
+                  "routeVia",
+                  "model",
+                  "priority"
+                ],
+                "additionalProperties": false
+              }
+            }
+          },
+          "required": [
+            "roles",
+            "models"
+          ],
+          "additionalProperties": false
+        },
+        "tier3_heavy_directors": {
+          "type": "object",
+          "properties": {
+            "roles": {
+              "minItems": 1,
+              "type": "array",
+              "items": {
+                "type": "string"
+              }
+            },
+            "maxParallel": {
+              "type": "integer",
+              "exclusiveMinimum": 0,
+              "maximum": 9007199254740991
+            },
+            "bestOfN": {
+              "type": "integer",
+              "exclusiveMinimum": 0,
+              "maximum": 9007199254740991
+            },
+            "requireJson": {
+              "type": "boolean"
+            },
+            "requireVision": {
+              "type": "boolean"
+            },
+            "models": {
+              "minItems": 1,
+              "type": "array",
+              "items": {
+                "type": "object",
+                "properties": {
+                  "provider": {
+                    "type": "string",
+                    "enum": [
+                      "nvidia",
+                      "gemini_direct",
+                      "openrouter",
+                      "groq",
+                      "huggingface",
+                      "ollama"
+                    ]
+                  },
+                  "routeVia": {
+                    "type": "string",
+                    "enum": [
+                      "omniroute_or_direct",
+                      "omniroute_only",
+                      "direct_sdk_recommended"
+                    ]
+                  },
+                  "role": {
+                    "type": "string"
+                  },
+                  "model": {
+                    "type": "string",
+                    "minLength": 1
+                  },
+                  "rpm": {
+                    "anyOf": [
+                      {
+                        "type": "integer",
+                        "exclusiveMinimum": 0,
+                        "maximum": 9007199254740991
+                      },
+                      {
+                        "type": "null"
+                      }
+                    ]
+                  },
+                  "rpd": {
+                    "anyOf": [
+                      {
+                        "type": "integer",
+                        "exclusiveMinimum": 0,
+                        "maximum": 9007199254740991
+                      },
+                      {
+                        "type": "null"
+                      }
+                    ]
+                  },
+                  "rpdWith10UsdCredit": {
+                    "anyOf": [
+                      {
+                        "type": "integer",
+                        "exclusiveMinimum": 0,
+                        "maximum": 9007199254740991
+                      },
+                      {
+                        "type": "null"
+                      }
+                    ]
+                  },
+                  "tpm": {
+                    "anyOf": [
+                      {
+                        "type": "integer",
+                        "exclusiveMinimum": 0,
+                        "maximum": 9007199254740991
+                      },
+                      {
+                        "type": "null"
+                      }
+                    ]
+                  },
+                  "tpd": {
+                    "anyOf": [
+                      {
+                        "type": "integer",
+                        "exclusiveMinimum": 0,
+                        "maximum": 9007199254740991
+                      },
+                      {
+                        "type": "null"
+                      }
+                    ]
+                  },
+                  "contextWindow": {
+                    "type": "integer",
+                    "exclusiveMinimum": 0,
+                    "maximum": 9007199254740991
+                  },
+                  "jsonMode": {
+                    "type": "string",
+                    "enum": [
+                      "strict",
+                      "verify_on_ping",
+                      "response_format_only"
+                    ]
+                  },
+                  "plugins": {
+                    "type": "array",
+                    "items": {
+                      "type": "string"
+                    }
+                  },
+                  "defaultParams": {
+                    "type": "object",
+                    "propertyNames": {
+                      "type": "string"
+                    },
+                    "additionalProperties": {}
+                  },
+                  "vision": {
+                    "type": "boolean"
+                  },
+                  "audio": {
+                    "type": "string",
+                    "enum": [
+                      "tts",
+                      "stt"
+                    ]
+                  },
+                  "priority": {
+                    "type": "integer",
+                    "exclusiveMinimum": 0,
+                    "maximum": 9007199254740991
+                  },
+                  "alive": {
+                    "type": [
+                      "boolean",
+                      "null"
+                    ]
+                  },
+                  "notes": {
+                    "type": "string"
+                  }
+                },
+                "required": [
+                  "provider",
+                  "routeVia",
+                  "model",
+                  "priority"
+                ],
+                "additionalProperties": false
+              }
+            }
+          },
+          "required": [
+            "roles",
+            "models"
+          ],
+          "additionalProperties": false
+        },
+        "tier4_vision_qa": {
+          "type": "object",
+          "properties": {
+            "roles": {
+              "minItems": 1,
+              "type": "array",
+              "items": {
+                "type": "string"
+              }
+            },
+            "maxParallel": {
+              "type": "integer",
+              "exclusiveMinimum": 0,
+              "maximum": 9007199254740991
+            },
+            "bestOfN": {
+              "type": "integer",
+              "exclusiveMinimum": 0,
+              "maximum": 9007199254740991
+            },
+            "requireJson": {
+              "type": "boolean"
+            },
+            "requireVision": {
+              "type": "boolean"
+            },
+            "models": {
+              "minItems": 1,
+              "type": "array",
+              "items": {
+                "type": "object",
+                "properties": {
+                  "provider": {
+                    "type": "string",
+                    "enum": [
+                      "nvidia",
+                      "gemini_direct",
+                      "openrouter",
+                      "groq",
+                      "huggingface",
+                      "ollama"
+                    ]
+                  },
+                  "routeVia": {
+                    "type": "string",
+                    "enum": [
+                      "omniroute_or_direct",
+                      "omniroute_only",
+                      "direct_sdk_recommended"
+                    ]
+                  },
+                  "role": {
+                    "type": "string"
+                  },
+                  "model": {
+                    "type": "string",
+                    "minLength": 1
+                  },
+                  "rpm": {
+                    "anyOf": [
+                      {
+                        "type": "integer",
+                        "exclusiveMinimum": 0,
+                        "maximum": 9007199254740991
+                      },
+                      {
+                        "type": "null"
+                      }
+                    ]
+                  },
+                  "rpd": {
+                    "anyOf": [
+                      {
+                        "type": "integer",
+                        "exclusiveMinimum": 0,
+                        "maximum": 9007199254740991
+                      },
+                      {
+                        "type": "null"
+                      }
+                    ]
+                  },
+                  "rpdWith10UsdCredit": {
+                    "anyOf": [
+                      {
+                        "type": "integer",
+                        "exclusiveMinimum": 0,
+                        "maximum": 9007199254740991
+                      },
+                      {
+                        "type": "null"
+                      }
+                    ]
+                  },
+                  "tpm": {
+                    "anyOf": [
+                      {
+                        "type": "integer",
+                        "exclusiveMinimum": 0,
+                        "maximum": 9007199254740991
+                      },
+                      {
+                        "type": "null"
+                      }
+                    ]
+                  },
+                  "tpd": {
+                    "anyOf": [
+                      {
+                        "type": "integer",
+                        "exclusiveMinimum": 0,
+                        "maximum": 9007199254740991
+                      },
+                      {
+                        "type": "null"
+                      }
+                    ]
+                  },
+                  "contextWindow": {
+                    "type": "integer",
+                    "exclusiveMinimum": 0,
+                    "maximum": 9007199254740991
+                  },
+                  "jsonMode": {
+                    "type": "string",
+                    "enum": [
+                      "strict",
+                      "verify_on_ping",
+                      "response_format_only"
+                    ]
+                  },
+                  "plugins": {
+                    "type": "array",
+                    "items": {
+                      "type": "string"
+                    }
+                  },
+                  "defaultParams": {
+                    "type": "object",
+                    "propertyNames": {
+                      "type": "string"
+                    },
+                    "additionalProperties": {}
+                  },
+                  "vision": {
+                    "type": "boolean"
+                  },
+                  "audio": {
+                    "type": "string",
+                    "enum": [
+                      "tts",
+                      "stt"
+                    ]
+                  },
+                  "priority": {
+                    "type": "integer",
+                    "exclusiveMinimum": 0,
+                    "maximum": 9007199254740991
+                  },
+                  "alive": {
+                    "type": [
+                      "boolean",
+                      "null"
+                    ]
+                  },
+                  "notes": {
+                    "type": "string"
+                  }
+                },
+                "required": [
+                  "provider",
+                  "routeVia",
+                  "model",
+                  "priority"
+                ],
+                "additionalProperties": false
+              }
+            }
+          },
+          "required": [
+            "roles",
+            "models"
+          ],
+          "additionalProperties": false
+        },
+        "tier5_audio_ops": {
+          "type": "object",
+          "properties": {
+            "roles": {
+              "minItems": 1,
+              "type": "array",
+              "items": {
+                "type": "string"
+              }
+            },
+            "maxParallel": {
+              "type": "integer",
+              "exclusiveMinimum": 0,
+              "maximum": 9007199254740991
+            },
+            "bestOfN": {
+              "type": "integer",
+              "exclusiveMinimum": 0,
+              "maximum": 9007199254740991
+            },
+            "requireJson": {
+              "type": "boolean"
+            },
+            "requireVision": {
+              "type": "boolean"
+            },
+            "models": {
+              "minItems": 1,
+              "type": "array",
+              "items": {
+                "type": "object",
+                "properties": {
+                  "provider": {
+                    "type": "string",
+                    "enum": [
+                      "nvidia",
+                      "gemini_direct",
+                      "openrouter",
+                      "groq",
+                      "huggingface",
+                      "ollama"
+                    ]
+                  },
+                  "routeVia": {
+                    "type": "string",
+                    "enum": [
+                      "omniroute_or_direct",
+                      "omniroute_only",
+                      "direct_sdk_recommended"
+                    ]
+                  },
+                  "role": {
+                    "type": "string"
+                  },
+                  "model": {
+                    "type": "string",
+                    "minLength": 1
+                  },
+                  "rpm": {
+                    "anyOf": [
+                      {
+                        "type": "integer",
+                        "exclusiveMinimum": 0,
+                        "maximum": 9007199254740991
+                      },
+                      {
+                        "type": "null"
+                      }
+                    ]
+                  },
+                  "rpd": {
+                    "anyOf": [
+                      {
+                        "type": "integer",
+                        "exclusiveMinimum": 0,
+                        "maximum": 9007199254740991
+                      },
+                      {
+                        "type": "null"
+                      }
+                    ]
+                  },
+                  "rpdWith10UsdCredit": {
+                    "anyOf": [
+                      {
+                        "type": "integer",
+                        "exclusiveMinimum": 0,
+                        "maximum": 9007199254740991
+                      },
+                      {
+                        "type": "null"
+                      }
+                    ]
+                  },
+                  "tpm": {
+                    "anyOf": [
+                      {
+                        "type": "integer",
+                        "exclusiveMinimum": 0,
+                        "maximum": 9007199254740991
+                      },
+                      {
+                        "type": "null"
+                      }
+                    ]
+                  },
+                  "tpd": {
+                    "anyOf": [
+                      {
+                        "type": "integer",
+                        "exclusiveMinimum": 0,
+                        "maximum": 9007199254740991
+                      },
+                      {
+                        "type": "null"
+                      }
+                    ]
+                  },
+                  "contextWindow": {
+                    "type": "integer",
+                    "exclusiveMinimum": 0,
+                    "maximum": 9007199254740991
+                  },
+                  "jsonMode": {
+                    "type": "string",
+                    "enum": [
+                      "strict",
+                      "verify_on_ping",
+                      "response_format_only"
+                    ]
+                  },
+                  "plugins": {
+                    "type": "array",
+                    "items": {
+                      "type": "string"
+                    }
+                  },
+                  "defaultParams": {
+                    "type": "object",
+                    "propertyNames": {
+                      "type": "string"
+                    },
+                    "additionalProperties": {}
+                  },
+                  "vision": {
+                    "type": "boolean"
+                  },
+                  "audio": {
+                    "type": "string",
+                    "enum": [
+                      "tts",
+                      "stt"
+                    ]
+                  },
+                  "priority": {
+                    "type": "integer",
+                    "exclusiveMinimum": 0,
+                    "maximum": 9007199254740991
+                  },
+                  "alive": {
+                    "type": [
+                      "boolean",
+                      "null"
+                    ]
+                  },
+                  "notes": {
+                    "type": "string"
+                  }
+                },
+                "required": [
+                  "provider",
+                  "routeVia",
+                  "model",
+                  "priority"
+                ],
+                "additionalProperties": false
+              }
+            }
+          },
+          "required": [
+            "roles",
+            "models"
+          ],
+          "additionalProperties": false
+        }
+      },
+      "required": [
+        "tier1_fast_router",
+        "tier2_scene_workers",
+        "tier3_heavy_directors",
+        "tier4_vision_qa",
+        "tier5_audio_ops"
+      ],
+      "additionalProperties": false
+    },
+    "optionalCreditProviders": {
+      "type": "object",
+      "propertyNames": {
+        "type": "string"
+      },
+      "additionalProperties": {}
+    }
+  },
+  "required": [
+    "schemaVersion",
+    "lastResearched",
+    "gateway",
+    "tiers"
+  ],
+  "additionalProperties": false
+}

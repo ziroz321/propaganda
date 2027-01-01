@@ -1,0 +1,213 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "type": "object",
+  "properties": {
+    "schema": {
+      "default": "propaganda.rhythm-plan.v1",
+      "type": "string"
+    },
+    "projectId": {
+      "type": "string",
+      "minLength": 1
+    },
+    "title": {
+      "type": "string",
+      "minLength": 1
+    },
+    "totalDurationSec": {
+      "type": "number",
+      "exclusiveMinimum": 0
+    },
+    "rhythmPattern": {
+      "type": "string",
+      "enum": [
+        "fast_varied",
+        "escalating",
+        "alternating",
+        "calm",
+        "shock",
+        "narrative_continuous"
+      ]
+    },
+    "pattern": {
+      "type": "string",
+      "enum": [
+        "fast_varied",
+        "escalating",
+        "alternating",
+        "calm",
+        "shock",
+        "narrative_continuous"
+      ]
+    },
+    "shots": {
+      "minItems": 1,
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string",
+            "minLength": 1
+          },
+          "type": {
+            "type": "string",
+            "enum": [
+              "a_roll",
+              "video",
+              "image",
+              "chart",
+              "motion_graphics",
+              "kinetic_typography",
+              "chapter",
+              "document",
+              "map",
+              "scene_3d",
+              "screen_recording",
+              "meme",
+              "silent_scene",
+              "audio_only"
+            ]
+          },
+          "pacingMode": {
+            "type": "string",
+            "enum": [
+              "tension_impact",
+              "investigative_flow",
+              "calm_verdict"
+            ]
+          },
+          "name": {
+            "type": "string",
+            "minLength": 1
+          },
+          "description": {
+            "type": "string"
+          },
+          "start": {
+            "type": "number",
+            "minimum": 0
+          },
+          "end": {
+            "type": "number",
+            "exclusiveMinimum": 0
+          },
+          "duration": {
+            "type": "number",
+            "minimum": 0.15
+          },
+          "chapter": {
+            "type": "string",
+            "minLength": 1
+          },
+          "transitionIn": {
+            "default": "hard_cut",
+            "type": "string",
+            "enum": [
+              "hard_cut",
+              "cross_dissolve",
+              "fade",
+              "flash_cut",
+              "zoom_transition",
+              "motion_transition",
+              "match_cut",
+              "j_cut",
+              "l_cut"
+            ]
+          },
+          "transitionOut": {
+            "default": "hard_cut",
+            "type": "string",
+            "enum": [
+              "hard_cut",
+              "cross_dissolve",
+              "fade",
+              "flash_cut",
+              "zoom_transition",
+              "motion_transition",
+              "match_cut",
+              "j_cut",
+              "l_cut"
+            ]
+          },
+          "notes": {
+            "default": "",
+            "type": "string"
+          }
+        },
+        "required": [
+          "id",
+          "type",
+          "name",
+          "description",
+          "duration",
+          "chapter",
+          "transitionIn",
+          "transitionOut",
+          "notes"
+        ],
+        "additionalProperties": false
+      }
+    },
+    "meta": {
+      "type": "object",
+      "properties": {
+        "schemaVersion": {
+          "default": "1.0.0",
+          "type": "string"
+        },
+        "version": {
+          "default": 1,
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 9007199254740991
+        },
+        "parentVersion": {
+          "default": null,
+          "anyOf": [
+            {
+              "type": "integer",
+              "minimum": 1,
+              "maximum": 9007199254740991
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "inputHash": {
+          "type": "string"
+        },
+        "updatedAt": {
+          "anyOf": [
+            {
+              "type": "string",
+              "format": "date-time",
+              "pattern": "^(?:(?:\\d\\d[2468][048]|\\d\\d[13579][26]|\\d\\d0[48]|[02468][048]00|[13579][26]00)-02-29|\\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\\d|30)|(?:02)-(?:0[1-9]|1\\d|2[0-8])))T(?:(?:[01]\\d|2[0-3]):[0-5]\\d:[0-5]\\d(?:\\.\\d+)?(?:Z|([+-](?:[01]\\d|2[0-3]):[0-5]\\d)))$"
+            },
+            {
+              "type": "string",
+              "minLength": 10
+            }
+          ]
+        },
+        "updatedBy": {
+          "default": "system",
+          "type": "string"
+        }
+      },
+      "required": [
+        "schemaVersion",
+        "version",
+        "parentVersion",
+        "updatedAt",
+        "updatedBy"
+      ],
+      "additionalProperties": false
+    }
+  },
+  "required": [
+    "shots"
+  ],
+  "additionalProperties": false
+}

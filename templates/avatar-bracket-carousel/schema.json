@@ -1,0 +1,43 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "type": "object",
+  "required": ["durationSec", "prefix", "suffix", "accentColor", "items"],
+  "properties": {
+    "durationSec": {
+      "type": "number",
+      "minimum": 2,
+      "maximum": 15,
+      "default": 5.2
+    },
+    "prefix": {
+      "type": "string",
+      "default": "Inside the"
+    },
+    "suffix": {
+      "type": "string",
+      "default": "network"
+    },
+    "accentColor": {
+      "type": "string",
+      "default": "#DC2626"
+    },
+    "bgColor": {
+      "type": "string",
+      "default": "#07080A"
+    },
+    "items": {
+      "type": "array",
+      "minItems": 2,
+      "maxItems": 6,
+      "items": {
+        "type": "object",
+        "required": ["role", "icon"],
+        "properties": {
+          "role": { "type": "string" },
+          "icon": { "type": "string", "enum": ["vault", "briefcase", "ledger", "scales", "globe", "key"] },
+          "shade": { "type": "string" }
+        }
+      }
+    }
+  }
+}

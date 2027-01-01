@@ -1,0 +1,55 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Orbit Ring Title Open Configuration",
+  "type": "object",
+  "required": [
+    "durationSec",
+    "line1",
+    "line2",
+    "kicker"
+  ],
+  "properties": {
+    "durationSec": {
+      "type": "number",
+      "minimum": 3,
+      "maximum": 10,
+      "default": 5
+    },
+    "line1": {
+      "type": "string",
+      "default": "Following the money behind"
+    },
+    "line2": {
+      "type": "string",
+      "default": "SHADOW CAPITAL"
+    },
+    "kicker": {
+      "type": "string",
+      "default": "INVESTIGATIVE DOSSIER · 2026"
+    },
+    "brandName": {
+      "type": "string",
+      "default": "PROPAGANDA"
+    },
+    "bgColor": {
+      "type": "string",
+      "default": "#07080A"
+    },
+    "accentColor": {
+      "type": "string",
+      "default": "#F59E0B"
+    },
+    "onAccentColor": {
+      "type": "string",
+      "default": "#07080A"
+    },
+    "inkColor": {
+      "type": "string",
+      "default": "#F4F4F5"
+    },
+    "handoffExit": {
+      "type": "boolean",
+      "default": false
+    }
+  }
+}

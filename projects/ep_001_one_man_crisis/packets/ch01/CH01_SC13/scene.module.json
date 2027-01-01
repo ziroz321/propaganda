@@ -1,0 +1,14 @@
+{
+  "schemaVersion": "propaganda.scene-module.v1",
+  "sceneId": "CH01_SC13",
+  "mode": "custom",
+  "cameraPreset": "wide_push",
+  "openingVisual": "When his trades snapped, the blast tore from New York to Tokyo to Zurich",
+  "closingVisual": "When his trades snapped, the blast tore from New York to Tokyo to Zurich",
+  "appliedTriggerIds": [
+    "CH01_SC13_TR01",
+    "CH01_SC13_TR02",
+    "CH01_SC13_TR04",
+    "CH01_SC13_TR05"
+  ]
+}

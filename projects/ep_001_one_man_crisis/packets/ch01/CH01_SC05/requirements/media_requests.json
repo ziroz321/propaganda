@@ -1,0 +1,14 @@
+{
+  "schemaVersion": "propaganda.media-requests.v1",
+  "sceneId": "CH01_SC05",
+  "chapterId": "CH01",
+  "requests": [
+    {
+      "requestId": "CH01_SC05_BG",
+      "slotRole": "background_video",
+      "assetType": "stock_video",
+      "query": "Roughly $100 billion",
+      "rationale": "Contextual visual backing for data_chart_crash (CH01_SC05)."
+    }
+  ]
+}

@@ -1,0 +1,608 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<title>Card Stack Fan Reveal</title>
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html, body, #root {
+    width: 1920px;
+    height: 1080px;
+    overflow: hidden;
+    background: #07080A;
+    font-family: "Space Grotesk", "Inter", "Cairo", sans-serif;
+    -webkit-font-smoothing: antialiased;
+  }
+  #stage {
+    position: relative;
+    width: 1920px;
+    height: 1080px;
+    overflow: hidden;
+  }
+  .bg-light {
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+  }
+  .desk-band {
+    position: absolute;
+    left: 0;
+    right: 0;
+    top: 860px;
+    height: 220px;
+    background: linear-gradient(180deg, rgba(255,255,255,0) 0%, rgba(255,255,255,0.04) 40%, rgba(255,255,255,0) 100%);
+    pointer-events: none;
+  }
+  .eyebrow-left {
+    position: absolute;
+    left: 112px;
+    top: 78px;
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    font-family: "JetBrains Mono", "IBM Plex Mono", monospace;
+    font-size: 21px;
+    letter-spacing: 0.14em;
+    color: #9CA3AF;
+    z-index: 20;
+  }
+  .eyebrow-dot {
+    width: 12px;
+    height: 12px;
+    border-radius: 50%;
+  }
+  .counter-right {
+    position: absolute;
+    right: 112px;
+    top: 78px;
+    font-family: "JetBrains Mono", "IBM Plex Mono", monospace;
+    font-size: 22px;
+    letter-spacing: 0.16em;
+    color: #71717A;
+    font-variant-numeric: tabular-nums;
+    z-index: 20;
+  }
+  .headline-wrap {
+    position: absolute;
+    left: 0;
+    right: 0;
+    top: 132px;
+    text-align: center;
+    z-index: 20;
+    display: flex;
+    justify-content: center;
+    gap: 22px;
+  }
+  .headline-word {
+    font-size: 86px;
+    font-weight: 700;
+    letter-spacing: -0.035em;
+    color: #F4F4F5;
+    line-height: 1.05;
+    display: inline-block;
+    will-change: transform, opacity;
+  }
+  .subline {
+    position: absolute;
+    left: 0;
+    right: 0;
+    top: 244px;
+    text-align: center;
+    font-size: 32px;
+    font-weight: 400;
+    color: #A1A1AA;
+    letter-spacing: -0.01em;
+    z-index: 20;
+    will-change: transform, opacity;
+  }
+  .cam-layer {
+    position: absolute;
+    inset: 0;
+    transform-origin: 960px 730px;
+    will-change: transform;
+  }
+  .contact-shadow {
+    position: absolute;
+    height: 76px;
+    border-radius: 50%;
+    background: radial-gradient(ellipse at center, rgba(0, 0, 0, 0.78) 0%, rgba(0, 0, 0, 0) 72%);
+    pointer-events: none;
+  }
+  .persp-stage {
+    position: absolute;
+    inset: 0;
+    perspective: 1800px;
+  }
+  .card-wrap {
+    position: absolute;
+    width: 320px;
+    height: 440px;
+    transform-origin: 50% 130%;
+    will-change: transform;
+  }
+  .card-shell {
+    position: absolute;
+    inset: 0;
+    border-radius: 22px;
+    overflow: hidden;
+    background: #14171F;
+    border: 1px solid rgba(255, 255, 255, 0.10);
+  }
+  .card-cover {
+    position: absolute;
+    left: 12px;
+    right: 12px;
+    top: 12px;
+    height: 256px;
+    border-radius: 14px;
+    overflow: hidden;
+    background: #1B1F2A;
+    border: 1px solid rgba(255, 255, 255, 0.06);
+  }
+  .card-body {
+    position: absolute;
+    left: 26px;
+    right: 26px;
+    top: 292px;
+  }
+  .card-meta {
+    font-family: "JetBrains Mono", "IBM Plex Mono", monospace;
+    font-size: 14px;
+    font-weight: 600;
+    letter-spacing: 0.14em;
+    color: #71717A;
+  }
+  .card-title {
+    font-size: 30px;
+    font-weight: 700;
+    color: #F4F4F5;
+    letter-spacing: -0.025em;
+    margin-top: 8px;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+  .card-foot {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin-top: 18px;
+  }
+  .mini-dots {
+    display: flex;
+    align-items: center;
+  }
+  .mini-dot {
+    width: 22px;
+    height: 22px;
+    border-radius: 50%;
+    border: 2px solid #14171F;
+  }
+  .card-foot-txt {
+    font-family: "JetBrains Mono", "IBM Plex Mono", monospace;
+    font-size: 14px;
+    color: #71717A;
+  }
+  .sheen {
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    background: linear-gradient(115deg, transparent 0%, rgba(255,255,255,0.45) 50%, transparent 100%);
+    opacity: 0;
+  }
+  .vignette {
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    background: radial-gradient(ellipse 80% 75% at 50% 52%, transparent 45%, rgba(0,0,0,0.68) 100%);
+    z-index: 15;
+  }
+</style>
+</head>
+<body>
+<div id="root" data-composition-id="card-stack" data-width="1920" data-height="1080" data-fps="30" data-duration="5.0">
+  <div id="stage">
+    <div id="bgLight" class="bg-light"></div>
+    <div class="desk-band"></div>
+    <div id="eyebrowEl" class="eyebrow-left">
+      <span id="eyebrowDot" class="eyebrow-dot"></span>
+      <span id="eyebrowText"></span>
+    </div>
+    <div id="counterEl" class="counter-right">00 / 09</div>
+    <div id="headlineWrap" class="headline-wrap"></div>
+    <div id="sublineEl" class="subline"></div>
+    <div id="camLayer" class="cam-layer">
+      <div id="contactShadow" class="contact-shadow"></div>
+      <div id="perspStage" class="persp-stage"></div>
+    </div>
+    <div class="vignette"></div>
+  </div>
+</div>
+
+<script>
+(function () {
+  const DEFAULTS = {
+    durationSec: 5.0,
+    eyebrow: "ARCHIVE · CASE DOSSIERS",
+    headline: "Nine leaked dossiers.",
+    subline: "Every trail leads back to the same holding company.",
+    accentColor: "#DC2626",
+    bgColor: "#07080A",
+    cards: [
+      { title: "Wire Timeline", meta: "FILING · 6 ROUTES", kind: "gantt", footer: "2019–2024 · Verified" },
+      { title: "Capital Outflow", meta: "LEDGER · 7 QUARTERS", kind: "bars", footer: "Cayman · Exhibit A" },
+      { title: "Margin Collapse", meta: "MARKET · 48 HOURS", kind: "line", footer: "NYSE · Short Spike" },
+      { title: "Ownership Tiers", meta: "SHELLS · 3 LAYERS", kind: "rings", footer: "Delaware · Trust" },
+      { title: "Shadow Ledger", meta: "EXHIBIT · KEY FILE", kind: "hero", footer: "Primary Evidence" },
+      { title: "Audit Transfers", meta: "BANK · 6 ACCOUNTS", kind: "table", footer: "Zurich · Redacted" },
+      { title: "Meeting Matrix", meta: "LOGS · 35 DATES", kind: "calendar", footer: "Board · Minutes" },
+      { title: "Shell Structure", meta: "MAP · 3 JURISDICTIONS", kind: "kanban", footer: "Offshore · Tree" },
+      { title: "Missing Funds", meta: "DEFICIT · TOTAL", kind: "metric", footer: "SEC · Footnote 14" }
+    ]
+  };
+
+window.__PROPAGANDA_CONFIG__ = {"durationSec":5,"eyebrow":"ARCHIVE · UNREGISTERED OPERATION","headline":"One unmarked office.","subline":"A tiny midtown Manhattan operation that appears not to be registered with federal regulators as a hedge fund.","accentColor":"#DC2626","bgColor":"#07080A","cards":[{"title":"Office Location","meta":"MIDTOWN · MANHATTAN","kind":"gantt","footer":"Quiet · Unmarked"},{"title":"Operation Scale","meta":"TINY · ONE OFFICE","kind":"bars","footer":"Single location"},{"title":"Registration Status","meta":"FEDERAL · NOT REGISTERED","kind":"line","footer":"No public hedge fund filing found"}],"sourceNote":"Registration status based on public federal records; verification pending."};
+  const cfg = Object.assign({}, DEFAULTS, window.__PROPAGANDA_CONFIG__ || {});
+  const dur = Math.max(2.5, Number(cfg.durationSec) || DEFAULTS.durationSec);
+  const cards = Array.isArray(cfg.cards) && cfg.cards.length >= 5 ? cfg.cards : DEFAULTS.cards;
+  const N = cards.length;
+  const FEATURED = Math.floor(N / 2);
+
+  const root = document.getElementById("root");
+  root.setAttribute("data-duration", String(dur));
+  document.documentElement.style.background = cfg.bgColor;
+  document.body.style.background = cfg.bgColor;
+  root.style.background = cfg.bgColor;
+
+  function cubicBezier(p1x, p1y, p2x, p2y) {
+    return function (x) {
+      if (x <= 0) return 0;
+      if (x >= 1) return 1;
+      let t = x;
+      for (let i = 0; i < 8; i++) {
+        const mt = 1 - t;
+        const bx = 3 * mt * mt * t * p1x + 3 * mt * t * t * p2x + t * t * t;
+        const dx = 3 * mt * mt * p1x + 6 * mt * t * (p2x - p1x) + 3 * t * t * (1 - p2x);
+        if (Math.abs(dx) < 1e-6) break;
+        t = Math.max(0, Math.min(1, t - (bx - x) / dx));
+      }
+      const mt = 1 - t;
+      return 3 * mt * mt * t * p1y + 3 * mt * t * t * p2y + t * t * t;
+    };
+  }
+  const easeOut = cubicBezier(0.16, 1, 0.3, 1);
+  const easeIn = cubicBezier(0.55, 0.05, 0.85, 0.15);
+  const easeInOut = cubicBezier(0.65, 0, 0.35, 1);
+  const easeOutIn = cubicBezier(0.15, 0.85, 0.85, 0.15);
+
+  function solveSpring(tSec, stiffness, damping, mass) {
+    if (tSec <= 0) return 0;
+    const m = mass || 1;
+    const w0 = Math.sqrt(stiffness / m);
+    const zeta = damping / (2 * Math.sqrt(stiffness * m));
+    if (zeta < 1) {
+      const wd = w0 * Math.sqrt(1 - zeta * zeta);
+      return 1 - Math.exp(-zeta * w0 * tSec) * (Math.cos(wd * tSec) + (zeta * w0 / wd) * Math.sin(wd * tSec));
+    }
+    return 1 - Math.exp(-w0 * tSec) * (1 + w0 * tSec);
+  }
+
+  function clamp01(v) { return v < 0 ? 0 : v > 1 ? 1 : v; }
+  function mix(a, b, p) { return a + (b - a) * p; }
+  function ramp(f, start, len, fn) {
+    const p = clamp01((f - start) / Math.max(1e-6, len));
+    return fn ? fn(p) : p;
+  }
+  function overshoot(p) {
+    const c1 = 1.70158, c3 = c1 + 1;
+    return 1 + c3 * Math.pow(p - 1, 3) + c1 * Math.pow(p - 1, 2);
+  }
+  function rand(n) {
+    const x = Math.sin(n * 127.1 + 311.7) * 43758.5453;
+    return x - Math.floor(x);
+  }
+  function hexToRgb(hex) {
+    const h = (hex || "#DC2626").replace("#", "");
+    const n = parseInt(h.length === 3 ? h.split("").map(c => c + c).join("") : h, 16);
+    return [(n >> 16) & 255, (n >> 8) & 255, n & 255];
+  }
+
+  const [ar, ag, ab] = hexToRgb(cfg.accentColor);
+  const CYAN = "#22D3EE";
+  const AMBER = "#F59E0B";
+
+  document.getElementById("bgLight").style.background =
+    `radial-gradient(ellipse 68% 54% at 50% 18%, rgba(${ar},${ag},${ab},0.14) 0%, transparent 62%),` +
+    `radial-gradient(ellipse 55% 45% at 50% 62%, rgba(255,255,255,0.03) 0%, transparent 66%)`;
+  document.getElementById("eyebrowDot").style.background = cfg.accentColor;
+  document.getElementById("eyebrowText").textContent = cfg.eyebrow;
+
+  const eyebrowEl = document.getElementById("eyebrowEl");
+  const counterEl = document.getElementById("counterEl");
+  const sublineEl = document.getElementById("sublineEl");
+  sublineEl.textContent = cfg.subline;
+
+  const headlineWrap = document.getElementById("headlineWrap");
+  const hWords = String(cfg.headline || "").split(/\s+/).filter(Boolean).map(w => {
+    const sp = document.createElement("span");
+    sp.className = "headline-word";
+    sp.textContent = w;
+    headlineWrap.appendChild(sp);
+    return sp;
+  });
+
+  function renderCover(kind, seed) {
+    const W = 296, H = 256;
+    const A = cfg.accentColor;
+    if (kind === "gantt") {
+      let rects = "";
+      for (let r = 0; r < 6; r++) {
+        const x = 22 + rand(seed * 9 + r) * 110;
+        const w = 60 + rand(seed * 5 + r) * 110;
+        const fill = r === 2 ? A : r === 4 ? CYAN : "rgba(255,255,255,0.16)";
+        rects += `<rect x="${x.toFixed(1)}" y="${34 + r * 32}" width="${w.toFixed(1)}" height="18" rx="9" fill="${fill}"/>`;
+      }
+      return `<svg width="${W}" height="${H}">${rects}<line x1="168" x2="168" y1="20" y2="236" stroke="${A}" stroke-width="2" stroke-dasharray="4 5"/></svg>`;
+    }
+    if (kind === "bars") {
+      let bars = "";
+      for (let k = 0; k < 7; k++) {
+        const h = 48 + rand(seed * 11 + k) * 132;
+        const fill = k === 5 ? A : "rgba(255,255,255,0.15)";
+        bars += `<rect x="${28 + k * 36}" y="${(214 - h).toFixed(1)}" width="22" height="${h.toFixed(1)}" rx="5" fill="${fill}"/>`;
+      }
+      return `<svg width="${W}" height="${H}">${bars}<line x1="20" x2="276" y1="214.5" y2="214.5" stroke="rgba(255,255,255,0.12)"/></svg>`;
+    }
+    if (kind === "line") {
+      const pts = [];
+      for (let k = 0; k < 9; k++) pts.push([24 + k * 31, 86 + k * 14 + rand(seed * 7 + k) * 28]);
+      const d = pts.map((p, k) => `${k ? "L" : "M"}${p[0].toFixed(1)},${p[1].toFixed(1)}`).join(" ");
+      return `<svg width="${W}" height="${H}">
+        <path d="${d} L272,232 L24,232 Z" fill="rgba(${ar},${ag},${ab},0.2)"/>
+        <path d="${d}" fill="none" stroke="${A}" stroke-width="4" stroke-linejoin="round" stroke-linecap="round"/>
+        <circle cx="${pts[8][0]}" cy="${pts[8][1]}" r="8" fill="#14171F" stroke="${A}" stroke-width="4"/>
+        <text x="24" y="54" font-family="Space Grotesk, sans-serif" font-size="38" font-weight="700" fill="#F4F4F5" letter-spacing="-0.03em">-64%</text>
+      </svg>`;
+    }
+    if (kind === "rings") {
+      let gs = "";
+      [0.82, 0.64, 0.46].forEach((v, k) => {
+        const r = 86 - k * 22;
+        const C = 2 * Math.PI * r;
+        const col = k === 0 ? A : k === 1 ? CYAN : "rgba(255,255,255,0.38)";
+        gs += `<g transform="rotate(-90 148 128)">
+          <circle cx="148" cy="128" r="${r}" fill="none" stroke="rgba(255,255,255,0.08)" stroke-width="14"/>
+          <circle cx="148" cy="128" r="${r}" fill="none" stroke="${col}" stroke-width="14" stroke-linecap="round" stroke-dasharray="${(C * v).toFixed(1)} ${C.toFixed(1)}"/>
+        </g>`;
+      });
+      return `<svg width="${W}" height="${H}">${gs}</svg>`;
+    }
+    if (kind === "hero") {
+      let rings = "";
+      for (let k = 0; k < 5; k++) {
+        rings += `<circle cx="246" cy="42" r="${56 + k * 42}" fill="none" stroke="#ffffff" stroke-opacity="${(0.22 - k * 0.035).toFixed(3)}" stroke-width="2"/>`;
+      }
+      return `<svg width="${W}" height="${H}">
+        <defs>
+          <radialGradient id="cs-hero-g" cx="80%" cy="12%" r="100%">
+            <stop offset="0" stop-color="#EF4444"/>
+            <stop offset="1" stop-color="#991B1B"/>
+          </radialGradient>
+        </defs>
+        <rect width="${W}" height="${H}" fill="url(#cs-hero-g)"/>
+        ${rings}
+        <rect x="24" y="138" width="54" height="54" rx="10" fill="none" stroke="#F4F4F5" stroke-width="3.5"/>
+        <path d="M36 178 L66 152" stroke="${AMBER}" stroke-width="5" stroke-linecap="round"/>
+        <text x="24" y="232" font-family="Space Grotesk, sans-serif" font-size="30" font-weight="700" fill="#ffffff" fill-opacity="0.92" letter-spacing="-0.02em">Exhibit 05</text>
+      </svg>`;
+    }
+    if (kind === "table") {
+      let rows = "";
+      for (let r = 0; r < 6; r++) {
+        const w = 70 + rand(seed * 3 + r) * 70;
+        rows += `<div style="display:flex;align-items:center;gap:12px;height:34px;border-bottom:1px solid rgba(255,255,255,0.08);">
+          <div style="width:16px;height:16px;border-radius:8px;background:${r === 1 ? A : "rgba(255,255,255,0.16)"};"></div>
+          <div style="height:8px;width:${w.toFixed(0)}px;border-radius:4px;background:rgba(255,255,255,${r === 0 ? 0.34 : 0.16});"></div>
+          <div style="flex:1;"></div>
+          <div style="height:14px;width:44px;border-radius:7px;background:${r === 1 ? "rgba(34,211,238,0.28)" : "rgba(255,255,255,0.08)"};"></div>
+        </div>`;
+      }
+      return `<div style="padding:24px 20px;">${rows}</div>`;
+    }
+    if (kind === "calendar") {
+      let cells = "";
+      for (let k = 0; k < 35; k++) {
+        const on = rand(seed * 13 + k) > 0.66;
+        const bg = k === 17 ? A : on ? "rgba(34,211,238,0.34)" : "rgba(255,255,255,0.08)";
+        cells += `<div style="aspect-ratio:1;border-radius:6px;background:${bg};"></div>`;
+      }
+      return `<div style="padding:22px;display:grid;grid-template-columns:repeat(7,1fr);gap:7px;">${cells}</div>`;
+    }
+    if (kind === "kanban") {
+      let cols = "";
+      [4, 3, 2].forEach((n, col) => {
+        let items = `<div style="height:8px;width:42px;border-radius:4px;background:rgba(255,255,255,0.28);"></div>`;
+        for (let r = 0; r < n; r++) {
+          const hot = col === 1 && r === 0;
+          const w = 30 + rand(seed + col * 5 + r) * 30;
+          items += `<div style="height:40px;border-radius:8px;background:${hot ? A : "#222735"};padding:9px;">
+            <div style="height:6px;width:${w.toFixed(0)}px;border-radius:3px;background:rgba(255,255,255,${hot ? 0.78 : 0.22});"></div>
+          </div>`;
+        }
+        cols += `<div style="flex:1;display:flex;flex-direction:column;gap:9px;">${items}</div>`;
+      });
+      return `<div style="padding:20px;display:flex;gap:10px;">${cols}</div>`;
+    }
+    const pts = [];
+    for (let k = 0; k < 12; k++) pts.push(`${k ? "L" : "M"}${(24 + k * 22.5).toFixed(1)},${(226 - k * 4 - rand(k + 40) * 24).toFixed(1)}`);
+    return `<svg width="${W}" height="${H}">
+      <text x="24" y="96" font-family="Space Grotesk, sans-serif" font-size="62" font-weight="800" fill="#F4F4F5" letter-spacing="-0.04em">$4.8B</text>
+      <rect x="24" y="114" width="106" height="30" rx="15" fill="rgba(${ar},${ag},${ab},0.22)"/>
+      <text x="38" y="135" font-family="JetBrains Mono, monospace" font-size="16" font-weight="700" fill="#FCA5A5">-38.4%</text>
+      <path d="${pts.join(" ")}" fill="none" stroke="${CYAN}" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+    </svg>`;
+  }
+
+  const CW = 320, CH = 440, CX = 960, CY = 610;
+  const ROT = 6.5, TX = 138, DROP = 820;
+
+  const perspStage = document.getElementById("perspStage");
+  const cardEls = [];
+  let sheenEl = null;
+
+  cards.forEach((c, i) => {
+    const feat = i === FEATURED;
+    const wrap = document.createElement("div");
+    wrap.className = "card-wrap";
+    wrap.style.left = (CX - CW / 2) + "px";
+    wrap.style.top = (CY - CH / 2) + "px";
+    wrap.style.zIndex = String(i);
+
+    const shell = document.createElement("div");
+    shell.className = "card-shell";
+    const cover = document.createElement("div");
+    cover.className = "card-cover";
+    cover.innerHTML = renderCover(c.kind, i);
+
+    const body = document.createElement("div");
+    body.className = "card-body";
+    body.innerHTML = `
+      <div class="card-meta" style="color:${feat ? cfg.accentColor : "#71717A"};">${c.meta}</div>
+      <div class="card-title">${c.title}</div>
+      <div class="card-foot">
+        <div class="mini-dots">
+          <div class="mini-dot" style="background:#3F4452;"></div>
+          <div class="mini-dot" style="background:#2A303E;margin-left:-10px;"></div>
+          <div class="mini-dot" style="background:${feat ? cfg.accentColor : "#52525B"};margin-left:-10px;"></div>
+        </div>
+        <div class="card-foot-txt">${c.footer || "Archival File"}</div>
+      </div>
+    `;
+
+    shell.appendChild(cover);
+    shell.appendChild(body);
+    if (feat) {
+      sheenEl = document.createElement("div");
+      sheenEl.className = "sheen";
+      shell.appendChild(sheenEl);
+    }
+    wrap.appendChild(shell);
+    perspStage.appendChild(wrap);
+    cardEls.push({ wrap, shell, jitR: (rand(i * 3 + 1) - 0.5) * 6.4, jitX: (rand(i * 5 + 2) - 0.5) * 22 });
+  });
+
+  // Stagger start frames (0..150 canonical frame timeline mapped to dur)
+  const START = [];
+  for (let i = 0; i < N; i++) {
+    const u = N > 1 ? i / (N - 1) : 0;
+    START.push(2 + easeOut(u) * 40);
+  }
+
+  function inAt(f, i) {
+    if (f < START[i]) return 0;
+    return solveSpring((f - START[i]) / 30, 150, 13, 1);
+  }
+
+  const camLayer = document.getElementById("camLayer");
+  const contactShadow = document.getElementById("contactShadow");
+
+  function seek(tSec) {
+    const clamped = Math.max(0, Math.min(dur, tSec));
+    const f = (clamped / dur) * 150;
+
+    let dip = 0;
+    let landedCount = 0;
+    for (let i = 0; i < N; i++) {
+      dip += Math.sin(clamp01((f - START[i] - 6) / 9) * Math.PI) * 5;
+      if (f >= START[i] + 6) landedCount++;
+    }
+
+    const squeeze = 1 - 0.02 * Math.sin(clamp01((f - 62) / 10) * Math.PI);
+    const fan = f < 68 ? 0 : solveSpring((f - 68) / 30, 95, 20, 1);
+
+    const camPush = mix(1, 1.06, ramp(f, 0, 64, easeInOut));
+    const cam = mix(camPush, 0.88, ramp(f, 64, 42, easeInOut)) * mix(1, 1.017, ramp(f, 122, 28, easeInOut));
+    const lift = ramp(f, 102, 18, overshoot);
+    const ring = ramp(f, 104, 12, easeOut);
+    const sheen = ramp(f, 108, 22, easeInOut);
+
+    eyebrowEl.style.opacity = ramp(f, 0, 12, easeOut).toFixed(4);
+    counterEl.style.opacity = ramp(f, 4, 12, easeOut).toFixed(4);
+    counterEl.textContent = `${String(landedCount).padStart(2, "0")} / ${String(N).padStart(2, "0")}`;
+
+    for (let w = 0; w < hWords.length; w++) {
+      const wp = ramp(f, 106 + w * 3, 18, easeOut);
+      hWords[w].style.opacity = wp.toFixed(4);
+      hWords[w].style.transform = `translateY(${((1 - wp) * 32).toFixed(2)}px)`;
+    }
+
+    const subOp = ramp(f, 116, 14, easeOut);
+    const subY = (1 - ramp(f, 116, 18, easeOut)) * 16;
+    sublineEl.style.opacity = subOp.toFixed(4);
+    sublineEl.style.transform = `translateY(${subY.toFixed(2)}px)`;
+
+    camLayer.style.transform = `scale(${cam.toFixed(4)})`;
+
+    const shW = mix(240, 820, clamp01(fan));
+    contactShadow.style.left = (CX - shW / 2).toFixed(1) + "px";
+    contactShadow.style.top = (CY + CH / 2 - 26 + dip).toFixed(1) + "px";
+    contactShadow.style.width = shW.toFixed(1) + "px";
+    contactShadow.style.opacity = ramp(f, 6, 20, easeOut).toFixed(4);
+
+    for (let i = 0; i < N; i++) {
+      const item = cardEls[i];
+      if (f < START[i]) {
+        item.wrap.style.opacity = "0";
+        continue;
+      }
+      item.wrap.style.opacity = "1";
+      const p = inAt(f, i);
+      const y = (1 - p) * DROP;
+      const k = i - (N - 1) / 2;
+      const tilt = (i % 2 ? 1 : -1) * 9 * (y / DROP);
+      const rot = mix(item.jitR + tilt, k * ROT, fan);
+      const tx = mix(item.jitX, k * TX, fan);
+      const tz = i * 2;
+      const feat = i === FEATURED;
+      const ly = feat ? -72 * lift : 0;
+
+      item.wrap.style.transform = `translate3d(${tx.toFixed(2)}px, ${(y + dip + ly).toFixed(2)}px, ${tz}px) rotate(${rot.toFixed(3)}deg) scale(${squeeze.toFixed(4)})`;
+
+      const elev = 8 + (y / DROP) * 44 + (feat ? 24 * lift : 0);
+      let boxSh = `inset 0 1px 0 rgba(255,255,255,0.12), 0 ${elev.toFixed(1)}px ${(elev * 2.2).toFixed(1)}px rgba(0,0,0,0.72)`;
+      if (feat && ring > 0.01) {
+        boxSh += `, 0 0 0 ${(3.5 * ring).toFixed(2)}px rgba(${ar},${ag},${ab},${(0.95 * ring).toFixed(3)}), 0 0 ${(38 * ring).toFixed(1)}px rgba(${ar},${ag},${ab},${(0.35 * ring).toFixed(3)})`;
+      }
+      item.shell.style.boxShadow = boxSh;
+    }
+
+    if (sheenEl) {
+      if (sheen > 0.01 && sheen < 0.99) {
+        sheenEl.style.opacity = (Math.sin(sheen * Math.PI) * 0.7).toFixed(3);
+        sheenEl.style.transform = `translateX(${mix(-360, 360, sheen).toFixed(1)}px) skewX(-20deg)`;
+      } else {
+        sheenEl.style.opacity = "0";
+      }
+    }
+  }
+
+  let curTime = 0;
+  let isPaused = true;
+  const tl = {
+    seek(t) { curTime = t; seek(t); return tl; },
+    time(t) { if (t === undefined) return curTime; return tl.seek(t); },
+    progress(p) { if (p === undefined) return curTime / dur; return tl.seek(p * dur); },
+    duration() { return dur; },
+    totalDuration() { return dur; },
+    pause() { isPaused = true; return tl; },
+    paused(v) { if (v === undefined) return isPaused; isPaused = !!v; return tl; }
+  };
+
+  window.__timelines = window.__timelines || {};
+  window.__timelines["card-stack"] = tl;
+  window.__hf = { seek };
+  seek(0);
+})();
+</script>
+</body>
+</html>

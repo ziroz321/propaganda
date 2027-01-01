@@ -1,0 +1,14 @@
+{
+  "id": "bezier-source-converge-merge",
+  "name": "Bezier Source Converge Merge",
+  "version": "1.0.0",
+  "category": "whiteboard_diagram",
+  "engine": "hyperframes",
+  "entryFile": "template.html",
+  "schemaFile": "schema.json",
+  "defaultConfigFile": "default.config.json",
+  "contactSheetPath": "preview/contact-sheet.png",
+  "supportsDynamicDuration": true,
+  "description": "Four source nodes connect via staggered cubic Bezier conduits to a single destination hub; comet data packets stream along the curves while nodes slide and accelerate-shrink into the hub before conduits retract and the hub centers with a word-by-word documentary caption.",
+  "tags": ["shotcraft", "ui-entrance", "bezier", "converge", "diagram", "whiteboard_diagram"]
+}

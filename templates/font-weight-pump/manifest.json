@@ -1,0 +1,14 @@
+{
+  "id": "font-weight-pump",
+  "name": "Font Weight Pump",
+  "version": "1.0.0",
+  "category": "kinetic_typography",
+  "engine": "hyperframes",
+  "entryFile": "template.html",
+  "schemaFile": "schema.json",
+  "defaultConfigFile": "default.config.json",
+  "contactSheetPath": "preview/contact-sheet.png",
+  "supportsDynamicDuration": true,
+  "description": "Rhythm-synced typographic pulse: each character is locked in a 900-weight slot, pumping from thin to bold on 8 beats with center-out decay, adding lagging outline echo rows in bar 2, and locking into a crimson-amber gradient poster with a light streak and 8+1 step sequencer on the drop.",
+  "tags": ["shotcraft", "rhythm", "beat-sync", "font-weight", "echo", "sequencer"]
+}

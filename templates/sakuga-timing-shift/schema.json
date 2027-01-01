@@ -1,0 +1,15 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "type": "object",
+  "required": ["durationSec", "cardHeader", "cardTag", "metricMain", "metricUnit", "cardSub", "accentColor", "sheetLabel"],
+  "properties": {
+    "durationSec": { "type": "number", "minimum": 3.0, "maximum": 10, "default": 5.0 },
+    "cardHeader": { "type": "string", "default": "CAPITAL VELOCITY" },
+    "cardTag": { "type": "string", "default": "FY 2025" },
+    "metricMain": { "type": "string", "default": "4.8" },
+    "metricUnit": { "type": "string", "default": "T" },
+    "cardSub": { "type": "string", "default": "uninsured shadow credit" },
+    "accentColor": { "type": "string", "default": "#DC2626" },
+    "sheetLabel": { "type": "string", "default": "Exposure sheet" }
+  }
+}

@@ -1,0 +1,643 @@
+{
+  "projectId": "train_r1",
+  "chapters": [
+    {
+      "chapterId": "CH01",
+      "title": "The Christmas Eve Breach",
+      "fullVoiceoverText": "December 24th, 2026. Most of Silicon Valley has already logged off for Christmas. [PAUSE 0.6s] Inside Google, a standalone cloud testing environment is still humming — and someone who doesn't belong there just walked straight through the front door. They didn't smash a firewall with some exotic zero-day weapon. They used a single employee credential. [PAUSE 0.8s] And before Google's security teams locked them out, that intruder walked away with copies of code from two of Google's flagship AI models: Gemini 4 Hydrogen and Gemini 4 Carbon. Nine months earlier, Google had closed a thirty-two-billion-dollar acquisition of Wiz — the largest cybersecurity deal in tech history. [PAUSE 0.8s] So how did one stolen credential slip past a thirty-two-billion-dollar fortress on a holiday night — and why did Alphabet's official SEC filing leave out the only two words that actually matter? [DRAMATIC PAUSE 1.2s] Five days later, on December 29th, Alphabet filed a mandatory Form 8-K with the U.S. Securities and Exchange Commission under Item 1.05 — the rule reserved for material cybersecurity incidents. Google confirmed the intrusion hit a cloud testing environment over Christmas Eve and Christmas Day, and that law enforcement was already involved. [PAUSE 0.6s] Here's why Silicon Valley froze when those two model names hit the wire. Hydrogen is Google's high-speed workhorse for coding and routine tasks. Carbon is something else entirely. Announced in October 2026, Gemini 4 Carbon is DeepMind's elite cybersecurity reasoning model. In separate benchmark evaluations, Carbon detected 88.2 percent of real-world software vulnerabilities, patched 71 percent of flaws, and validated live exploits 54.8 percent of the time. It was so sensitive that Google initially gated access through its vetted Fairwind Program instead of releasing it wide. [PAUSE 0.8s] Google's defenders killed the intruder's access fast. No tampering. No customer accounts touched. [PAUSE 0.6s] But that's not the unsettling part. The unsettling part is the thirty-two-billion-dollar shield that was supposed to make a night like Christmas Eve impossible.",
+      "scenes": [
+        {
+          "sceneId": "CH01_SC01",
+          "chapterId": "CH01",
+          "order": 1,
+          "voiceoverText": "December 24th, 2026. Most of Silicon Valley has already logged off for Christmas. [PAUSE 0.6s] Inside Google, a standalone cloud testing environment is still humming — and someone who doesn't belong there just walked straight through the front door.",
+          "narrativeGoal": "[main] 0:00-0:03 thumbnail match and concrete Christmas Eve intrusion opening",
+          "visualDescription": "Obsidian black (#07080A) backdrop snaps to crimson (#DC2626) JetBrains Mono date counter locking on 'DEC 24, 2026' beside an amber gold (#F59E0B) '$32,000,000,000' figure that fractures down the center; cuts to monochrome dark server rack aisle with a single cold cyan (#22D3EE) terminal cursor blinking in the distance. Cardless Cinema, zero boxes or HUD labels.",
+          "rollType": "b_roll",
+          "shotType": "kinetic_typography",
+          "requiredAssets": [
+            "dark_server_aisle_broll",
+            "date_counter_dec24_2026"
+          ],
+          "suggestedEngine": "hyperframes",
+          "sfxCues": [
+            "impact_surprise:sub_hit",
+            "environment_ambience:server_room_hum",
+            "ui_motion:cursor_tick"
+          ],
+          "estimatedDurationMs": 16200
+        },
+        {
+          "sceneId": "CH01_SC02",
+          "chapterId": "CH01",
+          "order": 2,
+          "voiceoverText": "They didn't smash a firewall with some exotic zero-day weapon. They used a single employee credential. [PAUSE 0.8s] And before Google's security teams locked them out, that intruder walked away with copies of code from two of Google's flagship AI models: Gemini 4 Hydrogen and Gemini 4 Carbon.",
+          "narrativeGoal": "[sub] Reveal the employee credential vector and the two targeted models",
+          "visualDescription": "Minimalist schematic on deep charcoal (#111318): a single glowing crimson key icon slides cleanly through an open authentication gate while two floating Space Grotesk typographic labels — 'GEMINI 4 HYDROGEN' and 'GEMINI 4 CARBON' — slide across a dark grid with cyan (#22D3EE) accent underlines. No cards or pill badges.",
+          "rollType": "b_roll",
+          "shotType": "motion_graphics",
+          "requiredAssets": [
+            "credential_gate_vector",
+            "gemini4_model_wordmarks"
+          ],
+          "suggestedEngine": "hyperframes",
+          "sfxCues": [
+            "transitions:crt_glitch",
+            "ui_motion:key_unlock_click"
+          ],
+          "estimatedDurationMs": 19600
+        },
+        {
+          "sceneId": "CH01_SC03",
+          "chapterId": "CH01",
+          "order": 3,
+          "voiceoverText": "Nine months earlier, Google had closed a thirty-two-billion-dollar acquisition of Wiz — the largest cybersecurity deal in tech history. [PAUSE 0.8s] So how did one stolen credential slip past a thirty-two-billion-dollar fortress on a holiday night — and why did Alphabet's official SEC filing leave out the only two words that actually matter? [DRAMATIC PAUSE 1.2s]",
+          "narrativeGoal": "[main] Plant the $32B paradox and open loop before the 30-second/early cliff via TV-Head confrontation",
+          "visualDescription": "TV-Head presenter standing in STAND_02 (pointing directly forward at viewer) on obsidian studio backdrop (#07080A); blank CRT screen displays a crisp amber '$32B' graphic that glitches into two red question marks '??' on the final clause. Gentle camera push-in capped at 1.06x.",
+          "rollType": "a_roll",
+          "aRollPoseId": "STAND_02",
+          "shotType": "a_roll",
+          "requiredAssets": [
+            "tv_head_STAND_02",
+            "crt_overlay_32b_glitch"
+          ],
+          "suggestedEngine": "hyperframes",
+          "sfxCues": [
+            "transitions:whoosh_sharp",
+            "impact_surprise:sub_drop",
+            "suspense_tension:dark_drone_low"
+          ],
+          "estimatedDurationMs": 11500
+        },
+        {
+          "sceneId": "CH01_SC04",
+          "chapterId": "CH01",
+          "order": 4,
+          "voiceoverText": "Five days later, on December 29th, Alphabet filed a mandatory Form 8-K with the U.S. Securities and Exchange Commission under Item 1.05 — the rule reserved for material cybersecurity incidents. Google confirmed the intrusion hit a cloud testing environment over Christmas Eve and Christmas Day, and that law enforcement was already involved. [PAUSE 0.6s]",
+          "narrativeGoal": "[main] Ground the story in the official Dec 29 SEC Form 8-K filing",
+          "visualDescription": "High-contrast forensic scan of Alphabet Inc.'s SEC Form 8-K floating over deep charcoal (#111318); crimson highlight bar sweeps cleanly over 'Item 1.05' and 'December 29, 2026' with subtle paper-grain depth. No dashboard boxes or synthetic timestamps.",
+          "rollType": "b_roll",
+          "shotType": "document",
+          "requiredAssets": [
+            "sec_form_8k_alphabet_dec2026"
+          ],
+          "suggestedEngine": "hyperframes",
+          "sfxCues": [
+            "transitions:paper_slide",
+            "ui_motion:highlighter_sweep"
+          ],
+          "estimatedDurationMs": 21800
+        },
+        {
+          "sceneId": "CH01_SC05",
+          "chapterId": "CH01",
+          "order": 5,
+          "voiceoverText": "Here's why Silicon Valley froze when those two model names hit the wire. Hydrogen is Google's high-speed workhorse for coding and routine tasks. Carbon is something else entirely. Announced in October 2026, Gemini 4 Carbon is DeepMind's elite cybersecurity reasoning model. In separate benchmark evaluations, Carbon detected 88.2 percent of real-world software vulnerabilities, patched 71 percent of flaws, and validated live exploits 54.8 percent of the time. It was so sensitive that Google initially gated access through its vetted Fairwind Program instead of releasing it wide. [PAUSE 0.8s]",
+          "narrativeGoal": "[main] First mini-payoff before 2:00 — quantify Gemini 4 Carbon's dual-use cyber capability",
+          "visualDescription": "Clean cardless horizontal bar chart on obsidian black (#07080A) using JetBrains Mono figures: cyan (#22D3EE) bar extends to '88.2%' (SEC-bench Pro Detection), off-white bar to '71.0%' (CWE-bench Patching), crimson (#DC2626) bar to '54.8%' (ExploitGym Validation), with muted slate footnote 'Separate DeepMind evaluations, Oct 2026'.",
+          "rollType": "b_roll",
+          "shotType": "chart",
+          "requiredAssets": [
+            "carbon_benchmark_bars_svg"
+          ],
+          "suggestedEngine": "hyperframes",
+          "sfxCues": [
+            "ui_motion:chart_tick_sequence",
+            "suspense_tension:subtle_riser"
+          ],
+          "estimatedDurationMs": 36400
+        },
+        {
+          "sceneId": "CH01_SC06",
+          "chapterId": "CH01",
+          "order": 6,
+          "voiceoverText": "Google's defenders killed the intruder's access fast. No tampering. No customer accounts touched. [PAUSE 0.6s] But that's not the unsettling part. The unsettling part is the thirty-two-billion-dollar shield that was supposed to make a night like Christmas Eve impossible.",
+          "narrativeGoal": "[sub] Deliver CH01 -> CH02 BUT seam handoff into the $32B Wiz paradox",
+          "visualDescription": "TV-Head presenter standing in STAND_08 (head tilted in thought, hand on monitor edge) against obsidian studio backdrop; blank CRT screen displays a clean white shield icon that cracks with a thin crimson line on 'impossible'.",
+          "rollType": "a_roll",
+          "aRollPoseId": "STAND_08",
+          "shotType": "a_roll",
+          "requiredAssets": [
+            "tv_head_STAND_08",
+            "crt_overlay_cracked_shield"
+          ],
+          "suggestedEngine": "hyperframes",
+          "sfxCues": [
+            "transitions:crt_glitch",
+            "impact_surprise:glass_crack_subtle"
+          ],
+          "estimatedDurationMs": 11200
+        }
+      ]
+    },
+    {
+      "chapterId": "CH02",
+      "title": "The $32 Billion Illusion",
+      "fullVoiceoverText": "Thirty-two billion dollars. [PAUSE 0.6s] On March 18th, 2025, Alphabet signed the largest acquisition check in Google's history to buy Wiz — the fastest-growing cloud security platform on the planet. After a year of antitrust reviews in Washington and Brussels, the deal officially closed on March 11th, 2026, recording at 29.5 billion dollars after closing adjustments. That's nearly eighty-eight million dollars spent every single day of a calendar year — just to own the gold standard in cloud defense. [PAUSE 0.8s] So if you just bought the world's premier cloud fortress, how does an intruder walk in nine months later? [PAUSE 0.6s] Because in modern tech, the fortress isn't one building. It's a sprawling city of production vaults, developer pipelines, and temporary side rooms. Google's core production clusters — where search, Gmail, and live customer workloads run — sit behind hardened walls. But engineers building frontier AI need room to experiment fast. They spin up standalone cloud testing environments to benchmark models, tweak weights, and stress-test code. [PAUSE 0.8s] And those side rooms rely on the oldest weak link in cybersecurity: human credentials. You can spend thirty-two billion dollars reinforcing the castle walls, and it still won't stop someone who walks through a side door carrying an employee badge. [PAUSE 0.8s] Now, give Google credit where it's due. Its security teams detected the breach, cut off access, and confirmed four crucial facts: no insider was involved, no models were tampered with, no customer or training data was accessed, and unreleased next-generation models stayed completely untouched. [PAUSE 0.6s] Which brings us to the sharpest puzzle in this entire case. If user data was safe, training data was safe, and next-generation models were safe — why did Alphabet still trigger a material SEC cybersecurity filing? [DRAMATIC PAUSE 1.2s] The answer is hiding in plain sight inside Google's own press release.",
+      "scenes": [
+        {
+          "sceneId": "CH02_SC01",
+          "chapterId": "CH02",
+          "order": 1,
+          "voiceoverText": "Thirty-two billion dollars. [PAUSE 0.6s] On March 18th, 2025, Alphabet signed the largest acquisition check in Google's history to buy Wiz — the fastest-growing cloud security platform on the planet. After a year of antitrust reviews in Washington and Brussels, the deal officially closed on March 11th, 2026, recording at 29.5 billion dollars after closing adjustments.",
+          "narrativeGoal": "[main] 2-minute retention valley pattern interrupt — amber financial timeline of the Wiz deal",
+          "visualDescription": "Full-frame obsidian black (#07080A) shifts to an amber gold (#F59E0B) kinetic number '$32,000,000,000' rolling up in JetBrains Mono; a crisp horizontal timeline draws from 'MAR 18, 2025 — ANNOUNCED' to 'MAR 11, 2026 — CLOSED ($29.5B ADJUSTED)' with subtle Wiz and Alphabet wordmarks floating cardlessly.",
+          "rollType": "b_roll",
+          "shotType": "kinetic_typography",
+          "requiredAssets": [
+            "wiz_deal_timeline_svg",
+            "alphabet_wiz_wordmarks"
+          ],
+          "suggestedEngine": "hyperframes",
+          "sfxCues": [
+            "impact_surprise:sub_hit",
+            "ui_motion:counter_roll"
+          ],
+          "estimatedDurationMs": 22800
+        },
+        {
+          "sceneId": "CH02_SC02",
+          "chapterId": "CH02",
+          "order": 2,
+          "voiceoverText": "That's nearly eighty-eight million dollars spent every single day of a calendar year — just to own the gold standard in cloud defense. [PAUSE 0.8s] So if you just bought the world's premier cloud fortress, how does an intruder walk in nine months later? [PAUSE 0.6s]",
+          "narrativeGoal": "[sub] Convert $32B into felt daily scale and pose the architectural question",
+          "visualDescription": "TV-Head presenter sitting at desk in SIT_12 (both palms open upward in questioning gesture) on dark studio backdrop; blank CRT screen displays '$88M / DAY' in amber gold (#F59E0B) JetBrains Mono.",
+          "rollType": "a_roll",
+          "aRollPoseId": "SIT_12",
+          "shotType": "a_roll",
+          "requiredAssets": [
+            "tv_head_SIT_12",
+            "crt_overlay_88m_day"
+          ],
+          "suggestedEngine": "hyperframes",
+          "sfxCues": [
+            "transitions:whoosh_soft",
+            "ui_motion:tick_single"
+          ],
+          "estimatedDurationMs": 11600
+        },
+        {
+          "sceneId": "CH02_SC03",
+          "chapterId": "CH02",
+          "order": 3,
+          "voiceoverText": "Because in modern tech, the fortress isn't one building. It's a sprawling city of production vaults, developer pipelines, and temporary side rooms. Google's core production clusters — where search, Gmail, and live customer workloads run — sit behind hardened walls. But engineers building frontier AI need room to experiment fast. They spin up standalone cloud testing environments to benchmark models, tweak weights, and stress-test code. [PAUSE 0.8s]",
+          "narrativeGoal": "[main] Visual architecture diagram explaining core production vaults vs. standalone testing sandboxes",
+          "visualDescription": "3D isometric architectural schematic on obsidian black (#07080A): central glowing cyan (#22D3EE) core cube labeled 'PRODUCTION VAULT' surrounded by thick white perimeter rings; camera pans right to an isolated charcoal annex labeled 'STANDALONE TEST ENV' linked by a thin dotted line.",
+          "rollType": "b_roll",
+          "shotType": "scene_3d",
+          "requiredAssets": [
+            "cloud_architecture_3d_scene"
+          ],
+          "suggestedEngine": "threejs",
+          "sfxCues": [
+            "transitions:whoosh_digital",
+            "environment_ambience:low_tech_hum"
+          ],
+          "estimatedDurationMs": 26800
+        },
+        {
+          "sceneId": "CH02_SC04",
+          "chapterId": "CH02",
+          "order": 4,
+          "voiceoverText": "And those side rooms rely on the oldest weak link in cybersecurity: human credentials. You can spend thirty-two billion dollars reinforcing the castle walls, and it still won't stop someone who walks through a side door carrying an employee badge. [PAUSE 0.8s]",
+          "narrativeGoal": "[sub] Highlight the employee credential bypass directly on the existing 3D schematic",
+          "visualDescription": "Camera pushes smoothly into the 'STANDALONE TEST ENV' annex from SC03; a crimson (#DC2626) pulse travels directly along the employee credential path, bypassing the outer production rings entirely without triggering the main wall.",
+          "rollType": "b_roll",
+          "shotType": "scene_3d",
+          "requiredAssets": [
+            "cloud_architecture_3d_scene"
+          ],
+          "suggestedEngine": "threejs",
+          "sfxCues": [
+            "ui_motion:access_beep_double",
+            "suspense_tension:low_pulse"
+          ],
+          "estimatedDurationMs": 16800
+        },
+        {
+          "sceneId": "CH02_SC05",
+          "chapterId": "CH02",
+          "order": 5,
+          "voiceoverText": "Now, give Google credit where it's due. Its security teams detected the breach, cut off access, and confirmed four crucial facts: no insider was involved, no models were tampered with, no customer or training data was accessed, and unreleased next-generation models stayed completely untouched. [PAUSE 0.6s]",
+          "narrativeGoal": "[main] Present Google's verified containment checklist fairly",
+          "visualDescription": "Minimalist vertical checklist floating directly on deep charcoal (#111318) in Space Grotesk off-white (#F4F4F5) — no card borders: four clean lines animate in sequentially with crisp cyan checkmarks ('NO INSIDER INVOLVEMENT', 'NO MODEL TAMPERING', 'NO USER OR TRAINING DATA', 'UNRELEASED MODELS SAFE').",
+          "rollType": "b_roll",
+          "shotType": "motion_graphics",
+          "requiredAssets": [
+            "google_disclosure_checklist_svg"
+          ],
+          "suggestedEngine": "hyperframes",
+          "sfxCues": [
+            "ui_motion:check_tick_four"
+          ],
+          "estimatedDurationMs": 18200
+        },
+        {
+          "sceneId": "CH02_SC06",
+          "chapterId": "CH02",
+          "order": 6,
+          "voiceoverText": "Which brings us to the sharpest puzzle in this entire case. If user data was safe, training data was safe, and next-generation models were safe — why did Alphabet still trigger a material SEC cybersecurity filing? [DRAMATIC PAUSE 1.2s] The answer is hiding in plain sight inside Google's own press release.",
+          "narrativeGoal": "[main] CH02 -> CH03 THEREFORE handoff into forensic reading of the SEC filing",
+          "visualDescription": "TV-Head presenter sitting at desk in SIT_09 (raising right index finger to emphasize key point); blank CRT screen shifts from the four cyan checkmarks to a stark crimson 'ITEM 1.05' stamp.",
+          "rollType": "a_roll",
+          "aRollPoseId": "SIT_09",
+          "shotType": "a_roll",
+          "requiredAssets": [
+            "tv_head_SIT_09",
+            "crt_overlay_item_105"
+          ],
+          "suggestedEngine": "hyperframes",
+          "sfxCues": [
+            "transitions:crt_glitch",
+            "suspense_tension:sub_swell"
+          ],
+          "estimatedDurationMs": 11800
+        }
+      ]
+    },
+    {
+      "chapterId": "CH03",
+      "title": "The Missing Word",
+      "fullVoiceoverText": "Read Alphabet's December 29th disclosure again, slowly. [PAUSE 0.6s] Google wrote that the attacker obtained, quote, 'copies of code' from versions of Gemini 4 Hydrogen and Gemini 4 Carbon. Notice what Google explicitly ruled out: customer data, training data, model tampering. Now notice the two words that never appear anywhere in the statement. [DRAMATIC PAUSE 1.4s] Model weights. [PAUSE 0.8s] Google never said the weights were stolen — and it never said they were safe. That silence sent cybersecurity researchers into overdrive, because in artificial intelligence, there is a billion-dollar canyon between stealing code and stealing weights. [PAUSE 0.8s] Think of an elite restaurant. The code is the kitchen blueprint — where the ovens sit, how the prep stations connect, the order of operations. It's valuable architecture, sure. You can study it. You can even rebuild the kitchen. [PAUSE 0.6s] But an empty kitchen doesn't cook a three-star meal. What makes the restaurant priceless is the head chef's brain — decades of intuition, timing, and muscle memory compressed into instinct. In AI, that brain is what engineers call model weights: billions of tuned numerical parameters forged by burning hundreds of millions of dollars in compute and electricity across thousands of chips. [PAUSE 0.8s] Without the weights, stolen code is a hollow shell. With the weights, an adversary holds the finished brain on their own hardware. [PAUSE 0.6s] And here is why that matters specifically for Gemini 4 Carbon. When you use Carbon through Google's cloud, every prompt passes through strict safety guardrails designed to stop malicious cyberattacks. But if someone walks off with raw weights, they can strip those guardrails off in an afternoon — turning an 88-percent vulnerability-finding engine into an uncensored, offline cyber weapon with zero monitoring. [PAUSE 0.8s] We still don't know if the Christmas Eve intruder got the kitchen blueprint or the chef's brain. But here is the twist that should keep every AI CEO awake at night: [PAUSE 0.6s] you don't even need to break into a server to steal a billion-dollar brain anymore.",
+      "scenes": [
+        {
+          "sceneId": "CH03_SC01",
+          "chapterId": "CH03",
+          "order": 1,
+          "voiceoverText": "Read Alphabet's December 29th disclosure again, slowly. [PAUSE 0.6s] Google wrote that the attacker obtained, quote, 'copies of code' from versions of Gemini 4 Hydrogen and Gemini 4 Carbon. Notice what Google explicitly ruled out: customer data, training data, model tampering. Now notice the two words that never appear anywhere in the statement. [DRAMATIC PAUSE 1.4s] Model weights. [PAUSE 0.8s]",
+          "narrativeGoal": "[main] Forensic document pattern interrupt — isolate 'copies of code' vs. missing 'model weights'",
+          "visualDescription": "Macro forensic close-up of Alphabet's disclosure paragraph on deep charcoal (#111318); off-white text dims except 'copies of code' underlined in cyan (#22D3EE); on the 1.4s pause, the document snaps to obsidian black and two giant crimson (#DC2626) Space Grotesk words slam onto screen: 'MODEL WEIGHTS'.",
+          "rollType": "b_roll",
+          "shotType": "document",
+          "requiredAssets": [
+            "alphabet_disclosure_excerpt_svg"
+          ],
+          "suggestedEngine": "hyperframes",
+          "sfxCues": [
+            "transitions:paper_slide",
+            "suspense_tension:silence_drop",
+            "impact_surprise:sub_boom"
+          ],
+          "estimatedDurationMs": 27200
+        },
+        {
+          "sceneId": "CH03_SC02",
+          "chapterId": "CH03",
+          "order": 2,
+          "voiceoverText": "Google never said the weights were stolen — and it never said they were safe. That silence sent cybersecurity researchers into overdrive, because in artificial intelligence, there is a billion-dollar canyon between stealing code and stealing weights. [PAUSE 0.8s]",
+          "narrativeGoal": "[sub] Frame the strategic ambiguity via TV-Head sitting analytical pose",
+          "visualDescription": "TV-Head presenter sitting at desk in SIT_05 (both palms framing a concept) against dark studio backdrop; blank CRT screen splits vertically into 'CODE' on the left in muted slate and 'WEIGHTS' on the right in glowing crimson (#DC2626).",
+          "rollType": "a_roll",
+          "aRollPoseId": "SIT_05",
+          "shotType": "a_roll",
+          "requiredAssets": [
+            "tv_head_SIT_05",
+            "crt_overlay_code_vs_weights"
+          ],
+          "suggestedEngine": "hyperframes",
+          "sfxCues": [
+            "transitions:crt_glitch"
+          ],
+          "estimatedDurationMs": 11400
+        },
+        {
+          "sceneId": "CH03_SC03",
+          "chapterId": "CH03",
+          "order": 3,
+          "voiceoverText": "Think of an elite restaurant. The code is the kitchen blueprint — where the ovens sit, how the prep stations connect, the order of operations. It's valuable architecture, sure. You can study it. You can even rebuild the kitchen. [PAUSE 0.6s] But an empty kitchen doesn't cook a three-star meal.",
+          "narrativeGoal": "[main] Plain-English mechanism analogy (blueprint vs. chef's brain) before jargon",
+          "visualDescription": "Clean minimalist white-line architectural wireframe of a kitchen floorplan draws itself on obsidian black (#07080A) — crisp geometric lines, zero clutter; lights dim to empty cold steel as narration hits 'empty kitchen'.",
+          "rollType": "b_roll",
+          "shotType": "motion_graphics",
+          "requiredAssets": [
+            "kitchen_blueprint_wireframe_svg"
+          ],
+          "suggestedEngine": "hyperframes",
+          "sfxCues": [
+            "ui_motion:blueprint_draw_ticks"
+          ],
+          "estimatedDurationMs": 20600
+        },
+        {
+          "sceneId": "CH03_SC04",
+          "chapterId": "CH03",
+          "order": 4,
+          "voiceoverText": "What makes the restaurant priceless is the head chef's brain — decades of intuition, timing, and muscle memory compressed into instinct. In AI, that brain is what engineers call model weights: billions of tuned numerical parameters forged by burning hundreds of millions of dollars in compute and electricity across thousands of chips. [PAUSE 0.8s]",
+          "narrativeGoal": "[main] Visualize model weights as a massive 3D numerical parameter lattice forged by compute",
+          "visualDescription": "Wireframe dissolves into a dense 3D glowing cyan (#22D3EE) and amber (#F59E0B) matrix of floating floating-point decimals (0.0412, -0.8819, 0.3104) rotating smoothly in obsidian space, conveying vast numerical density without any UI borders.",
+          "rollType": "b_roll",
+          "shotType": "scene_3d",
+          "requiredAssets": [
+            "neural_weights_matrix_3d"
+          ],
+          "suggestedEngine": "threejs",
+          "sfxCues": [
+            "transitions:whoosh_deep",
+            "environment_ambience:compute_cluster_hum"
+          ],
+          "estimatedDurationMs": 21600
+        },
+        {
+          "sceneId": "CH03_SC05",
+          "chapterId": "CH03",
+          "order": 5,
+          "voiceoverText": "Without the weights, stolen code is a hollow shell. With the weights, an adversary holds the finished brain on their own hardware. [PAUSE 0.6s] And here is why that matters specifically for Gemini 4 Carbon. When you use Carbon through Google's cloud, every prompt passes through strict safety guardrails designed to stop malicious cyberattacks. But if someone walks off with raw weights, they can strip those guardrails off in an afternoon — turning an 88-percent vulnerability-finding engine into an uncensored, offline cyber weapon with zero monitoring. [PAUSE 0.8s]",
+          "narrativeGoal": "[sub] Show the guardrail-stripping consequence for Gemini 4 Carbon",
+          "visualDescription": "Clean cardless flow diagram on obsidian black (#07080A): left path shows a cyan prompt passing through three vertical 'SAFETY GUARDRAIL' bars inside Google Cloud; right path shows raw weights copied onto an offline dark node where the three bars fracture and vanish in crimson (#DC2626), leaving '88.2% — UNMONITORED' glowing red.",
+          "rollType": "b_roll",
+          "shotType": "motion_graphics",
+          "requiredAssets": [
+            "guardrail_strip_diagram_svg"
+          ],
+          "suggestedEngine": "hyperframes",
+          "sfxCues": [
+            "ui_motion:data_stream_clicks",
+            "impact_surprise:metallic_snap"
+          ],
+          "estimatedDurationMs": 36600
+        },
+        {
+          "sceneId": "CH03_SC06",
+          "chapterId": "CH03",
+          "order": 6,
+          "voiceoverText": "We still don't know if the Christmas Eve intruder got the kitchen blueprint or the chef's brain. But here is the twist that should keep every AI CEO awake at night: [PAUSE 0.6s] you don't even need to break into a server to steal a billion-dollar brain anymore.",
+          "narrativeGoal": "[main] CH03 -> CH04 BUT re-hook pivoting from server break-ins to distillation",
+          "visualDescription": "TV-Head presenter standing in STAND_05 (right hand raised in open-palm warning gesture) on obsidian backdrop; blank CRT screen displays a pulsing cyan 'API' symbol flanked by rapid incoming arrows.",
+          "rollType": "a_roll",
+          "aRollPoseId": "STAND_05",
+          "shotType": "a_roll",
+          "requiredAssets": [
+            "tv_head_STAND_05",
+            "crt_overlay_api_flood"
+          ],
+          "suggestedEngine": "hyperframes",
+          "sfxCues": [
+            "transitions:crt_glitch",
+            "suspense_tension:riser_short"
+          ],
+          "estimatedDurationMs": 11400
+        }
+      ]
+    },
+    {
+      "chapterId": "CH04",
+      "title": "The 100-Million-Query Heist",
+      "fullVoiceoverText": "Imagine sitting outside that three-star restaurant and ordering every dish on the menu a hundred million times — recording every spice, every sear, every step of the chef's thinking — until you can train a cheap line cook to reproduce the exact same meal for pennies. [PAUSE 0.8s] In AI, that technique is called distillation. Used legitimately, labs shrink their own giant models into faster versions. Used illicitly, rivals and threat actors spin up tens of thousands of fake accounts behind rotating proxy networks and hammer a flagship model's front-door API until they siphon out its reasoning. [PAUSE 0.8s] This isn't theory. Google's Threat Intelligence Group has tracked coordinated extraction campaigns surging past one hundred million prompts against frontier models. Separately, Anthropic revealed that industrial distillation rings hit Claude with more than sixteen million exchanges across roughly twenty-four thousand fraudulent accounts. [PAUSE 0.6s] Now, let's be exact: Google has not linked the Christmas Eve intruder to any specific distillation group, and nobody has claimed responsibility for the breach. Google raised model-extraction attempts as broader industry context. [PAUSE 0.8s] Because even without a single link between them, look at what else broke in the exact same holiday week. [PAUSE 0.6s] Just days before Alphabet's SEC filing, French frontier lab Mistral AI disclosed its own cloud intrusion — revealing that an unidentified third party had breached active Vibe sandboxes created on November 3rd and 4th, 2026, potentially exposing uploaded code, GitHub tokens, and API keys. [PAUSE 0.8s] Two major AI labs disclosing cloud sandbox breaches in the same week — while hundred-million-query extraction rings pound their front doors. [PAUSE 0.6s] Suddenly, this stops looking like one bad night at Google — and starts looking exactly like the warning the RAND Corporation tried to hand the industry two years ago.",
+      "scenes": [
+        {
+          "sceneId": "CH04_SC01",
+          "chapterId": "CH04",
+          "order": 1,
+          "voiceoverText": "Imagine sitting outside that three-star restaurant and ordering every dish on the menu a hundred million times — recording every spice, every sear, every step of the chef's thinking — until you can train a cheap line cook to reproduce the exact same meal for pennies. [PAUSE 0.8s] In AI, that technique is called distillation.",
+          "narrativeGoal": "[main] 60% mark escalation — explain illicit distillation in plain English before naming it",
+          "visualDescription": "Obsidian black (#07080A) frame with a massive glowing cyan (#22D3EE) 'TEACHER' node on the left firing rapid thin light streams into a smaller amber (#F59E0B) 'STUDENT' node on the right as a clean Space Grotesk word 'DISTILLATION' fades in at center-bottom. Zero UI cards.",
+          "rollType": "b_roll",
+          "shotType": "motion_graphics",
+          "requiredAssets": [
+            "distillation_teacher_student_svg"
+          ],
+          "suggestedEngine": "hyperframes",
+          "sfxCues": [
+            "transitions:whoosh_sharp",
+            "ui_motion:rapid_data_ticks"
+          ],
+          "estimatedDurationMs": 22800
+        },
+        {
+          "sceneId": "CH04_SC02",
+          "chapterId": "CH04",
+          "order": 2,
+          "voiceoverText": "Used legitimately, labs shrink their own giant models into faster versions. Used illicitly, rivals and threat actors spin up tens of thousands of fake accounts behind rotating proxy networks and hammer a flagship model's front-door API until they siphon out its reasoning. [PAUSE 0.8s]",
+          "narrativeGoal": "[sub] Visualize distributed proxy networks hammering a frontier API",
+          "visualDescription": "Dark minimalist world map silhouette on deep charcoal (#111318); hundreds of tiny crimson (#DC2626) proxy dots ignite across continents and converge in thin curved arcs toward a single glowing cyan API node.",
+          "rollType": "b_roll",
+          "shotType": "map",
+          "requiredAssets": [
+            "global_proxy_network_map_svg"
+          ],
+          "suggestedEngine": "hyperframes",
+          "sfxCues": [
+            "ui_motion:ping_cascade",
+            "suspense_tension:dark_drone_low"
+          ],
+          "estimatedDurationMs": 17600
+        },
+        {
+          "sceneId": "CH04_SC03",
+          "chapterId": "CH04",
+          "order": 3,
+          "voiceoverText": "This isn't theory. Google's Threat Intelligence Group has tracked coordinated extraction campaigns surging past one hundred million prompts against frontier models. Separately, Anthropic revealed that industrial distillation rings hit Claude with more than sixteen million exchanges across roughly twenty-four thousand fraudulent accounts. [PAUSE 0.6s]",
+          "narrativeGoal": "[main] Quantify industrial distillation scale with verified GTIG and Anthropic figures",
+          "visualDescription": "High-contrast kinetic typography comparison on obsidian black (#07080A): left side rolls up to '100,000,000+' in crimson (#DC2626) JetBrains Mono with muted slate caption 'Google GTIG — Extraction Prompts'; right side locks on '16,000,000+' with '24,000 Fake Accounts — Anthropic'. Cardless layout.",
+          "rollType": "b_roll",
+          "shotType": "kinetic_typography",
+          "requiredAssets": [
+            "distillation_scale_numbers_svg"
+          ],
+          "suggestedEngine": "hyperframes",
+          "sfxCues": [
+            "ui_motion:counter_roll",
+            "impact_surprise:sub_hit"
+          ],
+          "estimatedDurationMs": 18200
+        },
+        {
+          "sceneId": "CH04_SC04",
+          "chapterId": "CH04",
+          "order": 4,
+          "voiceoverText": "Now, let's be exact: Google has not linked the Christmas Eve intruder to any specific distillation group, and nobody has claimed responsibility for the breach. Google raised model-extraction attempts as broader industry context. [PAUSE 0.8s] Because even without a single link between them, look at what else broke in the exact same holiday week. [PAUSE 0.6s]",
+          "narrativeGoal": "[sub] Editorial precision check via TV-Head sitting pose before dropping the Mistral parallel",
+          "visualDescription": "TV-Head presenter sitting at desk in SIT_10 (holding pen over notebook while explaining); blank CRT screen shows a clean muted-slate line 'UNATTRIBUTED' that flips to 'SAME WEEK' in crimson (#DC2626).",
+          "rollType": "a_roll",
+          "aRollPoseId": "SIT_10",
+          "shotType": "a_roll",
+          "requiredAssets": [
+            "tv_head_SIT_10",
+            "crt_overlay_same_week"
+          ],
+          "suggestedEngine": "hyperframes",
+          "sfxCues": [
+            "transitions:paper_slide",
+            "ui_motion:tick_single"
+          ],
+          "estimatedDurationMs": 11800
+        },
+        {
+          "sceneId": "CH04_SC05",
+          "chapterId": "CH04",
+          "order": 5,
+          "voiceoverText": "Just days before Alphabet's SEC filing, French frontier lab Mistral AI disclosed its own cloud intrusion — revealing that an unidentified third party had breached active Vibe sandboxes created on November 3rd and 4th, 2026, potentially exposing uploaded code, GitHub tokens, and API keys. [PAUSE 0.8s]",
+          "narrativeGoal": "[main] Introduce Mistral AI's same-week disclosure of its Nov 3-4 Vibe sandbox breach",
+          "visualDescription": "Split forensic timeline on deep charcoal (#111318): top track highlights 'MISTRAL AI — NOV 3-4 BREACH / LATE DEC DISCLOSURE (VIBE SANDBOXES)'; bottom track aligns 'GOOGLE — DEC 24-25 BREACH / DEC 29 DISCLOSURE (CLOUD TEST ENV)' with both disclosures converging inside a single crimson bracket 'DEC 2026'.",
+          "rollType": "b_roll",
+          "shotType": "document",
+          "requiredAssets": [
+            "mistral_google_timeline_svg"
+          ],
+          "suggestedEngine": "hyperframes",
+          "sfxCues": [
+            "transitions:crt_glitch",
+            "impact_surprise:sub_hit"
+          ],
+          "estimatedDurationMs": 18400
+        },
+        {
+          "sceneId": "CH04_SC06",
+          "chapterId": "CH04",
+          "order": 6,
+          "voiceoverText": "Two major AI labs disclosing cloud sandbox breaches in the same week — while hundred-million-query extraction rings pound their front doors. [PAUSE 0.6s] Suddenly, this stops looking like one bad night at Google — and starts looking exactly like the warning the RAND Corporation tried to hand the industry two years ago.",
+          "narrativeGoal": "[sub] CH04 -> CH05 THEREFORE handoff into the 2024 RAND Corporation report",
+          "visualDescription": "TV-Head presenter standing in STAND_07 (hands clasped formally behind back) on obsidian studio backdrop; blank CRT screen displays 'RAND — 2024' in stark off-white Space Grotesk.",
+          "rollType": "a_roll",
+          "aRollPoseId": "STAND_07",
+          "shotType": "a_roll",
+          "requiredAssets": [
+            "tv_head_STAND_07",
+            "crt_overlay_rand_2024"
+          ],
+          "suggestedEngine": "hyperframes",
+          "sfxCues": [
+            "transitions:whoosh_soft",
+            "suspense_tension:low_drone_hold"
+          ],
+          "estimatedDurationMs": 11500
+        }
+      ]
+    },
+    {
+      "chapterId": "CH05",
+      "title": "The Speed Trap",
+      "fullVoiceoverText": "In 2024, researchers at the RAND Corporation published a landmark blueprint called Securing AI Model Weights. [PAUSE 0.6s] Led by Sella Nevo, the team didn't talk in vague sci-fi warnings. They mapped thirty-eight distinct attack vectors capable of stealing a frontier AI model — from opportunistic hackers all the way up to top-tier nation-state intelligence services. And they defined five strict security levels, from SL1 to SL5. [PAUSE 0.8s] RAND's conclusion was blunt: there is no single silver bullet. Once frontier models become powerful enough to find 88 percent of real-world software vulnerabilities, protecting their weights requires defense-in-depth approaching national security infrastructure — strict isolation, centralized weight vaults, and relentless insider and credential controls. [PAUSE 0.8s] So why didn't trillion-dollar labs just lock everything in an air-gapped bunker? [PAUSE 0.8s] Follow the money. [PAUSE 0.6s] Air-gapped vaults are slow. Locking every engineer out of cloud testing sandboxes adds weeks to every model release. Restricting APIs slows developer adoption. And in an AI arms race where billions in valuation swing on who ships the next flagship model thirty days earlier, security friction doesn't just feel annoying — it costs market share. [PAUSE 0.8s] That is the real lesson of Christmas Eve 2026. [DRAMATIC PAUSE 1.2s] Google's thirty-two-billion-dollar Wiz deal wasn't wasted, and its incident response team moved fast. The problem runs deeper than any single firewall. Frontier AI labs are building dual-use intelligence that demands national-security secrecy — while operating at the breakneck velocity of consumer software startups. [PAUSE 0.8s] You can buy the strongest vault door on earth. [PAUSE 0.6s] You still can't bolt it onto a race car doing two hundred miles an hour.",
+      "scenes": [
+        {
+          "sceneId": "CH05_SC01",
+          "chapterId": "CH05",
+          "order": 1,
+          "voiceoverText": "In 2024, researchers at the RAND Corporation published a landmark blueprint called Securing AI Model Weights. [PAUSE 0.6s] Led by Sella Nevo, the team didn't talk in vague sci-fi warnings. They mapped thirty-eight distinct attack vectors capable of stealing a frontier AI model — from opportunistic hackers all the way up to top-tier nation-state intelligence services. And they defined five strict security levels, from SL1 to SL5. [PAUSE 0.8s]",
+          "narrativeGoal": "[main] Present the 2024 RAND Corporation report (38 vectors, SL1-SL5) as structural proof",
+          "visualDescription": "High-contrast cover excerpt of RAND's 'Securing AI Model Weights (2024)' floats on deep charcoal (#111318); transitions into a clean horizontal five-step ladder 'SL1 → SL2 → SL3 → SL4 → SL5' rising in brightness from muted slate to crimson (#DC2626), with a crisp JetBrains Mono counter '38 ATTACK VECTORS'.",
+          "rollType": "b_roll",
+          "shotType": "document",
+          "requiredAssets": [
+            "rand_2024_report_cover",
+            "rand_sl1_sl5_ladder_svg"
+          ],
+          "suggestedEngine": "hyperframes",
+          "sfxCues": [
+            "transitions:paper_slide",
+            "ui_motion:ladder_step_ticks"
+          ],
+          "estimatedDurationMs": 29400
+        },
+        {
+          "sceneId": "CH05_SC02",
+          "chapterId": "CH05",
+          "order": 2,
+          "voiceoverText": "RAND's conclusion was blunt: there is no single silver bullet. Once frontier models become powerful enough to find 88 percent of real-world software vulnerabilities, protecting their weights requires defense-in-depth approaching national security infrastructure — strict isolation, centralized weight vaults, and relentless insider and credential controls. [PAUSE 0.8s]",
+          "narrativeGoal": "[sub] Connect RAND's SL5 national-security warning back to Gemini 4 Carbon's 88.2% power",
+          "visualDescription": "Concentric white and cyan (#22D3EE) defense rings lock around a glowing central core on obsidian black (#07080A), echoing the SL5 tier; a stark off-white Space Grotesk clause appears cleanly below: 'NO SILVER BULLET'. Zero UI boxes.",
+          "rollType": "b_roll",
+          "shotType": "motion_graphics",
+          "requiredAssets": [
+            "sl5_defense_rings_svg"
+          ],
+          "suggestedEngine": "hyperframes",
+          "sfxCues": [
+            "ui_motion:vault_lock_clunk",
+            "suspense_tension:dark_drone_low"
+          ],
+          "estimatedDurationMs": 19600
+        },
+        {
+          "sceneId": "CH05_SC03",
+          "chapterId": "CH05",
+          "order": 3,
+          "voiceoverText": "So why didn't trillion-dollar labs just lock everything in an air-gapped bunker? [PAUSE 0.8s] Follow the money. [PAUSE 0.6s]",
+          "narrativeGoal": "[main] Climax pivot — expose the financial incentive behind the security gap",
+          "visualDescription": "TV-Head presenter standing in STAND_10 (gripping both suit jacket lapels firmly) on obsidian studio backdrop; blank CRT screen flashes an amber gold (#F59E0B) upward market curve on 'Follow the money'.",
+          "rollType": "a_roll",
+          "aRollPoseId": "STAND_10",
+          "shotType": "a_roll",
+          "requiredAssets": [
+            "tv_head_STAND_10",
+            "crt_overlay_market_curve"
+          ],
+          "suggestedEngine": "hyperframes",
+          "sfxCues": [
+            "impact_surprise:sub_hit",
+            "transitions:crt_glitch"
+          ],
+          "estimatedDurationMs": 7800
+        },
+        {
+          "sceneId": "CH05_SC04",
+          "chapterId": "CH05",
+          "order": 4,
+          "voiceoverText": "Air-gapped vaults are slow. Locking every engineer out of cloud testing sandboxes adds weeks to every model release. Restricting APIs slows developer adoption. And in an AI arms race where billions in valuation swing on who ships the next flagship model thirty days earlier, security friction doesn't just feel annoying — it costs market share. [PAUSE 0.8s]",
+          "narrativeGoal": "[main] Visualize the economic tradeoff between shipping velocity and security friction",
+          "visualDescription": "Clean cardless tension chart on obsidian black (#07080A): an amber gold (#F59E0B) line labeled 'SHIPPING VELOCITY' shoots sharply upward while a crimson (#DC2626) dashed line labeled 'SECURITY MARGIN' drops underneath; the widening red gap between them pulses gently.",
+          "rollType": "b_roll",
+          "shotType": "chart",
+          "requiredAssets": [
+            "velocity_vs_security_chart_svg"
+          ],
+          "suggestedEngine": "hyperframes",
+          "sfxCues": [
+            "ui_motion:chart_draw_whoosh",
+            "suspense_tension:riser_subtle"
+          ],
+          "estimatedDurationMs": 23600
+        },
+        {
+          "sceneId": "CH05_SC05",
+          "chapterId": "CH05",
+          "order": 5,
+          "voiceoverText": "That is the real lesson of Christmas Eve 2026. [DRAMATIC PAUSE 1.2s] Google's thirty-two-billion-dollar Wiz deal wasn't wasted, and its incident response team moved fast. The problem runs deeper than any single firewall. Frontier AI labs are building dual-use intelligence that demands national-security secrecy — while operating at the breakneck velocity of consumer software startups. [PAUSE 0.8s]",
+          "narrativeGoal": "[sub] Reframe the opening Christmas Eve breach with the structural verdict",
+          "visualDescription": "Visual callback to CH01_SC01: monochrome dark server aisle with 'DEC 24, 2026' softly glowing in muted slate; overlays dissolve cleanly into a stark minimal balance beam tilting sharply toward 'SPEED' in amber gold (#F59E0B) over 'SECRECY' in cyan (#22D3EE).",
+          "rollType": "b_roll",
+          "shotType": "video",
+          "requiredAssets": [
+            "dark_server_aisle_broll",
+            "speed_vs_secrecy_graphic_svg"
+          ],
+          "suggestedEngine": "hyperframes",
+          "sfxCues": [
+            "environment_ambience:server_room_hum",
+            "transitions:whoosh_soft"
+          ],
+          "estimatedDurationMs": 24400
+        },
+        {
+          "sceneId": "CH05_SC06",
+          "chapterId": "CH05",
+          "order": 6,
+          "voiceoverText": "You can buy the strongest vault door on earth. [PAUSE 0.6s] You still can't bolt it onto a race car doing two hundred miles an hour.",
+          "narrativeGoal": "[main] Final closing line — decisive reframe with zero premature sign-off",
+          "visualDescription": "TV-Head presenter standing in STAND_01 (arms crossed confidently) on obsidian black studio backdrop; blank CRT screen holds a crisp off-white PROPAGANDA waveform that flattens to a single crimson line on the final word, followed by a hard cut to black.",
+          "rollType": "a_roll",
+          "aRollPoseId": "STAND_01",
+          "shotType": "a_roll",
+          "requiredAssets": [
+            "tv_head_STAND_01",
+            "crt_overlay_waveform_flatline"
+          ],
+          "suggestedEngine": "hyperframes",
+          "sfxCues": [
+            "impact_surprise:sub_drop_final",
+            "transitions:crt_power_off"
+          ],
+          "estimatedDurationMs": 10600
+        }
+      ]
+    }
+  ],
+  "status": "awaiting_approval",
+  "meta": {
+    "schemaVersion": "1.0.0",
+    "version": 1,
+    "parentVersion": null,
+    "updatedAt": "2026-12-30T18:38:00Z",
+    "updatedBy": "propaganda-scriptwriter"
+  }
+}

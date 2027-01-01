@@ -1,0 +1,38 @@
+{
+  "schemaVersion": "propaganda.scene-module.v1",
+  "sceneId": "CH01_SC04",
+  "mode": "template",
+  "templateId": "bezier-source-converge-merge",
+  "templateConfig": {
+    "durationSec": 5.6,
+    "caption": "Household media giants Viacom, CBS, and Discovery went into vertical freefall, losing more than ",
+    "hubLabel": "VIACOM",
+    "accentColor": "#DC2626",
+    "bgColor": "#07080A",
+    "sources": [
+      {
+        "label": "CAYMAN TRUST",
+        "icon": "bank"
+      },
+      {
+        "label": "DELAWARE LLC",
+        "icon": "shell"
+      },
+      {
+        "label": "ZURICH VAULT",
+        "icon": "ledger"
+      },
+      {
+        "label": "CYPRUS WIRE",
+        "icon": "wire"
+      }
+    ]
+  },
+  "cameraPreset": "cut_zoom_in",
+  "openingVisual": "Household media giants Viacom, CBS, and Discovery went into vertical fre",
+  "closingVisual": "Household media giants Viacom, CBS, and Discovery went into vertical fre",
+  "appliedTriggerIds": [
+    "CH01_SC04_TR01",
+    "CH01_SC04_TR03"
+  ]
+}

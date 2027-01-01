@@ -1,0 +1,64 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "type": "object",
+  "properties": {
+    "schemaVersion": {
+      "default": "propaganda.scene-module.v1",
+      "type": "string",
+      "const": "propaganda.scene-module.v1"
+    },
+    "sceneId": {
+      "type": "string",
+      "minLength": 1
+    },
+    "mode": {
+      "type": "string",
+      "enum": [
+        "template",
+        "custom"
+      ]
+    },
+    "templateId": {
+      "type": "string"
+    },
+    "templateConfig": {
+      "type": "object",
+      "propertyNames": {
+        "type": "string"
+      },
+      "additionalProperties": {}
+    },
+    "customHtml": {
+      "type": "string"
+    },
+    "cameraPreset": {
+      "default": "wide_push",
+      "type": "string"
+    },
+    "openingVisual": {
+      "type": "string",
+      "minLength": 1
+    },
+    "closingVisual": {
+      "type": "string",
+      "minLength": 1
+    },
+    "appliedTriggerIds": {
+      "default": [],
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    }
+  },
+  "required": [
+    "schemaVersion",
+    "sceneId",
+    "mode",
+    "cameraPreset",
+    "openingVisual",
+    "closingVisual",
+    "appliedTriggerIds"
+  ],
+  "additionalProperties": false
+}

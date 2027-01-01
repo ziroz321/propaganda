@@ -1,0 +1,58 @@
+{
+  "schemaVersion": "propaganda.scene-spec.v1",
+  "sceneId": "CH02_SC01",
+  "chapterId": "CH02",
+  "orderIndex": 0,
+  "isHook": true,
+  "startSec": 0,
+  "endSec": 5.04,
+  "durationSec": 5.04,
+  "narrationText": "That insider trading conviction and Goldman Sachs blacklist weren't ancient Wall Street whispers.",
+  "clauses": [
+    {
+      "clauseIndex": 0,
+      "text": "That insider trading conviction and Goldman Sachs blacklist weren't ancient Wall Street whispers.",
+      "startSec": 0.08,
+      "endSec": 5.04,
+      "wordCount": 13
+    }
+  ],
+  "entities": [
+    {
+      "text": "Goldman Sachs",
+      "label": "ORG",
+      "startSec": 1.68,
+      "endSec": 2.4
+    }
+  ],
+  "rawTriggers": [
+    {
+      "triggerId": "CH02_SC01_TR01",
+      "timeSec": 1.68,
+      "localTimeSec": 1.68,
+      "word": "Goldman Sachs",
+      "source": "entity_mention",
+      "weight": 0.8,
+      "entityLabel": "ORG"
+    }
+  ],
+  "activeTriggers": [
+    {
+      "triggerId": "CH02_SC01_TR01",
+      "timeSec": 1.68,
+      "localTimeSec": 1.68,
+      "word": "Goldman Sachs",
+      "source": "entity_mention",
+      "weight": 0.8,
+      "entityLabel": "ORG",
+      "kind": "shot_cut",
+      "motionHint": "switch_angle_or_broll"
+    }
+  ],
+  "pauseAfterMs": 0,
+  "sceneType": "hook_montage",
+  "selectedTemplateId": "trailer-grammar-moves",
+  "buildMode": "template",
+  "activationRatio": 0.9,
+  "cutRatio": 0.75
+}

@@ -1,0 +1,41 @@
+{
+  "schemaVersion": "propaganda.scene-module.v1",
+  "sceneId": "CH02_SC09",
+  "mode": "template",
+  "templateId": "integration-hub-map",
+  "templateConfig": {
+    "durationSec": 9.5,
+    "frontTitle": "Brokerage Fees · Staggering Volume",
+    "hubTitle": "PRIME BROKER",
+    "accentColor": "#DC2626",
+    "secondaryAccent": "#22D3EE",
+    "bgColor": "#07080A"
+  },
+  "templateOffsetSec": 0.15,
+  "templateSpeed": 1,
+  "shots": [
+    {
+      "shotIndex": 0,
+      "startLocalSec": 0,
+      "endLocalSec": 9.5,
+      "mode": "template",
+      "templateId": "integration-hub-map",
+      "templateConfig": {
+        "durationSec": 9.5,
+        "frontTitle": "Brokerage Fees · Staggering Volume",
+        "hubTitle": "PRIME BROKER",
+        "accentColor": "#DC2626",
+        "secondaryAccent": "#22D3EE",
+        "bgColor": "#07080A"
+      },
+      "templateOffsetSec": 0.15,
+      "templateSpeed": 1,
+      "framing": "wide",
+      "cutTransition": "hard_cut"
+    }
+  ],
+  "cameraPreset": "wide_push",
+  "openingVisual": "Dark integration hub map: a central node labeled PRIME BROKER with radiating connection lines representing relentless order flow and rivers of brokerage fees.",
+  "closingVisual": "Hub map holds on the PRIME BROKER node as fee streams pulse outward, emphasizing staggering trading volume and aggressive execution.",
+  "appliedTriggerIds": []
+}

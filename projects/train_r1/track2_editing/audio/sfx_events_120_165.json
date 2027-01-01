@@ -1,0 +1,74 @@
+[
+  {
+    "sfx_id": "cam_air_pan_ov_01",
+    "at_ms": 400,
+    "gain_db": -12,
+    "align_to_peak": true
+  },
+  {
+    "sfx_id": "paper_turn_real_ov_01",
+    "at_ms": 5400,
+    "gain_db": -8.5,
+    "align_to_peak": true
+  },
+  {
+    "sfx_id": "cam_air_pan_ov_01",
+    "at_ms": 9800,
+    "gain_db": -10.5,
+    "align_to_peak": true
+  },
+  {
+    "sfx_id": "clock_tick_real_ov_01",
+    "at_ms": 10600,
+    "gain_db": -10.5,
+    "align_to_peak": false
+  },
+  {
+    "sfx_id": "cam_whoosh_soft_ov_01",
+    "at_ms": 13000,
+    "gain_db": -10.5,
+    "align_to_peak": true
+  },
+  {
+    "sfx_id": "trans_whoosh_fast_ov_01",
+    "at_ms": 15160,
+    "gain_db": -8,
+    "align_to_peak": true
+  },
+  {
+    "sfx_id": "shutter_real_ov_01",
+    "at_ms": 18840,
+    "gain_db": -10,
+    "align_to_peak": true
+  },
+  {
+    "sfx_id": "trans_swish_cut_ov_01",
+    "at_ms": 23120,
+    "gain_db": -8.5,
+    "align_to_peak": true
+  },
+  {
+    "sfx_id": "cam_focus_lock_ov_01",
+    "at_ms": 27840,
+    "gain_db": -10.5,
+    "align_to_peak": true
+  },
+  {
+    "sfx_id": "paper_turn_real_ov_01",
+    "at_ms": 34680,
+    "gain_db": -8.5,
+    "align_to_peak": true
+  },
+  {
+    "sfx_id": "typewriter_real_ov_01",
+    "at_ms": 37160,
+    "gain_db": -9,
+    "align_to_peak": true
+  },
+  {
+    "sfx_id": "trans_whoosh_fast_ov_01",
+    "at_ms": 41900,
+    "gain_db": -7,
+    "align_to_peak": true
+  }
+]

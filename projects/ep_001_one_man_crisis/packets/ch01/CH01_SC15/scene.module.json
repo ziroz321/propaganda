@@ -1,0 +1,30 @@
+{
+  "schemaVersion": "propaganda.scene-module.v1",
+  "sceneId": "CH01_SC15",
+  "mode": "template",
+  "templateId": "document-highlight-reveal",
+  "templateConfig": {
+    "backgroundPath": "@brand-kit/backgrounds/landscape-16x9/slate-scratched-concrete-1080p.jpg",
+    "sourceLabel": "INVESTIGATION",
+    "lines": [
+      {
+        "text": "They employ armies of compliance officers, lawyers, and quantitative ris",
+        "highlight": true,
+        "appearAtMs": 200
+      },
+      {
+        "text": "To convince Wall Street's most ruthless institutions to hand one man $16",
+        "highlight": true,
+        "appearAtMs": 1400
+      }
+    ],
+    "highlightColor": "#DC2626",
+    "durationSec": 7
+  },
+  "cameraPreset": "wide_push",
+  "openingVisual": "They employ armies of compliance officers, lawyers, and quantitative ris",
+  "closingVisual": "To convince Wall Street's most ruthless institutions to hand one man $16",
+  "appliedTriggerIds": [
+    "CH01_SC15_TR01"
+  ]
+}

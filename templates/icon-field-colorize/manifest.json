@@ -1,0 +1,22 @@
+{
+  "id": "icon-field-colorize",
+  "name": "Icon Field Colorize",
+  "version": "1.0.0",
+  "category": "transitions_effects",
+  "engine": "hyperframes",
+  "entryFile": "template.html",
+  "schemaFile": "schema.json",
+  "defaultConfigFile": "default.config.json",
+  "contactSheetPath": "preview/contact-sheet.png",
+  "supportsDynamicDuration": true,
+  "description": "170 dark keycap sector icons emerge outward from center in staggered batches, pause with a subtle inhale dim, then ignite via four rapid downward color waves with clip-fill, pop, white flash, row light-spill, and a centered documentary title reveal.",
+  "tags": [
+    "shotcraft",
+    "opening",
+    "icons",
+    "wave",
+    "colorize",
+    "transitions",
+    "noir"
+  ]
+}

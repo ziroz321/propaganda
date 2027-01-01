@@ -1,0 +1,14 @@
+{
+  "schemaVersion": "propaganda.media-requests.v1",
+  "sceneId": "CH02_SC04",
+  "chapterId": "CH02",
+  "requests": [
+    {
+      "requestId": "CH02_SC04_BG",
+      "slotRole": "background_video",
+      "assetType": "stock_video",
+      "query": "$44 million the Securities and Exchange Commission Hong Kong",
+      "rationale": "Contextual visual backing for data_chart_crash (CH02_SC04)."
+    }
+  ]
+}

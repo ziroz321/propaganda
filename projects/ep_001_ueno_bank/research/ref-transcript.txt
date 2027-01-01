@@ -1,0 +1,181 @@
+[   0.1s] Hi, welcome to another episode of Cold Fusion. It's just another Tuesday. You start your day as you normally do.
+[   6.9s] On the way to work, you decide to check your banking app.
+[   9.6s] Instead of the usual interface, it's a blank screen with one line of text.
+[  13.9s] We cannot display the belt and it's not a glitch.
+[  17.6s] That was the reality for millions in Paraguay on the 3rd of November, 2026.
+[  22.5s] A few hours earlier, the country's central bank had announced that it was taking over way no bank.
+[  27.2s] This was a massive deal because about 3 million people banked with way no.
+[  32.6s] Roughly 60% of the adult population. For 280,000 of them, it was the only bank they had.
+[  39.5s] Their salaries, their savings, they were all deposited there and overnight they were locked out of every cent.
+[  45.8s] It's engulfed in political turmoil after a banking scandal put its president and major institutions under scrutiny.
+[  53.2s] Paraguay and prosecutors say that way no's owners had been covertly funneling depositors
+[  57.6s] money into their own companies and somehow the country's president, Santiago Pena,
+[  63.0s] is allegedly tied up in it too. As the news break out, public anger boiled over.
+[  68.4s] Panicked customers crowded outside locked branches while protesters marched on Congress.
+[  73.2s] Riot police fired rubber bullets and pepper spray to hold them back.
+[  76.5s] It was pandemonium. Within a week, Congress had thrown the country's president out of office
+[  90.9s] and now he's being held at a military facility in the capital.
+[  95.0s] Watching from the other side of the world, some may just shrug their shoulders as if this is someone
+[  99.1s] else's problem. But the fact is, most of us run our entire financial lives on one or two apps.
+[ 105.4s] Picture opening yours tomorrow and seeing that same message.
+[ 108.4s] Familians of Paraguayans, that's exactly what happened. So how did the country's biggest bank
+[ 113.4s] catastrophically fail so quickly and drag the president down with it?
+[ 117.7s] Could something like this happen where you live? Let's take a look.
+[ 131.3s] When a bank counts most of the country's adults as customers, there's no question
+[ 135.4s] that it's the biggest bank in the country by headcount. On top of that,
+[ 139.5s] Wayno was managing between $800 and $850 million in public money. Though in the beginning
+[ 145.1s] it was humble. In September of 2021, Group Orbuscus, a family-run conglomerate bought a sleepy old
+[ 151.5s] consumer lender called Financial El Comercio and renamed it Wayno. Leading the takeover was Miguel
+[ 157.6s] Buscus, a young businessman from the family, and he had big plans for it. There was a huge opportunity
+[ 163.7s] here for him because in 2021, about half of all adults in Paraguay didn't have a bank account.
+[ 170.1s] According to the World Bank, fewer than two in ten people had a debit card or credit card.
+[ 175.1s] In November of 2023, the central bank turned Wayno into a full bank by granting it a banking license.
+[ 180.5s] To win over customers, Wayno made joining ridiculously easy.
+[ 185.0s] You could open an account on your phone in under four minutes and every time you bought groceries
+[ 189.0s] with your Wayno card, you would get some of that money back. Unsurprisingly, people signed up in
+[ 194.4s] droves. Wayno grew rapidly and before long they were sponsoring the National Football Team and they
+[ 200.3s] had its name on the stadiums of Paraguay's two biggest clubs. Does this ring an FTX bell anyone?
+[ 205.5s] Anyway, Miguel, now 36, talked openly about building Paraguay's first unicorn, a company worth
+[ 212.1s] a billion dollars. By March of this year, Wayno had sold 350 million dollars in bonds to international
+[ 218.4s] investors. For a Paraguayan bank, it was the biggest deal of its kind. To most people,
+[ 224.3s] this looked like a genuine success story, but what was going on behind the scenes inside of the bank
+[ 229.2s] was a completely different story. It turns out that they were hiding something and their actions would
+[ 234.4s] lead to disaster and throw the country into chaos. But before we get to that, this part of the
+[ 241.5s] episode is sponsored by Plaud. Every couple of weeks, we have an open-ended brainstorming session with
+[ 246.3s] the cold fusion team. We throw around a few ideas for future episodes and interestingly, the idea
+[ 251.6s] for this very episode came out of one of those conversations. The thing is, these sessions can go
+[ 256.5s] in all sorts of directions. We might discuss 10 different topics, explore a few interesting angles
+[ 261.4s] and by the end, it's not always easy to remember everything we talked about. That's one of the reasons
+[ 266.2s] I've been using Plaud Note Pro. It's a note-taking assistant, roughly the size of a credit card.
+[ 271.1s] I can attach it to the back of my phone or carry it around in my wallet. I could just record these
+[ 275.7s] sessions on my phone, but between notifications, battery life, and having to search through long
+[ 280.1s] recordings afterwards, it's not always the most practical solution. With Plaud, I'd just hit record.
+[ 285.6s] Afterwards, it transcribes the conversation and organizes important points into a summary,
+[ 289.7s] and that's particularly useful for these brainstorming sessions. I can go back and see which ideas
+[ 294.1s] stood out, what we decided to pursue, and what needs to happen next. I can even ask Plaud to find a
+[ 299.4s] specific discussion without listening to the whole recording again. Plaud is built around enterprise
+[ 303.8s] level privacy and security standards, which is important when recording conversations. For me and the
+[ 309.0s] team, it becomes worth it because we can focus on the conversation itself, rather than worrying about
+[ 313.5s] taking notes or forgetting something important. If you regularly take meetings, brainstorm ideas,
+[ 318.2s] or work with a team, I think you'll find this genuinely useful. You can check out the Plaud
+[ 322.8s] Note Pro through the link in the description, use code coldfusion22 for 22% off, and there's also
+[ 329.1s] a 30 day free return policy thanks to Plaud for supporting coldfusion. Now, back to the story.
+[ 337.1s] Behind the scenes, Weino unfortunately was breaking the oldest rule of banking. You see, when a customer
+[ 342.7s] deposits money, the bank lends out most of it to other people and businesses, and they earn interest
+[ 347.1s] on that. That's how commercial banking works in its simplest form, but things get dangerous when
+[ 351.8s] the people who own the bank start lending the depositors money, your money, to themselves.
+[ 357.1s] It's the oldest trick in the book, which is why most countries keep a tight lid on that.
+[ 361.3s] Paraguay caps the loans to a bank's own insiders at 20% of its capital. Weino on the other hand,
+[ 366.8s] blew straight past that line between September of 2025 and May of 2026, the bank lent around
+[ 373.5s] $146 million to three companies, nearly double what it was allowed. Prosecutors say that those
+[ 379.1s] companies were really linked to the Barca's family. Consumers' money was being given right back
+[ 383.4s] to the people who owned the bank. Those companies had no business getting a loan at all.
+[ 387.9s] Just to give you an idea, one of them, Grupo Handy, which was a cross between eBay and Craigslist,
+[ 393.1s] earned about $11,000 a month. Somehow, it walked away with a $42 million loan.
+[ 399.2s] While that money was walking out the door, Weino had also been cooking its books,
+[ 404.1s] inspectors found that it was listing ordinary running costs as assets. That made the bank look far
+[ 409.1s] richer than it really was. Once that accounting mess is corrected for, the bank's capital,
+[ 414.1s] the question that meant to protect consumer savings, came to less than half the legal minimum.
+[ 418.9s] In plain terms, the emperor had no clothes, and Paraguay's biggest bank was running on fumes,
+[ 423.7s] but it looked healthy on paper. So the question is, how did a bank get away with this for so long?
+[ 429.9s] A big part of that answer leads straight to the president's office.
+[ 434.6s] Santiago Pena, an economist, became Paraguay's president in August of 2023.
+[ 439.5s] He owned shares in the group that controlled Weino, and he held them until March of 2025.
+[ 444.4s] For those paying attention, that's well into his presidency. Weino insists that he never
+[ 449.3s] owned a piece of the bank itself. Before he'd even taken office, Santiago Pena,
+[ 454.2s] picked a man named Carlos Cavallo to head Paraguay Central Bank. At the time,
+[ 458.7s] Cavallo was still in charge of finance, Yero Weino, the lending company Weino used to be.
+[ 464.3s] Watching over a country's banks is a primary function of a central bank, so now,
+[ 468.8s] the head of the central bank was supervising the bank he used to run. Mr. Fox, meet the
+[ 479.3s] having zero public money when Pena took office in 2023 to holding roughly 800 million in November of
+[ 485.2s] 2026. The biggest chunk came from the IPS, the state fund that pays people's pensions and covers their
+[ 492.1s] healthcare. It had somewhere in the order of 355 million to 380 million sitting in the bank.
+[ 498.4s] Around 32,000 retirees were collecting their IPS pension funds through Weino itself.
+[ 504.3s] Some Paraguay journalists think that the public money ended up in Weino by design.
+[ 508.1s] Whether it was planned or not, the timing had a distinctive smell, a smell, a fish.
+[ 514.0s] Santiago Pena had barely settled into his presidency when public money started pouring into the bank,
+[ 519.5s] a bank run by a group he'd invested in. Of course, eventually, the cracks started to show.
+[ 525.3s] The central bank had already flagged the insider lending, then in October.
+[ 529.4s] Fitch, one of the world's biggest credit rating agencies, warned it might downgrade Weino,
+[ 534.0s] the president just brushed it all off as a media campaign. Behind the scenes, Weino didn't even have
+[ 540.6s] 70 million in emergency reserves, which it was legally required to keep. The central bank had
+[ 545.9s] had enough, and despite the head of the central bank allegedly being involved, they stepped in,
+[ 550.6s] and then millions of people opened their app to that blank screen.
+[ 557.2s] For the people that were locked out, the most important question really is, when would they get
+[ 561.4s] their money back? Now here's the part of the story that's actually reassuring. Thankfully,
+[ 566.1s] most of them will get all of their money back. The Paraguayan government guarantees deposits up to
+[ 570.7s] $38,000 per person, that covers almost everyone, 97% of those who banked with Weino.
+[ 576.7s] But there's a catch, that money is going to be coming at a snails pace. For now, people can only
+[ 582.0s] withdraw about $1,700 each. Anyone who'd never banked anywhere else, first needs a new account
+[ 587.8s] opened up at another bank. The pension fund, however, is a bigger worry. The IPS is going to be paying
+[ 593.2s] the first month's pension, but the hundreds of millions it had in Weino sit far above what the
+[ 597.8s] guarantee covers. How much of that that pension is actually received depends on what's left once the
+[ 602.8s] bank's assets are sold off. What really stings is that the people saw this coming. Just weeks before
+[ 609.0s] the collapse, a group that included a teachers union and an association of IPS members demanded that
+[ 614.6s] the fund pull its money out of Weino. The fund's president promised them a written reply. A week later,
+[ 620.2s] the bank was gone. Weino's own staff got hit twice. Around 7,000 people who work for the bank and
+[ 626.4s] group of buses as other companies are now facing layoffs and chasing unpaid wages. There's a cruel twist
+[ 631.9s] in all of this. Weino's big selling point was bringing people into the banking system for the first
+[ 636.8s] time, and it did it for over a million Paraguayans. For them, their first bank account now turned into their
+[ 643.0s] first bank collapse, and it could be a long time before they trust a bank again. So if you were online
+[ 652.6s] and saw the comments under any post about this story, the same worry kept coming up. Could this happen
+[ 657.9s] in my country? Frankly, it's unlikely. The Weino disaster was a story of corruption, negligence,
+[ 665.2s] and a complete disregard for the law. It was far more than just economics, and a lot had to go wrong
+[ 669.9s] at once. But it doesn't mean that it can't happen. History has a few examples, and some come from
+[ 675.5s] much bigger economies than Paraguay's. In 2014, banker Aspirator Santo, Portugal's second-largest
+[ 682.2s] private bank collapsed after making improper loans to the controlling family companies. In 2019,
+[ 688.7s] the Indian PCM bank was caught hiding loans to a single property developer behind more than 21,000
+[ 694.3s] fake accounts. In that same year, China seized Balsheng Bank after its biggest shareholder used
+[ 700.9s] hundreds of show companies to borrow around $22 billion dollars it never paid back. Even Iceland
+[ 707.3s] went through a version of this. It's three biggest banks collapsed during the midst of the 2008
+[ 711.3s] crisis, but an official investigation found that they'd been lending freely to their own biggest
+[ 716.3s] shareholders. Banks can also fail for entirely different reasons. In 2023, as we covered, Silicon
+[ 722.5s] Valley Bank went under after losses on its bond-holding sparked a panic. Customers tried to withdraw
+[ 727.6s] $42 billion dollars in a single day. As we also covered, credit swiss fell the same year,
+[ 733.0s] after years of bank scandals drained confidence in the bank. What made way no different was the
+[ 737.6s] combination. For something like that to happen where you live, the rules of insider lending would have
+[ 742.1s] to go unenforced. The regulator would even need to be asleep or have closed ties to the bank it was
+[ 747.1s] meant to be watching. On top of that, the bank would have to be sitting on a mountain of public money.
+[ 751.7s] Most developed nations have a safety net for exactly the sort of situation. In the US, the FDIC ensures
+[ 757.3s] deposits up to $250,000 per person per bank. Australia's financial claim scheme covers the same
+[ 763.1s] amount. And in the UK, it's £120,000. As paraguions are finding out though, that safety net takes time
+[ 770.2s] to play out. That's why financial experts advise spreading your money across more than just one bank,
+[ 775.1s] so a single failure can't freeze everything that you have. Those 280,000 paraguions had everything
+[ 781.6s] in Wano, and they learned the hard way. So back to Paraguay, the fallout came fast, and the people
+[ 791.0s] at the top of Wano went first. Miguel Barskis, the young founder, was taken into police custody
+[ 796.3s] hours after a warrant went out for his arrest. A judge sent him and five other executives to jail to
+[ 802.5s] a wait trial. In total, 27 people have been charged so far. That's only one part of the investigation
+[ 808.4s] though. The attorney general has three separate cases running. They're looking into how Wano was
+[ 812.8s] policed, and how it ended up holding so much of the state's money. That last part is where the
+[ 817.3s] president comes in. According to prosecutors, Santiago Pena, the president, leaned on his position to
+[ 823.0s] push public money towards Wano, and he kept the regulators off his back even as the red flags mounted.
+[ 829.0s] The lawmakers who impeached him think that he had a personal motive too. In their view, every dollar
+[ 833.9s] of public money that went into Wano helped the Barskis group grow, which in turn made Pena's own
+[ 839.4s] shares more valuable. They've also raised eyebrows over how quickly his personal wealth grew.
+[ 844.7s] Then, the knife came from his own side. Horatio Cartes, a member from the president's own party,
+[ 850.5s] and a man who backed his rise to power, publicly turned on him. He said, quote,
+[ 855.1s] we will not stand on the side of the theft of public, private, and pensionist funds.
+[ 859.6s] We must think of the people and the values we uphold in the Colorado party. We support the
+[ 864.0s] impeachment of the president of the Republic, Santiago Pena, in order to restore the institutional order
+[ 868.9s] of the Republic. With his own party against him, Pena tried to step down with an apology.
+[ 874.1s] Congress threw him out anyway, and that stopped him from retiring into a lifetime senate seat that
+[ 879.4s] comes with immunity. He's now charged with breach of trust and using his position for personal gain.
+[ 885.0s] Pena's lawyer says he's not pleading guilty and none of this has been tested in court yet.
+[ 889.3s] But at the same time, his house was raided by authorities. Even the president's replacement has
+[ 894.2s] questions to answer. Pedro Aliana, Pena's vice president, who's now running the country,
+[ 898.9s] is also being investigated over his links to Wayno. To top it off, the public is furious
+[ 904.5s] after a photo of the president's doors are surfaced. It was heard in a gym cell with a shirt that said,
+[ 910.7s] tax the poor. No comment. For a few short years, Wayno looked like proof that a small country could
+[ 920.4s] build something world-class. It brought millions of people into banking, put its name on football
+[ 924.8s] stadiums and courted investors on Wall Street. Then, in less than a week, it went from all of that
+[ 930.5s] to a catastrophic collapse, riots in the street, and a former president in detention.
+[ 936.1s] What a lot of paraguayans want to know now is why it took a full collapse after months of warnings
+[ 940.8s] for anyone to act. Thankfully, most of Wayno's customers will get their money back eventually,
+[ 946.3s] but winning faith back in the banking system is another question entirely.
+[ 950.4s] So here's something to think about. Do you know who's keeping an eye on your bank?
+[ 953.9s] Who did they use to work for? It's worth thinking about. But anyway, let me know what you thought
+[ 958.2s] about this story in the comment section below. So that's about it from me. My name is DeGogo.
+[ 963.3s] If you enjoyed this, feel free to subscribe to ColdFusion. Also, if you want to check out my last
+[ 967.6s] video on the man who could have been a trillionaire but chose to walk away, I'll leave a link for it
+[ 971.9s] in the description. All right, so you've been watching ColdFusion, and I'll catch you again soon
+[ 976.3s] for the next episode. Cheers guys. Have a good one. It's me thinking.

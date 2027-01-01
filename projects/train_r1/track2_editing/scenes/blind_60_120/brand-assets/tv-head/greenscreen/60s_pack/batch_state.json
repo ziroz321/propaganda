@@ -1,0 +1,64 @@
+{
+  "clips": {
+    "CLIP_01": {
+      "clip_num": 1,
+      "start": "SIT_08",
+      "end": "SIT_14",
+      "media_id": "aab5e50c-d9b4-4970-a55b-1623f4b11a2b",
+      "succeeded": true,
+      "quoted_credits": 30,
+      "raw_720p": "C:\\Users\\moh15\\propaganda\\packages\\brand-kit\\assets\\tv-head\\greenscreen\\60s_pack\\raw_720p\\CLIP_01_720p.mp4",
+      "upscaled_1080p": "C:\\Users\\moh15\\propaganda\\packages\\brand-kit\\assets\\tv-head\\greenscreen\\60s_pack\\upscaled_1080p\\CLIP_01_1080p.mp4"
+    },
+    "CLIP_02": {
+      "clip_num": 2,
+      "start": "SIT_14",
+      "end": "SIT_05",
+      "media_id": "646e626e-4955-417b-94d2-c295ac7e6560",
+      "succeeded": true,
+      "quoted_credits": 30,
+      "raw_720p": "C:\\Users\\moh15\\propaganda\\packages\\brand-kit\\assets\\tv-head\\greenscreen\\60s_pack\\raw_720p\\CLIP_02_720p.mp4",
+      "upscaled_1080p": "C:\\Users\\moh15\\propaganda\\packages\\brand-kit\\assets\\tv-head\\greenscreen\\60s_pack\\upscaled_1080p\\CLIP_02_1080p.mp4"
+    },
+    "CLIP_03": {
+      "clip_num": 3,
+      "start": "SIT_05",
+      "end": "SIT_03",
+      "media_id": "8e7dd9f7-5554-4655-8876-7ed5554e5cf3",
+      "succeeded": true,
+      "quoted_credits": 30,
+      "raw_720p": "C:\\Users\\moh15\\propaganda\\packages\\brand-kit\\assets\\tv-head\\greenscreen\\60s_pack\\raw_720p\\CLIP_03_720p.mp4",
+      "upscaled_1080p": "C:\\Users\\moh15\\propaganda\\packages\\brand-kit\\assets\\tv-head\\greenscreen\\60s_pack\\upscaled_1080p\\CLIP_03_1080p.mp4"
+    },
+    "CLIP_04": {
+      "clip_num": 4,
+      "start": "SIT_03",
+      "end": "SIT_12",
+      "media_id": "804557b1-7828-4a5f-bdcd-711005165ad5",
+      "succeeded": true,
+      "quoted_credits": 30,
+      "raw_720p": "C:\\Users\\moh15\\propaganda\\packages\\brand-kit\\assets\\tv-head\\greenscreen\\60s_pack\\raw_720p\\CLIP_04_720p.mp4",
+      "upscaled_1080p": "C:\\Users\\moh15\\propaganda\\packages\\brand-kit\\assets\\tv-head\\greenscreen\\60s_pack\\upscaled_1080p\\CLIP_04_1080p.mp4"
+    },
+    "CLIP_05": {
+      "clip_num": 5,
+      "start": "SIT_12",
+      "end": "SIT_15",
+      "media_id": "d306aa79-c08c-43ba-8aa1-b2d6b9e0b18e",
+      "succeeded": true,
+      "quoted_credits": 30,
+      "raw_720p": "C:\\Users\\moh15\\propaganda\\packages\\brand-kit\\assets\\tv-head\\greenscreen\\60s_pack\\raw_720p\\CLIP_05_720p.mp4",
+      "upscaled_1080p": "C:\\Users\\moh15\\propaganda\\packages\\brand-kit\\assets\\tv-head\\greenscreen\\60s_pack\\upscaled_1080p\\CLIP_05_1080p.mp4"
+    },
+    "CLIP_06": {
+      "clip_num": 6,
+      "start": "SIT_15",
+      "end": "SIT_08",
+      "media_id": "e76939bd-ccc6-430d-b80a-739e630443cf",
+      "succeeded": true,
+      "quoted_credits": 30,
+      "raw_720p": "C:\\Users\\moh15\\propaganda\\packages\\brand-kit\\assets\\tv-head\\greenscreen\\60s_pack\\raw_720p\\CLIP_06_720p.mp4",
+      "upscaled_1080p": "C:\\Users\\moh15\\propaganda\\packages\\brand-kit\\assets\\tv-head\\greenscreen\\60s_pack\\upscaled_1080p\\CLIP_06_1080p.mp4"
+    }
+  }
+}

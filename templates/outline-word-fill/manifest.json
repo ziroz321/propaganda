@@ -1,0 +1,14 @@
+{
+  "id": "outline-word-fill",
+  "name": "Outline Word Fill",
+  "version": "1.0.0",
+  "category": "kinetic_typography",
+  "engine": "hyperframes",
+  "entryFile": "template.html",
+  "schemaFile": "schema.json",
+  "defaultConfigFile": "default.config.json",
+  "contactSheetPath": "preview/contact-sheet.png",
+  "supportsDynamicDuration": true,
+  "description": "High-impact single-word nail shot: hollow outlined display word snaps down from 3.2x scale while a rotating dashed drafting ring and horizontal reticle lines converge with before/after metrics, warming the stroke before a 1-frame hard-cut solid white-hot fill and crimson shockwave lock.",
+  "tags": ["shotcraft", "outline", "hard-cut", "drafting", "impact", "reticle"]
+}

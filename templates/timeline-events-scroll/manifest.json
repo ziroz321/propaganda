@@ -1,0 +1,14 @@
+{
+  "id": "timeline-events-scroll",
+  "name": "Timeline Events Scroll",
+  "version": "1.0.0",
+  "category": "research",
+  "engine": "hyperframes",
+  "entryFile": "template.html",
+  "schemaFile": "schema.json",
+  "defaultConfigFile": "default.config.json",
+  "contactSheetPath": "preview/contact-sheet.png",
+  "supportsDynamicDuration": true,
+  "description": "خط زمني تاريخي أفقي نقي (Cardless) لتسلسل أحداث الشركات والأزمات مع تتبع كاميرا ضمن حدود الأمان.",
+  "tags": ["timeline", "history", "milestones", "research", "cardless"]
+}

@@ -1,0 +1,23 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "type": "object",
+  "required": ["beats", "durationSec"],
+  "properties": {
+    "beats": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "object",
+        "required": ["text"],
+        "properties": {
+          "text": { "type": "string" },
+          "emphasize": { "type": "boolean" },
+          "appearAtMs": { "type": "number" }
+        }
+      }
+    },
+    "attribution": { "type": "string", "description": "نسبة الاقتباس أو السياق (اختياري)" },
+    "accentColor": { "type": "string", "default": "#DC2626" },
+    "durationSec": { "type": "number", "minimum": 3, "maximum": 14, "default": 6 }
+  }
+}

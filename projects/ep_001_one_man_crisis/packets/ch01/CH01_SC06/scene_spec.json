@@ -1,0 +1,73 @@
+{
+  "schemaVersion": "propaganda.scene-spec.v1",
+  "sceneId": "CH01_SC06",
+  "chapterId": "CH01",
+  "orderIndex": 5,
+  "isHook": false,
+  "startSec": 42.22,
+  "endSec": 50.3,
+  "durationSec": 8.08,
+  "narrationText": "By midday, seasoned brokers were staring at their screens in total disbelief. Trading desks across Manhattan scrambled for answers.",
+  "clauses": [
+    {
+      "clauseIndex": 6,
+      "text": "By midday, seasoned brokers were staring at their screens in total disbelief.",
+      "startSec": 42.22,
+      "endSec": 46.54,
+      "wordCount": 12
+    },
+    {
+      "clauseIndex": 7,
+      "text": "Trading desks across Manhattan scrambled for answers.",
+      "startSec": 46.54,
+      "endSec": 50.3,
+      "wordCount": 7
+    }
+  ],
+  "entities": [
+    {
+      "text": "Manhattan",
+      "label": "GPE",
+      "startSec": 47.98,
+      "endSec": 48.62
+    }
+  ],
+  "rawTriggers": [
+    {
+      "triggerId": "CH01_SC06_TR02",
+      "timeSec": 46.54,
+      "localTimeSec": 4.32,
+      "word": "Trading",
+      "source": "clause_boundary",
+      "weight": 0.65
+    },
+    {
+      "triggerId": "CH01_SC06_TR01",
+      "timeSec": 47.98,
+      "localTimeSec": 5.76,
+      "word": "Manhattan",
+      "source": "entity_mention",
+      "weight": 0.8,
+      "entityLabel": "GPE"
+    }
+  ],
+  "activeTriggers": [
+    {
+      "triggerId": "CH01_SC06_TR01",
+      "timeSec": 47.98,
+      "localTimeSec": 5.76,
+      "word": "Manhattan",
+      "source": "entity_mention",
+      "weight": 0.8,
+      "entityLabel": "GPE",
+      "kind": "in_scene_motion",
+      "motionHint": "camera_push_or_callout_highlight"
+    }
+  ],
+  "pauseAfterMs": 0,
+  "sceneType": "system_diagram",
+  "selectedTemplateId": "bezier-source-converge-merge",
+  "buildMode": "template",
+  "activationRatio": 0.6,
+  "cutRatio": 0.2
+}

@@ -1,0 +1,14 @@
+{
+  "durationSec": 5.0,
+  "eyebrow": "SUBJECT DOSSIER · CASE 01",
+  "name": "Bill Hwang",
+  "role": "Founder, Archegos Capital",
+  "photoPath": "",
+  "verdictStamp": "BLACKLISTED",
+  "accentColor": "#DC2626",
+  "rows": [
+    { "label": "ENTITY", "value": "Private Family Office" },
+    { "label": "PEAK EXPOSURE", "value": "$160+ Billion" },
+    { "label": "PRIOR RECORD", "value": "2012 SEC Insider Trading Ban" }
+  ]
+}

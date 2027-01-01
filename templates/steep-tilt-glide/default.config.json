@@ -1,0 +1,16 @@
+{
+  "durationSec": 4.0,
+  "brandTitle": "sovereign-ledger",
+  "brandShort": "LEDGER",
+  "sectionHeading": "Audit Index",
+  "accentColor": "#DC2626",
+  "metricValue": "78%",
+  "rightHeading": "Global Exposure Filings",
+  "rightBadge": "UNDER REVIEW",
+  "rightRows": [
+    "Cayman Reserve Rehypothecation",
+    "Off-Balance Compute Financing",
+    "Overnight Repo Liquidity Crunch",
+    "Synthetic Sovereign Credit Swaps"
+  ]
+}

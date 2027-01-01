@@ -1,0 +1,374 @@
+* { box-sizing: border-box; margin: 0; padding: 0; }
+html, body {
+  width: 640px;
+  height: 360px;
+  overflow: hidden;
+  background: #08090C;
+  color: #F4F1EA;
+  font-family: "Inter", "Segoe UI", system-ui, -apple-system, sans-serif;
+  -webkit-font-smoothing: antialiased;
+}
+
+#viewport {
+  position: relative;
+  width: 640px;
+  height: 360px;
+  overflow: hidden;
+  background: #08090C;
+}
+
+#root {
+  position: relative;
+  width: 1920px;
+  height: 1080px;
+  overflow: hidden;
+  background: #08090C;
+  transform-origin: 0 0;
+  transform: scale(0.333333333);
+}
+
+.scene-slot {
+  position: absolute;
+  inset: 0;
+  width: 1920px;
+  height: 1080px;
+  overflow: hidden;
+  opacity: 0;
+  pointer-events: none;
+}
+
+/* Full-bleed dark noir footage / images */
+.media-bg {
+  position: absolute;
+  inset: -4%;
+  width: 108%;
+  height: 108%;
+  object-fit: cover;
+  transform-origin: 50% 50%;
+  filter: contrast(1.08) saturate(0.78) brightness(0.76);
+}
+
+.media-scrim {
+  position: absolute;
+  inset: 0;
+  background:
+    radial-gradient(ellipse at 50% 45%, rgba(8, 9, 12, 0.14) 0%, rgba(6, 7, 10, 0.78) 100%),
+    linear-gradient(180deg, rgba(6, 7, 10, 0.55) 0%, rgba(6, 7, 10, 0.12) 45%, rgba(6, 7, 10, 0.78) 100%);
+  pointer-events: none;
+}
+
+/* 2.5D Hero-First Diorama Stage */
+.stage-25d {
+  position: absolute;
+  inset: 0;
+  perspective: 1400px;
+  perspective-origin: 50% 50%;
+  overflow: hidden;
+}
+
+.world-25d {
+  position: absolute;
+  inset: 0;
+  transform-style: preserve-3d;
+  will-change: transform;
+}
+
+.layer-25d {
+  position: absolute;
+  inset: 0;
+  width: 1920px;
+  height: 1080px;
+  transform-style: preserve-3d;
+  will-change: transform, opacity;
+}
+
+.layer-25d img {
+  position: absolute;
+  inset: 0;
+  width: 1920px;
+  height: 1080px;
+  object-fit: cover;
+  display: block;
+}
+
+/* Cardless Cinema Typography */
+.headline-block {
+  position: absolute;
+  left: 104px;
+  bottom: 108px;
+  max-width: 1180px;
+  z-index: 25;
+  opacity: 0;
+}
+
+.headline-block.top-left {
+  top: 84px;
+  bottom: auto;
+}
+
+.headline-block.center {
+  left: 50%;
+  top: 50%;
+  bottom: auto;
+  transform: translate(-50%, -50%);
+  text-align: center;
+  max-width: 1480px;
+}
+
+.hl-eyebrow {
+  font-family: "JetBrains Mono", "Consolas", monospace;
+  font-size: 20px;
+  font-weight: 700;
+  letter-spacing: 0.24em;
+  text-transform: uppercase;
+  color: #F5A623;
+  margin-bottom: 12px;
+  text-shadow: 0 3px 16px rgba(0, 0, 0, 0.95);
+}
+
+.hl-eyebrow.crimson { color: #EF4444; }
+.hl-eyebrow.cyan { color: #38BDF8; }
+
+.hl-title {
+  font-size: 74px;
+  font-weight: 900;
+  letter-spacing: -0.03em;
+  line-height: 1.04;
+  color: #F8F5EE;
+  text-transform: uppercase;
+  text-shadow: 0 8px 34px rgba(0, 0, 0, 0.96);
+}
+
+.hl-big-stat {
+  font-size: 156px;
+  font-weight: 900;
+  letter-spacing: -0.04em;
+  line-height: 0.95;
+  color: #F5A623;
+  text-shadow: 0 10px 44px rgba(245, 166, 35, 0.28), 0 6px 26px rgba(0, 0, 0, 0.96);
+}
+
+.hl-big-stat.crimson {
+  color: #EF4444;
+  text-shadow: 0 10px 44px rgba(239, 68, 68, 0.32), 0 6px 26px rgba(0, 0, 0, 0.96);
+}
+
+.hl-bar {
+  height: 4px;
+  width: 96px;
+  background: linear-gradient(90deg, #F5A623, rgba(245, 166, 35, 0));
+  margin-top: 16px;
+}
+
+.headline-block.center .hl-bar {
+  margin-left: auto;
+  margin-right: auto;
+  width: 140px;
+  background: linear-gradient(90deg, rgba(245, 166, 35, 0), #F5A623, rgba(245, 166, 35, 0));
+}
+
+/* A-Roll 3-Plane Studio Compositing (100% CLEAN BLANK CRT SCREEN!) */
+.aroll-stage {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  background: radial-gradient(ellipse at 50% 35%, #161A24 0%, #090B10 68%, #040507 100%);
+}
+
+.aroll-bg-plate {
+  position: absolute;
+  inset: -6%;
+  width: 112%;
+  height: 112%;
+  object-fit: cover;
+  opacity: 0.26;
+  filter: blur(8px) saturate(0.55) brightness(0.42);
+}
+
+.aroll-rim-glow {
+  position: absolute;
+  left: 50%;
+  top: 44%;
+  width: 820px;
+  height: 820px;
+  transform: translate(-50%, -50%);
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(245, 166, 35, 0.16) 0%, rgba(56, 189, 248, 0.06) 42%, rgba(0, 0, 0, 0) 72%);
+  pointer-events: none;
+}
+
+.aroll-host-wrap {
+  position: absolute;
+  left: 50%;
+  bottom: -18px;
+  width: 1280px;
+  height: 820px;
+  transform: translateX(-50%);
+  transform-origin: 50% 100%;
+}
+
+.aroll-host-wrap video,
+.aroll-host-wrap img {
+  position: absolute;
+  left: 50%;
+  bottom: 0;
+  height: 100%;
+  width: auto;
+  transform: translateX(-50%);
+  filter: drop-shadow(0 24px 48px rgba(0, 0, 0, 0.85));
+}
+
+/* Chapter Title Card (Beat to Black) */
+.chapter-card {
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(ellipse at 50% 50%, #12151E 0%, #07080B 78%);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+}
+
+.chapter-num {
+  font-family: "JetBrains Mono", "Consolas", monospace;
+  font-size: 22px;
+  letter-spacing: 0.36em;
+  color: #F5A623;
+  text-transform: uppercase;
+  margin-bottom: 18px;
+}
+
+.chapter-name {
+  font-size: 86px;
+  font-weight: 900;
+  letter-spacing: -0.03em;
+  color: #F8F5EE;
+  text-transform: uppercase;
+  max-width: 1440px;
+  line-height: 1.05;
+}
+
+.chapter-rule {
+  width: 120px;
+  height: 4px;
+  background: #DC2626;
+  margin-top: 28px;
+}
+
+/* Redacted Document Evidence Sheet */
+.doc-sheet {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: 1120px;
+  padding: 68px 80px;
+  background: linear-gradient(160deg, #171A21 0%, #0E1015 100%);
+  border: 1px solid rgba(245, 166, 35, 0.25);
+  box-shadow: 0 36px 96px rgba(0, 0, 0, 0.88);
+  transform: translate(-50%, -50%);
+}
+
+.doc-header {
+  font-family: "JetBrains Mono", "Consolas", monospace;
+  font-size: 18px;
+  letter-spacing: 0.22em;
+  color: #F5A623;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.14);
+  padding-bottom: 16px;
+  margin-bottom: 28px;
+  display: flex;
+  justify-content: space-between;
+}
+
+.doc-line {
+  font-size: 32px;
+  line-height: 1.55;
+  color: rgba(244, 241, 234, 0.86);
+  margin-bottom: 18px;
+  position: relative;
+}
+
+.doc-hl {
+  position: relative;
+  display: inline-block;
+  padding: 2px 10px;
+  color: #08090C;
+  font-weight: 800;
+  background: #F5A623;
+}
+
+.doc-hl.crimson {
+  background: #EF4444;
+  color: #F8F5EE;
+}
+
+/* Three.js 3D Stage + 2D Projected Labels */
+.three-stage {
+  position: absolute;
+  inset: 0;
+  width: 1920px;
+  height: 1080px;
+}
+
+.three-canvas {
+  width: 1920px;
+  height: 1080px;
+  display: block;
+}
+
+.proj-label {
+  position: absolute;
+  transform: translate(-50%, -100%);
+  text-align: center;
+  pointer-events: none;
+  white-space: nowrap;
+}
+
+.proj-val {
+  font-size: 40px;
+  font-weight: 900;
+  color: #F5A623;
+  text-shadow: 0 4px 18px rgba(0, 0, 0, 0.96);
+}
+
+.proj-val.crimson { color: #EF4444; }
+.proj-val.cyan { color: #38BDF8; }
+
+.proj-name {
+  font-family: "JetBrains Mono", "Consolas", monospace;
+  font-size: 16px;
+  font-weight: 700;
+  letter-spacing: 0.16em;
+  color: #F4F1EA;
+  text-shadow: 0 3px 12px rgba(0, 0, 0, 0.95);
+}
+
+/* Global Atmosphere */
+#vignette {
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(ellipse at 50% 50%, rgba(0,0,0,0) 54%, rgba(3,4,7,0.74) 100%);
+  pointer-events: none;
+  z-index: 80;
+}
+
+#grain-canvas {
+  position: absolute;
+  inset: 0;
+  width: 1920px;
+  height: 1080px;
+  opacity: 0.048;
+  mix-blend-mode: overlay;
+  pointer-events: none;
+  z-index: 85;
+}
+
+#cut-dip {
+  position: absolute;
+  inset: 0;
+  background: #06070A;
+  opacity: 0;
+  pointer-events: none;
+  z-index: 90;
+}

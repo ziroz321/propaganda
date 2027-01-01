@@ -1,0 +1,29 @@
+{
+  "schemaVersion": "propaganda.scene-spec.v1",
+  "sceneId": "CH02_SC09",
+  "chapterId": "CH02",
+  "orderIndex": 8,
+  "isHook": false,
+  "startSec": 55.4,
+  "endSec": 64.9,
+  "durationSec": 9.5,
+  "narrationText": "He traded relentlessly, aggressively, and at staggering volume, generating rivers of lucrative brokerage fees for whichever prime broker was willing to execute his orders.",
+  "clauses": [
+    {
+      "clauseIndex": 11,
+      "text": "He traded relentlessly, aggressively, and at staggering volume, generating rivers of lucrative brokerage fees for whichever prime broker was willing to execute his orders.",
+      "startSec": 55.4,
+      "endSec": 64.9,
+      "wordCount": 24
+    }
+  ],
+  "entities": [],
+  "rawTriggers": [],
+  "activeTriggers": [],
+  "pauseAfterMs": 0,
+  "sceneType": "system_diagram",
+  "selectedTemplateId": "integration-hub-map",
+  "buildMode": "template",
+  "activationRatio": 0.6,
+  "cutRatio": 0.2
+}

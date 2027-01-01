@@ -1,0 +1,22 @@
+{
+  "id": "orbit-ring-title-open",
+  "name": "Orbit Ring Title Open",
+  "version": "1.0.0",
+  "category": "camera_motion",
+  "engine": "hyperframes",
+  "entryFile": "template.html",
+  "schemaFile": "schema.json",
+  "defaultConfigFile": "default.config.json",
+  "contactSheetPath": "preview/contact-sheet.png",
+  "supportsDynamicDuration": true,
+  "description": "Eight upright 16:9 investigative evidence cards orbit an elliptical path with sin-driven depth scaling, z-sorting, and distance blur; cards freeze on frame 0 while the ring expands then animate together behind a centered two-tier blur-slide headline with a spring highlighter sweep and live ink inversion.",
+  "tags": [
+    "shotcraft",
+    "opening",
+    "orbit",
+    "cards",
+    "camera",
+    "highlighter",
+    "noir"
+  ]
+}

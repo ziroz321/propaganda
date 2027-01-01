@@ -1,0 +1,28 @@
+{
+  "schemaVersion": "propaganda.scene-spec.v1",
+  "sceneId": "CH01_SC08",
+  "chapterId": "CH01",
+  "orderIndex": 7,
+  "isHook": false,
+  "startSec": 56.74,
+  "endSec": 64.34,
+  "durationSec": 7.6,
+  "narrationText": "The entire financial earthquake didn't come from a sprawling Wall Street bank, a panicked pension, or a foreign government.",
+  "clauses": [
+    {
+      "clauseIndex": 10,
+      "text": "The entire financial earthquake didn't come from a sprawling Wall Street bank, a panicked pension, or a foreign government.",
+      "startSec": 56.74,
+      "endSec": 63.74,
+      "wordCount": 19
+    }
+  ],
+  "entities": [],
+  "rawTriggers": [],
+  "activeTriggers": [],
+  "pauseAfterMs": 600,
+  "sceneType": "aroll_studio",
+  "buildMode": "custom",
+  "activationRatio": 0.45,
+  "cutRatio": 0.15
+}

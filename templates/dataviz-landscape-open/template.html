@@ -1,0 +1,673 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=1920, height=1080, initial-scale=1.0" />
+<title>DataViz Landscape Open</title>
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+  html, body, #root {
+    width: 1920px;
+    height: 1080px;
+    overflow: hidden;
+    background: #07080A;
+    font-family: "Inter", "IBM Plex Sans Arabic", -apple-system, BlinkMacSystemFont, sans-serif;
+    -webkit-font-smoothing: antialiased;
+  }
+  #root { position: relative; }
+  .layer { position: absolute; inset: 0; pointer-events: none; }
+  #scene { position: absolute; inset: 0; }
+  #sky-dust { position: absolute; left: 0; right: 0; top: 0; height: 420px; overflow: hidden; }
+  #ground-grad {
+    position: absolute; left: 0; right: 0; top: 420px; bottom: 0;
+  }
+  #horizon-line {
+    position: absolute; left: 0; right: 0; top: 419.5px; height: 1px;
+  }
+  #canvas-sharp, #canvas-near {
+    position: absolute; left: 0; top: 0; width: 1920px; height: 1080px; display: block;
+  }
+  #canvas-near { filter: blur(11px); }
+  #vp-bloom {
+    position: absolute; width: 1040px; height: 520px; mix-blend-mode: screen;
+  }
+  #vp-core {
+    position: absolute; width: 8px; height: 8px; border-radius: 50%;
+  }
+  #labels-layer { position: absolute; inset: 0; }
+  .pin-wrap { position: absolute; left: 0; top: 0; will-change: opacity; }
+  .pin-dot { position: absolute; will-change: transform, opacity; }
+  .pin-stem { position: absolute; width: 1.5px; }
+  .pin-pill {
+    position: absolute;
+    display: flex;
+    align-items: center;
+    white-space: nowrap;
+    background: rgba(17, 19, 24, 0.86);
+    border: 1px solid rgba(244, 244, 245, 0.14);
+    box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.06), 0 10px 28px rgba(0, 0, 0, 0.55);
+  }
+  .pin-pill-dot { border-radius: 50%; flex: none; }
+  .pin-pill-id {
+    font-family: "JetBrains Mono", "IBM Plex Mono", ui-monospace, monospace;
+    font-weight: 600;
+    letter-spacing: 0.02em;
+  }
+  .pin-pill-note {
+    font-family: "Inter", "IBM Plex Sans Arabic", sans-serif;
+    font-weight: 500;
+    color: #9CA3AF;
+  }
+  #vignette {
+    position: absolute; inset: 0;
+    background: radial-gradient(ellipse 75% 70% at 55% 42%, rgba(7, 8, 10, 0) 35%, rgba(7, 8, 10, 0.72) 100%);
+  }
+  #title-block {
+    position: absolute;
+    left: 120px;
+    top: 112px;
+    z-index: 20;
+  }
+  #eyebrow {
+    font-family: "JetBrains Mono", "IBM Plex Mono", ui-monospace, monospace;
+    font-size: 24px;
+    font-weight: 600;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+  }
+  .headline-row {
+    font-family: "Space Grotesk", "Inter", "Cairo", sans-serif;
+    font-size: 98px;
+    font-weight: 700;
+    line-height: 1.06;
+    letter-spacing: -0.03em;
+    display: flex;
+    flex-wrap: nowrap;
+    gap: 0.24em;
+  }
+  #line1 { margin-top: 24px; }
+  #line2 { margin-top: 6px; }
+  .word-clip { display: inline-block; overflow: hidden; padding-bottom: 0.08em; }
+  .word-inner { display: inline-block; will-change: transform, opacity; }
+</style>
+</head>
+<body>
+<div id="root" data-composition-id="dataviz-landscape-open" data-width="1920" data-height="1080" data-fps="30" data-duration="6">
+  <div id="scene">
+    <div id="sky-bg" class="layer"></div>
+    <div id="sky-dust"></div>
+    <div id="ground-grad"></div>
+    <div id="horizon-line"></div>
+    <canvas id="canvas-sharp" width="1920" height="1080"></canvas>
+    <div id="vp-bloom"></div>
+    <div id="vp-core"></div>
+    <div id="labels-layer"></div>
+    <canvas id="canvas-near" width="1920" height="1080"></canvas>
+    <div id="vignette"></div>
+  </div>
+  <div id="title-block">
+    <div id="eyebrow"></div>
+    <div id="line1" class="headline-row"></div>
+    <div id="line2" class="headline-row"></div>
+  </div>
+</div>
+<script>
+(function () {
+  /*__PROPAGANDA_CONFIG__*/
+  const DEFAULT_CONFIG = {
+    durationSec: 6,
+    eyebrow: "OFFSHORE CAPITAL FLOWS · 2008–2025",
+    headlineLine1: "Every shell company,",
+    headlineLine2: "one ledger.",
+    bgColor: "#07080A",
+    accentColor: "#DC2626",
+    tributaryColor: "#94A3B8",
+    inkColor: "#F4F4F5",
+    labels: [
+      { id: "CAY-409", note: "Cayman Trust" },
+      { id: "LUX-118", note: "Luxembourg HoldCo" },
+      { id: "DEL-882", note: "Delaware LLC" },
+      { id: "PAN-204", note: "Panama Bearer" },
+      { id: "ZUR-517", note: "Zurich Escrow" },
+      { id: "SGP-631", note: "Singapore Vault" }
+    ]
+  };
+  const cfg = Object.assign({}, DEFAULT_CONFIG, window.__PROPAGANDA_CONFIG__ || {});
+  const root = document.getElementById("root");
+  const DUR_SEC = Math.max(2, Number(cfg.durationSec) || 6);
+  const FPS = 30;
+  const REF_FRAMES = 180;
+  root.setAttribute("data-duration", String(DUR_SEC));
+
+  // PROPAGANDA 4-curve Cubic Bezier + Spring
+  function cubicBezier(x1, y1, x2, y2) {
+    function sampleX(t) { return ((1 - 3 * x2 + 3 * x1) * t + (3 * x2 - 6 * x1)) * t * t + 3 * x1 * t; }
+    function sampleY(t) { return ((1 - 3 * y2 + 3 * y1) * t + (3 * y2 - 6 * y1)) * t * t + 3 * y1 * t; }
+    function derivX(t) { return 3 * (1 - 3 * x2 + 3 * x1) * t * t + 2 * (3 * x2 - 6 * x1) * t + 3 * x1; }
+    return function (x) {
+      if (x <= 0) return 0;
+      if (x >= 1) return 1;
+      let t = x;
+      for (let i = 0; i < 6; i++) {
+        const dx = sampleX(t) - x;
+        const d = derivX(t);
+        if (Math.abs(dx) < 1e-5 || Math.abs(d) < 1e-6) break;
+        t -= dx / d;
+      }
+      t = Math.max(0, Math.min(1, t));
+      return sampleY(t);
+    };
+  }
+  const easeOut = cubicBezier(0.16, 1, 0.3, 1);
+  const easeIn = cubicBezier(0.55, 0.05, 0.85, 0.15);
+  const easeInOut = cubicBezier(0.65, 0, 0.35, 1);
+  const easeOutIn = cubicBezier(0.15, 0.85, 0.85, 0.15);
+  const camCurve = cubicBezier(0.3, 0.3, 0.55, 1);
+
+  function solveSpring(tSec, stiffness, damping, mass) {
+    if (tSec <= 0) return 0;
+    const m = mass || 1;
+    const w0 = Math.sqrt(stiffness / m);
+    const zeta = damping / (2 * Math.sqrt(stiffness * m));
+    if (zeta < 1) {
+      const wd = w0 * Math.sqrt(1 - zeta * zeta);
+      return 1 - Math.exp(-zeta * w0 * tSec) * (Math.cos(wd * tSec) + (zeta * w0 / wd) * Math.sin(wd * tSec));
+    }
+    return 1 - Math.exp(-w0 * tSec) * (1 + w0 * tSec);
+  }
+
+  function clamp01(v) { return v < 0 ? 0 : v > 1 ? 1 : v; }
+  function mix(a, b, t) { return a + (b - a) * t; }
+  function smooth01(a, b, x) {
+    const t = clamp01((x - a) / (b - a));
+    return t * t * (3 - 2 * t);
+  }
+  function ramp(frame, start, dur, easeFn) {
+    const t = clamp01((frame - start) / Math.max(0.0001, dur));
+    return easeFn ? easeFn(t) : t;
+  }
+
+  function hexToRgb(hex) {
+    const h = String(hex || "#DC2626").replace("#", "");
+    const n = parseInt(h.length === 3 ? h.split("").map(c => c + c).join("") : h, 16);
+    return [(n >> 16) & 255, (n >> 8) & 255, n & 255];
+  }
+  function rgba(rgb, a) { return `rgba(${rgb[0]},${rgb[1]},${rgb[2]},${a})`; }
+
+  const ACCENT = hexToRgb(cfg.accentColor);
+  const TRIB_RGB = hexToRgb(cfg.tributaryColor);
+  const INK_RGB = hexToRgb(cfg.inkColor);
+  const BG_RGB = hexToRgb(cfg.bgColor);
+
+  // Camera & pinhole projection constants
+  const HY = 420;
+  const F = 1100;
+  const CAM_H = 220;
+  const SLOPE = 0.29;
+  const VPX = 960 + F * SLOPE;
+  const CAM_DIST = 950;
+
+  function camAt(f) {
+    const t = clamp01(f / (REF_FRAMES - 1));
+    const z = CAM_DIST * camCurve(t);
+    const lat = mix(-140, 110, easeInOut(t));
+    return { z, x: SLOPE * z + lat };
+  }
+
+  function project(p, cam) {
+    const zr = p.z - cam.z;
+    return { sx: 960 + (F * (p.x - cam.x)) / zr, sy: HY + (F * CAM_H) / zr, zr };
+  }
+
+  // World geometry (ground plane X/Z)
+  function trunkX(z) { return SLOPE * z - 160 + 150 * Math.sin(z / 950); }
+  function trunkDX(z) { return SLOPE + (150 / 950) * Math.cos(z / 950); }
+
+  const TRUNK = [];
+  for (let i = 0; i <= 260; i++) {
+    const z = -300 + Math.pow(i / 260, 1.7) * 14300;
+    TRUNK.push({ x: trunkX(z), z });
+  }
+
+  function bez(a, b, c, d, t) {
+    const u = 1 - t;
+    return {
+      x: u * u * u * a.x + 3 * u * u * t * b.x + 3 * u * t * t * c.x + t * t * t * d.x,
+      z: u * u * u * a.z + 3 * u * u * t * b.z + 3 * u * t * t * c.z + t * t * t * d.z
+    };
+  }
+  function resample(at, n) {
+    const raw = [];
+    for (let i = 0; i <= 240; i++) raw.push(at(i / 240));
+    const cum = [0];
+    for (let i = 1; i < raw.length; i++) {
+      cum.push(cum[i - 1] + Math.hypot(raw[i].x - raw[i - 1].x, raw[i].z - raw[i - 1].z));
+    }
+    const total = cum[cum.length - 1];
+    const out = [];
+    let j = 1;
+    for (let k = 0; k <= n; k++) {
+      const target = (k / n) * total;
+      while (j < raw.length - 1 && cum[j] < target) j++;
+      const frac = (target - cum[j - 1]) / Math.max(1e-6, cum[j] - cum[j - 1]);
+      out.push({ x: mix(raw[j - 1].x, raw[j].x, frac), z: mix(raw[j - 1].z, raw[j].z, frac) });
+    }
+    return out;
+  }
+
+  const TRIB_SPECS = [
+    { side: -1, z0: -260, off: 700, zm: 1500, lm: 520, grow: 8, w: 5 },
+    { side: 1, z0: -120, off: 900, zm: 2100, lm: 640, grow: 11, w: 5 },
+    { side: -1, z0: 500, off: 1500, zm: 2700, lm: 760, grow: 16, w: 4.4 },
+    { side: 1, z0: 800, off: 1800, zm: 3300, lm: 820, grow: 20, w: 4.4 },
+    { side: -1, z0: 1400, off: 2300, zm: 3900, lm: 900, grow: 25, w: 4.2 },
+    { side: 1, z0: 1700, off: 2500, zm: 4600, lm: 980, grow: 29, w: 4.2 },
+    { side: -1, z0: 2500, off: 2900, zm: 5300, lm: 1050, grow: 34, w: 4.2 },
+    { side: 1, z0: 3100, off: 3200, zm: 6100, lm: 1150, grow: 38, w: 4.2 },
+    { side: -1, z0: 4100, off: 3600, zm: 7100, lm: 1250, grow: 43, w: 4.2 },
+    { side: 1, z0: 5000, off: 3900, zm: 8200, lm: 1350, grow: 47, w: 4.2 },
+    { side: 1, z0: -420, off: 260, zm: 980, lm: 380, grow: 4, w: 6 }
+  ];
+
+  const TRIBS = TRIB_SPECS.map((s) => {
+    const end = { x: trunkX(s.zm), z: s.zm };
+    const dx = trunkDX(s.zm);
+    const dl = Math.hypot(dx, 1);
+    const p2 = { x: end.x - (dx / dl) * s.lm, z: end.z - (1 / dl) * s.lm };
+    const p0 = { x: trunkX(s.z0) + s.side * s.off, z: s.z0 };
+    const p1 = { x: p0.x + (end.x - p0.x) * 0.12, z: p0.z + (end.z - p0.z) * 0.5 };
+    return Object.assign({}, s, { pts: resample((t) => bez(p0, p1, p2, end, t), 90) });
+  });
+
+  const LABEL_SLOTS = [
+    { trib: 2, u: 0.6, appear: 44 },
+    { trib: 1, u: 0.75, appear: 53 },
+    { trib: 3, u: 0.6, appear: 62 },
+    { trib: 6, u: 0.3, appear: 73 },
+    { trib: 7, u: 0.45, appear: 84 },
+    { trib: 8, u: 0.45, appear: 96 }
+  ];
+
+  const cfgLabels = Array.isArray(cfg.labels) && cfg.labels.length ? cfg.labels : DEFAULT_CONFIG.labels;
+  const LABELS = LABEL_SLOTS.slice(0, cfgLabels.length).map((slot, i) => {
+    const pts = TRIBS[slot.trib].pts;
+    const p = pts[Math.round(slot.u * (pts.length - 1))];
+    return {
+      id: cfgLabels[i].id || ("ENT-" + (i + 1)),
+      note: cfgLabels[i].note || "",
+      appear: slot.appear,
+      p
+    };
+  });
+
+  // Static stage styling
+  root.style.background = cfg.bgColor;
+  document.getElementById("sky-bg").style.background =
+    `radial-gradient(ellipse 68% 55% at ${(VPX / 1920 * 100).toFixed(1)}% ${(HY / 1080 * 100).toFixed(1)}%, ${rgba(ACCENT, 0.15)} 0%, ${rgba(BG_RGB, 0)} 68%), linear-gradient(180deg, ${cfg.bgColor} 0%, #0E1015 40%, ${cfg.bgColor} 100%)`;
+  document.getElementById("ground-grad").style.background =
+    `linear-gradient(180deg, rgba(24, 27, 34, 0.62) 0%, rgba(17, 19, 24, 0.34) 32%, rgba(7, 8, 10, 0) 100%)`;
+  document.getElementById("horizon-line").style.background =
+    `linear-gradient(90deg, rgba(244,244,245,0) 0%, rgba(244,244,245,0.16) 40%, ${rgba(ACCENT, 0.45)} 66%, rgba(244,244,245,0.12) 85%, rgba(244,244,245,0) 100%)`;
+
+  const vpBloom = document.getElementById("vp-bloom");
+  vpBloom.style.left = (VPX - 520) + "px";
+  vpBloom.style.top = (HY - 260) + "px";
+  vpBloom.style.background = `radial-gradient(50% 50% at 50% 50%, rgba(255, 226, 226, 0.55) 0%, ${rgba(ACCENT, 0.28)} 24%, ${rgba(ACCENT, 0)} 70%)`;
+
+  const vpCore = document.getElementById("vp-core");
+  vpCore.style.left = (VPX - 4) + "px";
+  vpCore.style.top = (HY - 4) + "px";
+  vpCore.style.background = "#FFF1F2";
+  vpCore.style.boxShadow = `0 0 18px 6px ${rgba(ACCENT, 0.65)}`;
+
+  // Sky dust specks (deterministic)
+  const dustEl = document.getElementById("sky-dust");
+  const dustSpecs = [];
+  for (let i = 0; i < 24; i++) {
+    const s1 = Math.sin(i * 12.9898 + 7) * 43758.5453;
+    const s2 = Math.sin(i * 78.233 + 19) * 43758.5453;
+    const x = (s1 - Math.floor(s1)) * 1920;
+    const y = (s2 - Math.floor(s2)) * (HY - 24);
+    const r = 1.2 + (i % 3) * 0.7;
+    const d = document.createElement("div");
+    d.style.cssText = `position:absolute;left:${x.toFixed(1)}px;top:${y.toFixed(1)}px;width:${r * 2}px;height:${r * 2}px;border-radius:50%;background:${rgba(TRIB_RGB, 0.28)};`;
+    dustEl.appendChild(d);
+    dustSpecs.push({ el: d, baseX: x, speed: 6 + (i % 5) * 3 });
+  }
+
+  // Build DOM nodes for labels (sorted far to near by z)
+  const labelsLayer = document.getElementById("labels-layer");
+  const sortedLabels = LABELS.slice().sort((a, b) => b.p.z - a.p.z);
+  const labelNodes = sortedLabels.map((spec) => {
+    const wrap = document.createElement("div");
+    wrap.className = "pin-wrap";
+    const dot = document.createElement("div");
+    dot.className = "pin-dot";
+    const stem = document.createElement("div");
+    stem.className = "pin-stem";
+    const pill = document.createElement("div");
+    pill.className = "pin-pill";
+    const pDot = document.createElement("div");
+    pDot.className = "pin-pill-dot";
+    pDot.style.background = cfg.accentColor;
+    const pId = document.createElement("span");
+    pId.className = "pin-pill-id";
+    pId.style.color = cfg.inkColor;
+    pId.textContent = spec.id;
+    const pNote = document.createElement("span");
+    pNote.className = "pin-pill-note";
+    pNote.textContent = spec.note;
+    pill.appendChild(pDot);
+    pill.appendChild(pId);
+    pill.appendChild(pNote);
+    wrap.appendChild(dot);
+    wrap.appendChild(stem);
+    wrap.appendChild(pill);
+    labelsLayer.appendChild(wrap);
+    return { spec, wrap, dot, stem, pill, pDot, pId, pNote };
+  });
+
+  // Build word-by-word title elements
+  const eyebrowEl = document.getElementById("eyebrow");
+  eyebrowEl.textContent = cfg.eyebrow;
+  eyebrowEl.style.color = cfg.accentColor;
+
+  function buildWords(containerId, text, color, startF) {
+    const container = document.getElementById(containerId);
+    container.style.color = color;
+    const words = String(text || "").trim().split(/\s+/).filter(Boolean);
+    return words.map((w, idx) => {
+      const clip = document.createElement("span");
+      clip.className = "word-clip";
+      const inner = document.createElement("span");
+      inner.className = "word-inner";
+      inner.textContent = w;
+      clip.appendChild(inner);
+      container.appendChild(clip);
+      return { el: inner, start: startF + idx * 5 };
+    });
+  }
+  const words1 = buildWords("line1", cfg.headlineLine1, cfg.inkColor, 110);
+  const words2 = buildWords("line2", cfg.headlineLine2, cfg.accentColor, 121);
+
+  const sceneEl = document.getElementById("scene");
+  const sharpCanvas = document.getElementById("canvas-sharp");
+  const nearCanvas = document.getElementById("canvas-near");
+  const ctxSharp = sharpCanvas.getContext("2d");
+  const ctxNear = nearCanvas.getContext("2d");
+
+  function emitLine(pts, g, cam, opts, sharpArr, nearArr) {
+    const n = pts.length - 1;
+    const reach = g * n;
+    const kMax = Math.min(n, Math.ceil(reach));
+    for (let k = 0; k < kMax; k++) {
+      const a = pts[k];
+      const b0 = pts[k + 1];
+      const f = Math.min(1, reach - k);
+      const b = f < 1 ? { x: mix(a.x, b0.x, f), z: mix(a.z, b0.z, f) } : b0;
+      if (a.z - cam.z < 70 || b.z - cam.z < 70) continue;
+      const pa = project(a, cam);
+      const pb = project(b, cam);
+      if ((pa.sx < -200 && pb.sx < -200) || (pa.sx > 2120 && pb.sx > 2120) || (pa.sy > 1300 && pb.sy > 1300)) continue;
+      const zr = (pa.zr + pb.zr) * 0.5;
+      const u = (k + 0.5 * f) / n;
+      const fog = 1 - smooth01(2600, 11000, zr);
+      const lift = opts.ramp ? 0.3 + 0.7 * Math.pow(u, 0.8) : 1;
+      const pv = opts.pulse(u);
+      const o = opts.base * fog * lift * mix(1, pv, smooth01(500, 1400, zr));
+      if (o < 0.01) continue;
+      const w = Math.max(0.9, Math.min(46, (opts.w * F) / zr));
+      const nearW = 1 - smooth01(420, 1050, zr);
+      if (nearW < 0.98) {
+        sharpArr.push({ x1: pa.sx, y1: pa.sy, x2: pb.sx, y2: pb.sy, w, o: o * (1 - nearW), rgb: opts.rgb, trunk: !!opts.trunk });
+      }
+      if (nearW > 0.02) {
+        nearArr.push({ x1: pa.sx, y1: pa.sy, x2: pb.sx, y2: pb.sy, w: w * 1.3, o: o * nearW * 0.7, rgb: opts.rgb });
+      }
+    }
+    if (g > 0 && g < 1) {
+      const k = Math.min(n - 1, Math.floor(reach));
+      const f = reach - k;
+      const tip = { x: mix(pts[k].x, pts[k + 1].x, f), z: mix(pts[k].z, pts[k + 1].z, f) };
+      if (tip.z - cam.z > 70) return project(tip, cam);
+    }
+    return null;
+  }
+
+  let currentTime = 0;
+
+  function seek(tSec) {
+    currentTime = Math.max(0, Math.min(DUR_SEC, Number(tSec) || 0));
+    const norm = currentTime / DUR_SEC;
+    const f = norm * (REF_FRAMES - 1);
+    const cam = camAt(f);
+
+    const fadeUp = ramp(f, 0, 12, easeOut);
+    sceneEl.style.opacity = (0.35 + 0.65 * fadeUp).toFixed(4);
+
+    // Drift sky dust subtly
+    for (let i = 0; i < dustSpecs.length; i++) {
+      const ds = dustSpecs[i];
+      const dx = (norm * ds.speed * 10) % 1920;
+      ds.el.style.transform = `translateX(${dx.toFixed(1)}px)`;
+    }
+
+    const sharp = [];
+    const near = [];
+    const tips = [];
+
+    function pulseFn(endF, nWave, speed, seed) {
+      const on = ramp(f, endF, 24, easeInOut);
+      return function (u) {
+        const ph = u * nWave - f * speed + seed;
+        const c = Math.cos(ph * Math.PI * 2);
+        return 0.7 + on * 0.55 * Math.pow(Math.max(0, c), 4);
+      };
+    }
+
+    const trunkG = ramp(f, 0, 36, easeOut);
+    for (let i = 0; i < TRIBS.length; i++) {
+      const tr = TRIBS[i];
+      const g = ramp(f, tr.grow, 34, easeOut);
+      const tip = emitLine(tr.pts, g, cam, {
+        w: tr.w,
+        rgb: TRIB_RGB,
+        base: 0.62,
+        ramp: true,
+        trunk: false,
+        pulse: pulseFn(tr.grow + 34, 2.2, 0.018, i * 0.37)
+      }, sharp, near);
+      if (tip) tips.push({ sx: tip.sx, sy: tip.sy, zr: tip.zr, trunk: false });
+    }
+
+    const tTip = emitLine(TRUNK, trunkG, cam, {
+      w: 11,
+      rgb: ACCENT,
+      base: 0.96,
+      ramp: false,
+      trunk: true,
+      pulse: pulseFn(36, 4, 0.022, 0)
+    }, sharp, near);
+    if (tTip) tips.push({ sx: tTip.sx, sy: tTip.sy, zr: tTip.zr, trunk: true });
+
+    // Draw sharp canvas
+    ctxSharp.clearRect(0, 0, 1920, 1080);
+
+    // Ground lattice dots
+    const STEP = 420;
+    const zStart = Math.ceil((cam.z + 300) / STEP) * STEP;
+    for (let z = zStart; z < cam.z + 9000; z += STEP) {
+      for (let x = Math.floor((cam.x - 5200) / STEP) * STEP; x < cam.x + 5200; x += STEP) {
+        const pr = project({ x, z }, cam);
+        if (pr.sx < -20 || pr.sx > 1940 || pr.sy > 1100) continue;
+        const o = 0.28 * (1 - smooth01(2000, 9000, pr.zr)) * smooth01(300, 900, pr.zr);
+        if (o < 0.01) continue;
+        const r = Math.max(0.8, Math.min(3.2, 2400 / pr.zr));
+        ctxSharp.fillStyle = rgba(TRIB_RGB, o);
+        ctxSharp.beginPath();
+        ctxSharp.arc(pr.sx, pr.sy, r, 0, Math.PI * 2);
+        ctxSharp.fill();
+      }
+    }
+
+    // Trunk soft glow pass (layered butt strokes for deterministic glow)
+    ctxSharp.lineCap = "butt";
+    for (let i = 0; i < sharp.length; i++) {
+      const s = sharp[i];
+      if (!s.trunk) continue;
+      ctxSharp.strokeStyle = rgba(ACCENT, s.o * 0.16);
+      ctxSharp.lineWidth = s.w * 3.4;
+      ctxSharp.beginPath();
+      ctxSharp.moveTo(s.x1, s.y1);
+      ctxSharp.lineTo(s.x2, s.y2);
+      ctxSharp.stroke();
+
+      ctxSharp.strokeStyle = rgba(ACCENT, s.o * 0.28);
+      ctxSharp.lineWidth = s.w * 1.9;
+      ctxSharp.beginPath();
+      ctxSharp.moveTo(s.x1, s.y1);
+      ctxSharp.lineTo(s.x2, s.y2);
+      ctxSharp.stroke();
+    }
+
+    // Sharp segments (tributaries + trunk core)
+    for (let i = 0; i < sharp.length; i++) {
+      const s = sharp[i];
+      ctxSharp.strokeStyle = rgba(s.rgb, s.o);
+      ctxSharp.lineWidth = s.w;
+      ctxSharp.beginPath();
+      ctxSharp.moveTo(s.x1, s.y1);
+      ctxSharp.lineTo(s.x2, s.y2);
+      ctxSharp.stroke();
+    }
+
+    // Growing tips
+    for (let i = 0; i < tips.length; i++) {
+      const tp = tips[i];
+      const r = Math.max(3, Math.min(18, (tp.trunk ? 7000 : 4200) / tp.zr));
+      const grad = ctxSharp.createRadialGradient(tp.sx, tp.sy, 0, tp.sx, tp.sy, r * 5);
+      grad.addColorStop(0, "rgba(255,255,255,0.92)");
+      grad.addColorStop(0.3, rgba(ACCENT, 0.38));
+      grad.addColorStop(1, rgba(ACCENT, 0));
+      ctxSharp.fillStyle = grad;
+      ctxSharp.beginPath();
+      ctxSharp.arc(tp.sx, tp.sy, r * 5, 0, Math.PI * 2);
+      ctxSharp.fill();
+      ctxSharp.fillStyle = "#FFFFFF";
+      ctxSharp.beginPath();
+      ctxSharp.arc(tp.sx, tp.sy, r * 0.65, 0, Math.PI * 2);
+      ctxSharp.fill();
+    }
+
+    // Near defocused canvas
+    ctxNear.clearRect(0, 0, 1920, 1080);
+    ctxNear.lineCap = "butt";
+    for (let i = 0; i < near.length; i++) {
+      const s = near[i];
+      ctxNear.strokeStyle = rgba(s.rgb, s.o);
+      ctxNear.lineWidth = s.w;
+      ctxNear.beginPath();
+      ctxNear.moveTo(s.x1, s.y1);
+      ctxNear.lineTo(s.x2, s.y2);
+      ctxNear.stroke();
+    }
+
+    // Vanishing point handoff bloom
+    const handoff = ramp(f, 118, 50, easeOut);
+    vpBloom.style.opacity = (0.26 + 0.74 * handoff).toFixed(4);
+    vpCore.style.opacity = (0.42 + 0.58 * handoff).toFixed(4);
+
+    // Pinned labels
+    for (let i = 0; i < labelNodes.length; i++) {
+      const item = labelNodes[i];
+      const spec = item.spec;
+      if (f < spec.appear) {
+        item.wrap.style.display = "none";
+        continue;
+      }
+      const pr = project(spec.p, cam);
+      if (pr.zr < 200) {
+        item.wrap.style.display = "none";
+        continue;
+      }
+      item.wrap.style.display = "block";
+      const k = Math.min(1.7, Math.max(0.7, 1500 / pr.zr));
+      const fog = 1 - smooth01(3600, 8000, pr.zr);
+      item.wrap.style.opacity = fog.toFixed(4);
+
+      const pinT = (f - spec.appear) / FPS;
+      const pinScale = Math.max(0, solveSpring(pinT, 280, 15, 0.9));
+      const pinOp = ramp(f, spec.appear, 4, easeOut);
+      const stemP = ramp(f, spec.appear + 2, 12, easeOut);
+      const tagP = ramp(f, spec.appear + 6, 14, easeOut);
+
+      const stemH = 44 * k;
+      const fs = 24 * k;
+
+      item.dot.style.left = (pr.sx - 6 * k).toFixed(1) + "px";
+      item.dot.style.top = (pr.sy - 6 * k).toFixed(1) + "px";
+      item.dot.style.width = (12 * k).toFixed(1) + "px";
+      item.dot.style.height = (12 * k).toFixed(1) + "px";
+      item.dot.style.borderRadius = (2.5 * k).toFixed(1) + "px";
+      item.dot.style.background = cfg.accentColor;
+      item.dot.style.opacity = pinOp.toFixed(4);
+      item.dot.style.transform = `scale(${pinScale.toFixed(4)})`;
+      item.dot.style.boxShadow = `0 0 0 ${(3 * k).toFixed(1)}px ${rgba(BG_RGB, 0.92)}, 0 0 ${(18 * k).toFixed(1)}px ${rgba(ACCENT, 0.72)}`;
+
+      const sh = stemH * stemP;
+      item.stem.style.left = (pr.sx - 0.75).toFixed(1) + "px";
+      item.stem.style.top = (pr.sy - 8 * k - sh).toFixed(1) + "px";
+      item.stem.style.height = sh.toFixed(1) + "px";
+      item.stem.style.background = `linear-gradient(0deg, ${rgba(ACCENT, 0.75)}, ${rgba(INK_RGB, 0.25)})`;
+
+      item.pill.style.left = (pr.sx - 2 * k).toFixed(1) + "px";
+      item.pill.style.top = (pr.sy - 8 * k - stemH - 46 * k + (1 - tagP) * 14 * k).toFixed(1) + "px";
+      item.pill.style.height = (46 * k).toFixed(1) + "px";
+      item.pill.style.padding = `0 ${(14 * k).toFixed(1)}px 0 ${(12 * k).toFixed(1)}px`;
+      item.pill.style.borderRadius = (10 * k).toFixed(1) + "px";
+      item.pill.style.gap = (10 * k).toFixed(1) + "px";
+      item.pill.style.opacity = tagP.toFixed(4);
+      item.pill.style.filter = tagP < 0.98 ? `blur(${((1 - tagP) * 6).toFixed(2)}px)` : "none";
+
+      item.pDot.style.width = (7 * k).toFixed(1) + "px";
+      item.pDot.style.height = (7 * k).toFixed(1) + "px";
+      item.pId.style.fontSize = fs.toFixed(1) + "px";
+      item.pNote.style.fontSize = (fs * 0.82).toFixed(1) + "px";
+    }
+
+    // Headline reveal
+    const ebOp = ramp(f, 104, 14, easeOut);
+    const ebY = (1 - ramp(f, 104, 18, easeOut)) * 12;
+    eyebrowEl.style.opacity = ebOp.toFixed(4);
+    eyebrowEl.style.transform = `translateY(${ebY.toFixed(2)}px)`;
+
+    for (let i = 0; i < words1.length; i++) {
+      const p = ramp(f, words1[i].start, 20, easeOut);
+      words1[i].el.style.opacity = p.toFixed(4);
+      words1[i].el.style.transform = `translateY(${((1 - p) * 105).toFixed(2)}%)`;
+    }
+    for (let i = 0; i < words2.length; i++) {
+      const p = ramp(f, words2[i].start, 20, easeOut);
+      words2[i].el.style.opacity = p.toFixed(4);
+      words2[i].el.style.transform = `translateY(${((1 - p) * 105).toFixed(2)}%)`;
+    }
+  }
+
+  const tl = {
+    seek(t) { seek(t); return tl; },
+    time(t) { if (t === undefined) return currentTime; seek(t); return tl; },
+    progress(p) { if (p === undefined) return currentTime / DUR_SEC; seek(p * DUR_SEC); return tl; },
+    duration() { return DUR_SEC; },
+    totalDuration() { return DUR_SEC; },
+    pause() { return tl; },
+    paused() { return true; }
+  };
+
+  window.__timelines = window.__timelines || {};
+  window.__timelines["dataviz-landscape-open"] = tl;
+  window.__hf = { seek };
+  seek(0);
+})();
+</script>
+</body>
+</html>

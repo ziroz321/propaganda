@@ -1,0 +1,790 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=640, height=360" />
+  <title>PROPAGANDA — Train R1 Minute 3 (02:00–02:45) Full 3D/2.5D + Gesture Chaining</title>
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html, body {
+      width: 640px;
+      height: 360px;
+      overflow: hidden;
+      background: #07080A;
+      color: #F4F4F5;
+      font-family: "Inter", "Segoe UI", sans-serif;
+    }
+    .viewport {
+      position: relative;
+      width: 640px;
+      height: 360px;
+      overflow: hidden;
+      background: #07080A;
+    }
+    #three-canvas {
+      position: absolute;
+      inset: 0;
+      width: 640px;
+      height: 360px;
+      display: block;
+    }
+
+    /* Crisp 2D Projected Labels & Floating Editorial Typography (Cardless Cinema) */
+    #hud-2d {
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+    }
+    .proj-label {
+      position: absolute;
+      transform: translate(-50%, -100%);
+      text-align: center;
+      pointer-events: none;
+      opacity: 0;
+    }
+    .proj-val {
+      font-family: "JetBrains Mono", Consolas, monospace;
+      font-size: 22px;
+      font-weight: 800;
+      color: #F4F4F5;
+      text-shadow: 0 4px 18px rgba(0, 0, 0, 0.96);
+    }
+    .proj-val.crimson { color: #DC2626; font-size: 25px; }
+    .proj-val.amber { color: #F59E0B; }
+    .proj-sub {
+      font-family: "JetBrains Mono", Consolas, monospace;
+      font-size: 9px;
+      font-weight: 700;
+      letter-spacing: 0.16em;
+      color: #A1A1AA;
+      text-transform: uppercase;
+      margin-top: 2px;
+      text-shadow: 0 2px 10px rgba(0, 0, 0, 0.95);
+    }
+    .proj-stem {
+      width: 1px;
+      height: 16px;
+      background: rgba(244, 244, 245, 0.55);
+      margin: 4px auto 0;
+    }
+    .proj-stem.crimson { background: #DC2626; height: 20px; }
+
+    /* Beat 3 English Quote Overlay (Cardless Cinema over 3D Audio Chamber) */
+    #quote-layer {
+      position: absolute;
+      left: 44px;
+      right: 44px;
+      top: 52px;
+      text-align: center;
+      opacity: 0;
+      pointer-events: none;
+    }
+    .quote-tag {
+      font-family: "JetBrains Mono", Consolas, monospace;
+      font-size: 10px;
+      font-weight: 700;
+      letter-spacing: 0.22em;
+      color: #22D3EE;
+      margin-bottom: 10px;
+      text-shadow: 0 2px 14px rgba(0, 0, 0, 0.95);
+    }
+    .quote-line {
+      font-size: 22px;
+      font-weight: 900;
+      line-height: 1.32;
+      color: #F4F4F5;
+      text-shadow: 0 6px 26px rgba(0, 0, 0, 0.96);
+    }
+    .q-hl {
+      position: relative;
+      display: inline-block;
+      padding: 0 6px;
+    }
+    .q-hl-bg {
+      position: absolute;
+      inset: 2px 0;
+      background: rgba(220, 38, 38, 0.85);
+      transform-origin: left center;
+      transform: scaleX(0);
+      z-index: -1;
+    }
+
+    /* Mid-plane depth typography behind A-Roll shoulders */
+    #mid-backdrop-text {
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+      opacity: 0;
+    }
+    .mid-word {
+      position: absolute;
+      font-family: "JetBrains Mono", Consolas, monospace;
+      font-weight: 900;
+      letter-spacing: 0.06em;
+      text-shadow: 0 8px 28px rgba(0, 0, 0, 0.9);
+    }
+
+    /* Clean CSS 2.5D Evidence Desk (Beats 2 & 6 — Static .stage, Clean preserve-3d .world) */
+    #desk-scene {
+      position: absolute;
+      inset: 0;
+      overflow: hidden;
+      background: radial-gradient(circle at 50% 42%, #131720 0%, #07080A 82%);
+      opacity: 0;
+      pointer-events: none;
+    }
+    .stage-25d {
+      position: absolute;
+      inset: 0;
+      perspective: 1000px;
+    }
+    .world-25d {
+      position: absolute;
+      inset: 0;
+      transform-style: preserve-3d;
+      transform-origin: 50% 50%;
+      will-change: transform;
+    }
+    .desk-surface {
+      position: absolute;
+      left: -260px;
+      top: -160px;
+      width: 1460px;
+      height: 760px;
+      background-image:
+        linear-gradient(rgba(255, 255, 255, 0.035) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(255, 255, 255, 0.035) 1px, transparent 1px);
+      background-size: 44px 44px;
+      transform-style: preserve-3d;
+    }
+    .ev-shadow {
+      position: absolute;
+      background: rgba(0, 0, 0, 0.74);
+      filter: blur(10px);
+      transform: translateZ(2px);
+    }
+    .ev-doc {
+      position: absolute;
+      background: #0F1219;
+      border: 1px solid rgba(255, 255, 255, 0.16);
+      border-top: 3px solid #22D3EE;
+      padding: 16px 18px;
+      transform-style: preserve-3d;
+      --dof: 0px;
+      filter: blur(var(--dof));
+    }
+    .ev-doc.crimson { border-top-color: #DC2626; }
+    .ev-doc.amber { border-top-color: #F59E0B; }
+    .ev-date {
+      font-family: "JetBrains Mono", Consolas, monospace;
+      font-size: 10px;
+      font-weight: 700;
+      letter-spacing: 0.16em;
+      color: #22D3EE;
+      margin-bottom: 8px;
+    }
+    .ev-doc.crimson .ev-date { color: #DC2626; }
+    .ev-doc.amber .ev-date { color: #F59E0B; }
+    .ev-head {
+      font-size: 18px;
+      font-weight: 900;
+      color: #F4F4F5;
+      line-height: 1.15;
+    }
+    .ev-hl {
+      margin-top: 10px;
+      height: 4px;
+      width: 100%;
+      background: rgba(220, 38, 38, 0.86);
+      transform-origin: left center;
+      transform: scaleX(0);
+    }
+    .ev-pin {
+      position: absolute;
+      top: -8px;
+      right: 16px;
+      width: 14px;
+      height: 14px;
+      border-radius: 50%;
+      background: radial-gradient(circle at 35% 35%, #FCA5A5, #DC2626 70%);
+      box-shadow: 0 6px 12px rgba(0, 0, 0, 0.82);
+      transform: translateZ(26px);
+    }
+
+    /* Hybrid A-Roll Compositing Layer (Zero-Repeat Gesture Chaining + Clean Blank CRT!) */
+    #aroll-layer {
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+    }
+    .aroll-wrap {
+      position: absolute;
+      inset: 0;
+      transform-origin: center bottom;
+      will-change: transform;
+    }
+    .aroll-media {
+      position: absolute;
+      left: 50%;
+      bottom: 0;
+      width: 640px;
+      height: 360px;
+      transform: translateX(-50%);
+      object-fit: contain;
+      object-position: center bottom;
+      filter: drop-shadow(0 18px 36px rgba(0, 0, 0, 0.9));
+    }
+
+    .vignette {
+      position: absolute;
+      inset: 0;
+      background: radial-gradient(circle at 50% 48%, rgba(7, 8, 10, 0.04) 38%, rgba(7, 8, 10, 0.84) 100%);
+      pointer-events: none;
+    }
+    .grain-canvas {
+      position: absolute;
+      inset: 0;
+      width: 640px;
+      height: 360px;
+      opacity: 0.075;
+      mix-blend-mode: overlay;
+      pointer-events: none;
+    }
+    .flash-veil {
+      position: absolute;
+      inset: 0;
+      background: #DC2626;
+      opacity: 0;
+      mix-blend-mode: screen;
+      pointer-events: none;
+    }
+    .black-veil {
+      position: absolute;
+      inset: 0;
+      background: #07080A;
+      opacity: 0;
+      pointer-events: none;
+    }
+  </style>
+</head>
+<body>
+  <div id="composition" class="viewport" data-composition-id="train-r1-blind-120-165" data-duration="45.0" data-width="640" data-height="360" data-fps="24">
+    <!-- Three.js WebGL Stage (Beats 1, 3, 4, 5, 7) -->
+    <canvas id="three-canvas" width="640" height="360"></canvas>
+
+    <!-- Mid-plane depth words behind A-Roll shoulders (Beats 1, 5, 7) -->
+    <div id="mid-backdrop-text">
+      <div id="mid-left" class="mid-word" style="left:28px; top:102px; font-size:36px; color:#F4F4F5; opacity:0.22;">JULY 2023</div>
+      <div id="mid-right" class="mid-word" style="right:28px; top:102px; font-size:36px; color:#DC2626; opacity:0.30;">SEC RULE</div>
+    </div>
+
+    <!-- Clean 2.5D Evidence Desk (Beats 2 & 6) -->
+    <div id="desk-scene">
+      <div id="stage-25d" class="stage-25d">
+        <div id="world-25d" class="world-25d" data-layout-allow-overflow>
+          <div class="desk-surface">
+            <!-- Beat 2 Cards (5.40 – 15.16s) -->
+            <div id="sh-1" class="ev-shadow" style="left:168px; top:208px; width:244px; height:118px;"></div>
+            <div id="doc-1" class="ev-doc" style="left:160px; top:200px; width:244px; height:118px;">
+              <div id="pin-1" class="ev-pin"></div>
+              <div class="ev-date">JULY 2023 · U.S. LAW</div>
+              <div class="ev-head">MANDATORY SEC RULE</div>
+              <div id="hl-1" class="ev-hl" style="background:#22D3EE;"></div>
+            </div>
+
+            <div id="sh-2" class="ev-shadow" style="left:488px; top:268px; width:248px; height:120px;"></div>
+            <div id="doc-2" class="ev-doc crimson" style="left:480px; top:260px; width:248px; height:120px;">
+              <div id="pin-2" class="ev-pin"></div>
+              <div class="ev-date">HARD LEGAL DEADLINE</div>
+              <div class="ev-head">4 BUSINESS DAYS MAX</div>
+              <div id="hl-2" class="ev-hl"></div>
+            </div>
+
+            <div id="sh-3" class="ev-shadow" style="left:818px; top:198px; width:246px; height:118px;"></div>
+            <div id="doc-3" class="ev-doc amber" style="left:810px; top:190px; width:246px; height:118px;">
+              <div id="pin-3" class="ev-pin"></div>
+              <div class="ev-date">MATERIAL BREACH</div>
+              <div class="ev-head">PUBLIC + SEC FILING</div>
+              <div id="hl-3" class="ev-hl" style="background:#F59E0B;"></div>
+            </div>
+
+            <!-- Beat 6 Cards (34.68 – 41.90s) -->
+            <div id="sh-4" class="ev-shadow" style="left:228px; top:488px; width:256px; height:120px;"></div>
+            <div id="doc-4" class="ev-doc" style="left:220px; top:480px; width:256px; height:120px;">
+              <div id="pin-4" class="ev-pin"></div>
+              <div class="ev-date">DEC 29 · OFFICIAL FILING</div>
+              <div class="ev-head">STATEMENT + SEC ALERT</div>
+              <div id="hl-4" class="ev-hl" style="background:#22D3EE;"></div>
+            </div>
+
+            <div id="sh-5" class="ev-shadow" style="left:608px; top:468px; width:256px; height:120px;"></div>
+            <div id="doc-5" class="ev-doc crimson" style="left:600px; top:460px; width:256px; height:120px;">
+              <div id="pin-5" class="ev-pin"></div>
+              <div class="ev-date">ACTIVE COOPERATION</div>
+              <div class="ev-head">LAW ENFORCEMENT</div>
+              <div id="hl-5" class="ev-hl"></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Hybrid A-Roll Layer: 5 Unique Seamless Gestures + Standing Climax (Zero Repeat, Clean CRT) -->
+    <div id="aroll-layer">
+      <div id="aroll-wrap" class="aroll-wrap">
+        <!-- Beat 1 (0.00 – 5.40s): SIT_04 -> SIT_06 -->
+        <video id="vid-b1-a" class="clip aroll-media" src="./brand-assets/tv-head/animated/SIT_04.webm" muted playsinline data-start="0.00" data-duration="2.70"></video>
+        <video id="vid-b1-b" class="clip aroll-media" src="./brand-assets/tv-head/animated/SIT_06.webm" muted playsinline data-start="2.70" data-duration="2.70"></video>
+
+        <!-- Beat 5 (27.84 – 34.68s): 3-Clip Gesture Chain SIT_07 -> SIT_08 -> SIT_11 -->
+        <video id="vid-b5-a" class="clip aroll-media" src="./brand-assets/tv-head/animated/SIT_07.webm" muted playsinline data-start="27.84" data-duration="2.30"></video>
+        <video id="vid-b5-b" class="clip aroll-media" src="./brand-assets/tv-head/animated/SIT_08.webm" muted playsinline data-start="30.14" data-duration="2.30"></video>
+        <video id="vid-b5-c" class="clip aroll-media" src="./brand-assets/tv-head/animated/SIT_11.webm" muted playsinline data-start="32.44" data-duration="2.24"></video>
+
+        <!-- Beat 7 (41.90 – 45.00s): Standing Authority STAND_03 -->
+        <img id="img-stand03" class="aroll-media" style="opacity:0;" src="./brand-assets/tv-head/standing/STAND_03.png" alt="" />
+      </div>
+    </div>
+
+    <!-- Crisp 2D Projected Labels & Beat 3 Quote -->
+    <div id="hud-2d">
+      <div id="quote-layer">
+        <div class="quote-tag">OFFICIAL SEC MANDATE</div>
+        <div class="quote-line">
+          “THE DISCLOSURES OF COMPANIES’
+          <span class="q-hl"><span id="qhl-1" class="q-hl-bg"></span>CYBER RISK</span>
+          <br />AND OF COURSE ANY
+          <span class="q-hl"><span id="qhl-2" class="q-hl-bg"></span>CYBER INCIDENT</span>”
+        </div>
+      </div>
+
+      <div id="lbl-old" class="proj-label">
+        <div class="proj-val">180+ DAYS</div>
+        <div class="proj-sub">HIDDEN IN SILENCE</div>
+        <div class="proj-stem"></div>
+      </div>
+      <div id="lbl-new" class="proj-label">
+        <div class="proj-val crimson">4 DAYS</div>
+        <div class="proj-sub">SEC LEGAL LIMIT</div>
+        <div class="proj-stem crimson"></div>
+      </div>
+    </div>
+
+    <div class="vignette"></div>
+    <canvas id="grain" class="grain-canvas" width="320" height="180"></canvas>
+    <div id="flash" class="flash-veil"></div>
+    <div id="black" class="black-veil"></div>
+  </div>
+
+  <!-- Velocity-Gated Motion Blur Filter (Stage Only, Never .world-25d) -->
+  <svg width="0" height="0" style="position:absolute;pointer-events:none;">
+    <defs>
+      <filter id="vblur-m3" x="-15%" y="-15%" width="130%" height="130%">
+        <feGaussianBlur id="vblur-m3-fe" in="SourceGraphic" stdDeviation="0 0" />
+      </filter>
+    </defs>
+  </svg>
+
+  <script type="module">
+    import * as THREE from "./vendor/three/three.module.js";
+    import {
+      SmoothEasing,
+      anim,
+      lerpLogZoom,
+      SPRING_PRESETS,
+      springAnim,
+      microDrift,
+      evaluateCameraTrack,
+      computeCameraVelocityBlur,
+      drawDeterministicGrain,
+    } from "./vendor/motion-engine/index.js";
+
+    const W = 640;
+    const H = 360;
+    const DURATION = 45.0;
+
+    // Law 8: Single Cut Constants aligned to clip_120_165_audio_timeline.json
+    const C1 = 5.40;
+    const C2 = 15.16;
+    const C3 = 23.12;
+    const C4 = 27.84;
+    const C5 = 34.68;
+    const C6 = 41.90;
+
+    function mulberry32(seed) {
+      let a = seed >>> 0;
+      return function () {
+        a |= 0;
+        a = (a + 0x6d2b79f5) | 0;
+        let t = Math.imul(a ^ (a >>> 15), 1 | a);
+        t = (t + Math.imul(t ^ (t >>> 7), 61 | t)) ^ t;
+        return ((t ^ (t >>> 14)) >>> 0) / 4294967296;
+      };
+    }
+
+    // Law 5: Deterministic WebGL Renderer
+    const canvas = document.getElementById("three-canvas");
+    const renderer = new THREE.WebGLRenderer({
+      canvas,
+      antialias: true,
+      alpha: true,
+      preserveDrawingBuffer: true,
+      powerPreference: "high-performance",
+    });
+    renderer.setSize(W, H, false);
+    renderer.setPixelRatio(1);
+    renderer.toneMapping = THREE.ACESFilmicToneMapping;
+    renderer.toneMappingExposure = 1.08;
+    renderer.outputColorSpace = THREE.SRGBColorSpace;
+
+    const scene = new THREE.Scene();
+    scene.background = new THREE.Color(0x07080a);
+    scene.fog = new THREE.FogExp2(0x07080a, 0.065);
+
+    // Law 1: Documentary 35mm Telephoto FOV
+    const camera = new THREE.PerspectiveCamera(35, W / H, 0.1, 80);
+
+    // Law 2: CRT Noir 3-Point Lighting + Mandatory Hemisphere Bounce Fill
+    scene.add(new THREE.HemisphereLight(0x2d4e63, 0x0b080c, 0.95));
+    const cyanRim = new THREE.DirectionalLight(0x22d3ee, 2.2);
+    cyanRim.position.set(-7, 5, 4);
+    scene.add(cyanRim);
+    const crimsonRim = new THREE.DirectionalLight(0xdc2626, 2.4);
+    crimsonRim.position.set(7, 4, 2);
+    scene.add(crimsonRim);
+    const amberKey = new THREE.PointLight(0xf59e0b, 1.7, 22, 1.5);
+    amberKey.position.set(0, 6.5, 4.5);
+    scene.add(amberKey);
+
+    // Grounded Matte Obsidian Floor
+    const floor = new THREE.Mesh(
+      new THREE.PlaneGeometry(44, 60),
+      new THREE.MeshStandardMaterial({ color: 0x0b0d12, roughness: 0.74, metalness: 0.28 })
+    );
+    floor.rotation.x = -Math.PI / 2;
+    scene.add(floor);
+    const grid = new THREE.GridHelper(36, 36, 0x1e293b, 0x11151f);
+    grid.position.y = 0.005;
+    scene.add(grid);
+
+    // Seeded Dust Motes
+    const rng = mulberry32(90210);
+    const dustCount = 110;
+    const dustBase = new Float32Array(dustCount * 3);
+    const dustPos = new Float32Array(dustCount * 3);
+    for (let i = 0; i < dustCount; i++) {
+      dustBase[i * 3] = (rng() - 0.5) * 14;
+      dustBase[i * 3 + 1] = 0.3 + rng() * 5.0;
+      dustBase[i * 3 + 2] = (rng() - 0.5) * 18;
+    }
+    const dustGeo = new THREE.BufferGeometry();
+    dustGeo.setAttribute("position", new THREE.BufferAttribute(dustPos, 3));
+    scene.add(new THREE.Points(dustGeo, new THREE.PointsMaterial({ color: 0x94a3b8, size: 0.055, transparent: true, opacity: 0.42, depthWrite: false })));
+
+    // =========================================================================
+    // GROUP VAULT (Beats 1, 5, 7): 3D Noir Vault Behind Alpha A-Roll
+    // =========================================================================
+    const groupVault = new THREE.Group();
+    scene.add(groupVault);
+    const archMat = new THREE.MeshStandardMaterial({ color: 0x11151f, roughness: 0.72, metalness: 0.34 });
+    for (let i = 0; i < 6; i++) {
+      const z = -2.2 - i * 2.4;
+      for (const sx of [-3.4, 3.4]) {
+        const col = new THREE.Mesh(new THREE.BoxGeometry(0.42, 6.2, 0.42), archMat);
+        col.position.set(sx, 3.1, z);
+        groupVault.add(col);
+      }
+      const beam = new THREE.Mesh(new THREE.BoxGeometry(7.24, 0.32, 0.42), archMat);
+      beam.position.set(0, 6.05, z);
+      groupVault.add(beam);
+    }
+    const slabL = new THREE.Mesh(
+      new THREE.BoxGeometry(1.35, 2.1, 0.08),
+      new THREE.MeshStandardMaterial({ color: 0x22d3ee, emissive: 0x083344, emissiveIntensity: 0.9, roughness: 0.48, transparent: true, opacity: 0.76 })
+    );
+    slabL.position.set(-2.65, 2.45, -3.4);
+    groupVault.add(slabL);
+    const slabR = new THREE.Mesh(
+      new THREE.BoxGeometry(1.35, 2.1, 0.08),
+      new THREE.MeshStandardMaterial({ color: 0xdc2626, emissive: 0x450a0a, emissiveIntensity: 1.0, roughness: 0.48, transparent: true, opacity: 0.80 })
+    );
+    slabR.position.set(2.65, 2.45, -3.4);
+    groupVault.add(slabR);
+
+    // =========================================================================
+    // GROUP AUDIO CHAMBER (Beat 3: 15.16 – 23.12s English Quote)
+    // =========================================================================
+    const groupAudio = new THREE.Group();
+    scene.add(groupAudio);
+    const eqBars = [];
+    for (let i = 0; i < 15; i++) {
+      const isCenter = Math.abs(i - 7) <= 2;
+      const mat = new THREE.MeshStandardMaterial({
+        color: isCenter ? 0xdc2626 : 0x22d3ee,
+        emissive: isCenter ? 0x7f1d1d : 0x083344,
+        emissiveIntensity: 1.25,
+        roughness: 0.55,
+        metalness: 0.32,
+      });
+      const mesh = new THREE.Mesh(new THREE.BoxGeometry(0.26, 1.0, 0.26), mat);
+      mesh.position.set((i - 7) * 0.46, 0.5, -1.8);
+      groupAudio.add(mesh);
+      eqBars.push({ mesh, phase: i * 0.65, speed: 4.5 + (i % 4) * 1.4 });
+    }
+
+    // =========================================================================
+    // GROUP MONOLITHS (Beat 4: 23.12 – 27.84s — 180+ Days vs 4 Days)
+    // =========================================================================
+    const groupScale = new THREE.Group();
+    scene.add(groupScale);
+    const barOld = new THREE.Mesh(
+      new THREE.BoxGeometry(1.45, 1.0, 1.45),
+      new THREE.MeshStandardMaterial({ color: 0x334155, emissive: 0x0f172a, emissiveIntensity: 0.55, roughness: 0.66, metalness: 0.30 })
+    );
+    barOld.position.set(-1.75, 0.01, 0);
+    groupScale.add(barOld);
+
+    const barNew = new THREE.Mesh(
+      new THREE.BoxGeometry(1.45, 1.0, 1.45),
+      new THREE.MeshStandardMaterial({ color: 0xb91c1c, emissive: 0x450a0a, emissiveIntensity: 0.75, roughness: 0.58, metalness: 0.32 })
+    );
+    barNew.position.set(1.75, 0.01, 0);
+    groupScale.add(barNew);
+
+    // =========================================================================
+    // Exact Card Centers for Beats 2 & 6 (desk-surface offset = -260, -160; viewport center = 320, 180)
+    //   relX = left + width/2 - 580,  relY = top + height/2 - 340
+    // =========================================================================
+    const cardCenters = [
+      { x: 160 + 122 - 580, y: 200 + 59 - 340 },  // doc-1: (-298, -81)
+      { x: 480 + 124 - 580, y: 260 + 60 - 340 },  // doc-2: (+24, -20)
+      { x: 810 + 123 - 580, y: 190 + 59 - 340 },  // doc-3: (+353, -91)
+      { x: 220 + 128 - 580, y: 480 + 60 - 340 },  // doc-4: (-232, +200)
+      { x: 600 + 128 - 580, y: 460 + 60 - 340 },  // doc-5: (+148, +180)
+    ];
+
+    const trackBeat2 = [
+      { t: C1, cx: -120, cy: -50, zoom: 0.88, rotX: 28, rotY: -5 },
+      { t: 6.25, cx: cardCenters[0].x, cy: cardCenters[0].y, zoom: 1.32, rotX: 13, rotY: -2, mode: "easeOut" },
+      { t: 8.80, cx: cardCenters[0].x, cy: cardCenters[0].y, zoom: 1.32, rotX: 13, rotY: -2, mode: "hold" },
+      { t: 10.20, cx: cardCenters[1].x, cy: cardCenters[1].y, zoom: 1.34, rotX: 11, rotY: 1, mode: "spline" },
+      { t: 11.90, cx: cardCenters[1].x, cy: cardCenters[1].y, zoom: 1.34, rotX: 11, rotY: 1, mode: "hold" },
+      { t: 13.30, cx: cardCenters[2].x, cy: cardCenters[2].y, zoom: 1.32, rotX: 10, rotY: 3, mode: "arc" },
+      { t: C2, cx: cardCenters[2].x, cy: cardCenters[2].y, zoom: 1.32, rotX: 10, rotY: 3, mode: "hold" },
+    ];
+
+    const trackBeat6 = [
+      { t: C5, cx: -80, cy: 190, zoom: 0.92, rotX: 24, rotY: -4 },
+      { t: 35.50, cx: cardCenters[3].x, cy: cardCenters[3].y, zoom: 1.32, rotX: 12, rotY: -2, mode: "easeOut" },
+      { t: 38.60, cx: cardCenters[3].x, cy: cardCenters[3].y, zoom: 1.32, rotX: 12, rotY: -2, mode: "hold" },
+      { t: 39.65, cx: cardCenters[4].x, cy: cardCenters[4].y, zoom: 1.35, rotX: 10, rotY: 2, mode: "arc" },
+      { t: C6, cx: cardCenters[4].x, cy: cardCenters[4].y, zoom: 1.35, rotX: 10, rotY: 2, mode: "hold" },
+    ];
+
+    // DOM refs
+    const deskScene = document.getElementById("desk-scene");
+    const stage25d = document.getElementById("stage-25d");
+    const world25d = document.getElementById("world-25d");
+    const vblurFe = document.getElementById("vblur-m3-fe");
+    const docs = [1, 2, 3, 4, 5].map((i) => document.getElementById(`doc-${i}`));
+    const pins = [1, 2, 3, 4, 5].map((i) => document.getElementById(`pin-${i}`));
+    const shadows = [1, 2, 3, 4, 5].map((i) => document.getElementById(`sh-${i}`));
+    const hls = [1, 2, 3, 4, 5].map((i) => document.getElementById(`hl-${i}`));
+    const arollWrap = document.getElementById("aroll-wrap");
+    const imgStand03 = document.getElementById("img-stand03");
+    const midText = document.getElementById("mid-backdrop-text");
+    const midLeft = document.getElementById("mid-left");
+    const midRight = document.getElementById("mid-right");
+    const quoteLayer = document.getElementById("quote-layer");
+    const qhl1 = document.getElementById("qhl-1");
+    const qhl2 = document.getElementById("qhl-2");
+    const lblOld = document.getElementById("lbl-old");
+    const lblNew = document.getElementById("lbl-new");
+    const grainCanvas = document.getElementById("grain");
+    const flash = document.getElementById("flash");
+    const black = document.getElementById("black");
+
+    const smoothstep = (e0, e1, v) => {
+      const x = Math.max(0, Math.min(1, (v - e0) / Math.max(1e-5, e1 - e0)));
+      return x * x * (3 - 2 * x);
+    };
+
+    const projVec = new THREE.Vector3();
+    function projectToDom(worldVec, el, opacity) {
+      if (opacity <= 0.01) {
+        el.style.opacity = "0";
+        return;
+      }
+      projVec.copy(worldVec).project(camera);
+      el.style.left = `${((projVec.x * 0.5 + 0.5) * W).toFixed(1)}px`;
+      el.style.top = `${((-projVec.y * 0.5 + 0.5) * H).toFixed(1)}px`;
+      el.style.opacity = opacity.toFixed(3);
+    }
+
+    let lastGrainStep = -1;
+
+    function renderAt(tRaw) {
+      const t = Math.max(0, Math.min(DURATION, Number(tRaw) || 0));
+
+      const step = Math.floor(t * 10);
+      if (step !== lastGrainStep) {
+        lastGrainStep = step;
+        drawDeterministicGrain(grainCanvas, step);
+      }
+
+      // Dust drift
+      const posAttr = dustGeo.attributes.position;
+      for (let i = 0; i < dustCount; i++) {
+        posAttr.array[i * 3] = dustBase[i * 3] + Math.sin(t * 0.45 + i) * 0.22;
+        posAttr.array[i * 3 + 1] = ((dustBase[i * 3 + 1] + t * 0.12) % 5.0) + 0.2;
+        posAttr.array[i * 3 + 2] = dustBase[i * 3 + 2];
+      }
+      posAttr.needsUpdate = true;
+
+      const inB1 = t < C1;
+      const inB2 = t >= C1 && t < C2;
+      const inB3 = t >= C2 && t < C3;
+      const inB4 = t >= C3 && t < C4;
+      const inB5 = t >= C4 && t < C5;
+      const inB6 = t >= C5 && t < C6;
+      const inB7 = t >= C6;
+
+      const inDesk = inB2 || inB6;
+      const inVault = inB1 || inB5 || inB7;
+
+      groupVault.visible = inVault;
+      groupAudio.visible = inB3;
+      groupScale.visible = inB4;
+      canvas.style.opacity = inDesk ? "0" : "1";
+      deskScene.style.opacity = inDesk ? "1" : "0";
+      midText.style.opacity = inVault ? "1" : "0";
+      imgStand03.style.opacity = inB7 ? "1" : "0";
+      quoteLayer.style.opacity = inB3 ? "1" : "0";
+      lblOld.style.opacity = "0";
+      lblNew.style.opacity = "0";
+
+      if (inVault) {
+        const d = microDrift(t, { ampX: 0.08, ampY: 0.05, ampRotZ: 0, freq: 0.36 });
+        if (inB1) {
+          midLeft.textContent = "JULY 2023";
+          midRight.textContent = "SEC RULE";
+          const p = SmoothEasing.easeInOut(t / C1);
+          camera.position.set(-0.22 + 0.44 * p + d.dx, 2.35 + d.dy, 7.2 - 0.55 * p);
+          camera.lookAt(0, 2.2, -5.5);
+          arollWrap.style.transform = `translate3d(${(-d.dx * 14).toFixed(1)}px, 0, 0) scale(${lerpLogZoom(1.0, 1.045, p).toFixed(4)})`;
+        } else if (inB5) {
+          midLeft.textContent = "DEC 24–25";
+          midRight.textContent = "DISCLOSED";
+          const p = SmoothEasing.easeInOut((t - C4) / (C5 - C4));
+          camera.position.set(0.24 - 0.48 * p + d.dx, 2.35 + d.dy, 7.1 - 0.55 * p);
+          camera.lookAt(0, 2.2, -5.5);
+          arollWrap.style.transform = `translate3d(${(-d.dx * 14).toFixed(1)}px, 0, 0) scale(${lerpLogZoom(1.01, 1.05, p).toFixed(4)})`;
+        } else {
+          // Beat 7: Intentional Cut Zoom-In on STAND_03 + FINANCIAL TIMES · FBI
+          midLeft.textContent = "FINANCIAL TIMES";
+          midRight.textContent = "U.S. FBI";
+          const p = SmoothEasing.easeOut(Math.min(1, (t - C6) / 1.4));
+          camera.position.set(0.12 + d.dx * 0.6, 2.38 + d.dy * 0.6, 5.5 - 0.32 * p);
+          camera.lookAt(0, 2.25, -5.5);
+          arollWrap.style.transform = `translate3d(${(-d.dx * 10).toFixed(1)}px, 0, 0) scale(${lerpLogZoom(1.11, 1.07, p).toFixed(4)})`;
+        }
+        slabL.rotation.y = 0.28 + Math.sin(t * 0.7) * 0.16;
+        slabR.rotation.y = -0.28 - Math.sin(t * 0.7 + 1.0) * 0.16;
+        slabL.position.y = 2.45 + Math.sin(t * 1.1) * 0.12;
+        slabR.position.y = 2.45 + Math.cos(t * 1.1) * 0.12;
+        renderer.render(scene, camera);
+      } else if (inDesk) {
+        const activeTrack = inB2 ? trackBeat2 : trackBeat6;
+        const cam = evaluateCameraTrack(activeTrack, t, { viewWidth: W, holdMicroDrift: true });
+        // Continuous 3D orbital camera float
+        const fl = microDrift(t, { ampX: 5.5, ampY: 4.0, ampRotZ: 0.42, freq: 0.55, seed: 73 });
+        const floatRx = Math.sin(t * 0.85) * 1.3;
+        const floatRy = Math.cos(t * 0.72) * 1.55;
+        const tz = (cam.zoom - 1.0) * 380;
+        world25d.style.transform =
+          `translate3d(${(-cam.cx + fl.dx).toFixed(2)}px, ${(-cam.cy + fl.dy).toFixed(2)}px, ${tz.toFixed(1)}px) ` +
+          `rotateX(${(cam.rotX + floatRx).toFixed(2)}deg) rotateY(${(cam.rotY + floatRy).toFixed(2)}deg) rotateZ(${fl.dRotZ.toFixed(2)}deg)`;
+
+        const vb = computeCameraVelocityBlur(activeTrack, t, { fps: 24, viewWidth: W, minBlurPx: 1.4, maxBlurPx: 7 });
+        if (vb.active) {
+          vblurFe.setAttribute("stdDeviation", `${vb.blurX} ${vb.blurY}`);
+          stage25d.style.filter = "url(#vblur-m3)";
+        } else {
+          stage25d.style.filter = "";
+        }
+
+        const pinStarts = [5.75, 9.70, 12.80, 35.05, 39.25];
+        for (let i = 0; i < 5; i++) {
+          const dist = Math.hypot(cardCenters[i].x - cam.cx, cardCenters[i].y - cam.cy);
+          const blurPx = smoothstep(95, 290, dist) * 4.2;
+          docs[i].style.setProperty("--dof", `${blurPx.toFixed(2)}px`);
+          const pinS = springAnim(t, pinStarts[i], [0.2, 1.0], SPRING_PRESETS.pinBounce);
+          pins[i].style.transform = `translateZ(26px) scale(${Math.max(0, pinS).toFixed(3)})`;
+          const shY = springAnim(t, pinStarts[i], [18, 0], SPRING_PRESETS.shadowLag);
+          shadows[i].style.transform = `translate3d(0, ${shY.toFixed(1)}px, 2px)`;
+          const hlP = anim(t, [pinStarts[i] + 0.20, pinStarts[i] + 0.85], [0, 1], SmoothEasing.easeOut);
+          hls[i].style.transform = `scaleX(${hlP.toFixed(3)})`;
+        }
+      } else if (inB3) {
+        const dt = t - C2;
+        const p = SmoothEasing.easeInOut(dt / (C3 - C2));
+        const d = microDrift(t, { ampX: 0.08, ampY: 0.05, ampRotZ: 0, freq: 0.4 });
+        camera.position.set(-1.1 + 2.2 * p + d.dx, 2.2 + d.dy, 8.8 - 1.2 * p);
+        camera.lookAt(0, 1.35, -1.8);
+
+        for (const b of eqBars) {
+          const h = 0.45 + Math.abs(Math.sin(t * b.speed + b.phase)) * 1.95;
+          b.mesh.scale.y = h;
+          b.mesh.position.y = h * 0.5;
+        }
+        qhl1.style.transform = `scaleX(${anim(t, [18.84, 19.75], [0, 1], SmoothEasing.easeOut).toFixed(3)})`;
+        qhl2.style.transform = `scaleX(${anim(t, [22.08, 22.90], [0, 1], SmoothEasing.easeOut).toFixed(3)})`;
+        renderer.render(scene, camera);
+      } else if (inB4) {
+        const dt = t - C3;
+        const pCam = SmoothEasing.easeInOut(Math.min(1, dt / (C4 - C3)));
+        const zf = lerpLogZoom(1.16, 0.92, pCam);
+        camera.position.set(-1.3 + 2.2 * pCam, 2.6 + 1.3 * pCam, 11.4 / zf);
+        camera.lookAt(0, 1.95 + 0.25 * pCam, 0);
+
+        const hOld = Math.max(0.02, springAnim(t, C3 + 0.18, [0.02, 3.55], SPRING_PRESETS.cardSettle));
+        const hNew = Math.max(0.02, springAnim(t, C3 + 1.10, [0.02, 0.82], SPRING_PRESETS.cardSettle));
+        barOld.scale.y = hOld;
+        barOld.position.y = hOld * 0.5;
+        barNew.scale.y = hNew;
+        barNew.position.y = hNew * 0.5;
+
+        projectToDom(new THREE.Vector3(-1.75, hOld + 0.22, 0), lblOld, anim(t, [C3 + 0.35, C3 + 0.8], [0, 1], SmoothEasing.easeOut));
+        projectToDom(new THREE.Vector3(1.75, hNew + 0.22, 0), lblNew, anim(t, [C3 + 1.25, C3 + 1.7], [0, 1], SmoothEasing.easeOut));
+        renderer.render(scene, camera);
+      }
+
+      // Restrained crimson flash on Beat 4 impact & Beat 7 FBI climax cut
+      const f1 = Math.max(0, 1 - Math.abs(t - C3) / 0.12) * 0.22;
+      const f2 = Math.max(0, 1 - Math.abs(t - C6) / 0.12) * 0.28;
+      flash.style.opacity = Math.max(f1, f2).toFixed(3);
+
+      const fadeIn = t < 0.30 ? 1 - SmoothEasing.easeOut(t / 0.30) : 0;
+      const fadeOut = t > DURATION - 0.50 ? SmoothEasing.easeIn((t - (DURATION - 0.50)) / 0.50) : 0;
+      black.style.opacity = Math.max(fadeIn, fadeOut).toFixed(3);
+    }
+
+    let curTime = 0;
+    const timeline = {
+      duration: () => DURATION,
+      totalDuration: () => DURATION,
+      time: (v) => { if (typeof v === "number") { curTime = v; renderAt(v); } return curTime; },
+      progress: (p) => { if (typeof p === "number") { curTime = p * DURATION; renderAt(curTime); } return curTime / DURATION; },
+      seek: (t) => { curTime = t; renderAt(t); return timeline; },
+      pause: () => timeline,
+      paused: () => true,
+    };
+    window.__timelines = window.__timelines || {};
+    window.__timelines["train-r1-blind-120-165"] = timeline;
+    window.__hf = window.__hf || {};
+    window.__hf.seek = (t) => timeline.seek(t);
+    window.addEventListener("hf-seek", (event) => renderAt(event.detail?.time ?? 0));
+    renderAt(window.__hfThreeTime || 0);
+  </script>
+</body>
+</html>

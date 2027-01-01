@@ -1,0 +1,770 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <link rel="icon" href="data:," />
+  <title>PROPAGANDA — Flow CLI 2.5D + Layered SVG Test</title>
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html, body {
+      width: 640px;
+      height: 360px;
+      overflow: hidden;
+      background: #0A0B0E;
+      color: #F4F1EA;
+      font-family: "Inter", "Segoe UI", system-ui, -apple-system, sans-serif;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    #viewport {
+      position: relative;
+      width: 640px;
+      height: 360px;
+      overflow: hidden;
+      background: #0A0B0E;
+    }
+
+    #root {
+      position: relative;
+      width: 1920px;
+      height: 1080px;
+      overflow: hidden;
+      background: #0A0B0E;
+      transform-origin: 0 0;
+      transform: scale(0.33333333);
+    }
+
+    .scene {
+      position: absolute;
+      inset: 0;
+      width: 1920px;
+      height: 1080px;
+      overflow: hidden;
+      opacity: 0;
+      pointer-events: none;
+    }
+
+    /* ===== SCENE 1: 2.5D HERO-FIRST DIORAMA ===== */
+    #scene1-stage {
+      position: absolute;
+      inset: 0;
+      perspective: 1400px;
+      perspective-origin: 50% 50%;
+      overflow: hidden;
+    }
+
+    #scene1-world {
+      position: absolute;
+      inset: 0;
+      transform-style: preserve-3d;
+      will-change: transform;
+    }
+
+    .hero-layer {
+      position: absolute;
+      inset: 0;
+      width: 1920px;
+      height: 1080px;
+      transform-style: preserve-3d;
+      will-change: transform, opacity, filter;
+    }
+
+    .hero-layer img {
+      position: absolute;
+      inset: 0;
+      width: 1920px;
+      height: 1080px;
+      object-fit: cover;
+      display: block;
+    }
+
+    #scene1-overlay {
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+    }
+
+    /* Clean editorial callout pills (NO clutter, Cardless Cinema) */
+    .callout {
+      position: absolute;
+      transform: translate(-50%, -100%);
+      opacity: 0;
+      white-space: nowrap;
+      pointer-events: none;
+    }
+
+    .callout-eyebrow {
+      font-family: "JetBrains Mono", "Consolas", monospace;
+      font-size: 16px;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      color: #F5A623;
+      margin-bottom: 4px;
+      text-shadow: 0 2px 12px rgba(0, 0, 0, 0.9);
+    }
+
+    .callout-title {
+      font-size: 36px;
+      font-weight: 800;
+      letter-spacing: -0.02em;
+      color: #F7F4EC;
+      text-shadow: 0 4px 20px rgba(0, 0, 0, 0.95);
+    }
+
+    .callout-bar {
+      height: 3px;
+      width: 72px;
+      background: linear-gradient(90deg, #F5A623, rgba(245, 166, 35, 0));
+      margin-top: 8px;
+    }
+
+    .callout-cyan .callout-eyebrow { color: #38BDF8; }
+    .callout-cyan .callout-bar {
+      background: linear-gradient(90deg, #38BDF8, rgba(56, 189, 248, 0));
+    }
+
+    .editorial-header {
+      position: absolute;
+      top: 72px;
+      left: 96px;
+      z-index: 20;
+      opacity: 0;
+    }
+
+    .editorial-eyebrow {
+      font-family: "JetBrains Mono", "Consolas", monospace;
+      font-size: 18px;
+      letter-spacing: 0.24em;
+      text-transform: uppercase;
+      color: #F5A623;
+      margin-bottom: 10px;
+      text-shadow: 0 2px 14px rgba(0, 0, 0, 0.9);
+    }
+
+    .editorial-title {
+      font-size: 58px;
+      font-weight: 900;
+      letter-spacing: -0.03em;
+      line-height: 1.04;
+      color: #F8F5EE;
+      text-shadow: 0 6px 28px rgba(0, 0, 0, 0.95);
+    }
+
+    /* ===== SCENE 2: LAYERED VECTOR NETWORK MAP ===== */
+    #scene2-camera {
+      position: absolute;
+      inset: 0;
+      width: 1920px;
+      height: 1080px;
+      transform-origin: 50% 50%;
+      will-change: transform;
+    }
+
+    #network-svg {
+      width: 1920px;
+      height: 1080px;
+      display: block;
+    }
+
+    .map-label {
+      font-family: "JetBrains Mono", "Consolas", monospace;
+      font-size: 16px;
+      font-weight: 700;
+      letter-spacing: 0.16em;
+      fill: #F4F1EA;
+      opacity: 0;
+    }
+
+    .map-sublabel {
+      font-family: "Inter", "Segoe UI", sans-serif;
+      font-size: 13px;
+      font-weight: 600;
+      letter-spacing: 0.08em;
+      fill: #F5A623;
+      opacity: 0;
+    }
+
+    .map-sublabel.cyan { fill: #40EFFF; }
+
+    #scene2-verdict {
+      position: absolute;
+      bottom: 84px;
+      left: 96px;
+      z-index: 20;
+      opacity: 0;
+    }
+
+    #verdict-number {
+      font-size: 74px;
+      font-weight: 900;
+      letter-spacing: -0.03em;
+      color: #F5A623;
+      line-height: 1;
+      text-shadow: 0 6px 32px rgba(245, 166, 35, 0.35), 0 4px 20px rgba(0, 0, 0, 0.95);
+    }
+
+    #verdict-caption {
+      font-family: "JetBrains Mono", "Consolas", monospace;
+      font-size: 18px;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      color: rgba(244, 241, 234, 0.85);
+      margin-top: 10px;
+    }
+
+    /* ===== GLOBAL ATMOSPHERE ===== */
+    #vignette {
+      position: absolute;
+      inset: 0;
+      background: radial-gradient(ellipse at 50% 50%, rgba(0, 0, 0, 0) 52%, rgba(4, 5, 8, 0.72) 100%);
+      pointer-events: none;
+      z-index: 40;
+    }
+
+    #grain-canvas {
+      position: absolute;
+      inset: 0;
+      width: 1920px;
+      height: 1080px;
+      opacity: 0.055;
+      mix-blend-mode: overlay;
+      pointer-events: none;
+      z-index: 45;
+    }
+
+    #flash-cut {
+      position: absolute;
+      inset: 0;
+      background: #0A0B0E;
+      opacity: 0;
+      pointer-events: none;
+      z-index: 50;
+    }
+  </style>
+</head>
+<body>
+  <div id="viewport" data-composition-id="test_flow_pipeline" data-width="640" data-height="360" data-fps="30" data-duration="15">
+  <div id="root">
+
+    <!-- =========================================================
+         SCENE 1 (0.0s - 8.0s): HERO-FIRST 2.5D NOIR EVIDENCE DESK
+         Generated with `flow image t2i --model nano3` + `flow image layers`
+         ========================================================= -->
+    <div id="scene1" class="scene">
+      <div id="scene1-stage">
+        <div id="scene1-world">
+          <div id="s1-bg" class="hero-layer">
+            <img src="./assets/scene1/layers/layer_00_background.jpg" alt="" />
+          </div>
+          <div id="s1-lamp" class="hero-layer">
+            <img src="./assets/scene1/layers/layer_03_fg3.png" alt="" />
+          </div>
+          <div id="s1-certs" class="hero-layer">
+            <img src="./assets/scene1/layers/layer_04_fg4.png" alt="" />
+          </div>
+          <div id="s1-cube" class="hero-layer">
+            <img src="./assets/scene1/layers/layer_02_fg2.png" alt="" />
+          </div>
+          <div id="s1-dossier" class="hero-layer">
+            <img src="./assets/scene1/layers/layer_01_fg1.png" alt="" />
+          </div>
+
+          <!-- World-locked SVG leader lines anchored to auto-extracted centroids -->
+          <svg id="s1-leaders" viewBox="0 0 1920 1080" style="position:absolute;inset:0;width:1920px;height:1080px;pointer-events:none;transform:translateZ(95px);">
+            <!-- Dossier centroid (23.38%, 75.0%) = (449, 810) -->
+            <g id="leader-dossier" opacity="0">
+              <circle cx="449" cy="765" r="7" fill="#F5A623" />
+              <circle cx="449" cy="765" r="16" fill="none" stroke="#F5A623" stroke-width="2" opacity="0.55" />
+              <path id="leader-dossier-path" d="M 449 765 L 449 585 L 520 585" fill="none" stroke="#F5A623" stroke-width="2.5" />
+            </g>
+            <!-- Server Cube centroid (50.0%, 52.19%) = (960, 564) -->
+            <g id="leader-cube" opacity="0">
+              <circle cx="960" cy="540" r="7" fill="#38BDF8" />
+              <circle cx="960" cy="540" r="16" fill="none" stroke="#38BDF8" stroke-width="2" opacity="0.55" />
+              <path id="leader-cube-path" d="M 960 540 L 960 320 L 1030 320" fill="none" stroke="#38BDF8" stroke-width="2.5" />
+            </g>
+            <!-- Certificates centroid (75.83%, 75.95%) = (1456, 820) -->
+            <g id="leader-certs" opacity="0">
+              <circle cx="1456" cy="790" r="7" fill="#F5A623" />
+              <circle cx="1456" cy="790" r="16" fill="none" stroke="#F5A623" stroke-width="2" opacity="0.55" />
+              <path id="leader-certs-path" d="M 1456 790 L 1456 610 L 1380 610" fill="none" stroke="#F5A623" stroke-width="2.5" />
+            </g>
+          </svg>
+
+          <!-- World-locked clean callouts -->
+          <div id="callout-dossier" class="callout" style="left: 650px; top: 575px; transform: translate(0, -50%) translateZ(100px);">
+            <div class="callout-eyebrow">EVIDENCE FILE 01</div>
+            <div class="callout-title">14 SHELL ENTITIES</div>
+            <div class="callout-bar"></div>
+          </div>
+
+          <div id="callout-cube" class="callout callout-cyan" style="left: 1050px; top: 315px; transform: translate(0, -50%) translateZ(100px);">
+            <div class="callout-eyebrow">CORE LEDGER NODE</div>
+            <div class="callout-title">$4.2B ROUTED</div>
+            <div class="callout-bar"></div>
+          </div>
+
+          <div id="callout-certs" class="callout" style="left: 1020px; top: 605px; transform: translate(0, -50%) translateZ(100px);">
+            <div class="callout-eyebrow">BEARER INSTRUMENTS</div>
+            <div class="callout-title">UNTRACED SHARES</div>
+            <div class="callout-bar"></div>
+          </div>
+        </div>
+      </div>
+
+      <div id="scene1-overlay">
+        <div id="s1-header" class="editorial-header">
+          <div class="editorial-eyebrow">FORENSIC AUDIT</div>
+          <div class="editorial-title">THE SHADOW LEDGER</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- =========================================================
+         SCENE 2 (8.0s - 15.0s): LAYERED VECTOR NETWORK MAP
+         Generated with `flow image svg` (0 credits)
+         ========================================================= -->
+    <div id="scene2" class="scene">
+      <div id="scene2-camera">
+        <svg id="network-svg" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1376 774">
+          <defs>
+            <filter color-interpolation-filters="sRGB" filterUnits="userSpaceOnUse" height="140%" id="glow-amber" width="140%" x="-20%" y="-20%">
+              <feGaussianBlur in="SourceGraphic" result="blur" stdDeviation="4.5"/>
+              <feMerge><feMergeNode in="blur"/><feMergeNode in="SourceGraphic"/></feMerge>
+            </filter>
+            <filter color-interpolation-filters="sRGB" filterUnits="userSpaceOnUse" height="140%" id="glow-cyan" width="140%" x="-20%" y="-20%">
+              <feGaussianBlur in="SourceGraphic" result="blur" stdDeviation="4.5"/>
+              <feMerge><feMergeNode in="blur"/><feMergeNode in="SourceGraphic"/></feMerge>
+            </filter>
+            <filter color-interpolation-filters="sRGB" filterUnits="userSpaceOnUse" height="140%" id="node-glow-amber" width="140%" x="-20%" y="-20%">
+              <feGaussianBlur in="SourceGraphic" result="blurWide" stdDeviation="11"/>
+              <feGaussianBlur in="SourceGraphic" result="blurTight" stdDeviation="4"/>
+              <feMerge><feMergeNode in="blurWide"/><feMergeNode in="blurTight"/><feMergeNode in="SourceGraphic"/></feMerge>
+            </filter>
+            <filter color-interpolation-filters="sRGB" filterUnits="userSpaceOnUse" height="140%" id="node-glow-cyan" width="140%" x="-20%" y="-20%">
+              <feGaussianBlur in="SourceGraphic" result="blurWide" stdDeviation="11"/>
+              <feGaussianBlur in="SourceGraphic" result="blurTight" stdDeviation="4"/>
+              <feMerge><feMergeNode in="blurWide"/><feMergeNode in="blurTight"/><feMergeNode in="SourceGraphic"/></feMerge>
+            </filter>
+            <radialGradient cx="50%" cy="50%" id="halo-amber" r="50%">
+              <stop offset="0%" stop-color="#FFB830" stop-opacity="0.45"/>
+              <stop offset="45%" stop-color="#F5A623" stop-opacity="0.16"/>
+              <stop offset="100%" stop-color="#F5A623" stop-opacity="0"/>
+            </radialGradient>
+            <radialGradient cx="50%" cy="50%" id="halo-cyan" r="50%">
+              <stop offset="0%" stop-color="#40EFFF" stop-opacity="0.45"/>
+              <stop offset="45%" stop-color="#00E5FF" stop-opacity="0.16"/>
+              <stop offset="100%" stop-color="#00E5FF" stop-opacity="0"/>
+            </radialGradient>
+          </defs>
+
+          <g id="layer-base-map">
+            <rect fill="#0A0B0E" height="774" width="1376" x="0" y="0"/>
+            <image height="774" href="./assets/scene2/svg/596a1c4f-ffff-5ed6-aa6d-ef4b3aee3106.jpg" preserveAspectRatio="xMidYMid slice" width="1376" x="0" y="0"/>
+          </g>
+
+          <g id="layer-editorial-frame" opacity="0" pointer-events="none">
+            <rect fill="none" height="702" stroke="#1E2430" stroke-width="1" width="1304" x="36" y="36"/>
+            <path d="M 36,60 L 36,36 L 60,36" fill="none" stroke="#364054" stroke-width="1.5"/>
+            <path d="M 1316,36 L 1340,36 L 1340,60" fill="none" stroke="#364054" stroke-width="1.5"/>
+            <path d="M 36,714 L 36,738 L 60,738" fill="none" stroke="#364054" stroke-width="1.5"/>
+            <path d="M 1316,738 L 1340,738 L 1340,714" fill="none" stroke="#364054" stroke-width="1.5"/>
+            <line stroke="#2D3546" stroke-width="1.2" x1="36" x2="48" y1="438" y2="438"/>
+            <line stroke="#2D3546" stroke-width="1.2" x1="1328" x2="1340" y1="438" y2="438"/>
+            <line stroke="#2D3546" stroke-width="1.2" x1="664" x2="664" y1="36" y2="48"/>
+            <line stroke="#2D3546" stroke-width="1.2" x1="664" x2="664" y1="726" y2="738"/>
+          </g>
+
+          <g id="layer-flow-arcs">
+            <g id="arc-na-eu" data-start="0.85">
+              <path class="arc-draw" d="M 392,308 Q 528,176 664,254" fill="none" filter="url(#glow-amber)" opacity="0.32" stroke="#F5A623" stroke-width="5"/>
+              <path class="arc-draw" d="M 392,308 Q 528,176 664,254" fill="none" stroke="#F5A623" stroke-linecap="round" stroke-width="2.4"/>
+              <path class="arc-dash" d="M 392,308 Q 528,176 664,254" fill="none" opacity="0" stroke="#FFD875" stroke-dasharray="5 12" stroke-width="1.2"/>
+              <polygon class="arc-arrow" fill="#FFD166" opacity="0" points="-7,-5 8,0 -7,5 -3,0" transform="translate(534, 229) rotate(-11)"/>
+            </g>
+            <g id="arc-eu-na" data-start="1.35">
+              <path class="arc-draw" d="M 664,254 Q 532,332 392,308" fill="none" filter="url(#glow-cyan)" opacity="0.24" stroke="#00E5FF" stroke-width="4"/>
+              <path class="arc-draw" d="M 664,254 Q 532,332 392,308" fill="none" opacity="0.88" stroke="#00E5FF" stroke-linecap="round" stroke-width="1.8"/>
+              <polygon class="arc-arrow" fill="#80F3FF" opacity="0" points="-6,-4.5 7,0 -6,4.5 -2.5,0" transform="translate(524, 306) rotate(169)"/>
+            </g>
+            <g id="arc-eu-ap" data-start="1.65">
+              <path class="arc-draw" d="M 664,254 Q 888,186 1076,396" fill="none" filter="url(#glow-cyan)" opacity="0.32" stroke="#00E5FF" stroke-width="5.5"/>
+              <path class="arc-draw" d="M 664,254 Q 888,186 1076,396" fill="none" stroke="#00E5FF" stroke-linecap="round" stroke-width="2.5"/>
+              <path class="arc-dash" d="M 664,254 Q 888,186 1076,396" fill="none" opacity="0" stroke="#A6F7FF" stroke-dasharray="6 14" stroke-width="1.2"/>
+              <polygon class="arc-arrow" fill="#80F3FF" opacity="0" points="-7,-5 8,0 -7,5 -3,0" transform="translate(888, 258) rotate(20)"/>
+            </g>
+            <g id="arc-ap-eu" data-start="2.20">
+              <path class="arc-draw" d="M 1076,396 Q 852,388 664,254" fill="none" filter="url(#glow-amber)" opacity="0.24" stroke="#F5A623" stroke-width="4"/>
+              <path class="arc-draw" d="M 1076,396 Q 852,388 664,254" fill="none" opacity="0.88" stroke="#F5A623" stroke-linecap="round" stroke-width="1.8"/>
+              <polygon class="arc-arrow" fill="#FFD166" opacity="0" points="-6,-4.5 7,0 -6,4.5 -2.5,0" transform="translate(862, 355) rotate(-160)"/>
+            </g>
+            <g id="arc-na-sa" data-start="1.15">
+              <path class="arc-draw" d="M 392,308 Q 372,432 472,536" fill="none" filter="url(#glow-cyan)" opacity="0.28" stroke="#00E5FF" stroke-width="4.5"/>
+              <path class="arc-draw" d="M 392,308 Q 372,432 472,536" fill="none" stroke="#00E5FF" stroke-linecap="round" stroke-width="2.2"/>
+              <polygon class="arc-arrow" fill="#80F3FF" opacity="0" points="-6.5,-4.5 7.5,0 -6.5,4.5 -2.5,0" transform="translate(402, 427) rotate(71)"/>
+            </g>
+            <g id="arc-sa-eu" data-start="1.95">
+              <path class="arc-draw" d="M 472,536 Q 524,368 664,254" fill="none" filter="url(#glow-amber)" opacity="0.28" stroke="#F5A623" stroke-width="4.5"/>
+              <path class="arc-draw" d="M 472,536 Q 524,368 664,254" fill="none" stroke="#F5A623" stroke-linecap="round" stroke-width="2.2"/>
+              <path class="arc-dash" d="M 472,536 Q 524,368 664,254" fill="none" opacity="0" stroke="#FFD875" stroke-dasharray="4 10" stroke-width="1.1"/>
+              <polygon class="arc-arrow" fill="#FFD166" opacity="0" points="-6.5,-4.5 7.5,0 -6.5,4.5 -2.5,0" transform="translate(546, 381) rotate(-55)"/>
+            </g>
+            <g id="arc-ap-sa" data-start="2.45">
+              <path class="arc-draw" d="M 1076,396 Q 782,584 472,536" fill="none" filter="url(#glow-amber)" opacity="0.26" stroke="#F5A623" stroke-width="5"/>
+              <path class="arc-draw" d="M 1076,396 Q 782,584 472,536" fill="none" opacity="0.92" stroke="#F5A623" stroke-linecap="round" stroke-width="2.1"/>
+              <path class="arc-dash" d="M 1076,396 Q 782,584 472,536" fill="none" opacity="0" stroke="#FFD875" stroke-dasharray="6 14" stroke-width="1.1"/>
+              <polygon class="arc-arrow" fill="#FFD166" opacity="0" points="-7,-5 8,0 -7,5 -3,0" transform="translate(778, 524) rotate(167)"/>
+            </g>
+          </g>
+
+          <g id="layer-hub-nodes">
+            <g id="node-na" transform="translate(392, 308)">
+              <g class="node-scale">
+                <circle cx="0" cy="0" fill="url(#halo-amber)" r="46"/>
+                <circle class="node-ring" cx="0" cy="0" fill="none" opacity="0.6" r="32" stroke="#F5A623" stroke-dasharray="3 5" stroke-width="1"/>
+                <circle cx="0" cy="0" fill="#0A0B0E" fill-opacity="0.78" filter="url(#node-glow-amber)" r="20" stroke="#F5A623" stroke-width="1.8"/>
+                <rect fill="none" height="20" stroke="#FFD166" stroke-width="1.5" transform="rotate(45)" width="20" x="-10" y="-10"/>
+                <circle cx="0" cy="0" fill="#FFE082" filter="url(#glow-amber)" r="6"/>
+                <circle cx="0" cy="0" fill="#FFFFFF" r="3"/>
+              </g>
+            </g>
+            <g id="node-eu" transform="translate(664, 254)">
+              <g class="node-scale">
+                <circle cx="0" cy="0" fill="url(#halo-cyan)" r="48"/>
+                <circle class="node-ring" cx="0" cy="0" fill="none" opacity="0.6" r="34" stroke="#00E5FF" stroke-dasharray="3 5" stroke-width="1"/>
+                <circle cx="0" cy="0" fill="#0A0B0E" fill-opacity="0.78" filter="url(#node-glow-cyan)" r="21" stroke="#00E5FF" stroke-width="1.8"/>
+                <polygon fill="none" points="0,-13 11.25,-6.5 11.25,6.5 0,13 -11.25,6.5 -11.25,-6.5" stroke="#80F3FF" stroke-width="1.5"/>
+                <circle cx="0" cy="0" fill="#80F3FF" filter="url(#glow-cyan)" r="6.5"/>
+                <circle cx="0" cy="0" fill="#FFFFFF" r="3.2"/>
+              </g>
+            </g>
+            <g id="node-sa" transform="translate(472, 536)">
+              <g class="node-scale">
+                <circle cx="0" cy="0" fill="url(#halo-cyan)" r="40"/>
+                <circle class="node-ring" cx="0" cy="0" fill="none" opacity="0.55" r="28" stroke="#00E5FF" stroke-dasharray="3 5" stroke-width="1"/>
+                <circle cx="0" cy="0" fill="#0A0B0E" fill-opacity="0.78" filter="url(#node-glow-cyan)" r="18" stroke="#00E5FF" stroke-width="1.7"/>
+                <rect fill="none" height="17" stroke="#80F3FF" stroke-width="1.4" transform="rotate(45)" width="17" x="-8.5" y="-8.5"/>
+                <circle cx="0" cy="0" fill="#80F3FF" filter="url(#glow-cyan)" r="5.5"/>
+                <circle cx="0" cy="0" fill="#FFFFFF" r="2.8"/>
+              </g>
+            </g>
+            <g id="node-ap" transform="translate(1076, 396)">
+              <g class="node-scale">
+                <circle cx="0" cy="0" fill="url(#halo-amber)" r="46"/>
+                <circle class="node-ring" cx="0" cy="0" fill="none" opacity="0.6" r="33" stroke="#F5A623" stroke-dasharray="3 5" stroke-width="1"/>
+                <circle cx="0" cy="0" fill="#0A0B0E" fill-opacity="0.78" filter="url(#node-glow-amber)" r="20.5" stroke="#F5A623" stroke-width="1.8"/>
+                <polygon fill="none" points="0,-12.5 10.8,-6.25 10.8,6.25 0,12.5 -10.8,6.25 -10.8,-6.25" stroke="#FFD166" stroke-width="1.5"/>
+                <circle cx="0" cy="0" fill="#FFE082" filter="url(#glow-amber)" r="6"/>
+                <circle cx="0" cy="0" fill="#FFFFFF" r="3"/>
+              </g>
+            </g>
+          </g>
+
+          <!-- Clean English node labels anchored to exact SVG coordinates -->
+          <g id="layer-labels">
+            <text id="lbl-na" class="map-label" x="392" y="256" text-anchor="middle">NEW YORK</text>
+            <text id="sub-na" class="map-sublabel" x="392" y="274" text-anchor="middle">ORIGIN · $1.8B</text>
+
+            <text id="lbl-eu" class="map-label" x="664" y="200" text-anchor="middle">ZURICH</text>
+            <text id="sub-eu" class="map-sublabel cyan" x="664" y="218" text-anchor="middle">CLEARING HUB</text>
+
+            <text id="lbl-sa" class="map-label" x="472" y="592" text-anchor="middle">OFFSHORE TRUST</text>
+            <text id="sub-sa" class="map-sublabel cyan" x="472" y="610" text-anchor="middle">SHELL ROUTING</text>
+
+            <text id="lbl-ap" class="map-label" x="1076" y="342" text-anchor="middle">SINGAPORE</text>
+            <text id="sub-ap" class="map-sublabel" x="1076" y="360" text-anchor="middle">FINAL VAULT</text>
+          </g>
+        </svg>
+      </div>
+
+      <div id="s2-header" class="editorial-header">
+        <div class="editorial-eyebrow">GLOBAL CORRIDORS</div>
+        <div class="editorial-title">FOLLOW THE WIRE</div>
+      </div>
+
+      <div id="scene2-verdict">
+        <div id="verdict-number">$0.00B</div>
+        <div id="verdict-caption">4 JURISDICTIONS · 7 ACTIVE CORRIDORS</div>
+      </div>
+    </div>
+
+    <div id="vignette"></div>
+    <canvas id="grain-canvas" width="480" height="270"></canvas>
+    <div id="flash-cut"></div>
+  </div>
+  </div>
+
+  <script type="module">
+    import {
+      SmoothEasing,
+      anim,
+      springAnim,
+      SPRING_PRESETS,
+      evaluateCameraTrack,
+      microDrift,
+    } from "./vendor/motion-engine/easing.js";
+
+    const clamp = (v, lo, hi) => Math.max(lo, Math.min(hi, v));
+    const lerp = (a, b, p) => a + (b - a) * p;
+    const smoothstep = (e0, e1, x) => {
+      const t = clamp((x - e0) / Math.max(1e-6, e1 - e0), 0, 1);
+      return t * t * (3 - 2 * t);
+    };
+
+    const scene1 = document.getElementById("scene1");
+    const scene2 = document.getElementById("scene2");
+    const s1World = document.getElementById("scene1-world");
+    const s1Header = document.getElementById("s1-header");
+    const s2Camera = document.getElementById("scene2-camera");
+    const s2Header = document.getElementById("s2-header");
+    const s2Verdict = document.getElementById("scene2-verdict");
+    const verdictNumber = document.getElementById("verdict-number");
+    const flashCut = document.getElementById("flash-cut");
+    const editorialFrame = document.getElementById("layer-editorial-frame");
+
+    // Scene 1 layers with auto-extracted centroids (pixels in 1920x1080) from layers_manifest.json + Z depth planes
+    const s1Layers = [
+      { id: "s1-bg",      el: document.getElementById("s1-bg"),      cx: 960,  cy: 540, z: -60, start: 0.00, isBg: true },
+      { id: "s1-lamp",    el: document.getElementById("s1-lamp"),    cx: 1528, cy: 345, z: 18,  start: 0.12, dropY: -45 },
+      { id: "s1-certs",   el: document.getElementById("s1-certs"),   cx: 1456, cy: 820, z: 36,  start: 0.38, dropY: 42 },
+      { id: "s1-cube",    el: document.getElementById("s1-cube"),    cx: 960,  cy: 564, z: 54,  start: 0.62, dropY: -50 },
+      { id: "s1-dossier", el: document.getElementById("s1-dossier"), cx: 449,  cy: 810, z: 76,  start: 0.24, dropY: 50 },
+    ];
+
+    const leaderDossier = document.getElementById("leader-dossier");
+    const leaderCube = document.getElementById("leader-cube");
+    const leaderCerts = document.getElementById("leader-certs");
+    const calloutDossier = document.getElementById("callout-dossier");
+    const calloutCube = document.getElementById("callout-cube");
+    const calloutCerts = document.getElementById("callout-certs");
+
+    // Precompute SVG path lengths for deterministic stroke-dashoffset draw-on
+    const arcGroups = Array.from(document.querySelectorAll("#layer-flow-arcs > g")).map((g) => {
+      const start = parseFloat(g.dataset.start || "0.8");
+      const drawPaths = Array.from(g.querySelectorAll(".arc-draw")).map((p) => {
+        const len = p.getTotalLength();
+        p.style.strokeDasharray = `${len}`;
+        p.style.strokeDashoffset = `${len}`;
+        return { el: p, len };
+      });
+      const dashPaths = Array.from(g.querySelectorAll(".arc-dash"));
+      const arrows = Array.from(g.querySelectorAll(".arc-arrow"));
+      return { g, start, drawPaths, dashPaths, arrows };
+    });
+
+    const mapNodes = [
+      { id: "node-na", lbl: "lbl-na", sub: "sub-na", start: 0.20 },
+      { id: "node-eu", lbl: "lbl-eu", sub: "sub-eu", start: 0.45 },
+      { id: "node-sa", lbl: "lbl-sa", sub: "sub-sa", start: 0.70 },
+      { id: "node-ap", lbl: "lbl-ap", sub: "sub-ap", start: 0.95 },
+    ].map((n) => ({
+      ...n,
+      scaleEl: document.querySelector(`#${n.id} .node-scale`),
+      ringEl: document.querySelector(`#${n.id} .node-ring`),
+      lblEl: document.getElementById(n.lbl),
+      subEl: document.getElementById(n.sub),
+    }));
+
+    // Scene 1 Camera Track in 1920x1080 pixel coordinates (motion-engine v2.0: Arc + Spline)
+    const s1CameraTrack = [
+      { t: 0.0, cx: 960,  cy: 560, zoom: 1.05, rotZ: 0.0,  mode: "easeInOut" },
+      { t: 1.6, cx: 960,  cy: 570, zoom: 1.10, rotZ: -0.3, mode: "easeInOut" },
+      { t: 3.0, cx: 590,  cy: 735, zoom: 1.44, rotZ: -0.9, mode: "arc" },
+      { t: 3.8, cx: 590,  cy: 735, zoom: 1.46, rotZ: -0.8, mode: "hold" },
+      { t: 5.1, cx: 970,  cy: 535, zoom: 1.42, rotZ: 0.4,  mode: "spline" },
+      { t: 6.5, cx: 1350, cy: 745, zoom: 1.40, rotZ: 0.9,  mode: "spline" },
+      { t: 8.0, cx: 980,  cy: 560, zoom: 1.12, rotZ: 0.0,  mode: "arc" },
+    ];
+
+    // Scene 2 Camera Track in 1920x1080 pixel coordinates (Van Wijk Arc over the layered SVG world map)
+    const s2CameraTrack = [
+      { t: 0.0, cx: 960,  cy: 540, zoom: 1.04, rotZ: 0.0, mode: "easeInOut" },
+      { t: 1.6, cx: 960,  cy: 540, zoom: 1.07, rotZ: 0.0, mode: "easeInOut" },
+      { t: 3.2, cx: 885,  cy: 430, zoom: 1.42, rotZ: 0.0, mode: "arc" },
+      { t: 4.9, cx: 1255, cy: 520, zoom: 1.38, rotZ: 0.0, mode: "spline" },
+      { t: 6.3, cx: 960,  cy: 540, zoom: 1.05, rotZ: 0.0, mode: "arc" },
+      { t: 7.0, cx: 960,  cy: 540, zoom: 1.07, rotZ: 0.0, mode: "easeInOut" },
+    ];
+
+    // Deterministic stepped 10fps film grain
+    const grainCanvas = document.getElementById("grain-canvas");
+    const gctx = grainCanvas.getContext("2d");
+    const gImg = gctx.createImageData(480, 270);
+    let lastGrainStep = -1;
+    function renderGrain(t) {
+      const step = Math.floor(t * 10);
+      if (step === lastGrainStep) return;
+      lastGrainStep = step;
+      let seed = (step * 2654435761) >>> 0;
+      const data = gImg.data;
+      for (let i = 0; i < data.length; i += 4) {
+        seed = (seed * 1664525 + 1013904223) >>> 0;
+        const v = (seed >>> 24) & 255;
+        data[i] = v;
+        data[i + 1] = v;
+        data[i + 2] = v;
+        data[i + 3] = 255;
+      }
+      gctx.putImageData(gImg, 0, 0);
+    }
+
+    function updateScene1(t) {
+      const cam = evaluateCameraTrack(s1CameraTrack, t, { viewWidth: 1920, rho: 1.05 });
+      const drift = microDrift(t, { ampX: 4.5, ampY: 3.2, ampRotZ: 0.25, freq: 0.35, seed: 11 });
+
+      const tx = (960 - cam.cx) + drift.dx;
+      const ty = (540 - cam.cy) + drift.dy;
+      const rotY = ((cam.cx - 960) / 1920) * -9.0 + Math.sin(t * 0.7) * 0.8;
+      const rotX = ((cam.cy - 540) / 1080) * 6.0 + Math.cos(t * 0.55) * 0.6;
+
+      s1World.style.transform =
+        `scale(${cam.zoom.toFixed(4)}) translate3d(${tx.toFixed(2)}px, ${ty.toFixed(2)}px, 0px) ` +
+        `rotateX(${rotX.toFixed(2)}deg) rotateY(${rotY.toFixed(2)}deg) rotateZ(${(cam.rotZ + drift.dRotZ).toFixed(2)}deg)`;
+
+      // Layer assembly + continuous distance-based optical DoF (Law 7)
+      const dofStrength = smoothstep(1.8, 2.8, t) * (1 - smoothstep(7.0, 7.8, t));
+      for (const layer of s1Layers) {
+        if (layer.isBg) {
+          const bgBlur = dofStrength * 2.2;
+          layer.el.style.transform = `translate3d(0px, 0px, ${layer.z}px) scale(1.06)`;
+          layer.el.style.opacity = "1";
+          layer.el.style.filter = bgBlur > 0.08 ? `blur(${bgBlur.toFixed(2)}px)` : "none";
+          continue;
+        }
+        const sp = springAnim(t, layer.start, [0, 1], SPRING_PRESETS.cardSettle);
+        const yOff = (1 - sp) * layer.dropY;
+        const sc = lerp(0.95, 1.0, sp);
+        const alpha = clamp((t - layer.start) / 0.28, 0, 1);
+
+        // Continuous Euclidean distance from camera focal point (pixels)
+        const dist = Math.hypot(layer.cx - cam.cx, layer.cy - cam.cy);
+        const blurPx = dofStrength * smoothstep(260, 820, dist) * 3.6;
+
+        layer.el.style.transform =
+          `translate3d(0px, ${yOff.toFixed(2)}px, ${layer.z}px) scale(${sc.toFixed(4)})`;
+        layer.el.style.opacity = alpha.toFixed(3);
+        layer.el.style.filter = blurPx > 0.08 ? `blur(${blurPx.toFixed(2)}px)` : "none";
+      }
+
+      // Header entrance & fade out when zooming in
+      const hIn = anim(t, [0.15, 0.75], [0, 1], SmoothEasing.easeOut);
+      const hOut = 1 - anim(t, [2.1, 2.7], [0, 1], SmoothEasing.easeIn);
+      s1Header.style.opacity = (hIn * hOut).toFixed(3);
+      s1Header.style.transform = `translateY(${((1 - hIn) * 18).toFixed(1)}px)`;
+
+      // Callout 1: Dossier (2.4s - 4.1s)
+      const c1 = anim(t, [2.4, 2.95], [0, 1], SmoothEasing.easeOut) * (1 - anim(t, [3.8, 4.2], [0, 1], SmoothEasing.easeIn));
+      leaderDossier.style.opacity = c1.toFixed(3);
+      calloutDossier.style.opacity = c1.toFixed(3);
+
+      // Callout 2: Server Cube (4.4s - 5.9s)
+      const c2 = anim(t, [4.4, 4.95], [0, 1], SmoothEasing.easeOut) * (1 - anim(t, [5.65, 6.05], [0, 1], SmoothEasing.easeIn));
+      leaderCube.style.opacity = c2.toFixed(3);
+      calloutCube.style.opacity = c2.toFixed(3);
+
+      // Callout 3: Stock Certificates (6.0s - 7.5s)
+      const c3 = anim(t, [6.0, 6.5], [0, 1], SmoothEasing.easeOut) * (1 - anim(t, [7.2, 7.65], [0, 1], SmoothEasing.easeIn));
+      leaderCerts.style.opacity = c3.toFixed(3);
+      calloutCerts.style.opacity = c3.toFixed(3);
+    }
+
+    function updateScene2(lt) {
+      const cam = evaluateCameraTrack(s2CameraTrack, lt, { viewWidth: 1920, rho: 1.05 });
+      const drift = microDrift(lt + 10, { ampX: 3.0, ampY: 2.2, ampRotZ: 0.12, freq: 0.32, seed: 29 });
+      const tx = (960 - cam.cx) + drift.dx;
+      const ty = (540 - cam.cy) + drift.dy;
+
+      s2Camera.style.transform =
+        `scale(${cam.zoom.toFixed(4)}) translate3d(${tx.toFixed(2)}px, ${ty.toFixed(2)}px, 0px)`;
+
+      // Editorial frame fade in
+      editorialFrame.setAttribute("opacity", anim(lt, [0.0, 0.65], [0, 0.6], SmoothEasing.easeOut).toFixed(3));
+
+      // Header
+      const hIn = anim(lt, [0.15, 0.75], [0, 1], SmoothEasing.easeOut);
+      const hOut = 1 - anim(lt, [2.2, 2.8], [0, 1], SmoothEasing.easeIn);
+      s2Header.style.opacity = (hIn * hOut).toFixed(3);
+      s2Header.style.transform = `translateY(${((1 - hIn) * 16).toFixed(1)}px)`;
+
+      // Hub nodes pop-in with pinBounce spring + slow dashed ring rotation
+      for (const n of mapNodes) {
+        const sp = springAnim(lt, n.start, [0, 1], SPRING_PRESETS.pinBounce);
+        const s = clamp(sp, 0, 1.25);
+        n.scaleEl.setAttribute("transform", `scale(${s.toFixed(3)})`);
+        n.ringEl.setAttribute("transform", `rotate(${(lt * 22).toFixed(1)})`);
+
+        const lblOp = anim(lt, [n.start + 0.15, n.start + 0.55], [0, 1], SmoothEasing.easeOut);
+        n.lblEl.style.opacity = lblOp.toFixed(3);
+        n.subEl.style.opacity = (lblOp * 0.92).toFixed(3);
+      }
+
+      // Flow arcs progressive draw-on + marching dashed pulses
+      for (const arc of arcGroups) {
+        const drawP = anim(lt, [arc.start, arc.start + 1.05], [0, 1], SmoothEasing.easeInOut);
+        for (const dp of arc.drawPaths) {
+          dp.el.style.strokeDashoffset = (dp.len * (1 - drawP)).toFixed(2);
+        }
+        const arrowOp = anim(lt, [arc.start + 0.55, arc.start + 0.95], [0, 1], SmoothEasing.easeOut);
+        for (const a of arc.arrows) {
+          a.setAttribute("opacity", arrowOp.toFixed(3));
+        }
+        const dashOp = anim(lt, [arc.start + 0.75, arc.start + 1.15], [0, 0.78], SmoothEasing.easeOut);
+        for (const d of arc.dashPaths) {
+          d.setAttribute("opacity", dashOp.toFixed(3));
+          d.style.strokeDashoffset = (-lt * 46).toFixed(1);
+        }
+      }
+
+      // Final Verdict Counter (5.2s - 7.0s)
+      const vOp = anim(lt, [5.2, 5.75], [0, 1], SmoothEasing.easeOut);
+      s2Verdict.style.opacity = vOp.toFixed(3);
+      s2Verdict.style.transform = `translateY(${((1 - vOp) * 20).toFixed(1)}px)`;
+      const countVal = anim(lt, [5.25, 6.45], [0, 4.20], SmoothEasing.easeOut);
+      verdictNumber.textContent = `$${countVal.toFixed(2)}B`;
+    }
+
+    function renderAt(t) {
+      renderGrain(t);
+      const cutT = 8.0;
+      const inScene1 = t < cutT;
+
+      scene1.style.opacity = inScene1 ? "1" : "0";
+      scene2.style.opacity = inScene1 ? "0" : "1";
+
+      // Clean dark dip around the cut (7.78s -> 8.24s)
+      const dipIn = anim(t, [7.78, 8.0], [0, 1], SmoothEasing.easeIn);
+      const dipOut = 1 - anim(t, [8.0, 8.24], [0, 1], SmoothEasing.easeOut);
+      flashCut.style.opacity = (t < 8.0 ? dipIn : dipOut).toFixed(3);
+
+      if (inScene1) {
+        updateScene1(t);
+      } else {
+        updateScene2(t - cutT);
+      }
+    }
+
+    // HyperFrames deterministic seek + window.__timelines contract
+    let curTime = 0;
+    const DURATION = 15;
+    const timeline = {
+      seek: (t) => { curTime = Number(t) || 0; renderAt(curTime); return timeline; },
+      time: (t) => { if (t === undefined) return curTime; return timeline.seek(t); },
+      progress: (p) => { if (p === undefined) return curTime / DURATION; return timeline.seek(p * DURATION); },
+      duration: () => DURATION,
+      totalDuration: () => DURATION,
+      pause: () => timeline,
+      play: () => timeline,
+      paused: () => true,
+    };
+
+    window.__timelines = window.__timelines || {};
+    window.__timelines["test_flow_pipeline"] = timeline;
+    window.__hf = window.__hf || {};
+    window.__hf.seek = (t) => timeline.seek(t);
+    window.__hfSeek = (t) => timeline.seek(t);
+
+    // Initial render at t=0
+    renderAt(0);
+  </script>
+</body>
+</html>

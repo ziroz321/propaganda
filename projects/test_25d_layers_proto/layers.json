@@ -1,0 +1,135 @@
+{
+  "canvas": {
+    "width": 2720,
+    "height": 1530,
+    "aspect": "16:9"
+  },
+  "duration_s": 8.0,
+  "layers": [
+    {
+      "id": "layer_00_background",
+      "file": "assets/layer_00_background.jpg",
+      "label": "Background (Desk & Window)",
+      "z": 0,
+      "depth": -140,
+      "enter_s": 0.0,
+      "is_background": true,
+      "bbox_px": [
+        0,
+        0,
+        2720,
+        1530
+      ],
+      "bbox_pct": {
+        "x": 0.0,
+        "y": 0.0,
+        "w": 100.0,
+        "h": 100.0
+      },
+      "centroid_pct": {
+        "x": 50.0,
+        "y": 50.0
+      }
+    },
+    {
+      "id": "layer_01_fg1",
+      "file": "assets/layer_01_fg1.png",
+      "label": "Linen Napkin",
+      "z": 1,
+      "depth": 20,
+      "enter_s": 0.9,
+      "is_background": false,
+      "bbox_px": [
+        1959,
+        619,
+        2556,
+        884
+      ],
+      "bbox_pct": {
+        "x": 72.02,
+        "y": 40.46,
+        "w": 21.95,
+        "h": 17.32
+      },
+      "centroid_pct": {
+        "x": 83.0,
+        "y": 49.12
+      }
+    },
+    {
+      "id": "layer_02_fg2",
+      "file": "assets/layer_02_fg2.png",
+      "label": "Open Notebook",
+      "z": 2,
+      "depth": 55,
+      "enter_s": 1.45,
+      "is_background": false,
+      "bbox_px": [
+        2191,
+        660,
+        2720,
+        928
+      ],
+      "bbox_pct": {
+        "x": 80.55,
+        "y": 43.14,
+        "w": 19.45,
+        "h": 17.52
+      },
+      "centroid_pct": {
+        "x": 90.28,
+        "y": 51.9
+      }
+    },
+    {
+      "id": "layer_03_fg3",
+      "file": "assets/layer_03_fg3.png",
+      "label": "Ceramic Saucer",
+      "z": 3,
+      "depth": 85,
+      "enter_s": 2.05,
+      "is_background": false,
+      "bbox_px": [
+        999,
+        856,
+        1724,
+        1203
+      ],
+      "bbox_pct": {
+        "x": 36.73,
+        "y": 55.95,
+        "w": 26.65,
+        "h": 22.68
+      },
+      "centroid_pct": {
+        "x": 50.06,
+        "y": 67.29
+      }
+    },
+    {
+      "id": "layer_04_fg4",
+      "file": "assets/layer_04_fg4.png",
+      "label": "Coffee Cup",
+      "z": 4,
+      "depth": 135,
+      "enter_s": 2.65,
+      "is_background": false,
+      "bbox_px": [
+        1120,
+        638,
+        1749,
+        1105
+      ],
+      "bbox_pct": {
+        "x": 41.18,
+        "y": 41.7,
+        "w": 23.12,
+        "h": 30.52
+      },
+      "centroid_pct": {
+        "x": 52.74,
+        "y": 56.96
+      }
+    }
+  ]
+}

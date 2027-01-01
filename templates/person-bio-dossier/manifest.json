@@ -1,0 +1,23 @@
+{
+  "id": "person-bio-dossier",
+  "name": "Person Bio Dossier",
+  "version": "1.0.0",
+  "category": "document_book",
+  "engine": "hyperframes",
+  "entryFile": "template.html",
+  "schemaFile": "schema.json",
+  "defaultConfigFile": "default.config.json",
+  "contactSheetPath": "preview/contact-sheet.png",
+  "supportsDynamicDuration": true,
+  "description": "Forensic 2.5D subject dossier card with portrait frame (or dark noir silhouette fallback), animated biometric scanline sweep, staggered metadata rows, and stamped verdict badge.",
+  "tags": [
+    "dossier",
+    "profile",
+    "biography",
+    "suspect",
+    "stamp",
+    "document",
+    "investigative",
+    "noir"
+  ]
+}

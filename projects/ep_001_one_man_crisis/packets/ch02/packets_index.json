@@ -1,0 +1,209 @@
+{
+  "chapterId": "CH02",
+  "durationSec": 168.89,
+  "packetCount": 20,
+  "nlpBackend": "spacy_en_core_web_sm",
+  "segmenterBackend": "pysbd",
+  "packets": [
+    {
+      "sceneId": "CH02_SC01",
+      "orderIndex": 0,
+      "isHook": true,
+      "startSec": 0.0,
+      "endSec": 5.04,
+      "durationSec": 5.04,
+      "rawTriggerCount": 1,
+      "specPath": "C:\\Users\\moh15\\propaganda\\projects\\ep_001_one_man_crisis\\packets\\ch02\\CH02_SC01\\scene_spec.json"
+    },
+    {
+      "sceneId": "CH02_SC02",
+      "orderIndex": 1,
+      "isHook": true,
+      "startSec": 5.04,
+      "endSec": 7.28,
+      "durationSec": 2.24,
+      "rawTriggerCount": 0,
+      "specPath": "C:\\Users\\moh15\\propaganda\\projects\\ep_001_one_man_crisis\\packets\\ch02\\CH02_SC02\\scene_spec.json"
+    },
+    {
+      "sceneId": "CH02_SC03",
+      "orderIndex": 2,
+      "isHook": true,
+      "startSec": 7.28,
+      "endSec": 17.2,
+      "durationSec": 9.92,
+      "rawTriggerCount": 4,
+      "specPath": "C:\\Users\\moh15\\propaganda\\projects\\ep_001_one_man_crisis\\packets\\ch02\\CH02_SC03\\scene_spec.json"
+    },
+    {
+      "sceneId": "CH02_SC04",
+      "orderIndex": 3,
+      "isHook": true,
+      "startSec": 17.2,
+      "endSec": 26.28,
+      "durationSec": 9.08,
+      "rawTriggerCount": 5,
+      "specPath": "C:\\Users\\moh15\\propaganda\\projects\\ep_001_one_man_crisis\\packets\\ch02\\CH02_SC04\\scene_spec.json"
+    },
+    {
+      "sceneId": "CH02_SC05",
+      "orderIndex": 4,
+      "isHook": true,
+      "startSec": 26.28,
+      "endSec": 31.6,
+      "durationSec": 5.32,
+      "rawTriggerCount": 1,
+      "specPath": "C:\\Users\\moh15\\propaganda\\projects\\ep_001_one_man_crisis\\packets\\ch02\\CH02_SC05\\scene_spec.json"
+    },
+    {
+      "sceneId": "CH02_SC06",
+      "orderIndex": 5,
+      "isHook": false,
+      "startSec": 31.6,
+      "endSec": 39.24,
+      "durationSec": 7.64,
+      "rawTriggerCount": 1,
+      "specPath": "C:\\Users\\moh15\\propaganda\\projects\\ep_001_one_man_crisis\\packets\\ch02\\CH02_SC06\\scene_spec.json"
+    },
+    {
+      "sceneId": "CH02_SC07",
+      "orderIndex": 6,
+      "isHook": false,
+      "startSec": 39.24,
+      "endSec": 47.86,
+      "durationSec": 8.62,
+      "rawTriggerCount": 3,
+      "specPath": "C:\\Users\\moh15\\propaganda\\projects\\ep_001_one_man_crisis\\packets\\ch02\\CH02_SC07\\scene_spec.json"
+    },
+    {
+      "sceneId": "CH02_SC08",
+      "orderIndex": 7,
+      "isHook": false,
+      "startSec": 47.86,
+      "endSec": 55.4,
+      "durationSec": 7.54,
+      "rawTriggerCount": 3,
+      "specPath": "C:\\Users\\moh15\\propaganda\\projects\\ep_001_one_man_crisis\\packets\\ch02\\CH02_SC08\\scene_spec.json"
+    },
+    {
+      "sceneId": "CH02_SC09",
+      "orderIndex": 8,
+      "isHook": false,
+      "startSec": 55.4,
+      "endSec": 64.9,
+      "durationSec": 9.5,
+      "rawTriggerCount": 0,
+      "specPath": "C:\\Users\\moh15\\propaganda\\projects\\ep_001_one_man_crisis\\packets\\ch02\\CH02_SC09\\scene_spec.json"
+    },
+    {
+      "sceneId": "CH02_SC10",
+      "orderIndex": 9,
+      "isHook": false,
+      "startSec": 64.9,
+      "endSec": 73.94,
+      "durationSec": 9.04,
+      "rawTriggerCount": 5,
+      "specPath": "C:\\Users\\moh15\\propaganda\\projects\\ep_001_one_man_crisis\\packets\\ch02\\CH02_SC10\\scene_spec.json"
+    },
+    {
+      "sceneId": "CH02_SC11",
+      "orderIndex": 10,
+      "isHook": false,
+      "startSec": 73.94,
+      "endSec": 88.3,
+      "durationSec": 14.36,
+      "rawTriggerCount": 9,
+      "specPath": "C:\\Users\\moh15\\propaganda\\projects\\ep_001_one_man_crisis\\packets\\ch02\\CH02_SC11\\scene_spec.json"
+    },
+    {
+      "sceneId": "CH02_SC12",
+      "orderIndex": 11,
+      "isHook": false,
+      "startSec": 88.3,
+      "endSec": 96.34,
+      "durationSec": 8.04,
+      "rawTriggerCount": 3,
+      "specPath": "C:\\Users\\moh15\\propaganda\\projects\\ep_001_one_man_crisis\\packets\\ch02\\CH02_SC12\\scene_spec.json"
+    },
+    {
+      "sceneId": "CH02_SC13",
+      "orderIndex": 12,
+      "isHook": false,
+      "startSec": 96.34,
+      "endSec": 105.0,
+      "durationSec": 8.66,
+      "rawTriggerCount": 4,
+      "specPath": "C:\\Users\\moh15\\propaganda\\projects\\ep_001_one_man_crisis\\packets\\ch02\\CH02_SC13\\scene_spec.json"
+    },
+    {
+      "sceneId": "CH02_SC14",
+      "orderIndex": 13,
+      "isHook": false,
+      "startSec": 105.0,
+      "endSec": 115.5,
+      "durationSec": 10.5,
+      "rawTriggerCount": 3,
+      "specPath": "C:\\Users\\moh15\\propaganda\\projects\\ep_001_one_man_crisis\\packets\\ch02\\CH02_SC14\\scene_spec.json"
+    },
+    {
+      "sceneId": "CH02_SC15",
+      "orderIndex": 14,
+      "isHook": false,
+      "startSec": 115.5,
+      "endSec": 126.44,
+      "durationSec": 10.94,
+      "rawTriggerCount": 3,
+      "specPath": "C:\\Users\\moh15\\propaganda\\projects\\ep_001_one_man_crisis\\packets\\ch02\\CH02_SC15\\scene_spec.json"
+    },
+    {
+      "sceneId": "CH02_SC16",
+      "orderIndex": 15,
+      "isHook": false,
+      "startSec": 126.44,
+      "endSec": 135.08,
+      "durationSec": 8.64,
+      "rawTriggerCount": 3,
+      "specPath": "C:\\Users\\moh15\\propaganda\\projects\\ep_001_one_man_crisis\\packets\\ch02\\CH02_SC16\\scene_spec.json"
+    },
+    {
+      "sceneId": "CH02_SC17",
+      "orderIndex": 16,
+      "isHook": false,
+      "startSec": 135.08,
+      "endSec": 144.4,
+      "durationSec": 9.32,
+      "rawTriggerCount": 2,
+      "specPath": "C:\\Users\\moh15\\propaganda\\projects\\ep_001_one_man_crisis\\packets\\ch02\\CH02_SC17\\scene_spec.json"
+    },
+    {
+      "sceneId": "CH02_SC18",
+      "orderIndex": 17,
+      "isHook": false,
+      "startSec": 144.4,
+      "endSec": 150.32,
+      "durationSec": 5.92,
+      "rawTriggerCount": 4,
+      "specPath": "C:\\Users\\moh15\\propaganda\\projects\\ep_001_one_man_crisis\\packets\\ch02\\CH02_SC18\\scene_spec.json"
+    },
+    {
+      "sceneId": "CH02_SC19",
+      "orderIndex": 18,
+      "isHook": false,
+      "startSec": 150.32,
+      "endSec": 161.72,
+      "durationSec": 11.4,
+      "rawTriggerCount": 7,
+      "specPath": "C:\\Users\\moh15\\propaganda\\projects\\ep_001_one_man_crisis\\packets\\ch02\\CH02_SC19\\scene_spec.json"
+    },
+    {
+      "sceneId": "CH02_SC20",
+      "orderIndex": 19,
+      "isHook": false,
+      "startSec": 161.72,
+      "endSec": 168.89,
+      "durationSec": 7.17,
+      "rawTriggerCount": 2,
+      "specPath": "C:\\Users\\moh15\\propaganda\\projects\\ep_001_one_man_crisis\\packets\\ch02\\CH02_SC20\\scene_spec.json"
+    }
+  ]
+}

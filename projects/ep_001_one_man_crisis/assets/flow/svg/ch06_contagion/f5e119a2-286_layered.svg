@@ -1,0 +1,187 @@
+<svg xmlns="http://www.w3.org/2000/svg" height="900" viewBox="0 0 1600 900" width="1600">
+  <defs>
+    
+    <filter filterUnits="userSpaceOnUse" height="140%" id="glow-intense" width="140%" x="-20%" y="-20%">
+      <feGaussianBlur in="SourceGraphic" result="blur1" stdDeviation="6"/>
+      <feGaussianBlur in="SourceGraphic" result="blur2" stdDeviation="14"/>
+      <feMerge>
+        <feMergeNode in="blur2"/>
+        <feMergeNode in="blur1"/>
+        <feMergeNode in="SourceGraphic"/>
+      </feMerge>
+    </filter>
+
+    <filter filterUnits="userSpaceOnUse" height="140%" id="glow-soft" width="140%" x="-20%" y="-20%">
+      <feGaussianBlur in="SourceGraphic" result="blur" stdDeviation="3.5"/>
+      <feMerge>
+        <feMergeNode in="blur"/>
+        <feMergeNode in="SourceGraphic"/>
+      </feMerge>
+    </filter>
+
+    <filter filterUnits="userSpaceOnUse" height="140%" id="glow-aura" width="140%" x="-20%" y="-20%">
+      <feGaussianBlur in="SourceGraphic" stdDeviation="10"/>
+    </filter>
+
+    
+    <radialGradient cx="50%" cy="50%" id="vignette-obsidian" r="65%">
+      <stop offset="55%" stop-color="#0A0B0E" stop-opacity="0"/>
+      <stop offset="100%" stop-color="#0A0B0E" stop-opacity="0.72"/>
+    </radialGradient>
+
+    <radialGradient cx="50%" cy="50%" id="ny-bloom" r="50%">
+      <stop offset="0%" stop-color="#FF2A3C" stop-opacity="0.45"/>
+      <stop offset="35%" stop-color="#FF5E1A" stop-opacity="0.18"/>
+      <stop offset="70%" stop-color="#FF9E2C" stop-opacity="0.05"/>
+      <stop offset="100%" stop-color="#0A0B0E" stop-opacity="0"/>
+    </radialGradient>
+
+    <radialGradient cx="50%" cy="50%" id="node-bloom-amber" r="50%">
+      <stop offset="0%" stop-color="#FF9E2C" stop-opacity="0.42"/>
+      <stop offset="55%" stop-color="#FF3B30" stop-opacity="0.12"/>
+      <stop offset="100%" stop-color="#0A0B0E" stop-opacity="0"/>
+    </radialGradient>
+
+    
+    <linearGradient gradientUnits="userSpaceOnUse" id="arc-crimson-amber-1" x1="466" x2="726" y1="382" y2="318">
+      <stop offset="0%" stop-color="#FF2438"/>
+      <stop offset="55%" stop-color="#FF5A26"/>
+      <stop offset="100%" stop-color="#FFB347"/>
+    </linearGradient>
+
+    <linearGradient gradientUnits="userSpaceOnUse" id="arc-crimson-amber-2" x1="466" x2="776" y1="382" y2="348">
+      <stop offset="0%" stop-color="#FF2438"/>
+      <stop offset="50%" stop-color="#FF6B1A"/>
+      <stop offset="100%" stop-color="#FFA93A"/>
+    </linearGradient>
+
+    <linearGradient gradientUnits="userSpaceOnUse" id="arc-crimson-amber-tokyo" x1="466" x2="1358" y1="382" y2="400">
+      <stop offset="0%" stop-color="#FF2438"/>
+      <stop offset="40%" stop-color="#FF472E"/>
+      <stop offset="78%" stop-color="#FF8C1A"/>
+      <stop offset="100%" stop-color="#FFBE4D"/>
+    </linearGradient>
+
+    <linearGradient gradientUnits="userSpaceOnUse" id="arc-relay-amber" x1="776" x2="1358" y1="348" y2="400">
+      <stop offset="0%" stop-color="#FF8C1A" stop-opacity="0.85"/>
+      <stop offset="60%" stop-color="#FF4D2E" stop-opacity="0.7"/>
+      <stop offset="100%" stop-color="#FFAA33" stop-opacity="0.9"/>
+    </linearGradient>
+  </defs>
+
+  
+  <g id="layer-base-map">
+    <rect fill="#0A0B0E" height="900" width="1600" x="0" y="0"/>
+    <image height="900" href="4cf5c0032f5e.jpg" width="1600" x="0" y="0"/>
+    <rect fill="url(#vignette-obsidian)" height="900" pointer-events="none" width="1600" x="0" y="0"/>
+  </g>
+
+  
+  <g id="layer-shockwave-epicenter" pointer-events="none">
+    
+    <circle cx="466" cy="382" fill="url(#ny-bloom)" r="195"/>
+
+    
+    <circle cx="466" cy="382" fill="none" opacity="0.22" r="165" stroke="#FF2A3C" stroke-dasharray="4 8" stroke-width="1"/>
+    <circle cx="466" cy="382" fill="none" opacity="0.32" r="122" stroke="#FF5E1A" stroke-width="1.2"/>
+    <circle cx="466" cy="382" fill="none" opacity="0.48" r="84" stroke="#FF2A3C" stroke-dasharray="10 5" stroke-width="1.6"/>
+    <circle cx="466" cy="382" fill="none" filter="url(#glow-soft)" opacity="0.68" r="52" stroke="#FF8C1A" stroke-width="1.8"/>
+    <circle cx="466" cy="382" fill="none" filter="url(#glow-soft)" opacity="0.88" r="28" stroke="#FF2438" stroke-width="2.2"/>
+
+    
+    <line opacity="0.6" stroke="#FF6B4A" stroke-width="1.2" x1="466" x2="466" y1="340" y2="356"/>
+    <line opacity="0.6" stroke="#FF6B4A" stroke-width="1.2" x1="466" x2="466" y1="408" y2="424"/>
+    <line opacity="0.6" stroke="#FF6B4A" stroke-width="1.2" x1="424" x2="440" y1="382" y2="382"/>
+    <line opacity="0.6" stroke="#FF6B4A" stroke-width="1.2" x1="492" x2="508" y1="382" y2="382"/>
+  </g>
+
+  
+  <g id="layer-crisis-arcs">
+    
+    <g filter="url(#glow-aura)" opacity="0.55">
+      <path d="M 466 382 Q 585 245 726 318" fill="none" stroke="url(#arc-crimson-amber-1)" stroke-linecap="round" stroke-width="8"/>
+      <path d="M 466 382 Q 625 282 776 348" fill="none" stroke="url(#arc-crimson-amber-2)" stroke-linecap="round" stroke-width="7"/>
+      <path d="M 466 382 C 720 140, 1135 150, 1358 400" fill="none" stroke="url(#arc-crimson-amber-tokyo)" stroke-linecap="round" stroke-width="8"/>
+      <path d="M 776 348 Q 1075 230 1358 400" fill="none" stroke="url(#arc-relay-amber)" stroke-linecap="round" stroke-width="5"/>
+    </g>
+
+    
+    <path d="M 466 382 Q 578 228 726 318" fill="none" opacity="0.45" stroke="#FF9E2C" stroke-dasharray="3 6" stroke-width="1.1"/>
+    <path d="M 466 382 Q 630 298 776 348" fill="none" opacity="0.42" stroke="#FF2A3C" stroke-dasharray="3 6" stroke-width="1.1"/>
+    <path d="M 466 382 C 715 122, 1142 132, 1358 400" fill="none" opacity="0.38" stroke="#FF8C1A" stroke-dasharray="4 8" stroke-width="1.1"/>
+
+    
+    <g filter="url(#glow-intense)">
+      
+      <path d="M 466 382 Q 585 245 720 315" fill="none" stroke="url(#arc-crimson-amber-1)" stroke-linecap="round" stroke-width="2.8"/>
+      
+      <path d="M 466 382 Q 625 282 770 345" fill="none" stroke="url(#arc-crimson-amber-2)" stroke-linecap="round" stroke-width="2.6"/>
+      
+      <path d="M 466 382 C 720 140, 1135 150, 1353 394" fill="none" stroke="url(#arc-crimson-amber-tokyo)" stroke-linecap="round" stroke-width="2.8"/>
+      
+      <path d="M 776 348 Q 1075 230 1352 396" fill="none" opacity="0.88" stroke="url(#arc-relay-amber)" stroke-linecap="round" stroke-width="1.9"/>
+    </g>
+
+    
+    <path d="M 466 382 Q 585 245 720 315" fill="none" opacity="0.72" stroke="#FFE5B4" stroke-linecap="round" stroke-width="1"/>
+    <path d="M 466 382 Q 625 282 770 345" fill="none" opacity="0.65" stroke="#FFE5B4" stroke-linecap="round" stroke-width="0.9"/>
+    <path d="M 466 382 C 720 140, 1135 150, 1353 394" fill="none" opacity="0.7" stroke="#FFE5B4" stroke-linecap="round" stroke-width="1"/>
+
+    
+    <g filter="url(#glow-soft)">
+      
+      <polygon fill="#FFB84D" points="0,0 -13,-5.5 -9.5,0 -13,5.5" transform="translate(722, 316) rotate(27.4)"/>
+      
+      <polygon fill="#FFA93A" points="0,0 -13,-5.5 -9.5,0 -13,5.5" transform="translate(772, 346) rotate(23.6)"/>
+      
+      <polygon fill="#FFBE4D" points="0,0 -14,-6 -10,0 -14,6" transform="translate(1354, 395) rotate(48.3)"/>
+      
+      <polygon fill="#FFAA33" points="0,0 -11,-4.5 -8,0 -11,4.5" transform="translate(1353, 397) rotate(31)"/>
+    </g>
+
+    
+    <g filter="url(#glow-soft)">
+      <circle cx="589" cy="296.8" fill="#FFD280" opacity="0.92" r="2.6"/>
+      <circle cx="621.5" cy="322.8" fill="#FFC266" opacity="0.88" r="2.4"/>
+      <circle cx="923" cy="205.8" fill="#FFD280" opacity="0.92" r="2.8"/>
+      <circle cx="1069.5" cy="301" fill="#FFAE42" opacity="0.85" r="2.2"/>
+    </g>
+  </g>
+
+  
+  <g id="layer-city-nodes">
+    
+    <circle cx="726" cy="318" fill="url(#node-bloom-amber)" pointer-events="none" r="46"/>
+    <circle cx="726" cy="318" fill="none" opacity="0.48" r="22" stroke="#FF9E2C" stroke-width="1.2"/>
+    <circle cx="726" cy="318" fill="none" filter="url(#glow-soft)" opacity="0.78" r="12" stroke="#FFB84D" stroke-width="1.5"/>
+    <circle cx="726" cy="318" fill="#FFB84D" filter="url(#glow-soft)" r="5"/>
+    <circle cx="726" cy="318" fill="#FFF7E6" r="2.2"/>
+
+    
+    <circle cx="776" cy="348" fill="url(#node-bloom-amber)" pointer-events="none" r="42"/>
+    <circle cx="776" cy="348" fill="none" opacity="0.45" r="20" stroke="#FF8C1A" stroke-width="1.2"/>
+    <circle cx="776" cy="348" fill="none" filter="url(#glow-soft)" opacity="0.75" r="11" stroke="#FFA93A" stroke-width="1.5"/>
+    <circle cx="776" cy="348" fill="#FFA93A" filter="url(#glow-soft)" r="4.6"/>
+    <circle cx="776" cy="348" fill="#FFF7E6" r="2"/>
+
+    
+    <circle cx="1358" cy="400" fill="url(#node-bloom-amber)" pointer-events="none" r="54"/>
+    <circle cx="1358" cy="400" fill="none" opacity="0.42" r="28" stroke="#FF8C1A" stroke-dasharray="4 5" stroke-width="1.1"/>
+    <circle cx="1358" cy="400" fill="none" filter="url(#glow-soft)" opacity="0.76" r="16" stroke="#FFBE4D" stroke-width="1.6"/>
+    <circle cx="1358" cy="400" fill="#FFBE4D" filter="url(#glow-soft)" r="5.5"/>
+    <circle cx="1358" cy="400" fill="#FFF7E6" r="2.4"/>
+
+    
+    <circle cx="466" cy="382" fill="#FF2438" filter="url(#glow-intense)" r="10"/>
+    <circle cx="466" cy="382" fill="#FF5A36" r="5.5"/>
+    <circle cx="466" cy="382" fill="#FFF2F2" r="2.8"/>
+  </g>
+
+  
+  <g id="layer-editorial-frame" opacity="0.35" pointer-events="none">
+    <path d="M 36 56 L 36 36 L 56 36" fill="none" stroke="#3B4254" stroke-width="1.5"/>
+    <path d="M 1544 36 L 1564 36 L 1564 56" fill="none" stroke="#3B4254" stroke-width="1.5"/>
+    <path d="M 36 844 L 36 864 L 56 864" fill="none" stroke="#3B4254" stroke-width="1.5"/>
+    <path d="M 1544 864 L 1564 864 L 1564 844" fill="none" stroke="#3B4254" stroke-width="1.5"/>
+  </g>
+</svg>

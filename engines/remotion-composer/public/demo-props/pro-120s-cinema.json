@@ -1,0 +1,857 @@
+{
+  "theme": "flat-motion-graphics",
+  "cuts": [
+    {
+      "id": "pro-cut-01",
+      "source": "",
+      "type": "hero_title",
+      "in_seconds": 0.0,
+      "out_seconds": 2.5,
+      "text": "CHRONICLES OF LIGHT",
+      "subtitle": "A 120-Second Cinematic Montage \u2022 Camera Motion & Scene Crossfades",
+      "accentColor": "#22D3EE",
+      "backgroundColor": "#050B14",
+      "backgroundImage": "pro-showcase/plate_00.jpg",
+      "backgroundOverlay": 0.52
+    },
+    {
+      "id": "pro-cut-02",
+      "source": "pro-showcase/signal.mp4",
+      "source_in_seconds": 0.5,
+      "in_seconds": 2.15,
+      "out_seconds": 5.0,
+      "transition_in": "fade",
+      "transition_out": "fade",
+      "transition_duration": 0.45,
+      "backgroundColor": "#050B14"
+    },
+    {
+      "id": "pro-cut-03",
+      "source": "",
+      "type": "anime_scene",
+      "in_seconds": 4.65,
+      "out_seconds": 7.4,
+      "images": [
+        "pro-showcase/plate_00.jpg",
+        "pro-showcase/plate_01.jpg"
+      ],
+      "animation": "ken-burns",
+      "particles": "dust",
+      "particleColor": "#38BDF8",
+      "particleCount": 28,
+      "particleIntensity": 0.75,
+      "vignette": true,
+      "lightingFrom": "#0EA5E9",
+      "lightingTo": "#8B5CF6",
+      "backgroundColor": "#050B14"
+    },
+    {
+      "id": "pro-cut-04",
+      "source": "pro-showcase/signal.mp4",
+      "source_in_seconds": 4.2,
+      "in_seconds": 7.05,
+      "out_seconds": 10.0,
+      "transition_in": "fade",
+      "transition_out": "fade",
+      "transition_duration": 0.45,
+      "backgroundColor": "#050B14"
+    },
+    {
+      "id": "pro-cut-05",
+      "source": "",
+      "type": "stat_card",
+      "in_seconds": 9.65,
+      "out_seconds": 12.5,
+      "stat": "48 CUTS",
+      "subtitle": "Rapid 2\u20133 Second Editorial Rhythm",
+      "accentColor": "#34D399",
+      "backgroundVideo": "pro-showcase/signal.mp4",
+      "backgroundVideoStart": 11.0,
+      "backgroundOverlay": 0.62
+    },
+    {
+      "id": "pro-cut-06",
+      "source": "",
+      "type": "anime_scene",
+      "in_seconds": 12.15,
+      "out_seconds": 15.0,
+      "images": [
+        "pro-showcase/plate_02.jpg",
+        "pro-showcase/plate_03.jpg"
+      ],
+      "animation": "pan-right",
+      "particles": "embers",
+      "particleColor": "#FBBF24",
+      "particleCount": 28,
+      "particleIntensity": 0.75,
+      "vignette": true,
+      "lightingFrom": "#0EA5E9",
+      "lightingTo": "#8B5CF6",
+      "backgroundColor": "#050B14"
+    },
+    {
+      "id": "pro-cut-07",
+      "source": "pro-showcase/signal.mp4",
+      "source_in_seconds": 12.0,
+      "in_seconds": 14.65,
+      "out_seconds": 17.4,
+      "transition_in": "fade",
+      "transition_out": "fade",
+      "transition_duration": 0.45,
+      "backgroundColor": "#050B14"
+    },
+    {
+      "id": "pro-cut-08",
+      "source": "",
+      "type": "bar_chart",
+      "in_seconds": 17.05,
+      "out_seconds": 20.0,
+      "title": "Camera Velocity Profile",
+      "chartData": [
+        {
+          "label": "Ken Burns",
+          "value": 92
+        },
+        {
+          "label": "Pan Drift",
+          "value": 84
+        },
+        {
+          "label": "Parallax",
+          "value": 88
+        },
+        {
+          "label": "Zoom Pulse",
+          "value": 96
+        }
+      ],
+      "chartColors": [
+        "#22D3EE",
+        "#34D399",
+        "#A78BFA",
+        "#F59E0B"
+      ],
+      "showGrid": true,
+      "showValues": true,
+      "backgroundVideo": "pro-showcase/signal.mp4",
+      "backgroundVideoStart": 15.0,
+      "backgroundOverlay": 0.68
+    },
+    {
+      "id": "pro-cut-09",
+      "source": "",
+      "type": "anime_scene",
+      "in_seconds": 19.65,
+      "out_seconds": 22.5,
+      "images": [
+        "pro-showcase/plate_04.jpg",
+        "pro-showcase/plate_05.jpg"
+      ],
+      "animation": "zoom-in",
+      "particles": "fireflies",
+      "particleColor": "#38BDF8",
+      "particleCount": 28,
+      "particleIntensity": 0.75,
+      "vignette": true,
+      "lightingFrom": "#0EA5E9",
+      "lightingTo": "#8B5CF6",
+      "backgroundColor": "#050B14"
+    },
+    {
+      "id": "pro-cut-10",
+      "source": "pro-showcase/signal.mp4",
+      "source_in_seconds": 21.0,
+      "in_seconds": 22.15,
+      "out_seconds": 25.0,
+      "transition_in": "fade",
+      "transition_out": "fade",
+      "transition_duration": 0.45,
+      "backgroundColor": "#050B14"
+    },
+    {
+      "id": "pro-cut-11",
+      "source": "",
+      "type": "callout",
+      "in_seconds": 24.65,
+      "out_seconds": 27.5,
+      "title": "Optical Motion Engine",
+      "text": "Continuous 60-degree camera drift paired with multi-layer crossfades.",
+      "callout_type": "tip",
+      "accentColor": "#22D3EE",
+      "backgroundImage": "pro-showcase/plate_06.jpg",
+      "backgroundOverlay": 0.58
+    },
+    {
+      "id": "pro-cut-12",
+      "source": "",
+      "type": "anime_scene",
+      "in_seconds": 27.15,
+      "out_seconds": 30.0,
+      "images": [
+        "pro-showcase/plate_06.jpg",
+        "pro-showcase/plate_07.jpg"
+      ],
+      "animation": "parallax",
+      "particles": "dust",
+      "particleColor": "#FBBF24",
+      "particleCount": 28,
+      "particleIntensity": 0.75,
+      "vignette": true,
+      "lightingFrom": "#0EA5E9",
+      "lightingTo": "#8B5CF6",
+      "backgroundColor": "#050B14"
+    },
+    {
+      "id": "pro-cut-13",
+      "source": "",
+      "type": "hero_title",
+      "in_seconds": 29.65,
+      "out_seconds": 32.5,
+      "text": "ACT II : VELOCITY",
+      "subtitle": "High-Tempo Visual Choreography",
+      "accentColor": "#22D3EE",
+      "backgroundColor": "#050B14",
+      "backgroundVideo": "pro-showcase/signal.mp4",
+      "backgroundVideoStart": 1.8,
+      "backgroundOverlay": 0.58
+    },
+    {
+      "id": "pro-cut-14",
+      "source": "pro-showcase/signal.mp4",
+      "source_in_seconds": 5.5,
+      "in_seconds": 32.15,
+      "out_seconds": 34.9,
+      "transition_in": "fade",
+      "transition_out": "fade",
+      "transition_duration": 0.45,
+      "backgroundColor": "#050B14"
+    },
+    {
+      "id": "pro-cut-15",
+      "source": "",
+      "type": "anime_scene",
+      "in_seconds": 34.55,
+      "out_seconds": 37.5,
+      "images": [
+        "pro-showcase/plate_08.jpg",
+        "pro-showcase/plate_09.jpg"
+      ],
+      "animation": "pan-left",
+      "particles": "rain",
+      "particleColor": "#38BDF8",
+      "particleCount": 28,
+      "particleIntensity": 0.75,
+      "vignette": true,
+      "lightingFrom": "#0EA5E9",
+      "lightingTo": "#8B5CF6",
+      "backgroundColor": "#050B14"
+    },
+    {
+      "id": "pro-cut-16",
+      "source": "",
+      "type": "comparison",
+      "in_seconds": 37.15,
+      "out_seconds": 40.0,
+      "title": "Editorial Pacing Impact",
+      "leftLabel": "Static Long Takes",
+      "leftValue": "12s avg",
+      "rightLabel": "Dynamic Micro-Cuts",
+      "rightValue": "2.4s avg",
+      "accentColor": "#A78BFA",
+      "backgroundVideo": "pro-showcase/signal.mp4",
+      "backgroundVideoStart": 13.5,
+      "backgroundOverlay": 0.65
+    },
+    {
+      "id": "pro-cut-17",
+      "source": "pro-showcase/signal.mp4",
+      "source_in_seconds": 16.0,
+      "in_seconds": 39.65,
+      "out_seconds": 42.4,
+      "transition_in": "fade",
+      "transition_out": "fade",
+      "transition_duration": 0.45,
+      "backgroundColor": "#050B14"
+    },
+    {
+      "id": "pro-cut-18",
+      "source": "",
+      "type": "anime_scene",
+      "in_seconds": 42.05,
+      "out_seconds": 45.0,
+      "images": [
+        "pro-showcase/plate_10.jpg",
+        "pro-showcase/plate_11.jpg"
+      ],
+      "animation": "drift-up",
+      "particles": "embers",
+      "particleColor": "#FBBF24",
+      "particleCount": 28,
+      "particleIntensity": 0.75,
+      "vignette": true,
+      "lightingFrom": "#0EA5E9",
+      "lightingTo": "#8B5CF6",
+      "backgroundColor": "#050B14"
+    },
+    {
+      "id": "pro-cut-19",
+      "source": "",
+      "type": "pie_chart",
+      "in_seconds": 44.65,
+      "out_seconds": 47.5,
+      "title": "Visual Layer Composition",
+      "chartData": [
+        {
+          "label": "3D Camera Drift",
+          "value": 45
+        },
+        {
+          "label": "Crossfade Blend",
+          "value": 35
+        },
+        {
+          "label": "Particle FX",
+          "value": 20
+        }
+      ],
+      "chartColors": [
+        "#22D3EE",
+        "#A78BFA",
+        "#34D399"
+      ],
+      "donut": true,
+      "centerLabel": "Motion",
+      "centerValue": "100%",
+      "showLegend": true,
+      "backgroundVideo": "pro-showcase/signal.mp4",
+      "backgroundVideoStart": 22.0,
+      "backgroundOverlay": 0.68
+    },
+    {
+      "id": "pro-cut-20",
+      "source": "pro-showcase/signal.mp4",
+      "source_in_seconds": 24.5,
+      "in_seconds": 47.15,
+      "out_seconds": 50.0,
+      "transition_in": "fade",
+      "transition_out": "fade",
+      "transition_duration": 0.45,
+      "backgroundColor": "#050B14"
+    },
+    {
+      "id": "pro-cut-21",
+      "source": "",
+      "type": "anime_scene",
+      "in_seconds": 49.65,
+      "out_seconds": 52.4,
+      "images": [
+        "pro-showcase/plate_12.jpg",
+        "pro-showcase/plate_13.jpg"
+      ],
+      "animation": "zoom-out",
+      "particles": "fireflies",
+      "particleColor": "#38BDF8",
+      "particleCount": 28,
+      "particleIntensity": 0.75,
+      "vignette": true,
+      "lightingFrom": "#0EA5E9",
+      "lightingTo": "#8B5CF6",
+      "backgroundColor": "#050B14"
+    },
+    {
+      "id": "pro-cut-22",
+      "source": "",
+      "type": "stat_card",
+      "in_seconds": 52.05,
+      "out_seconds": 55.0,
+      "stat": "2.4 SEC",
+      "subtitle": "Average Clip Duration Across Timeline",
+      "accentColor": "#34D399",
+      "backgroundVideo": "pro-showcase/signal.mp4",
+      "backgroundVideoStart": 2.2,
+      "backgroundOverlay": 0.62
+    },
+    {
+      "id": "pro-cut-23",
+      "source": "pro-showcase/signal.mp4",
+      "source_in_seconds": 6.2,
+      "in_seconds": 54.65,
+      "out_seconds": 57.5,
+      "transition_in": "fade",
+      "transition_out": "fade",
+      "transition_duration": 0.45,
+      "backgroundColor": "#050B14"
+    },
+    {
+      "id": "pro-cut-24",
+      "source": "",
+      "type": "anime_scene",
+      "in_seconds": 57.15,
+      "out_seconds": 60.0,
+      "images": [
+        "pro-showcase/plate_14.jpg",
+        "pro-showcase/plate_15.jpg"
+      ],
+      "animation": "ken-burns",
+      "particles": "snow",
+      "particleColor": "#FBBF24",
+      "particleCount": 28,
+      "particleIntensity": 0.75,
+      "vignette": true,
+      "lightingFrom": "#0EA5E9",
+      "lightingTo": "#8B5CF6",
+      "backgroundColor": "#050B14"
+    },
+    {
+      "id": "pro-cut-25",
+      "source": "",
+      "type": "hero_title",
+      "in_seconds": 59.65,
+      "out_seconds": 62.5,
+      "text": "ACT III : CONVERGENCE",
+      "subtitle": "Multi-Layer Scene Blending & Telemetry",
+      "accentColor": "#22D3EE",
+      "backgroundColor": "#050B14",
+      "backgroundVideo": "pro-showcase/signal.mp4",
+      "backgroundVideoStart": 11.5,
+      "backgroundOverlay": 0.58
+    },
+    {
+      "id": "pro-cut-26",
+      "source": "pro-showcase/signal.mp4",
+      "source_in_seconds": 14.2,
+      "in_seconds": 62.15,
+      "out_seconds": 65.0,
+      "transition_in": "fade",
+      "transition_out": "fade",
+      "transition_duration": 0.45,
+      "backgroundColor": "#050B14"
+    },
+    {
+      "id": "pro-cut-27",
+      "source": "",
+      "type": "anime_scene",
+      "in_seconds": 64.65,
+      "out_seconds": 67.4,
+      "images": [
+        "pro-showcase/plate_16.jpg",
+        "pro-showcase/plate_17.jpg"
+      ],
+      "animation": "drift-down",
+      "particles": "dust",
+      "particleColor": "#38BDF8",
+      "particleCount": 28,
+      "particleIntensity": 0.75,
+      "vignette": true,
+      "lightingFrom": "#0EA5E9",
+      "lightingTo": "#8B5CF6",
+      "backgroundColor": "#050B14"
+    },
+    {
+      "id": "pro-cut-28",
+      "source": "",
+      "type": "kpi_grid",
+      "in_seconds": 67.05,
+      "out_seconds": 70.0,
+      "title": "Real-Time Render Telemetry",
+      "chartData": [
+        {
+          "label": "Frame Rate",
+          "value": 30,
+          "change": 100,
+          "suffix": " fps"
+        },
+        {
+          "label": "Cut Cadence",
+          "value": 2,
+          "change": 48,
+          "suffix": ".5s"
+        },
+        {
+          "label": "Scene Blend",
+          "value": 100,
+          "change": 85,
+          "suffix": "%"
+        }
+      ],
+      "columns": 3,
+      "chartColors": [
+        "#22D3EE",
+        "#34D399",
+        "#F59E0B"
+      ],
+      "chartAnimation": "cascade",
+      "backgroundVideo": "pro-showcase/signal.mp4",
+      "backgroundVideoStart": 21.5,
+      "backgroundOverlay": 0.68
+    },
+    {
+      "id": "pro-cut-29",
+      "source": "pro-showcase/signal.mp4",
+      "source_in_seconds": 23.0,
+      "in_seconds": 69.65,
+      "out_seconds": 72.4,
+      "transition_in": "fade",
+      "transition_out": "fade",
+      "transition_duration": 0.45,
+      "backgroundColor": "#050B14"
+    },
+    {
+      "id": "pro-cut-30",
+      "source": "",
+      "type": "anime_scene",
+      "in_seconds": 72.05,
+      "out_seconds": 75.0,
+      "images": [
+        "pro-showcase/plate_18.jpg",
+        "pro-showcase/plate_19.jpg"
+      ],
+      "animation": "pan-right",
+      "particles": "embers",
+      "particleColor": "#FBBF24",
+      "particleCount": 28,
+      "particleIntensity": 0.75,
+      "vignette": true,
+      "lightingFrom": "#0EA5E9",
+      "lightingTo": "#8B5CF6",
+      "backgroundColor": "#050B14"
+    },
+    {
+      "id": "pro-cut-31",
+      "source": "",
+      "type": "progress_bar",
+      "in_seconds": 74.65,
+      "out_seconds": 77.5,
+      "title": "Timeline Synchronization",
+      "progress": 0.72,
+      "progressLabel": "72% \u2014 Multi-Track Audio & Visual Lock",
+      "progressColor": "#34D399",
+      "backgroundImage": "pro-showcase/plate_06.jpg",
+      "backgroundOverlay": 0.58
+    },
+    {
+      "id": "pro-cut-32",
+      "source": "pro-showcase/signal.mp4",
+      "source_in_seconds": 4.8,
+      "in_seconds": 77.15,
+      "out_seconds": 80.0,
+      "transition_in": "fade",
+      "transition_out": "fade",
+      "transition_duration": 0.45,
+      "backgroundColor": "#050B14"
+    },
+    {
+      "id": "pro-cut-33",
+      "source": "",
+      "type": "anime_scene",
+      "in_seconds": 79.65,
+      "out_seconds": 82.5,
+      "images": [
+        "pro-showcase/plate_20.jpg",
+        "pro-showcase/plate_21.jpg"
+      ],
+      "animation": "parallax",
+      "particles": "fireflies",
+      "particleColor": "#38BDF8",
+      "particleCount": 28,
+      "particleIntensity": 0.75,
+      "vignette": true,
+      "lightingFrom": "#0EA5E9",
+      "lightingTo": "#8B5CF6",
+      "backgroundColor": "#050B14"
+    },
+    {
+      "id": "pro-cut-34",
+      "source": "",
+      "type": "bar_chart",
+      "in_seconds": 82.15,
+      "out_seconds": 85.0,
+      "title": "Transition Smoothness Index",
+      "chartData": [
+        {
+          "label": "Spring Entry",
+          "value": 94
+        },
+        {
+          "label": "Cross Dissolve",
+          "value": 98
+        },
+        {
+          "label": "Light Shift",
+          "value": 89
+        },
+        {
+          "label": "Audio Lock",
+          "value": 96
+        }
+      ],
+      "chartColors": [
+        "#22D3EE",
+        "#34D399",
+        "#A78BFA",
+        "#F59E0B"
+      ],
+      "showGrid": true,
+      "showValues": true,
+      "backgroundVideo": "pro-showcase/signal.mp4",
+      "backgroundVideoStart": 12.8,
+      "backgroundOverlay": 0.68
+    },
+    {
+      "id": "pro-cut-35",
+      "source": "pro-showcase/signal.mp4",
+      "source_in_seconds": 15.5,
+      "in_seconds": 84.65,
+      "out_seconds": 87.5,
+      "transition_in": "fade",
+      "transition_out": "fade",
+      "transition_duration": 0.45,
+      "backgroundColor": "#050B14"
+    },
+    {
+      "id": "pro-cut-36",
+      "source": "",
+      "type": "anime_scene",
+      "in_seconds": 87.15,
+      "out_seconds": 90.0,
+      "images": [
+        "pro-showcase/plate_22.jpg",
+        "pro-showcase/plate_23.jpg"
+      ],
+      "animation": "zoom-in",
+      "particles": "rain",
+      "particleColor": "#FBBF24",
+      "particleCount": 28,
+      "particleIntensity": 0.75,
+      "vignette": true,
+      "lightingFrom": "#0EA5E9",
+      "lightingTo": "#8B5CF6",
+      "backgroundColor": "#050B14"
+    },
+    {
+      "id": "pro-cut-37",
+      "source": "",
+      "type": "hero_title",
+      "in_seconds": 89.65,
+      "out_seconds": 92.5,
+      "text": "ACT IV : HORIZON",
+      "subtitle": "The Final Crescendo",
+      "accentColor": "#22D3EE",
+      "backgroundColor": "#050B14",
+      "backgroundVideo": "pro-showcase/signal.mp4",
+      "backgroundVideoStart": 21.2,
+      "backgroundOverlay": 0.58
+    },
+    {
+      "id": "pro-cut-38",
+      "source": "pro-showcase/signal.mp4",
+      "source_in_seconds": 22.8,
+      "in_seconds": 92.15,
+      "out_seconds": 94.9,
+      "transition_in": "fade",
+      "transition_out": "fade",
+      "transition_duration": 0.45,
+      "backgroundColor": "#050B14"
+    },
+    {
+      "id": "pro-cut-39",
+      "source": "",
+      "type": "anime_scene",
+      "in_seconds": 94.55,
+      "out_seconds": 97.3,
+      "images": [
+        "pro-showcase/plate_01.jpg",
+        "pro-showcase/plate_06.jpg"
+      ],
+      "animation": "ken-burns",
+      "particles": "embers",
+      "particleColor": "#38BDF8",
+      "particleCount": 28,
+      "particleIntensity": 0.75,
+      "vignette": true,
+      "lightingFrom": "#0EA5E9",
+      "lightingTo": "#8B5CF6",
+      "backgroundColor": "#050B14"
+    },
+    {
+      "id": "pro-cut-40",
+      "source": "",
+      "type": "stat_card",
+      "in_seconds": 96.95,
+      "out_seconds": 99.8,
+      "stat": "120 SEC",
+      "subtitle": "3,600 Frames of Continuous Motion",
+      "accentColor": "#34D399",
+      "backgroundVideo": "pro-showcase/signal.mp4",
+      "backgroundVideoStart": 11.2,
+      "backgroundOverlay": 0.62
+    },
+    {
+      "id": "pro-cut-41",
+      "source": "pro-showcase/signal.mp4",
+      "source_in_seconds": 13.8,
+      "in_seconds": 99.45,
+      "out_seconds": 102.2,
+      "transition_in": "fade",
+      "transition_out": "fade",
+      "transition_duration": 0.45,
+      "backgroundColor": "#050B14"
+    },
+    {
+      "id": "pro-cut-42",
+      "source": "",
+      "type": "anime_scene",
+      "in_seconds": 101.85,
+      "out_seconds": 104.6,
+      "images": [
+        "pro-showcase/plate_03.jpg",
+        "pro-showcase/plate_10.jpg"
+      ],
+      "animation": "pan-left",
+      "particles": "fireflies",
+      "particleColor": "#FBBF24",
+      "particleCount": 28,
+      "particleIntensity": 0.75,
+      "vignette": true,
+      "lightingFrom": "#0EA5E9",
+      "lightingTo": "#8B5CF6",
+      "backgroundColor": "#050B14"
+    },
+    {
+      "id": "pro-cut-43",
+      "source": "",
+      "type": "comparison",
+      "in_seconds": 104.25,
+      "out_seconds": 107.1,
+      "title": "Production Evolution",
+      "leftLabel": "Standard Preview",
+      "leftValue": "30s Basic",
+      "rightLabel": "Pro Cinema Cut",
+      "rightValue": "120s Dynamic",
+      "accentColor": "#A78BFA",
+      "backgroundVideo": "pro-showcase/signal.mp4",
+      "backgroundVideoStart": 24.0,
+      "backgroundOverlay": 0.65
+    },
+    {
+      "id": "pro-cut-44",
+      "source": "pro-showcase/signal.mp4",
+      "source_in_seconds": 1.0,
+      "in_seconds": 106.75,
+      "out_seconds": 109.5,
+      "transition_in": "fade",
+      "transition_out": "fade",
+      "transition_duration": 0.45,
+      "backgroundColor": "#050B14"
+    },
+    {
+      "id": "pro-cut-45",
+      "source": "",
+      "type": "anime_scene",
+      "in_seconds": 109.15,
+      "out_seconds": 111.9,
+      "images": [
+        "pro-showcase/plate_07.jpg",
+        "pro-showcase/plate_16.jpg"
+      ],
+      "animation": "drift-up",
+      "particles": "dust",
+      "particleColor": "#38BDF8",
+      "particleCount": 28,
+      "particleIntensity": 0.75,
+      "vignette": true,
+      "lightingFrom": "#0EA5E9",
+      "lightingTo": "#8B5CF6",
+      "backgroundColor": "#050B14"
+    },
+    {
+      "id": "pro-cut-46",
+      "source": "pro-showcase/signal.mp4",
+      "source_in_seconds": 6.0,
+      "in_seconds": 111.55,
+      "out_seconds": 114.2,
+      "transition_in": "fade",
+      "transition_out": "fade",
+      "transition_duration": 0.45,
+      "backgroundColor": "#050B14"
+    },
+    {
+      "id": "pro-cut-47",
+      "source": "",
+      "type": "anime_scene",
+      "in_seconds": 113.85,
+      "out_seconds": 116.6,
+      "images": [
+        "pro-showcase/plate_12.jpg",
+        "pro-showcase/plate_20.jpg"
+      ],
+      "animation": "zoom-out",
+      "particles": "embers",
+      "particleColor": "#38BDF8",
+      "particleCount": 28,
+      "particleIntensity": 0.75,
+      "vignette": true,
+      "lightingFrom": "#0EA5E9",
+      "lightingTo": "#8B5CF6",
+      "backgroundColor": "#050B14"
+    },
+    {
+      "id": "pro-cut-48",
+      "source": "",
+      "type": "hero_title",
+      "in_seconds": 116.25,
+      "out_seconds": 119.0,
+      "text": "OPENMONTAGE PRO",
+      "subtitle": "120s Cinema Cut Complete \u2022 Directed by AI",
+      "accentColor": "#22D3EE",
+      "backgroundColor": "#050B14",
+      "backgroundVideo": "pro-showcase/signal.mp4",
+      "backgroundVideoStart": 25.0,
+      "backgroundOverlay": 0.58
+    }
+  ],
+  "overlays": [
+    {
+      "type": "section_title",
+      "in_seconds": 2.35,
+      "out_seconds": 6.8,
+      "text": "ACT I \u2014 AWAKENING",
+      "subtitle": "Dynamic Camera & Overlapping Cuts",
+      "accentColor": "#22D3EE"
+    },
+    {
+      "type": "section_title",
+      "in_seconds": 32.35,
+      "out_seconds": 36.7,
+      "text": "ACT II \u2014 VELOCITY",
+      "subtitle": "2.0s \u2013 3.0s Precision Clips",
+      "accentColor": "#22D3EE"
+    },
+    {
+      "type": "section_title",
+      "in_seconds": 62.35,
+      "out_seconds": 66.8,
+      "text": "ACT III \u2014 CONVERGENCE",
+      "subtitle": "Seamless Crossfade Architecture",
+      "accentColor": "#22D3EE"
+    },
+    {
+      "type": "section_title",
+      "in_seconds": 92.35,
+      "out_seconds": 96.7,
+      "text": "ACT IV \u2014 FINALE",
+      "subtitle": "Full-Spectrum Cinematic Synthesis",
+      "accentColor": "#22D3EE"
+    }
+  ],
+  "captions": [],
+  "audio": {
+    "music": {
+      "src": "pro-showcase/soundtrack-120s.mp3",
+      "volume": 0.45,
+      "fadeInSeconds": 2.0,
+      "fadeOutSeconds": 3.5,
+      "loop": true
+    }
+  }
+}

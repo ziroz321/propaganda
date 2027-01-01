@@ -1,0 +1,164 @@
+{
+  "schemaVersion": "propaganda.scene-spec.v1",
+  "sceneId": "CH01_SC16",
+  "chapterId": "CH01",
+  "orderIndex": 15,
+  "isHook": false,
+  "startSec": 136.32,
+  "endSec": 146.08,
+  "durationSec": 9.76,
+  "narrationText": "But Bill Hwang didn't have a spotless pedigree. He was a convicted insider trader, banned from Hong Kong markets and sitting on Goldman Sachs's own blacklist.",
+  "clauses": [
+    {
+      "clauseIndex": 23,
+      "text": "But Bill Hwang didn't have a spotless pedigree.",
+      "startSec": 136.32,
+      "endSec": 139.4,
+      "wordCount": 8
+    },
+    {
+      "clauseIndex": 24,
+      "text": "He was a convicted insider trader, banned from Hong Kong markets and sitting on Goldman Sachs's own blacklist.",
+      "startSec": 139.4,
+      "endSec": 145.92,
+      "wordCount": 18
+    }
+  ],
+  "entities": [
+    {
+      "text": "Bill Hwang",
+      "label": "PERSON",
+      "startSec": 136.52,
+      "endSec": 137.2
+    },
+    {
+      "text": "Hong Kong",
+      "label": "GPE",
+      "startSec": 142.2,
+      "endSec": 142.68
+    },
+    {
+      "text": "Goldman Sachs's",
+      "label": "ORG",
+      "startSec": 143.96,
+      "endSec": 145.08
+    }
+  ],
+  "rawTriggers": [
+    {
+      "triggerId": "CH01_SC16_TR04",
+      "timeSec": 136.32,
+      "localTimeSec": 0,
+      "word": "But",
+      "source": "contrast_pivot",
+      "weight": 0.85
+    },
+    {
+      "triggerId": "CH01_SC16_TR01",
+      "timeSec": 136.52,
+      "localTimeSec": 0.2,
+      "word": "Bill Hwang",
+      "source": "entity_mention",
+      "weight": 0.8,
+      "entityLabel": "PERSON"
+    },
+    {
+      "triggerId": "CH01_SC16_TR08",
+      "timeSec": 138.8,
+      "localTimeSec": 2.48,
+      "word": "[PAUSE]",
+      "source": "dramatic_pause",
+      "weight": 0.88
+    },
+    {
+      "triggerId": "CH01_SC16_TR07",
+      "timeSec": 139.4,
+      "localTimeSec": 3.08,
+      "word": "He",
+      "source": "clause_boundary",
+      "weight": 0.65
+    },
+    {
+      "triggerId": "CH01_SC16_TR05",
+      "timeSec": 139.84,
+      "localTimeSec": 3.52,
+      "word": "convicted",
+      "source": "contrast_pivot",
+      "weight": 0.85
+    },
+    {
+      "triggerId": "CH01_SC16_TR06",
+      "timeSec": 141.6,
+      "localTimeSec": 5.28,
+      "word": "banned",
+      "source": "contrast_pivot",
+      "weight": 0.85
+    },
+    {
+      "triggerId": "CH01_SC16_TR02",
+      "timeSec": 142.2,
+      "localTimeSec": 5.88,
+      "word": "Hong Kong",
+      "source": "entity_mention",
+      "weight": 0.8,
+      "entityLabel": "GPE"
+    },
+    {
+      "triggerId": "CH01_SC16_TR03",
+      "timeSec": 143.96,
+      "localTimeSec": 7.64,
+      "word": "Goldman Sachs's",
+      "source": "entity_mention",
+      "weight": 0.8,
+      "entityLabel": "ORG"
+    }
+  ],
+  "activeTriggers": [
+    {
+      "triggerId": "CH01_SC16_TR04",
+      "timeSec": 136.32,
+      "localTimeSec": 0,
+      "word": "But",
+      "source": "contrast_pivot",
+      "weight": 0.85,
+      "kind": "in_scene_motion",
+      "motionHint": "camera_push_or_callout_highlight"
+    },
+    {
+      "triggerId": "CH01_SC16_TR08",
+      "timeSec": 138.8,
+      "localTimeSec": 2.48,
+      "word": "[PAUSE]",
+      "source": "dramatic_pause",
+      "weight": 0.88,
+      "kind": "shot_cut",
+      "motionHint": "switch_angle_or_broll"
+    },
+    {
+      "triggerId": "CH01_SC16_TR06",
+      "timeSec": 141.6,
+      "localTimeSec": 5.28,
+      "word": "banned",
+      "source": "contrast_pivot",
+      "weight": 0.85,
+      "kind": "in_scene_motion",
+      "motionHint": "camera_push_or_callout_highlight"
+    },
+    {
+      "triggerId": "CH01_SC16_TR03",
+      "timeSec": 143.96,
+      "localTimeSec": 7.64,
+      "word": "Goldman Sachs's",
+      "source": "entity_mention",
+      "weight": 0.8,
+      "entityLabel": "ORG",
+      "kind": "in_scene_motion",
+      "motionHint": "camera_push_or_callout_highlight"
+    }
+  ],
+  "pauseAfterMs": 160,
+  "sceneType": "aroll_studio",
+  "buildMode": "custom",
+  "activationRatio": 0.45,
+  "cutRatio": 0.15
+}

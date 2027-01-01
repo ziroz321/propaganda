@@ -1,0 +1,14 @@
+{
+  "id": "graze-face-tour",
+  "name": "Graze Face Tour",
+  "version": "1.0.0",
+  "category": "camera_motion",
+  "engine": "hyperframes",
+  "entryFile": "template.html",
+  "schemaFile": "schema.json",
+  "defaultConfigFile": "default.config.json",
+  "contactSheetPath": "preview/contact-sheet.png",
+  "supportsDynamicDuration": true,
+  "description": "Low-flying steep-angle 3D camera grazing across a three-segment investigative dossier interface as floating UI typography and cards accelerate downward into place with converging homomorphic soft shadows and shallow depth-of-field.",
+  "tags": ["shotcraft", "camera", "3d", "ui-entrance", "floating-drop", "depth-of-field", "dossier"]
+}

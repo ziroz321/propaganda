@@ -1,0 +1,555 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=1920, height=1080" />
+<title>PROPAGANDA — title-demote-to-label</title>
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html, body {
+    width: 1920px; height: 1080px; overflow: hidden;
+    background: #07080A; color: #F4F4F5;
+    font-family: "Space Grotesk", "Inter", "Cairo", sans-serif;
+  }
+  #root {
+    position: relative; width: 1920px; height: 1080px; overflow: hidden;
+    background:
+      radial-gradient(50% 44% at 28% 8%, rgba(220,38,38,0.10) 0%, rgba(220,38,38,0) 70%),
+      radial-gradient(46% 42% at 88% 92%, rgba(34,211,238,0.06) 0%, rgba(34,211,238,0) 70%),
+      #07080A;
+  }
+  #grain {
+    position: absolute; inset: 0; pointer-events: none; opacity: 0.04;
+    background-image: radial-gradient(rgba(255,255,255,0.65) 0.6px, transparent 0.6px);
+    background-size: 5px 5px;
+  }
+  #header-meta {
+    position: absolute; right: 120px; top: 182px;
+    display: flex; align-items: center; gap: 36px;
+    font-family: "JetBrains Mono", "IBM Plex Mono", ui-monospace, monospace;
+    font-size: 22px; font-weight: 600; letter-spacing: 0.14em; color: #71717A;
+  }
+  #header-pub { display: inline-flex; align-items: center; gap: 12px; color: #A1A1AA; letter-spacing: 0.06em; }
+  #header-page { color: #F4F4F5; }
+  .content-panel {
+    position: absolute; left: 120px; top: 262px; width: 1680px;
+  }
+  .grow-block { will-change: transform, opacity; }
+  .rule-line { height: 1.5px; background: rgba(244,244,245,0.35); }
+  .lead-text {
+    margin-top: 40px; font-size: 58px; font-weight: 700; letter-spacing: -0.025em;
+    color: #F4F4F5; white-space: nowrap;
+  }
+  .lead-muted { color: #71717A; font-weight: 500; }
+  .card-row { display: flex; gap: 36px; margin-top: 52px; }
+  .card {
+    position: relative; width: 536px; height: 426px; border-radius: 20px;
+    background: #111318; border: 1px solid rgba(255,255,255,0.09);
+    box-shadow: inset 0 1px 0 rgba(255,255,255,0.07), 0 24px 60px rgba(0,0,0,0.5);
+    padding: 34px 36px; overflow: hidden;
+  }
+  .card-emph {
+    background: linear-gradient(155deg, #181B22 0%, #111318 100%);
+    border: 1px solid rgba(220,38,38,0.35);
+  }
+  .tag {
+    display: inline-flex; align-items: center; gap: 10px;
+    font-family: "JetBrains Mono", "IBM Plex Mono", ui-monospace, monospace;
+    font-size: 20px; font-weight: 700; letter-spacing: 0.14em;
+    text-transform: uppercase; color: #A1A1AA;
+  }
+  .tag-dot { width: 10px; height: 10px; border-radius: 50%; background: #DC2626; }
+  .card-title { font-size: 40px; font-weight: 700; color: #F4F4F5; margin-top: 24px; line-height: 1.14; letter-spacing: -0.02em; }
+  .card-body { font-family: "Inter", "IBM Plex Sans Arabic", sans-serif; font-size: 30px; color: #A1A1AA; margin-top: 18px; line-height: 1.38; }
+  .card-quote { font-family: Georgia, "Times New Roman", serif; font-size: 48px; line-height: 1.16; font-style: italic; color: #F4F4F5; margin-top: 24px; }
+  .card-foot {
+    position: absolute; left: 36px; right: 36px; bottom: 28px;
+    display: flex; justify-content: space-between;
+    font-family: "JetBrains Mono", "IBM Plex Mono", ui-monospace, monospace;
+    font-size: 21px; font-weight: 500; color: #71717A;
+  }
+  .wave-bars { display: flex; align-items: center; gap: 6px; height: 118px; margin-top: 28px; }
+  .wave-bar { width: 7px; border-radius: 4px; }
+  .script-kicker {
+    margin-top: 38px;
+    font-family: "JetBrains Mono", "IBM Plex Mono", ui-monospace, monospace;
+    font-size: 21px; font-weight: 700; letter-spacing: 0.14em;
+    text-transform: uppercase; color: #71717A;
+  }
+  .script-area { position: relative; margin-top: 22px; }
+  .script-line {
+    font-family: "Inter", "IBM Plex Sans Arabic", sans-serif;
+    font-size: 54px; font-weight: 450; line-height: 1.5; color: #A1A1AA; white-space: nowrap;
+  }
+  .script-hl-wrap { position: relative; color: #F4F4F5; }
+  #script-hl-bg {
+    position: absolute; left: -6px; top: 6px; bottom: 4px; width: 0;
+    border-radius: 6px; background: rgba(220,38,38,0.24);
+  }
+  #wire-svg { position: absolute; left: 0; top: 0; overflow: visible; pointer-events: none; }
+  #match-card-wrap { position: absolute; left: 1120px; top: -32px; width: 560px; }
+  .match-row {
+    display: flex; justify-content: space-between; padding: 14px 18px; border-radius: 12px;
+    background: #181B22; border: 1px solid rgba(255,255,255,0.06);
+    font-family: "JetBrains Mono", "IBM Plex Mono", ui-monospace, monospace;
+    font-size: 24px; font-weight: 500; color: #D4D4D8;
+  }
+  #footer {
+    position: absolute; left: 120px; right: 120px; top: 948px;
+  }
+  #footer-rule { height: 1px; background: rgba(255,255,255,0.14); transform-origin: left center; }
+  #footer-row {
+    display: flex; justify-content: space-between; margin-top: 20px;
+    font-family: "JetBrains Mono", "IBM Plex Mono", ui-monospace, monospace;
+    font-size: 21px; font-weight: 500; letter-spacing: 0.06em; color: #71717A;
+  }
+  .title-num {
+    position: absolute; left: 120px; transform-origin: left center;
+    font-family: "JetBrains Mono", "IBM Plex Mono", ui-monospace, monospace;
+    font-size: 30px; font-weight: 700; white-space: nowrap;
+  }
+  .title-hero {
+    position: absolute; transform-origin: left center; white-space: nowrap;
+  }
+  .title-eyebrow {
+    position: absolute; left: 14px; top: -48px;
+    font-family: "JetBrains Mono", "IBM Plex Mono", ui-monospace, monospace;
+    font-size: 28px; font-weight: 700; text-transform: uppercase; white-space: nowrap;
+  }
+  .title-word-box {
+    position: relative; font-size: 220px; font-weight: 800; letter-spacing: -0.055em;
+    line-height: 1; padding: 0 14px;
+  }
+  .char-mask { display: inline-block; overflow: hidden; vertical-align: bottom; }
+  .char-inner { display: inline-block; }
+  .title-dot { display: inline-block; transform-origin: 50% 85%; }
+  #t2-sel-bg {
+    position: absolute; top: 8%; bottom: 2%; border-radius: 8px;
+  }
+  #t2-caret {
+    position: absolute; top: 4%; bottom: -2%; width: 6px; border-radius: 3px;
+  }
+</style>
+</head>
+<body>
+<div id="root" data-composition-id="title-demote-to-label" data-width="1920" data-height="1080" data-fps="30" data-duration="8.2">
+  <div id="header-meta">
+    <span id="header-pub">
+      <svg width="24" height="24" viewBox="0 0 24 24" fill="none">
+        <rect x="2" y="2" width="20" height="20" rx="4" stroke="#DC2626" stroke-width="2.2" />
+        <line x1="7" y1="12" x2="17" y2="12" stroke="#F4F4F5" stroke-width="2.2" />
+      </svg>
+      <span id="pub-name">black ledger</span>
+    </span>
+    <span id="header-page">01 / 04</span>
+  </div>
+
+  <!-- Act A Content -->
+  <div id="content-a" class="content-panel">
+    <div id="a-rule" class="grow-block"><div class="rule-line"></div></div>
+    <div id="a-lead" class="grow-block">
+      <div class="lead-text"><span id="a-lead-main"></span> <span id="a-lead-muted" class="lead-muted"></span></div>
+    </div>
+    <div class="card-row">
+      <div id="a-card-1" class="grow-block">
+        <div class="card">
+          <div class="tag"><span class="tag-dot"></span><span>FILING 10-K</span></div>
+          <div class="card-title">Off-Balance Leverage</div>
+          <div class="card-body">Synthetic credit lines parked inside Cayman feeder vehicles.</div>
+          <div class="card-foot"><span>SEC / SCHEDULE D</span><span>34.2x</span></div>
+        </div>
+      </div>
+      <div id="a-card-2" class="grow-block">
+        <div class="card card-emph">
+          <div class="tag"><span class="tag-dot"></span><span>TESTIMONY</span></div>
+          <div class="card-quote">“Nobody checked the collateral chain until <span id="quote-accent" style="color:#DC2626">Friday</span>.”</div>
+          <div class="card-foot"><span>Senate Hearing · Vol. IV</span><span>03:12</span></div>
+        </div>
+      </div>
+      <div id="a-card-3" class="grow-block">
+        <div class="card">
+          <div class="tag"><span class="tag-dot" style="background:#22D3EE"></span><span>LIQUIDITY PULSE</span></div>
+          <div class="card-title">Overnight Repo Spike</div>
+          <div id="wave-bars" class="wave-bars"></div>
+          <div class="card-foot"><span>Clearing Window</span><span>$184B</span></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Act B Content -->
+  <div id="content-b" class="content-panel" style="display:none">
+    <div id="b-rule" class="grow-block"><div class="rule-line"></div></div>
+    <div id="b-kicker" class="grow-block">
+      <div class="script-kicker">INTERNAL MEMO <span style="color:#DC2626">·</span> EXHIBIT 19</div>
+    </div>
+    <div class="script-area">
+      <div id="b-l1" class="grow-block"><div class="script-line">The syndicate clears the bridge loan first,</div></div>
+      <div id="b-l2" class="grow-block"><div class="script-line">rolls the maturity forward and, quietly,</div></div>
+      <div id="b-l3" class="grow-block">
+        <div class="script-line">
+          <span class="script-hl-wrap">
+            <span id="script-hl-bg"></span>
+            <span id="script-hl-text" style="position:relative"></span>
+          </span>
+        </div>
+      </div>
+      <div id="b-l4" class="grow-block"><div class="script-line" style="color:#71717A">Retail pension funds absorb the final tranche.</div></div>
+      <svg id="wire-svg" width="1680" height="400">
+        <path id="wire-path" d="M 860 206 L 1112 206" stroke="#DC2626" stroke-width="2.5" fill="none" pathLength="1" stroke-dasharray="1" stroke-dashoffset="1" />
+        <circle id="wire-dot" cx="860" cy="206" r="6" fill="#DC2626" opacity="0" />
+      </svg>
+      <div id="match-card-wrap">
+        <div id="b-card" class="grow-block">
+          <div class="card" style="width:560px;height:auto;padding:32px 36px 30px">
+            <div class="tag"><span class="tag-dot"></span><span>CROSS-REFERENCE · 2 FILES</span></div>
+            <div class="card-title" style="font-size:38px;margin-top:20px">Every clause maps to a documented waiver.</div>
+            <div style="display:flex;flex-direction:column;gap:12px;margin-top:26px">
+              <div class="match-row"><span>covenant-amendment-09</span><span style="color:#DC2626">SIGNED</span></div>
+              <div class="match-row"><span>cayman-spv-transfer</span><span style="color:#F59E0B">$4.2B</span></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Footer -->
+  <div id="footer">
+    <div id="footer-rule"></div>
+    <div id="footer-row">
+      <span id="footer-left">black ledger / investigative dossier</span>
+      <span>Verified Archive · 2024</span>
+    </div>
+  </div>
+
+  <!-- Title 1 -->
+  <div id="t1-num" class="title-num">01 <span style="color:#71717A">/</span></div>
+  <div id="t1-hero" class="title-hero">
+    <div id="t1-eyebrow" class="title-eyebrow">CHAPTER 01</div>
+    <div id="t1-wordbox" class="title-word-box"></div>
+  </div>
+
+  <!-- Title 2 -->
+  <div id="t2-num" class="title-num">02 <span style="color:#71717A">/</span></div>
+  <div id="t2-hero" class="title-hero">
+    <div id="t2-eyebrow" class="title-eyebrow">CHAPTER 02</div>
+    <div id="t2-wordbox" class="title-word-box">
+      <div id="t2-sel-bg"></div>
+      <div id="t2-caret"></div>
+      <span id="t2-chars" style="position:relative"></span>
+    </div>
+  </div>
+
+  <div id="grain"></div>
+</div>
+<script>
+window.__PROPAGANDA_CONFIG__ = {"chapter1Word":"Debt","chapter1Lead":"Follow the collateral.","chapter1LeadMuted":"Every bond hides a second balance sheet.","chapter2Word":"Power","highlightTranscript":"every covenant waived before the audit.","publicationName":"black ledger","accentColor":"#DC2626","durationSec":8.2};
+(function () {
+  const cfg = Object.assign({
+    chapter1Word: "Debt",
+    chapter1Lead: "Follow the collateral.",
+    chapter1LeadMuted: "Every bond hides a second balance sheet.",
+    chapter2Word: "Power",
+    highlightTranscript: "every covenant waived before the audit.",
+    publicationName: "black ledger",
+    accentColor: "#DC2626",
+    durationSec: 8.2
+  }, window.__PROPAGANDA_CONFIG__ || {});
+
+  const root = document.getElementById("root");
+  const durTotal = Math.max(5.0, Number(cfg.durationSec) || 8.2);
+  root.setAttribute("data-duration", String(durTotal));
+
+  document.getElementById("pub-name").textContent = cfg.publicationName || "black ledger";
+  document.getElementById("footer-left").textContent = (cfg.publicationName || "black ledger") + " / investigative dossier";
+  document.getElementById("a-lead-main").textContent = cfg.chapter1Lead || "";
+  document.getElementById("a-lead-muted").textContent = cfg.chapter1LeadMuted || "";
+  document.getElementById("script-hl-text").textContent = cfg.highlightTranscript || "";
+  document.getElementById("quote-accent").style.color = cfg.accentColor;
+
+  // Build liquidity waveform bars
+  const waveBars = document.getElementById("wave-bars");
+  for (let i = 0; i < 34; i++) {
+    const bar = document.createElement("span");
+    bar.className = "wave-bar";
+    const h = 18 + 88 * Math.abs(Math.sin(i * 1.7) * Math.cos(i * 0.43));
+    bar.style.height = h.toFixed(1) + "px";
+    bar.style.background = i < 14 ? "#22D3EE" : "rgba(244,244,245,0.18)";
+    waveBars.appendChild(bar);
+  }
+
+  function hexToRgb(h) {
+    const s = (h || "#DC2626").replace("#", "");
+    const n = parseInt(s.length === 3 ? s.split("").map(c => c + c).join("") : s, 16);
+    return [(n >> 16) & 255, (n >> 8) & 255, n & 255];
+  }
+  const ACC = hexToRgb(cfg.accentColor);
+  const selColor = `rgba(${ACC[0]},${ACC[1]},${ACC[2]},0.24)`;
+  document.getElementById("t2-sel-bg").style.background = selColor;
+  document.getElementById("t2-caret").style.background = cfg.accentColor;
+  document.getElementById("script-hl-bg").style.background = selColor;
+  document.getElementById("wire-path").setAttribute("stroke", cfg.accentColor);
+  document.getElementById("wire-dot").setAttribute("fill", cfg.accentColor);
+
+  // Build char-rise spans for Title 1 & Title 2
+  function buildWordChars(container, word) {
+    const spans = [];
+    String(word).split("").forEach((ch) => {
+      const mask = document.createElement("span");
+      mask.className = "char-mask";
+      const inner = document.createElement("span");
+      inner.className = "char-inner";
+      inner.textContent = ch === " " ? "\u00a0" : ch;
+      mask.appendChild(inner);
+      container.appendChild(mask);
+      spans.push(inner);
+    });
+    const dot = document.createElement("span");
+    dot.className = "title-dot";
+    dot.textContent = ".";
+    dot.style.color = cfg.accentColor;
+    container.appendChild(dot);
+    return { spans, dot };
+  }
+
+  const t1WordBox = document.getElementById("t1-wordbox");
+  const t1Build = buildWordChars(t1WordBox, cfg.chapter1Word || "Debt");
+  const t2Chars = document.getElementById("t2-chars");
+  const t2Build = buildWordChars(t2Chars, cfg.chapter2Word || "Power");
+
+  const headerMeta = document.getElementById("header-meta");
+  const headerPage = document.getElementById("header-page");
+  const contentA = document.getElementById("content-a");
+  const contentB = document.getElementById("content-b");
+  const footerEl = document.getElementById("footer");
+  const footerRule = document.getElementById("footer-rule");
+
+  const growA = [
+    { el: document.getElementById("a-rule"), at: 48 + 8, dur: 18 },
+    { el: document.getElementById("a-lead"), at: 48 + 6, dur: 20 },
+    { el: document.getElementById("a-card-1"), at: 48 + 10, dur: 22 },
+    { el: document.getElementById("a-card-2"), at: 48 + 16, dur: 22 },
+    { el: document.getElementById("a-card-3"), at: 48 + 24, dur: 22 },
+  ];
+  const growB = [
+    { el: document.getElementById("b-rule"), at: 178 + 6, dur: 18 },
+    { el: document.getElementById("b-kicker"), at: 178 + 8, dur: 20 },
+    { el: document.getElementById("b-l1"), at: 178 + 10, dur: 20 },
+    { el: document.getElementById("b-l2"), at: 178 + 12, dur: 20 },
+    { el: document.getElementById("b-l3"), at: 178 + 14, dur: 20 },
+    { el: document.getElementById("b-l4"), at: 178 + 16, dur: 20 },
+    { el: document.getElementById("b-card"), at: 178 + 38, dur: 22 },
+  ];
+
+  const scriptHlBg = document.getElementById("script-hl-bg");
+  const wirePath = document.getElementById("wire-path");
+  const wireDot = document.getElementById("wire-dot");
+
+  const t1Num = document.getElementById("t1-num");
+  const t1Hero = document.getElementById("t1-hero");
+  const t1Eyebrow = document.getElementById("t1-eyebrow");
+  const t2Num = document.getElementById("t2-num");
+  const t2Hero = document.getElementById("t2-hero");
+  const t2Eyebrow = document.getElementById("t2-eyebrow");
+  const t2SelBg = document.getElementById("t2-sel-bg");
+  const t2Caret = document.getElementById("t2-caret");
+  const t2WordBox = document.getElementById("t2-wordbox");
+
+  t1Eyebrow.style.color = cfg.accentColor;
+  t2Eyebrow.style.color = cfg.accentColor;
+
+  function cubicBezier(p1x, p1y, p2x, p2y) {
+    return function (t) {
+      if (t <= 0) return 0;
+      if (t >= 1) return 1;
+      let u = t;
+      for (let i = 0; i < 6; i++) {
+        const inv = 1 - u;
+        const x = 3 * inv * inv * u * p1x + 3 * inv * u * u * p2x + u * u * u;
+        const dx = 3 * inv * inv * p1x + 6 * inv * u * (p2x - p1x) + 3 * u * u * (1 - p2x);
+        if (Math.abs(dx) < 1e-5) break;
+        u = Math.max(0, Math.min(1, u - (x - t) / dx));
+      }
+      const inv = 1 - u;
+      return 3 * inv * inv * u * p1y + 3 * inv * u * u * p2y + u * u * u;
+    };
+  }
+  const easeOut = cubicBezier(0.16, 1, 0.3, 1);
+  const easeIn = cubicBezier(0.55, 0.05, 0.85, 0.15);
+  const easeInOut = cubicBezier(0.65, 0, 0.35, 1);
+  const easeOutIn = cubicBezier(0.15, 0.85, 0.85, 0.15);
+  const DEMOTE_EASE = cubicBezier(0.6, 0, 0.18, 1);
+  function easeOvershoot(t) {
+    const s = 1.7;
+    const u = t - 1;
+    return 1 + (s + 1) * u * u * u + s * u * u;
+  }
+
+  function solveSpring(tSec, stiffness, damping, mass) {
+    if (tSec <= 0) return 0;
+    const w0 = Math.sqrt(stiffness / mass);
+    const zeta = damping / (2 * Math.sqrt(stiffness * mass));
+    if (zeta < 1) {
+      const wd = w0 * Math.sqrt(1 - zeta * zeta);
+      return 1 - Math.exp(-zeta * w0 * tSec) * (Math.cos(wd * tSec) + (zeta * w0 / wd) * Math.sin(wd * tSec));
+    }
+    return 1 - Math.exp(-w0 * tSec) * (1 + w0 * tSec);
+  }
+
+  function clamp01(v) { return Math.max(0, Math.min(1, v)); }
+  function mix(a, b, t) { return a + (b - a) * t; }
+  function ramp(f, start, dur, fn) {
+    const p = clamp01((f - start) / dur);
+    return fn ? fn(p) : p;
+  }
+
+  function applyGrow(item, frame) {
+    const p = ramp(frame, item.at, item.dur, easeOut);
+    item.el.style.opacity = Math.min(1, p * 1.6).toFixed(4);
+    item.el.style.transform = `translateY(${((1 - p) * 30).toFixed(2)}px)`;
+    item.el.style.clipPath = p < 0.999
+      ? `inset(-60px ${((1 - (0.3 + 0.7 * p)) * 100).toFixed(2)}% -60px -20px)`
+      : "none";
+  }
+
+  const MARGIN = 120;
+  const SLOT_X = MARGIN + 96;
+  const SLOT_Y = 196;
+  const LABEL_SCALE = 0.22;
+  const B0 = 112;
+  const BASE_FRAMES = 246;
+
+  function updateTitle(frame, cfgT) {
+    if (frame < cfgT.reveal) {
+      cfgT.heroEl.style.display = "none";
+      cfgT.numEl.style.display = "none";
+      return;
+    }
+    cfgT.heroEl.style.display = "block";
+    cfgT.numEl.style.display = "block";
+
+    const dem = ramp(frame, cfgT.demote, 26, DEMOTE_EASE);
+    const hold = ramp(frame, cfgT.reveal + 14, cfgT.demote - cfgT.reveal - 14);
+    const scale = mix(1 + 0.015 * hold, LABEL_SCALE, dem);
+    const x = mix(960, SLOT_X, dem);
+    const y = mix(540, SLOT_Y, dem);
+
+    const ret = cfgT.retire !== undefined ? ramp(frame, cfgT.retire, 16, easeInOut) : 0;
+    const ry = -68 * ret;
+    const rs = 1 - 0.3 * ret;
+
+    const eyebrowIn = ramp(frame, cfgT.reveal, 16, easeOut);
+    const eyebrowOut = ramp(frame, cfgT.demote, 6, easeIn);
+    const numIn = ramp(frame, cfgT.demote + 20, 12, easeOut);
+
+    // Label prefix "01 /"
+    cfgT.numEl.style.top = (SLOT_Y + ry).toFixed(2) + "px";
+    cfgT.numEl.style.transform = `translateY(-50%) scale(${rs.toFixed(4)})`;
+    cfgT.numEl.style.color = ret > 0.5 ? "#71717A" : cfg.accentColor;
+    cfgT.numEl.style.opacity = numIn.toFixed(4);
+    cfgT.numEl.style.clipPath = `inset(-10px ${((1 - numIn) * 100).toFixed(1)}% -10px 0)`;
+
+    // Main title position & scale
+    cfgT.heroEl.style.left = (x - (SLOT_X - MARGIN) * (1 - rs)).toFixed(2) + "px";
+    cfgT.heroEl.style.top = (y + ry).toFixed(2) + "px";
+    cfgT.heroEl.style.transform = `translate(${(-(1 - dem) * 50).toFixed(3)}%, -50%) scale(${(scale * rs).toFixed(4)})`;
+
+    // Retired ink fade
+    const inkVal = Math.round(mix(244, 113, ret));
+    cfgT.wordBox.style.color = `rgb(${inkVal},${inkVal},${Math.round(mix(245, 122, ret))})`;
+
+    // Eyebrow
+    cfgT.eyebrowEl.style.letterSpacing = (0.3 - 0.12 * eyebrowIn).toFixed(3) + "em";
+    cfgT.eyebrowEl.style.opacity = (eyebrowIn * (1 - eyebrowOut)).toFixed(4);
+
+    // Char-by-char rise
+    for (let i = 0; i < cfgT.build.spans.length; i++) {
+      const cp = ramp(frame, cfgT.reveal + i * 1.6, 16, easeOut);
+      cfgT.build.spans[i].style.transform = `translateY(${((1 - cp) * 115).toFixed(2)}%)`;
+      cfgT.build.spans[i].style.opacity = Math.min(1, cp * 1.6).toFixed(4);
+    }
+    const dotS = ramp(frame, cfgT.reveal + 10, 14, easeOvershoot);
+    cfgT.build.dot.style.transform = `scale(${Math.max(0, dotS).toFixed(3)})`;
+    cfgT.build.dot.style.color = ret > 0.5 ? "#71717A" : cfg.accentColor;
+
+    // Selection sweep for Act 2
+    if (cfgT.select) {
+      const on = ramp(frame, cfgT.select.on, 10, easeInOut);
+      const off = ramp(frame, cfgT.select.off, 8, easeIn);
+      const selL = off * 100;
+      const selW = Math.max(0, on * 100 - selL);
+      const caret = frame >= cfgT.select.on && frame < cfgT.select.off + 6 ? 1 - off : 0;
+      t2SelBg.style.left = selL.toFixed(2) + "%";
+      t2SelBg.style.width = selW.toFixed(2) + "%";
+      t2SelBg.style.display = selW > 0.1 ? "block" : "none";
+      t2Caret.style.left = `calc(${(selL + selW).toFixed(2)}% - 3px)`;
+      t2Caret.style.opacity = caret.toFixed(4);
+      t2Caret.style.display = caret > 0.01 ? "block" : "none";
+    }
+  }
+
+  function seek(tSec) {
+    const t = Math.max(0, Math.min(durTotal, tSec));
+    const frame = (t / durTotal) * BASE_FRAMES;
+
+    const headOp = ramp(frame, 40, 20, easeOut);
+    headerMeta.style.opacity = headOp.toFixed(4);
+    headerPage.textContent = frame < 190 ? "01 / 04" : "02 / 04";
+
+    const footP = ramp(frame, 54, 26, easeOut);
+    footerEl.style.opacity = footP.toFixed(4);
+    footerRule.style.transform = `scaleX(${footP.toFixed(4)})`;
+
+    // Act A content & exit
+    const outA = ramp(frame, B0, 12, easeIn);
+    if (frame < B0 + 14) {
+      contentA.style.display = "block";
+      contentA.style.opacity = (1 - outA).toFixed(4);
+      contentA.style.transform = `translateY(${(-50 * outA).toFixed(2)}px)`;
+      for (let i = 0; i < growA.length; i++) applyGrow(growA[i], frame);
+    } else {
+      contentA.style.display = "none";
+    }
+
+    // Act B content
+    if (frame >= B0 + 40) {
+      contentB.style.display = "block";
+      for (let i = 0; i < growB.length; i++) applyGrow(growB[i], frame);
+      const sel = ramp(frame, 178 + 20, 12, easeInOut);
+      const wire = ramp(frame, 178 + 30, 12, easeInOut);
+      scriptHlBg.style.width = `calc(${(sel * 100).toFixed(2)}% + 12px)`;
+      wirePath.setAttribute("stroke-dashoffset", (1 - wire).toFixed(4));
+      wireDot.setAttribute("opacity", wire > 0.02 ? "1" : "0");
+    } else {
+      contentB.style.display = "none";
+    }
+
+    updateTitle(frame, {
+      reveal: 0, demote: 36, retire: B0 + 54,
+      heroEl: t1Hero, numEl: t1Num, eyebrowEl: t1Eyebrow, wordBox: t1WordBox, build: t1Build
+    });
+    updateTitle(frame, {
+      reveal: B0 + 6, demote: 166, select: { on: 136, off: 156 },
+      heroEl: t2Hero, numEl: t2Num, eyebrowEl: t2Eyebrow, wordBox: t2WordBox, build: t2Build
+    });
+  }
+
+  const tl = {
+    _t: 0,
+    seek(t) { this._t = t; seek(t); return this; },
+    time(t) { if (t === undefined) return this._t; this._t = t; seek(t); return this; },
+    progress(p) { if (p === undefined) return this._t / durTotal; return this.seek(p * durTotal); },
+    duration() { return durTotal; },
+    totalDuration() { return durTotal; },
+    pause() { return this; },
+    paused() { return true; },
+  };
+  window.__timelines = window.__timelines || {};
+  window.__timelines["title-demote-to-label"] = tl;
+  window.__hf = { seek };
+  seek(0);
+})();
+</script>
+</body>
+</html>

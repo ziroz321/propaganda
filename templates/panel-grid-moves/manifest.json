@@ -1,0 +1,14 @@
+{
+  "id": "panel-grid-moves",
+  "name": "Comic Panel Split",
+  "version": "1.0.0",
+  "category": "transitions_effects",
+  "engine": "hyperframes",
+  "entryFile": "template.html",
+  "schemaFile": "schema.json",
+  "defaultConfigFile": "default.config.json",
+  "contactSheetPath": "preview/contact-sheet.png",
+  "supportsDynamicDuration": true,
+  "description": "Beat-synced comic panel split that slashes a fullscreen vector optical lens into three 12-degree diagonal camera angles with stamped caption boxes, live focus/aperture mechanics, and a dramatic diagonal edge sweep into a full-screen title poster.",
+  "tags": ["shotcraft", "comic-split", "panel-grid", "rhythm", "diagonal-wipe", "vector-lens", "poster"]
+}

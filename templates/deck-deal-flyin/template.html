@@ -1,0 +1,611 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<title>Deck Deal Fly-In</title>
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html, body, #root {
+    width: 1920px;
+    height: 1080px;
+    overflow: hidden;
+    background: #07080A;
+    font-family: "Space Grotesk", "Inter", "Cairo", sans-serif;
+    -webkit-font-smoothing: antialiased;
+  }
+  #stage {
+    position: relative;
+    width: 1920px;
+    height: 1080px;
+    overflow: hidden;
+  }
+  #camShift {
+    position: absolute;
+    inset: 0;
+  }
+  #perspWrap {
+    position: absolute;
+    inset: 0;
+    perspective-origin: 960px 540px;
+  }
+  #world {
+    position: absolute;
+    width: 1920px;
+    height: 3560px;
+    transform-style: preserve-3d;
+  }
+  #tableSurf {
+    position: absolute;
+    left: -2400px;
+    top: -2400px;
+    width: 6720px;
+    height: 8360px;
+    background:
+      linear-gradient(104deg, transparent 2200px, rgba(220,226,236,0.06) 3400px, rgba(240,244,252,0.10) 4000px, rgba(220,226,236,0.04) 4600px, transparent 5800px),
+      repeating-linear-gradient(0deg, rgba(255,255,255,0.018) 0px, rgba(255,255,255,0.018) 1px, transparent 1px, transparent 4px),
+      linear-gradient(115deg, #121419 0%, #1B1E25 32%, #111318 58%, #181B22 82%, #0C0D10 100%);
+  }
+  #board {
+    position: absolute;
+    left: 352px;
+    top: 0;
+    width: 1216px;
+    height: 3560px;
+    border-radius: 18px;
+    overflow: hidden;
+    background: #14171F;
+    box-shadow: 0 0 0 1px rgba(255,255,255,0.08), 0 60px 160px rgba(0,0,0,0.82), 0 12px 40px rgba(0,0,0,0.6);
+  }
+  .board-header {
+    padding: 54px 56px 36px;
+    border-bottom: 1px solid rgba(255,255,255,0.08);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+  }
+  .board-title {
+    font-family: "JetBrains Mono", "IBM Plex Mono", monospace;
+    font-size: 24px;
+    font-weight: 700;
+    letter-spacing: 0.16em;
+    color: #E4E4E7;
+  }
+  .board-sub {
+    font-family: "JetBrains Mono", "IBM Plex Mono", monospace;
+    font-size: 18px;
+    letter-spacing: 0.12em;
+    color: #71717A;
+  }
+  #boardDark {
+    position: absolute;
+    inset: 0;
+    background: rgba(7, 8, 10, 0.90);
+    pointer-events: none;
+  }
+  #boardFog {
+    position: absolute;
+    left: 350px;
+    top: -2px;
+    width: 1220px;
+    height: 3564px;
+    border-radius: 18px;
+    pointer-events: none;
+    transform: translateZ(2px);
+  }
+  .exhibit-card {
+    position: absolute;
+    border-radius: 14px;
+    overflow: hidden;
+    background: #F4F4F5;
+    border: 1px solid rgba(255,255,255,0.18);
+    color: #111318;
+    padding: 22px 24px;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+  }
+  .ex-top {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    font-family: "JetBrains Mono", "IBM Plex Mono", monospace;
+    font-size: 13px;
+    font-weight: 700;
+    letter-spacing: 0.12em;
+    color: #52525B;
+  }
+  .ex-tag {
+    padding: 3px 9px;
+    border-radius: 5px;
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 0.1em;
+    color: #ffffff;
+  }
+  .ex-title {
+    font-size: 24px;
+    font-weight: 700;
+    letter-spacing: -0.025em;
+    color: #090A0D;
+    margin-top: 10px;
+  }
+  .ex-amount {
+    font-family: "JetBrains Mono", "IBM Plex Mono", monospace;
+    font-size: 32px;
+    font-weight: 700;
+    color: #090A0D;
+    margin-top: 8px;
+    letter-spacing: -0.03em;
+  }
+  .ex-bars {
+    display: flex;
+    align-items: flex-end;
+    gap: 6px;
+    height: 54px;
+    margin-top: 12px;
+  }
+  .ex-bar {
+    flex: 1;
+    border-radius: 3px;
+    background: #D4D4D8;
+  }
+  .ex-foot {
+    display: flex;
+    justify-content: space-between;
+    font-family: "JetBrains Mono", "IBM Plex Mono", monospace;
+    font-size: 12px;
+    color: #71717A;
+    border-top: 1px solid #E4E4E7;
+    padding-top: 10px;
+    margin-top: 10px;
+  }
+  .exhibit-ghost {
+    position: absolute;
+    border-radius: 14px;
+    background: rgba(244, 244, 245, 0.55);
+    filter: blur(7px);
+    pointer-events: none;
+  }
+  .vignette {
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    background: radial-gradient(ellipse 75% 75% at 58% 46%, transparent 45%, rgba(5, 5, 6, 0.62) 100%);
+  }
+  .hud-block {
+    position: absolute;
+    left: 112px;
+    top: 656px;
+    z-index: 20;
+    pointer-events: none;
+  }
+  .hud-stat {
+    position: absolute;
+    left: 116px;
+    top: 602px;
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    font-family: "JetBrains Mono", "IBM Plex Mono", monospace;
+    font-size: 28px;
+    font-weight: 600;
+    letter-spacing: 0.14em;
+    color: #A1A1AA;
+    z-index: 20;
+  }
+  .stat-dot {
+    width: 14px;
+    height: 14px;
+    border-radius: 50%;
+  }
+  .stat-num {
+    color: #F4F4F5;
+    font-variant-numeric: tabular-nums;
+    min-width: 2.2ch;
+  }
+  .hl-row {
+    display: flex;
+    gap: 24px;
+  }
+  .hl-top {
+    font-size: 112px;
+    font-weight: 800;
+    letter-spacing: -0.04em;
+    color: #F4F4F5;
+    line-height: 1.02;
+  }
+  .hl-bot {
+    font-size: 112px;
+    font-weight: 300;
+    letter-spacing: -0.03em;
+    color: #A1A1AA;
+    line-height: 1.04;
+    margin-top: 4px;
+  }
+  .hl-word {
+    display: inline-block;
+    will-change: transform, opacity;
+  }
+</style>
+</head>
+<body>
+<div id="root" data-composition-id="deck-deal-flyin" data-width="1920" data-height="1080" data-fps="30" data-duration="5.0">
+  <div id="stage">
+    <div id="camShift">
+      <div id="perspWrap">
+        <div id="world">
+          <div id="tableSurf"></div>
+          <div id="board">
+            <div class="board-header">
+              <div id="boardTitle" class="board-title">CONFIDENTIAL DISCOVERY ARCHIVE</div>
+              <div class="board-sub">EXHIBIT MATRIX · 26 FILES</div>
+            </div>
+            <div id="boardDark"></div>
+          </div>
+          <div id="cardsMount" style="transform-style:preserve-3d;"></div>
+          <div id="boardFog"></div>
+        </div>
+      </div>
+    </div>
+    <div class="vignette"></div>
+    <div id="statRow" class="hud-stat">
+      <span id="statDot" class="stat-dot"></span>
+      <span id="statNum" class="stat-num">00</span>
+      <span id="statLabel">ARCHIVAL EXHIBITS</span>
+    </div>
+    <div class="hud-block">
+      <div id="hlTop" class="hl-row hl-top"></div>
+      <div id="hlBot" class="hl-row hl-bot"></div>
+    </div>
+  </div>
+</div>
+
+<script>
+(function () {
+  const DEFAULTS = {
+    durationSec: 5.0,
+    headlineTop: "Follow the trail,",
+    headlineBottom: "file by file.",
+    counterLabel: "ARCHIVAL EXHIBITS",
+    boardTitle: "CONFIDENTIAL DISCOVERY ARCHIVE",
+    accentColor: "#DC2626",
+    bgColor: "#07080A"
+  };
+
+/*__PROPAGANDA_CONFIG__*/
+  const cfg = Object.assign({}, DEFAULTS, window.__PROPAGANDA_CONFIG__ || {});
+  const dur = Math.max(3.0, Number(cfg.durationSec) || DEFAULTS.durationSec);
+
+  const root = document.getElementById("root");
+  root.setAttribute("data-duration", String(dur));
+  document.documentElement.style.background = cfg.bgColor;
+  document.body.style.background = cfg.bgColor;
+  root.style.background = cfg.bgColor;
+
+  document.getElementById("boardTitle").textContent = cfg.boardTitle || DEFAULTS.boardTitle;
+  document.getElementById("statLabel").textContent = cfg.counterLabel || DEFAULTS.counterLabel;
+  document.getElementById("statDot").style.background = cfg.accentColor;
+
+  function cubicBezier(p1x, p1y, p2x, p2y) {
+    return function (x) {
+      if (x <= 0) return 0;
+      if (x >= 1) return 1;
+      let t = x;
+      for (let i = 0; i < 8; i++) {
+        const mt = 1 - t;
+        const bx = 3 * mt * mt * t * p1x + 3 * mt * t * t * p2x + t * t * t;
+        const dx = 3 * mt * mt * p1x + 6 * mt * t * (p2x - p1x) + 3 * t * t * (1 - p2x);
+        if (Math.abs(dx) < 1e-6) break;
+        t = Math.max(0, Math.min(1, t - (bx - x) / dx));
+      }
+      const mt = 1 - t;
+      return 3 * mt * mt * t * p1y + 3 * mt * t * t * p2y + t * t * t;
+    };
+  }
+  const easeOut = cubicBezier(0.16, 1, 0.3, 1);
+  const easeIn = cubicBezier(0.55, 0.05, 0.85, 0.15);
+  const easeInOut = cubicBezier(0.65, 0, 0.35, 1);
+  const easeOutIn = cubicBezier(0.15, 0.85, 0.85, 0.15);
+  const diveEase = cubicBezier(0.3, 0, 0.2, 1);
+  const settleEase = cubicBezier(0.3, 0, 0.25, 1.15);
+
+  function solveSpring(tSec, stiffness, damping, mass) {
+    if (tSec <= 0) return 0;
+    const m = mass || 1;
+    const w0 = Math.sqrt(stiffness / m);
+    const zeta = damping / (2 * Math.sqrt(stiffness * m));
+    if (zeta < 1) {
+      const wd = w0 * Math.sqrt(1 - zeta * zeta);
+      return 1 - Math.exp(-zeta * w0 * tSec) * (Math.cos(wd * tSec) + (zeta * w0 / wd) * Math.sin(wd * tSec));
+    }
+    return 1 - Math.exp(-w0 * tSec) * (1 + w0 * tSec);
+  }
+
+  function clamp01(v) { return v < 0 ? 0 : v > 1 ? 1 : v; }
+  function lerp(a, b, p) { return a + (b - a) * p; }
+  function ramp(f, start, len, fn) {
+    const p = clamp01((f - start) / Math.max(1e-6, len));
+    return fn ? fn(p) : p;
+  }
+
+  // Monotone cubic Hermite spline for camera
+  function hermite(xs, ys) {
+    const n = xs.length;
+    const d = [];
+    for (let i = 0; i < n - 1; i++) d.push((ys[i + 1] - ys[i]) / (xs[i + 1] - xs[i]));
+    const m = [];
+    for (let i = 0; i < n; i++) {
+      if (i === 0) m.push(d[0]);
+      else if (i === n - 1) m.push(0);
+      else m.push(d[i - 1] * d[i] <= 0 ? 0 : (d[i - 1] + d[i]) / 2);
+    }
+    for (let i = 0; i < n - 1; i++) {
+      if (d[i] === 0) { m[i] = 0; m[i + 1] = 0; continue; }
+      const a = m[i] / d[i], b = m[i + 1] / d[i], h = a * a + b * b;
+      if (h > 9) { const k = 3 / Math.sqrt(h); m[i] = k * a * d[i]; m[i + 1] = k * b * d[i]; }
+    }
+    return function (x) {
+      if (x <= xs[0]) return ys[0];
+      if (x >= xs[n - 1]) return ys[n - 1];
+      let i = 0;
+      while (i < n - 2 && x > xs[i + 1]) i++;
+      const h = xs[i + 1] - xs[i];
+      const t = (x - xs[i]) / h;
+      const t2 = t * t, t3 = t2 * t;
+      return (2 * t3 - 3 * t2 + 1) * ys[i] + (t3 - 2 * t2 + t) * h * m[i] + (-2 * t3 + 3 * t2) * ys[i + 1] + (t3 - t2) * h * m[i + 1];
+    };
+  }
+
+  const BOARD_X = 352;
+  const COLS = [408, 781, 1154];
+  const CARD_W = 356, CARD_H = 312;
+  const PILE_X = 1640, PILE_Y = 250;
+  const PILE_CX = PILE_X + CARD_W / 2;
+  const PILE_CY = PILE_Y + CARD_H / 2;
+  const N_CARDS = 26;
+  const DEAL_START = 36;
+  const STACK_STEP = 3;
+  const HOVER_H = 40;
+  const ANTICIPATE = { from: 26, to: 36, pileDown: 48, topPull: 30 };
+
+  const ANCHORS = [
+    { frame: 0,   cx: PILE_CX - 40, cy: PILE_CY + 60, zoom: 1.9,   rotX: 48, rotY: -30, rotZ: 9,   persp: 1100, sx: 0 },
+    { frame: 30,  cx: PILE_CX + 20, cy: PILE_CY + 40, zoom: 1.8,   rotX: 42, rotY: 24,  rotZ: -6,  persp: 1100, sx: 0 },
+    { frame: 62,  cx: 1080,         cy: 760,          zoom: 0.8,   rotX: 22, rotY: 0,   rotZ: 2,   persp: 1700, sx: 0 },
+    { frame: 86,  cx: 980,          cy: 1680,         zoom: 0.56,  rotX: 38, rotY: -4,  rotZ: -10, persp: 2500, sx: 120 },
+    { frame: 110, cx: 960,          cy: 2050,         zoom: 0.50,  rotX: 52, rotY: -6,  rotZ: -26, persp: 3300, sx: 300 },
+    { frame: 150, cx: 960,          cy: 2060,         zoom: 0.508, rotX: 52, rotY: -6,  rotZ: -26, persp: 3300, sx: 300 }
+  ];
+  const PARAMS = ["cx", "cy", "zoom", "rotX", "rotY", "rotZ", "persp", "sx"];
+  const CURVES = {};
+  const framesArr = ANCHORS.map(a => a.frame);
+  PARAMS.forEach(p => { CURVES[p] = hermite(framesArr, ANCHORS.map(a => a[p])); });
+
+  const TITLES = [
+    "Cayman Wire #402", "Shell Equity Swap", "Offshore Trust Deed", "Margin Call Notice",
+    "Zurich Escrow Log", "Nominee Director", "SEC Footnote 14", "Credit Default Note",
+    "Panama Filing 8B", "Bond Covenant", "Shadow Ledger", "Board Minutes Q3",
+    "Delaware Holdings", "Liquidity Bridge", "Cyprus Transfer", "Audit Exception",
+    "Collateral Pledge", "Dark Pool Print", "Subprime Tranche", "Lobbying Ledger",
+    "Tax Haven Routing", "Derivative Hedge", "Whistleblower Memo", "Custody Receipt",
+    "Sovereign Waiver", "Final Settlement"
+  ];
+  const AMOUNTS = [
+    "$14.2M", "$88.5M", "$4.1M", "$210.0M", "$31.8M", "$9.4M", "$142.0M", "$67.3M",
+    "$19.6M", "$405.0M", "$52.9M", "$8.2M", "$115.4M", "$290.0M", "$17.8M", "$63.1M",
+    "$94.0M", "$184.5M", "$320.0M", "$6.7M", "$48.3M", "$129.0M", "$11.5M", "$77.4M",
+    "$250.0M", "$412.6M"
+  ];
+  const TAGS = ["WIRE", "FILING", "AUDIT", "DEED", "LEDGER", "MEMO"];
+
+  const cardsMount = document.getElementById("cardsMount");
+  const grid = [];
+
+  for (let k = 0; k < N_CARDS; k++) {
+    const row = Math.floor(k / 3);
+    const col = k % 3;
+    const x = COLS[col];
+    const y = 180 + row * 368;
+    const cue = DEAL_START + 4 * k - 0.0792 * k * (k - 1);
+    const px = PILE_X + (((k * 7) % 9) - 4) * 2;
+    const py = PILE_Y + (((k * 5) % 7) - 3) * 2;
+    const protZ = ((k * 11) % 7) - 3;
+    const pz = (N_CARDS - k) * STACK_STEP;
+
+    const ghost = document.createElement("div");
+    ghost.className = "exhibit-ghost";
+    ghost.style.left = x + "px";
+    ghost.style.top = y + "px";
+    ghost.style.width = CARD_W + "px";
+    ghost.style.height = CARD_H + "px";
+    ghost.style.opacity = "0";
+    cardsMount.appendChild(ghost);
+
+    const card = document.createElement("div");
+    card.className = "exhibit-card";
+    card.style.left = x + "px";
+    card.style.top = y + "px";
+    card.style.width = CARD_W + "px";
+    card.style.height = CARD_H + "px";
+
+    const isHot = k % 5 === 0;
+    const tagBg = isHot ? cfg.accentColor : "#181B22";
+    let barsHtml = "";
+    for (let b = 0; b < 8; b++) {
+      const bh = 22 + (((k * 17 + b * 29) % 70));
+      const bCol = b === 6 && isHot ? cfg.accentColor : b === 6 ? "#181B22" : "#D4D4D8";
+      barsHtml += `<div class="ex-bar" style="height:${bh}%;background:${bCol};"></div>`;
+    }
+
+    card.innerHTML = `
+      <div>
+        <div class="ex-top">
+          <span>EX-${String(k + 1).padStart(2, "0")}</span>
+          <span class="ex-tag" style="background:${tagBg};">${TAGS[k % TAGS.length]}</span>
+        </div>
+        <div class="ex-title">${TITLES[k]}</div>
+        <div class="ex-amount">${AMOUNTS[k]}</div>
+      </div>
+      <div>
+        <div class="ex-bars">${barsHtml}</div>
+        <div class="ex-foot"><span>VERIFIED</span><span>2024 · PAGE ${k + 14}</span></div>
+      </div>
+      <div class="shade" style="position:absolute;inset:0;background:rgba(10,10,12,0);pointer-events:none;"></div>
+    `;
+    cardsMount.appendChild(card);
+
+    grid.push({ x, y, cue, px, py, protZ, pz, card, ghost, shade: card.querySelector(".shade") });
+  }
+
+  function makeWords(container, text) {
+    return String(text || "").split(/\s+/).filter(Boolean).map(w => {
+      const sp = document.createElement("span");
+      sp.className = "hl-word";
+      sp.textContent = w;
+      container.appendChild(sp);
+      return sp;
+    });
+  }
+  const topWords = makeWords(document.getElementById("hlTop"), cfg.headlineTop);
+  const botWords = makeWords(document.getElementById("hlBot"), cfg.headlineBottom);
+
+  const camShift = document.getElementById("camShift");
+  const perspWrap = document.getElementById("perspWrap");
+  const world = document.getElementById("world");
+  const boardDark = document.getElementById("boardDark");
+  const boardFog = document.getElementById("boardFog");
+  const statRow = document.getElementById("statRow");
+  const statNum = document.getElementById("statNum");
+
+  function seek(tSec) {
+    const clamped = Math.max(0, Math.min(dur, tSec));
+    const frame = (clamped / dur) * 150;
+
+    const cam = {};
+    for (let i = 0; i < PARAMS.length; i++) cam[PARAMS[i]] = CURVES[PARAMS[i]](frame);
+
+    const persp = cam.persp * cam.zoom;
+    camShift.style.transform = `translateX(${cam.sx.toFixed(2)}px)`;
+    perspWrap.style.perspective = persp.toFixed(2) + "px";
+    world.style.zoom = cam.zoom.toFixed(4);
+    world.style.transform = `translate(${(960 / cam.zoom - cam.cx).toFixed(3)}px, ${(540 / cam.zoom - cam.cy).toFixed(3)}px) rotateY(${cam.rotY.toFixed(3)}deg) rotateX(${cam.rotX.toFixed(3)}deg) rotateZ(${cam.rotZ.toFixed(3)}deg)`;
+    world.style.transformOrigin = `${cam.cx.toFixed(2)}px ${cam.cy.toFixed(2)}px`;
+
+    const lightUp = ramp(frame, 34, 30, easeInOut);
+    const holeR = 4200 * lightUp;
+    const feather = 600 + 1000 * lightUp;
+    if (lightUp >= 0.999) {
+      boardDark.style.opacity = "0";
+    } else {
+      boardDark.style.opacity = "1";
+      if (lightUp > 0.001) {
+        const mask = `radial-gradient(circle at ${PILE_CX - BOARD_X}px ${PILE_CY}px, transparent ${holeR.toFixed(0)}px, #000 ${(holeR + feather).toFixed(0)}px)`;
+        boardDark.style.webkitMaskImage = mask;
+        boardDark.style.maskImage = mask;
+      } else {
+        boardDark.style.webkitMaskImage = "none";
+        boardDark.style.maskImage = "none";
+      }
+    }
+
+    const fog = ramp(frame, 80, 34, easeInOut);
+    if (fog > 0.005) {
+      boardFog.style.opacity = "1";
+      boardFog.style.background = `linear-gradient(180deg, rgba(7,8,10,${(0.68 * fog).toFixed(3)}) 0%, rgba(7,8,10,${(0.34 * fog).toFixed(3)}) 35%, rgba(7,8,10,0) 70%)`;
+    } else {
+      boardFog.style.opacity = "0";
+    }
+
+    const antT = ramp(frame, ANTICIPATE.from, ANTICIPATE.to - ANTICIPATE.from, easeOut);
+    let landed = 0;
+
+    for (let i = 0; i < N_CARDS; i++) {
+      const c = grid[i];
+      if (frame >= c.cue + 8) landed++;
+
+      const diveT = ramp(frame, c.cue, 8, diveEase);
+      const settleT = ramp(frame, c.cue + 8, 4, settleEase);
+      const dx = (c.px - c.x) * (1 - diveT);
+      const dy = (c.py - c.y) * (1 - diveT);
+      const rotFlight = c.protZ * (1 - diveT);
+      const arc = Math.sin(diveT * Math.PI) * 110;
+      const zDive = lerp(c.pz, HOVER_H, diveT) + arc;
+      const z = frame < c.cue ? c.pz : zDive * (1 - settleT);
+      const dealScale = 1 + Math.sin(diveT * Math.PI) * 0.06;
+      const pressP = frame >= c.cue + 10 && frame <= c.cue + 12 ? Math.sin(clamp01((frame - (c.cue + 10)) / 2) * Math.PI) : 0;
+      const scale = dealScale * (1 - 0.004 * pressP);
+
+      const isLanded = frame >= c.cue + 12;
+      const inPile = frame < c.cue;
+      const antDy = inPile ? ANTICIPATE.pileDown * antT * (frame < ANTICIPATE.to + 2 ? 1 : 0) : 0;
+      const antPull = i === 0 && inPile ? ANTICIPATE.topPull * antT : 0;
+
+      if (isLanded) {
+        c.card.style.transform = "translate3d(0px, 0px, 0px)";
+      } else if (inPile) {
+        c.card.style.transform = `translate3d(${(c.px - c.x - antPull).toFixed(2)}px, ${(c.py - c.y + antDy).toFixed(2)}px, ${c.pz}px) rotateZ(${c.protZ}deg)`;
+      } else {
+        c.card.style.transform = `translate3d(${dx.toFixed(2)}px, ${dy.toFixed(2)}px, ${z.toFixed(2)}px) rotateZ(${rotFlight.toFixed(2)}deg) scale(${scale.toFixed(4)})`;
+      }
+
+      const shadowLag = ramp(frame, c.cue + 8, 7, easeOut);
+      if (isLanded) {
+        c.card.style.boxShadow = `0 ${(2 + 14 * (1 - shadowLag)).toFixed(1)}px ${(6 + 30 * (1 - shadowLag)).toFixed(1)}px rgba(0,0,0,${(0.22 + 0.18 * (1 - shadowLag)).toFixed(3)})`;
+      } else if (inPile) {
+        c.card.style.boxShadow = i === N_CARDS - 1
+          ? "0 1px 3px rgba(0,0,0,0.45), 0 26px 60px rgba(0,0,0,0.82)"
+          : "0 1px 2px rgba(0,0,0,0.38)";
+      } else {
+        c.card.style.boxShadow = `0 ${(36 - 24 * settleT).toFixed(1)}px ${(70 - 50 * settleT).toFixed(1)}px rgba(0,0,0,${(0.5 - 0.25 * settleT).toFixed(3)})`;
+      }
+
+      if (diveT > 0.02 && diveT < 0.98) {
+        const gx = (c.px - c.x) * 0.06;
+        const gy = (c.py - c.y) * 0.06;
+        c.ghost.style.opacity = (0.28 * (1 - diveT)).toFixed(3);
+        c.ghost.style.transform = `translate3d(${(dx + gx).toFixed(2)}px, ${(dy + gy).toFixed(2)}px, ${z.toFixed(2)}px) rotateZ(${rotFlight.toFixed(2)}deg) scale(${scale.toFixed(4)})`;
+      } else {
+        c.ghost.style.opacity = "0";
+      }
+
+      const dist = Math.hypot(c.x + CARD_W / 2 - PILE_CX, c.y + CARD_H / 2 - PILE_CY);
+      const dark = Math.min(1, Math.max(0, (dist - holeR) / feather)) * 0.88 * (lightUp < 1 ? 1 : 0);
+      const pileShade = inPile ? 0.08 * (1 - lightUp) : diveT > 0.6 ? dark * Math.min(1, (diveT - 0.6) / 0.4) : 0;
+      c.shade.style.background = `rgba(7,8,10,${pileShade.toFixed(3)})`;
+    }
+
+    statRow.style.opacity = ramp(frame, 90, 12, easeOut).toFixed(4);
+    statNum.textContent = String(landed).padStart(2, "0");
+
+    for (let i = 0; i < topWords.length; i++) {
+      const p = ramp(frame, 100 + i * 4, 16, easeOut);
+      topWords[i].style.opacity = p.toFixed(4);
+      topWords[i].style.transform = `translateY(${((1 - p) * 34).toFixed(2)}px)`;
+    }
+    for (let i = 0; i < botWords.length; i++) {
+      const p = ramp(frame, 106 + i * 4, 16, easeOut);
+      botWords[i].style.opacity = p.toFixed(4);
+      botWords[i].style.transform = `translateY(${((1 - p) * 34).toFixed(2)}px)`;
+    }
+  }
+
+  let curTime = 0;
+  let isPaused = true;
+  const tl = {
+    seek(t) { curTime = t; seek(t); return tl; },
+    time(t) { if (t === undefined) return curTime; return tl.seek(t); },
+    progress(p) { if (p === undefined) return curTime / dur; return tl.seek(p * dur); },
+    duration() { return dur; },
+    totalDuration() { return dur; },
+    pause() { isPaused = true; return tl; },
+    paused(v) { if (v === undefined) return isPaused; isPaused = !!v; return tl; }
+  };
+
+  window.__timelines = window.__timelines || {};
+  window.__timelines["deck-deal-flyin"] = tl;
+  window.__hf = { seek };
+  seek(0);
+})();
+</script>
+</body>
+</html>

@@ -1,0 +1,15 @@
+{
+  "sceneId": "CH01_SC13",
+  "assets": [
+    {
+      "requestId": "CH01_SC13_BG",
+      "slotRole": "background_video",
+      "assetType": "stock_video",
+      "fileName": "background_video_tokyo_night_gop24.mp4",
+      "sourcePath": "C:\\Users\\moh15\\propaganda\\projects\\ep_001_one_man_crisis\\assets\\.gop24_cache\\tokyo_night_gop24.mp4",
+      "sha256": "48be4829cbb02078e6b8cb722efc7e5fa2996037fe060031e6f40722a3b370c2",
+      "arollOffsetSec": null,
+      "arollMirrored": null
+    }
+  ]
+}

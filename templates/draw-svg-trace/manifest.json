@@ -1,0 +1,14 @@
+{
+  "id": "draw-svg-trace",
+  "name": "Draw SVG Trace Callout",
+  "version": "1.0.0",
+  "category": "whiteboard_diagram",
+  "engine": "hyperframes",
+  "entryFile": "template.html",
+  "schemaFile": "schema.json",
+  "defaultConfigFile": "default.config.json",
+  "contactSheetPath": "preview/contact-sheet.png",
+  "supportsDynamicDuration": true,
+  "description": "Drafting crop marks appear on a dotted grid, a tapered ink pen traces a rounded-rectangle evidence card perimeter to completion, flashes on closure to hand off to the card hairline while content and bars rise in, and finishes with a hand-drawn crimson underline beneath the key metric.",
+  "tags": ["shotcraft", "ui-entrance", "svg-trace", "pen", "callout", "whiteboard_diagram"]
+}

@@ -1,0 +1,14 @@
+{
+  "schemaVersion": "propaganda.media-requests.v1",
+  "sceneId": "CH01_SC01",
+  "chapterId": "CH01",
+  "requests": [
+    {
+      "requestId": "CH01_SC01_BG",
+      "slotRole": "background_video",
+      "assetType": "stock_video",
+      "query": "Friday, March 26th, 2021 the New York Stock Exchange $20 billion",
+      "rationale": "Contextual visual backing for hook_montage (CH01_SC01)."
+    }
+  ]
+}

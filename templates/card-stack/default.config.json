@@ -1,0 +1,19 @@
+{
+  "durationSec": 5.0,
+  "eyebrow": "ARCHIVE · CASE DOSSIERS",
+  "headline": "Nine leaked dossiers.",
+  "subline": "Every trail leads back to the same holding company.",
+  "accentColor": "#DC2626",
+  "bgColor": "#07080A",
+  "cards": [
+    { "title": "Wire Timeline", "meta": "FILING · 6 ROUTES", "kind": "gantt", "footer": "2019–2024 · Verified" },
+    { "title": "Capital Outflow", "meta": "LEDGER · 7 QUARTERS", "kind": "bars", "footer": "Cayman · Exhibit A" },
+    { "title": "Margin Collapse", "meta": "MARKET · 48 HOURS", "kind": "line", "footer": "NYSE · Short Spike" },
+    { "title": "Ownership Tiers", "meta": "SHELLS · 3 LAYERS", "kind": "rings", "footer": "Delaware · Trust" },
+    { "title": "Shadow Ledger", "meta": "EXHIBIT · KEY FILE", "kind": "hero", "footer": "Primary Evidence" },
+    { "title": "Audit Transfers", "meta": "BANK · 6 ACCOUNTS", "kind": "table", "footer": "Zurich · Redacted" },
+    { "title": "Meeting Matrix", "meta": "LOGS · 35 DATES", "kind": "calendar", "footer": "Board · Minutes" },
+    { "title": "Shell Structure", "meta": "MAP · 3 JURISDICTIONS", "kind": "kanban", "footer": "Offshore · Tree" },
+    { "title": "Missing Funds", "meta": "DEFICIT · TOTAL", "kind": "metric", "footer": "SEC · Footnote 14" }
+  ]
+}

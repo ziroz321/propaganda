@@ -1,0 +1,23 @@
+{
+  "schemaVersion": "propaganda.scene-module.v1",
+  "sceneId": "CH02_SC07",
+  "mode": "template",
+  "templateId": "spotlight-sweep",
+  "templateConfig": {
+    "durationSec": 5.6,
+    "kicker": "WALL STREET MEMORY",
+    "titleRoman": "Hwang",
+    "titleItalic": "2012",
+    "subtitle": "Client pays massive trading commissions",
+    "footerTag": "CH02",
+    "accentColor": "#DC2626",
+    "lampColor": "#FFE6C2"
+  },
+  "cameraPreset": "wide_push",
+  "openingVisual": "visual_open_CH02_SC07",
+  "closingVisual": "visual_close_CH02_SC07",
+  "appliedTriggerIds": [
+    "CH02_SC07_TR03",
+    "CH02_SC07_TR01"
+  ]
+}

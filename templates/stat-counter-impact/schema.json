@@ -1,0 +1,15 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "type": "object",
+  "required": ["targetValue", "label", "durationSec"],
+  "properties": {
+    "prefix": { "type": "string", "default": "$" },
+    "targetValue": { "type": "number" },
+    "decimals": { "type": "integer", "default": 1 },
+    "suffix": { "type": "string", "default": "B" },
+    "label": { "type": "string", "description": "الشرح العربي الرئيسي أسفل الرقم" },
+    "sublabel": { "type": "string", "description": "سطر توضيحي قصير اختياري" },
+    "accentColor": { "type": "string", "default": "#DC2626" },
+    "durationSec": { "type": "number", "minimum": 3, "maximum": 12, "default": 5 }
+  }
+}

@@ -1,0 +1,195 @@
+{
+  "schemaVersion": "propaganda.scene-spec.v1",
+  "sceneId": "CH02_SC11",
+  "chapterId": "CH02",
+  "orderIndex": 10,
+  "isHook": false,
+  "startSec": 73.94,
+  "endSec": 88.3,
+  "durationSec": 14.36,
+  "narrationText": "Nomura, UBS, and Deutsche Bank all lined up to finance his trades and collect his fees. Meanwhile, Goldman Sachs sat on the sidelines, watching its fiercest competitors pocket millions from the exact man Goldman had turned away.",
+  "clauses": [
+    {
+      "clauseIndex": 15,
+      "text": "Nomura, UBS, and Deutsche Bank all lined up to finance his trades and collect his fees.",
+      "startSec": 73.94,
+      "endSec": 79.1,
+      "wordCount": 16
+    },
+    {
+      "clauseIndex": 16,
+      "text": "Meanwhile, Goldman Sachs sat on the sidelines, watching its fiercest competitors pocket millions from the exact man Goldman had turned away.",
+      "startSec": 80.1,
+      "endSec": 88.3,
+      "wordCount": 21
+    }
+  ],
+  "entities": [
+    {
+      "text": "Nomura",
+      "label": "ORG",
+      "startSec": 73.94,
+      "endSec": 74.7
+    },
+    {
+      "text": "UBS",
+      "label": "ORG",
+      "startSec": 74.7,
+      "endSec": 75.26
+    },
+    {
+      "text": "Deutsche Bank",
+      "label": "ORG",
+      "startSec": 75.46,
+      "endSec": 76.26
+    },
+    {
+      "text": "Goldman Sachs",
+      "label": "ORG",
+      "startSec": 80.7,
+      "endSec": 81.5
+    },
+    {
+      "text": "millions",
+      "label": "CARDINAL",
+      "startSec": 84.82,
+      "endSec": 85.3
+    },
+    {
+      "text": "Goldman",
+      "label": "ORG",
+      "startSec": 86.42,
+      "endSec": 86.82
+    }
+  ],
+  "rawTriggers": [
+    {
+      "triggerId": "CH02_SC11_TR01",
+      "timeSec": 73.94,
+      "localTimeSec": 0,
+      "word": "Nomura",
+      "source": "entity_mention",
+      "weight": 0.8,
+      "entityLabel": "ORG"
+    },
+    {
+      "triggerId": "CH02_SC11_TR02",
+      "timeSec": 74.7,
+      "localTimeSec": 0.76,
+      "word": "UBS",
+      "source": "entity_mention",
+      "weight": 0.8,
+      "entityLabel": "ORG"
+    },
+    {
+      "triggerId": "CH02_SC11_TR03",
+      "timeSec": 75.46,
+      "localTimeSec": 1.52,
+      "word": "Deutsche Bank",
+      "source": "entity_mention",
+      "weight": 0.8,
+      "entityLabel": "ORG"
+    },
+    {
+      "triggerId": "CH02_SC11_TR08",
+      "timeSec": 79.2,
+      "localTimeSec": 5.26,
+      "word": "[PAUSE]",
+      "source": "dramatic_pause",
+      "weight": 0.88
+    },
+    {
+      "triggerId": "CH02_SC11_TR07",
+      "timeSec": 80.1,
+      "localTimeSec": 6.16,
+      "word": "Meanwhile,",
+      "source": "clause_boundary",
+      "weight": 0.65
+    },
+    {
+      "triggerId": "CH02_SC11_TR04",
+      "timeSec": 80.7,
+      "localTimeSec": 6.76,
+      "word": "Goldman Sachs",
+      "source": "entity_mention",
+      "weight": 0.8,
+      "entityLabel": "ORG"
+    },
+    {
+      "triggerId": "CH02_SC11_TR05",
+      "timeSec": 84.82,
+      "localTimeSec": 10.88,
+      "word": "millions",
+      "source": "numeric_fact",
+      "weight": 0.8,
+      "entityLabel": "CARDINAL"
+    },
+    {
+      "triggerId": "CH02_SC11_TR06",
+      "timeSec": 86.42,
+      "localTimeSec": 12.48,
+      "word": "Goldman",
+      "source": "entity_mention",
+      "weight": 0.8,
+      "entityLabel": "ORG"
+    },
+    {
+      "triggerId": "CH02_SC11_TR09",
+      "timeSec": 87.5,
+      "localTimeSec": 13.56,
+      "word": "[PAUSE]",
+      "source": "dramatic_pause",
+      "weight": 0.88
+    }
+  ],
+  "activeTriggers": [
+    {
+      "triggerId": "CH02_SC11_TR01",
+      "timeSec": 73.94,
+      "localTimeSec": 0,
+      "word": "Nomura",
+      "source": "entity_mention",
+      "weight": 0.8,
+      "entityLabel": "ORG",
+      "kind": "in_scene_motion",
+      "motionHint": "camera_push_or_callout_highlight"
+    },
+    {
+      "triggerId": "CH02_SC11_TR02",
+      "timeSec": 74.7,
+      "localTimeSec": 0.76,
+      "word": "UBS",
+      "source": "entity_mention",
+      "weight": 0.8,
+      "entityLabel": "ORG",
+      "kind": "in_scene_motion",
+      "motionHint": "camera_push_or_callout_highlight"
+    },
+    {
+      "triggerId": "CH02_SC11_TR08",
+      "timeSec": 79.2,
+      "localTimeSec": 5.26,
+      "word": "[PAUSE]",
+      "source": "dramatic_pause",
+      "weight": 0.88,
+      "kind": "shot_cut",
+      "motionHint": "switch_angle_or_broll"
+    },
+    {
+      "triggerId": "CH02_SC11_TR09",
+      "timeSec": 87.5,
+      "localTimeSec": 13.56,
+      "word": "[PAUSE]",
+      "source": "dramatic_pause",
+      "weight": 0.88,
+      "kind": "in_scene_motion",
+      "motionHint": "camera_push_or_callout_highlight"
+    }
+  ],
+  "pauseAfterMs": 0,
+  "sceneType": "aroll_studio",
+  "selectedTemplateId": "a-roll-tv-presenter",
+  "buildMode": "template",
+  "activationRatio": 0.45,
+  "cutRatio": 0.15
+}

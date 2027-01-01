@@ -1,0 +1,14 @@
+{
+  "schemaVersion": "propaganda.media-requests.v1",
+  "sceneId": "CH02_SC10",
+  "chapterId": "CH02",
+  "requests": [
+    {
+      "requestId": "CH02_SC10_BG",
+      "slotRole": "background_video",
+      "assetType": "stock_video",
+      "query": "One one Morgan Stanley",
+      "rationale": "Contextual visual backing for evidence_dossier (CH02_SC10)."
+    }
+  ]
+}

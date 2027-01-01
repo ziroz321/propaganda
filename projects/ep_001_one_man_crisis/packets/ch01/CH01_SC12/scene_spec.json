@@ -1,0 +1,28 @@
+{
+  "schemaVersion": "propaganda.scene-spec.v1",
+  "sceneId": "CH01_SC12",
+  "chapterId": "CH01",
+  "orderIndex": 11,
+  "isHook": false,
+  "startSec": 96,
+  "endSec": 102.72,
+  "durationSec": 6.72,
+  "narrationText": "That's a single individual swinging a portfolio bigger than the annual economic output of most nations.",
+  "clauses": [
+    {
+      "clauseIndex": 17,
+      "text": "That's a single individual swinging a portfolio bigger than the annual economic output of most nations.",
+      "startSec": 96,
+      "endSec": 101.8,
+      "wordCount": 16
+    }
+  ],
+  "entities": [],
+  "rawTriggers": [],
+  "activeTriggers": [],
+  "pauseAfterMs": 920,
+  "sceneType": "aroll_studio",
+  "buildMode": "custom",
+  "activationRatio": 0.45,
+  "cutRatio": 0.15
+}

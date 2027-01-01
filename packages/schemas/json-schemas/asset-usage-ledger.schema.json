@@ -1,0 +1,72 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "type": "object",
+  "properties": {
+    "schemaVersion": {
+      "default": "propaganda.asset-usage-ledger.v1",
+      "type": "string",
+      "const": "propaganda.asset-usage-ledger.v1"
+    },
+    "chapterId": {
+      "type": "string",
+      "minLength": 1
+    },
+    "aRollCursorSec": {
+      "default": 0,
+      "type": "number",
+      "minimum": 0
+    },
+    "entries": {
+      "default": [],
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "sceneId": {
+            "type": "string",
+            "minLength": 1
+          },
+          "assetKey": {
+            "type": "string",
+            "minLength": 1
+          },
+          "assetType": {
+            "type": "string",
+            "minLength": 1
+          },
+          "queryText": {
+            "type": "string"
+          },
+          "templateId": {
+            "type": "string"
+          },
+          "arollOffsetSec": {
+            "type": "number",
+            "minimum": 0
+          },
+          "sha256": {
+            "type": "string"
+          },
+          "recordedAt": {
+            "type": "string",
+            "minLength": 1
+          }
+        },
+        "required": [
+          "sceneId",
+          "assetKey",
+          "assetType",
+          "recordedAt"
+        ],
+        "additionalProperties": false
+      }
+    }
+  },
+  "required": [
+    "schemaVersion",
+    "chapterId",
+    "aRollCursorSec",
+    "entries"
+  ],
+  "additionalProperties": false
+}

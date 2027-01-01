@@ -1,0 +1,25 @@
+{
+  "name": "propaganda",
+  "version": "1.0.0",
+  "private": true,
+  "description": "PROPAGANDA — AI-Powered Documentary Video Production System",
+  "packageManager": "pnpm@12.31.0",
+  "engines": {
+    "node": ">=22.0.0"
+  },
+  "scripts": {
+    "typecheck": "pnpm -r typecheck",
+    "build": "pnpm -r build",
+    "schemas:export": "pnpm --filter @propaganda/schemas export-json",
+    "validate:templates": "pnpm --filter @propaganda/render-adapters validate:templates",
+    "contact-sheets": "pnpm --filter @propaganda/render-adapters contact-sheets",
+    "preview:templates": "pnpm --filter @propaganda/render-adapters preview:templates",
+    "rhythm": "pnpm --filter @propaganda/rhythm-composer dev",
+    "audio": "pnpm --filter @propaganda/audio-station dev",
+    "core": "pnpm --filter @propaganda/core start",
+    "core:cli": "pnpm --filter @propaganda/core cli"
+  },
+  "devDependencies": {
+    "typescript": "^5.9.3"
+  }
+}

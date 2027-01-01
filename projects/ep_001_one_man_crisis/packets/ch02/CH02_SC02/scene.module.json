@@ -1,0 +1,22 @@
+{
+  "schemaVersion": "propaganda.scene-module.v1",
+  "sceneId": "CH02_SC02",
+  "mode": "template",
+  "templateId": "newspaper-headline-cutout",
+  "templateConfig": {
+    "durationSec": 2.24,
+    "publication": "FEDERAL RECORDS",
+    "date": "PERMANENT",
+    "headline": "They Were Permanent Federal Records",
+    "highlightPhrase": "Permanent Federal Records",
+    "subhead": "They were permanent federal records.",
+    "marginNote": "PERMANENT FEDERAL RECORDS",
+    "accentColor": "#DC2626"
+  },
+  "templateOffsetSec": 0,
+  "templateSpeed": 1,
+  "cameraPreset": "wide_push",
+  "openingVisual": "Permanent federal records",
+  "closingVisual": "Permanent federal records",
+  "appliedTriggerIds": []
+}

@@ -1,0 +1,14 @@
+{
+  "id": "neon-frame-forerun",
+  "name": "Neon Frame Forerun",
+  "version": "1.0.0",
+  "category": "software_ui_simulation",
+  "engine": "hyperframes",
+  "entryFile": "template.html",
+  "schemaFile": "schema.json",
+  "defaultConfigFile": "default.config.json",
+  "contactSheetPath": "preview/contact-sheet.png",
+  "supportsDynamicDuration": true,
+  "description": "A sharp 3D perspective neon tube frame races from the left midpoint to collide on the right while five depth-tunnel echoes strike on; the investigative terminal illuminates left-to-right as true 3D UI components drop with same-shape soft shadows in staggered order before the tunnel quenches.",
+  "tags": ["shotcraft", "ui-entrance", "neon-frame", "3d-drop", "terminal", "software_ui_simulation"]
+}

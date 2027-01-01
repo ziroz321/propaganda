@@ -1,0 +1,12 @@
+{
+  "leftWord": "Every",
+  "rightWord": "Handled",
+  "items": [
+    { "label": "Audit", "icon": "ledger" },
+    { "label": "Merger", "icon": "merge" },
+    { "label": "Bailout", "icon": "vault" },
+    { "label": "Ruling", "icon": "gavel" }
+  ],
+  "accentColor": "#DC2626",
+  "durationSec": 5.0
+}

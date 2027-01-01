@@ -1,0 +1,23 @@
+{
+  "id": "newspaper-headline-cutout",
+  "name": "Newspaper Headline Cutout",
+  "version": "1.0.0",
+  "category": "document_book",
+  "engine": "hyperframes",
+  "entryFile": "template.html",
+  "schemaFile": "schema.json",
+  "defaultConfigFile": "default.config.json",
+  "contactSheetPath": "preview/contact-sheet.png",
+  "supportsDynamicDuration": true,
+  "description": "Investigative archival newspaper clipping floating in 2.5D dark space with aged newsprint texture, masthead, crimson highlighter marker sweep across the key phrase, and sliding forensic marginalia tag.",
+  "tags": [
+    "newspaper",
+    "headline",
+    "cutout",
+    "archive",
+    "highlighter",
+    "document",
+    "investigative",
+    "noir"
+  ]
+}

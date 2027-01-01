@@ -1,0 +1,56 @@
+{
+  "schemaVersion": "propaganda.scene-spec.v1",
+  "sceneId": "CH02_SC06",
+  "chapterId": "CH02",
+  "orderIndex": 5,
+  "isHook": false,
+  "startSec": 31.6,
+  "endSec": 39.24,
+  "durationSec": 7.64,
+  "narrationText": "In modern finance, that record should be a career death sentence. So how did nearly every major bank end up fighting for his business?",
+  "clauses": [
+    {
+      "clauseIndex": 5,
+      "text": "In modern finance, that record should be a career death sentence.",
+      "startSec": 31.6,
+      "endSec": 35.32,
+      "wordCount": 11
+    },
+    {
+      "clauseIndex": 6,
+      "text": "So how did nearly every major bank end up fighting for his business?",
+      "startSec": 35.32,
+      "endSec": 39.24,
+      "wordCount": 13
+    }
+  ],
+  "entities": [],
+  "rawTriggers": [
+    {
+      "triggerId": "CH02_SC06_TR01",
+      "timeSec": 35.32,
+      "localTimeSec": 3.72,
+      "word": "So",
+      "source": "clause_boundary",
+      "weight": 0.65
+    }
+  ],
+  "activeTriggers": [
+    {
+      "triggerId": "CH02_SC06_TR01",
+      "timeSec": 35.32,
+      "localTimeSec": 3.72,
+      "word": "So",
+      "source": "clause_boundary",
+      "weight": 0.65,
+      "kind": "in_scene_motion",
+      "motionHint": "camera_push_or_callout_highlight"
+    }
+  ],
+  "pauseAfterMs": 0,
+  "sceneType": "aroll_studio",
+  "selectedTemplateId": "a-roll-tv-presenter",
+  "buildMode": "template",
+  "activationRatio": 0.45,
+  "cutRatio": 0.15
+}

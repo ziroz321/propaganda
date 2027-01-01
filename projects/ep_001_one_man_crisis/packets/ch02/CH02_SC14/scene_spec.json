@@ -1,0 +1,99 @@
+{
+  "schemaVersion": "propaganda.scene-spec.v1",
+  "sceneId": "CH02_SC14",
+  "chapterId": "CH02",
+  "orderIndex": 13,
+  "isHook": false,
+  "startSec": 105,
+  "endSec": 115.5,
+  "durationSec": 10.5,
+  "narrationText": "He pulled it off with a simple legal label. By taking zero outside investor money and managing only his own personal wealth, Hwang classified Archegos as a family office.",
+  "clauses": [
+    {
+      "clauseIndex": 21,
+      "text": "He pulled it off with a simple legal label.",
+      "startSec": 105,
+      "endSec": 107.54,
+      "wordCount": 9
+    },
+    {
+      "clauseIndex": 22,
+      "text": "By taking zero outside investor money and managing only his own personal wealth, Hwang classified Archegos as a family office.",
+      "startSec": 107.54,
+      "endSec": 114.66,
+      "wordCount": 20
+    }
+  ],
+  "entities": [
+    {
+      "text": "zero",
+      "label": "CARDINAL",
+      "startSec": 107.98,
+      "endSec": 108.42
+    },
+    {
+      "text": "Hwang",
+      "label": "GPE",
+      "startSec": 111.94,
+      "endSec": 112.38
+    }
+  ],
+  "rawTriggers": [
+    {
+      "triggerId": "CH02_SC14_TR03",
+      "timeSec": 107.54,
+      "localTimeSec": 2.54,
+      "word": "By",
+      "source": "clause_boundary",
+      "weight": 0.65
+    },
+    {
+      "triggerId": "CH02_SC14_TR01",
+      "timeSec": 107.98,
+      "localTimeSec": 2.98,
+      "word": "zero",
+      "source": "numeric_fact",
+      "weight": 0.8,
+      "entityLabel": "CARDINAL"
+    },
+    {
+      "triggerId": "CH02_SC14_TR02",
+      "timeSec": 111.94,
+      "localTimeSec": 6.94,
+      "word": "Hwang",
+      "source": "entity_mention",
+      "weight": 0.8,
+      "entityLabel": "GPE"
+    }
+  ],
+  "activeTriggers": [
+    {
+      "triggerId": "CH02_SC14_TR01",
+      "timeSec": 107.98,
+      "localTimeSec": 2.98,
+      "word": "zero",
+      "source": "numeric_fact",
+      "weight": 0.8,
+      "entityLabel": "CARDINAL",
+      "kind": "in_scene_motion",
+      "motionHint": "camera_push_or_callout_highlight"
+    },
+    {
+      "triggerId": "CH02_SC14_TR02",
+      "timeSec": 111.94,
+      "localTimeSec": 6.94,
+      "word": "Hwang",
+      "source": "entity_mention",
+      "weight": 0.8,
+      "entityLabel": "GPE",
+      "kind": "in_scene_motion",
+      "motionHint": "camera_push_or_callout_highlight"
+    }
+  ],
+  "pauseAfterMs": 840,
+  "sceneType": "evidence_dossier",
+  "selectedTemplateId": "person-bio-dossier",
+  "buildMode": "template",
+  "activationRatio": 0.65,
+  "cutRatio": 0.25
+}

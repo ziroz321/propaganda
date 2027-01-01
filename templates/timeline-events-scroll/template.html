@@ -1,0 +1,166 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=1920, height=1080" />
+<title>PROPAGANDA — timeline-events-scroll</title>
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html, body {
+    width: 1920px; height: 1080px; overflow: hidden;
+    background: #000000; color: #F4F4F5;
+    font-family: "Cairo", "IBM Plex Sans Arabic", "Segoe UI", sans-serif;
+  }
+  #root { position: relative; width: 1920px; height: 1080px; overflow: hidden; background: #000000; }
+  #cam-world {
+    position: absolute; inset: 0; padding: 110px 140px;
+    display: flex; flex-direction: column; justify-content: center;
+    transform-origin: center center;
+  }
+  #heading {
+    font-size: 56px; font-weight: 900; color: #FFFFFF; margin-bottom: 120px;
+  }
+  #track-wrap { position: relative; width: 100%; height: 320px; }
+  #track-line {
+    position: absolute; top: 96px; left: 0; right: 0; height: 3px;
+    background: rgba(255, 255, 255, 0.20);
+  }
+  #track-fill {
+    position: absolute; top: 96px; right: 0; height: 3px; width: 100%;
+    background: #DC2626; transform-origin: right center; transform: scaleX(0);
+  }
+  #events-row {
+    position: relative; display: flex; justify-content: space-between; gap: 36px;
+  }
+  .ev-node {
+    flex: 1; display: flex; flex-direction: column; align-items: center; text-align: center;
+  }
+  .ev-date {
+    font-family: "JetBrains Mono", "Space Grotesk", monospace;
+    font-size: 40px; font-weight: 800; color: #A1A1AA; margin-bottom: 24px;
+  }
+  .ev-node.hl .ev-date { color: #DC2626; }
+  .ev-dot {
+    width: 18px; height: 18px; border-radius: 50%;
+    background: #FFFFFF; border: 4px solid #000000;
+    box-shadow: 0 0 0 3px #DC2626; margin-bottom: 34px;
+  }
+  .ev-title {
+    font-size: 32px; font-weight: 700; line-height: 1.4; color: #F4F4F5; max-width: 340px;
+  }
+</style>
+</head>
+<body>
+<div id="root" data-composition-id="timeline-events-scroll" data-width="1920" data-height="1080" data-fps="30" data-duration="8">
+  <div id="cam-world">
+    <div id="heading"></div>
+    <div id="track-wrap">
+      <div id="track-line"></div>
+      <div id="track-fill"></div>
+      <div id="events-row"></div>
+    </div>
+  </div>
+</div>
+<script>
+/*__PROPAGANDA_CONFIG__*/
+(function () {
+  const cfg = Object.assign({
+    heading: "الخط الزمني",
+    accentColor: "#DC2626",
+    events: [],
+    durationSec: 8
+  }, window.__PROPAGANDA_CONFIG__ || {});
+
+  const root = document.getElementById("root");
+  root.setAttribute("data-duration", String(cfg.durationSec));
+  document.getElementById("heading").textContent = cfg.heading;
+  const fill = document.getElementById("track-fill");
+  fill.style.background = cfg.accentColor;
+
+  const camWorld = document.getElementById("cam-world");
+  const heading = document.getElementById("heading");
+  const row = document.getElementById("events-row");
+
+  const nodes = (cfg.events || []).map((ev, idx, arr) => {
+    const el = document.createElement("div");
+    el.className = "ev-node" + (ev.highlight ? " hl" : "");
+    const dt = document.createElement("div");
+    dt.className = "ev-date";
+    dt.textContent = ev.date;
+    if (ev.highlight) dt.style.color = cfg.accentColor;
+    const dot = document.createElement("div");
+    dot.className = "ev-dot";
+    dot.style.boxShadow = `0 0 0 3px ${cfg.accentColor}`;
+    const ttl = document.createElement("div");
+    ttl.className = "ev-title";
+    ttl.textContent = ev.title;
+    el.appendChild(dt);
+    el.appendChild(dot);
+    el.appendChild(ttl);
+    row.appendChild(el);
+    return { el, frac: arr.length > 1 ? idx / (arr.length - 1) : 0 };
+  });
+
+  function cubicBezier(p1x, p1y, p2x, p2y) {
+    return function (t) {
+      if (t <= 0) return 0;
+      if (t >= 1) return 1;
+      let u = t;
+      for (let i = 0; i < 6; i++) {
+        const inv = 1 - u;
+        const x = 3 * inv * inv * u * p1x + 3 * inv * u * u * p2x + u * u * u;
+        const dx = 3 * inv * inv * p1x + 6 * inv * u * (p2x - p1x) + 3 * u * u * (1 - p2x);
+        if (Math.abs(dx) < 1e-5) break;
+        u = Math.max(0, Math.min(1, u - (x - t) / dx));
+      }
+      const inv = 1 - u;
+      return 3 * inv * inv * u * p1y + 3 * inv * u * u * p2y + u * u * u;
+    };
+  }
+  const easeEnter = cubicBezier(0.1, 0.7, 0.5, 1);
+  const easeExit = cubicBezier(0.5, 0, 0.9, 0.3);
+
+  function seek(tSec) {
+    const dur = Math.max(0.5, Number(cfg.durationSec) || 8);
+    const t = Math.max(0, Math.min(dur, tSec));
+    const exitStart = Math.max(0, dur - 0.28);
+    const pExit = t > exitStart ? easeExit((t - exitStart) / 0.28) : 0;
+
+    const pHead = easeEnter(Math.min(1, t / 0.5));
+    heading.style.opacity = String(pHead * (1 - pExit));
+
+    const pLine = easeEnter(Math.max(0, Math.min(1, (t - 0.35) / Math.max(1.5, dur * 0.62))));
+    fill.style.transform = `scaleX(${(pLine * (1 - pExit)).toFixed(4)})`;
+
+    for (const n of nodes) {
+      const localP = easeEnter(Math.max(0, Math.min(1, (pLine - n.frac * 0.82) / 0.22)));
+      n.el.style.opacity = String(localP * (1 - pExit));
+      n.el.style.transform = `translateY(${((1 - localP) * 24 - pExit * 16).toFixed(2)}px)`;
+    }
+
+    // Safe horizontal tracking pan strictly within |x| <= 30, zoom <= 1.07
+    const panX = -26 + 52 * easeEnter(t / dur);
+    const zoom = 1.0 + 0.055 * easeEnter(t / dur);
+    const fy = Math.cos(t * 0.56) * 3.5;
+    camWorld.style.transform = `perspective(1400px) translate3d(${panX.toFixed(2)}px, ${fy.toFixed(2)}px, 0px) scale(${zoom.toFixed(4)})`;
+  }
+
+  const durTotal = Math.max(0.5, Number(cfg.durationSec) || 8);
+  const tl = {
+    _t: 0,
+    seek(t) { this._t = t; seek(t); return this; },
+    time(t) { if (t === undefined) return this._t; this._t = t; seek(t); return this; },
+    progress(p) { if (p === undefined) return this._t / durTotal; return this.seek(p * durTotal); },
+    duration() { return durTotal; },
+    totalDuration() { return durTotal; },
+    pause() { return this; },
+    paused() { return true; },
+  };
+  window.__timelines = window.__timelines || {};
+  window.__timelines["timeline-events-scroll"] = tl;
+  window.__hf = { seek };
+  seek(0);
+})();
+</script>
+</body>
+</html>

@@ -1,0 +1,399 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=1280, height=720, initial-scale=1.0" />
+  <title>PROPAGANDA — CH01 Cold Open (Ueno Bank)</title>
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html, body {
+      width: 1280px;
+      height: 720px;
+      overflow: hidden;
+      background: #07080A;
+      color: #F4F4F5;
+      font-family: 'Inter', system-ui, sans-serif;
+      -webkit-font-smoothing: antialiased;
+    }
+    .stage {
+      position: relative;
+      width: 1280px;
+      height: 720px;
+      overflow: hidden;
+      background: #07080A;
+    }
+    .camera-rig {
+      position: absolute;
+      inset: 0;
+      transform-origin: center center;
+      will-change: transform;
+    }
+    .bg-layer {
+      position: absolute;
+      inset: -8%;
+      width: 116%;
+      height: 116%;
+      object-fit: cover;
+      opacity: 0;
+      filter: brightness(0.24) contrast(1.22) saturate(0.55);
+    }
+    .aroll-img {
+      position: absolute;
+      inset: -4%;
+      width: 108%;
+      height: 108%;
+      object-fit: cover;
+      object-position: center 22%;
+      opacity: 0;
+      filter: contrast(1.08) brightness(0.92);
+    }
+    .vignette {
+      position: absolute;
+      inset: 0;
+      background: radial-gradient(circle at 50% 48%, rgba(7,8,10,0.08) 28%, rgba(7,8,10,0.88) 100%);
+      pointer-events: none;
+    }
+    .beat {
+      position: absolute;
+      inset: 56px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      opacity: 0;
+      pointer-events: none;
+    }
+    .kicker {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 20px;
+      font-weight: 500;
+      letter-spacing: 0.24em;
+      text-transform: uppercase;
+      color: #A1A1AA;
+      margin-bottom: 18px;
+    }
+    .hero-title {
+      font-family: 'Space Grotesk', sans-serif;
+      font-size: 76px;
+      font-weight: 700;
+      line-height: 1.05;
+      letter-spacing: -0.025em;
+      color: #F4F4F5;
+      max-width: 1040px;
+    }
+    .hero-num-amber {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 132px;
+      font-weight: 700;
+      line-height: 1.0;
+      letter-spacing: -0.04em;
+      color: #F59E0B;
+      text-shadow: 0 14px 48px rgba(245, 158, 11, 0.22);
+    }
+    .hero-num-crimson {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 132px;
+      font-weight: 700;
+      line-height: 1.0;
+      letter-spacing: -0.04em;
+      color: #DC2626;
+      text-shadow: 0 14px 48px rgba(220, 38, 38, 0.30);
+    }
+    .sub-line {
+      margin-top: 22px;
+      font-family: 'Inter', sans-serif;
+      font-size: 30px;
+      font-weight: 500;
+      color: #E4E4E7;
+      max-width: 880px;
+      line-height: 1.35;
+    }
+    .rule-line {
+      width: 120px;
+      height: 3px;
+      background: #DC2626;
+      margin: 22px auto 0;
+    }
+    /* Minimal phone outline for Beat 1 (pure editorial wireframe, no web card) */
+    .phone-frame {
+      width: 310px;
+      height: 520px;
+      border: 2px solid rgba(244, 244, 245, 0.22);
+      border-radius: 36px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 32px;
+      background: rgba(7, 8, 10, 0.85);
+      box-shadow: 0 32px 90px rgba(0, 0, 0, 0.75);
+    }
+    .phone-date {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 15px;
+      letter-spacing: 0.14em;
+      color: #A1A1AA;
+      margin-bottom: 42px;
+    }
+    .phone-balance {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 46px;
+      font-weight: 700;
+      color: #F4F4F5;
+      letter-spacing: -0.02em;
+    }
+    .phone-error {
+      font-family: 'Space Grotesk', sans-serif;
+      font-size: 28px;
+      font-weight: 700;
+      color: #DC2626;
+      line-height: 1.25;
+      margin-top: 14px;
+    }
+    /* CRT overlay synced to TV-Head blank screen */
+    .crt-overlay {
+      position: absolute;
+      left: 50%;
+      top: 23.5%;
+      transform: translate(-50%, -50%);
+      text-align: center;
+      opacity: 0;
+      pointer-events: none;
+    }
+    .crt-text {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 22px;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      color: #22D3EE;
+      text-shadow: 0 0 18px rgba(34, 211, 238, 0.75);
+    }
+    .flash-veil {
+      position: absolute;
+      inset: 0;
+      background: #DC2626;
+      opacity: 0;
+      pointer-events: none;
+      mix-blend-mode: screen;
+    }
+    .black-veil {
+      position: absolute;
+      inset: 0;
+      background: #000000;
+      opacity: 0;
+      pointer-events: none;
+    }
+  </style>
+</head>
+<body>
+  <div id="composition" class="stage" data-composition-id="ch01-cold-open" data-duration="42.252" data-width="1280" data-height="720" data-fps="24">
+    <div id="camera" class="camera-rig">
+      <img id="bg-metal" class="bg-layer" src="./brand-assets/backgrounds/landscape-16x9/dark-scratched-metal-1080p.jpg" alt="" />
+      <img id="bg-concrete" class="bg-layer" src="./brand-assets/backgrounds/landscape-16x9/slate-scratched-concrete-1080p.jpg" alt="" />
+      <img id="aroll-stand03" class="aroll-img" src="./brand-assets/tv-head/standing/STAND_03.png" alt="" />
+
+      <div id="crt-overlay" class="crt-overlay">
+        <div id="crt-text" class="crt-text">NOV 3, 2026</div>
+      </div>
+
+      <div class="vignette"></div>
+
+      <!-- Beat 1: Tuesday Morning Phone App (0.0s - 13.10s) -->
+      <div id="beat-1" class="beat">
+        <div class="phone-frame" id="phone-frame">
+          <div class="phone-date">TUESDAY · NOV 3, 2026</div>
+          <div id="phone-balance" class="phone-balance">$14,820.50</div>
+          <div id="phone-error" class="phone-error" style="opacity:0">Balance Unavailable</div>
+        </div>
+      </div>
+
+      <!-- Beat 2: Crimson Blank Screen Impact (13.10s - 15.82s) -->
+      <div id="beat-2" class="beat">
+        <div class="kicker">NOVEMBER 3, 2026 · PARAGUAY</div>
+        <div class="hero-title" style="color:#DC2626">We cannot display your balance.</div>
+        <div class="rule-line"></div>
+      </div>
+
+      <!-- Beat 3: TV-Head A-Roll Confrontation (15.82s - 18.08s) -->
+      <div id="beat-3" class="beat" style="justify-content:flex-end; padding-bottom: 14px;">
+        <div class="hero-title" style="font-size: 56px; text-shadow: 0 8px 32px rgba(0,0,0,0.9);">It isn't a server glitch.</div>
+      </div>
+
+      <!-- Beat 4: Cardless Stat Reveal 3,000,000 (18.08s - 24.50s) -->
+      <div id="beat-4" class="beat">
+        <div id="stat-3m" class="hero-num-amber">3,000,000</div>
+        <div class="sub-line">60% of Paraguay's adult population — locked out overnight.</div>
+      </div>
+
+      <!-- Beat 5: Sole-Bank Impact 280,000 (24.50s - 30.80s) -->
+      <div id="beat-5" class="beat">
+        <div class="kicker">UENO BANK · SOLE ACCOUNT</div>
+        <div id="stat-280k" class="hero-num-crimson">280,000</div>
+        <div class="sub-line">Their salaries. Their savings. Their only bank.</div>
+      </div>
+
+      <!-- Beat 6: Shuttered Branches Escalation (30.80s - 35.02s) -->
+      <div id="beat-6" class="beat">
+        <div class="kicker">WITHIN HOURS</div>
+        <div class="hero-title">Shuttered branches.<br />Panicked crowds.</div>
+        <div class="rule-line"></div>
+      </div>
+
+      <!-- Beat 7: 7 Days Later Open Loop Climax (35.02s - 42.25s) -->
+      <div id="beat-7" class="beat">
+        <div class="kicker" style="color:#DC2626">SEVEN DAYS LATER</div>
+        <div class="hero-title">The President of Paraguay<br />was thrown out of office.</div>
+        <div class="sub-line" style="color:#A1A1AA">Held inside a military facility.</div>
+      </div>
+    </div>
+
+    <div id="flash-veil" class="flash-veil"></div>
+    <div id="black-veil" class="black-veil"></div>
+  </div>
+
+  <script>
+    (function () {
+      const DURATION = 42.252;
+
+      // Exact cubic-bezier solver (zero linear easing, deterministic seek-only)
+      function cubicBezier(p1x, p1y, p2x, p2y) {
+        return function (t) {
+          const u = Math.max(0, Math.min(1, t));
+          let x = u;
+          for (let i = 0; i < 6; i++) {
+            const cx = 3 * p1x * x * (1 - x) * (1 - x) + 3 * p2x * x * x * (1 - x) + x * x * x - u;
+            const dx = 3 * p1x * (1 - x) * (1 - 3 * x) + 3 * p2x * x * (2 - 3 * x) + 3 * x * x;
+            if (Math.abs(dx) < 1e-6) break;
+            x = Math.max(0, Math.min(1, x - cx / dx));
+          }
+          return 3 * p1y * x * (1 - x) * (1 - x) + 3 * p2y * x * x * (1 - x) + x * x * x;
+        };
+      }
+      const easeInOutEntry = cubicBezier(0.1, 0.7, 0.5, 1.0);
+      const easeExit = cubicBezier(0.5, 0.0, 0.9, 0.3);
+
+      function clamp01(v) { return Math.max(0, Math.min(1, v)); }
+
+      function beatEnvelope(t, start, end, enterDur = 0.45, exitDur = 0.28) {
+        if (t < start || t > end) return { opacity: 0, y: 24, scale: 0.985 };
+        const inP = easeInOutEntry(clamp01((t - start) / enterDur));
+        const outP = t > end - exitDur ? easeExit(clamp01((t - (end - exitDur)) / exitDur)) : 0;
+        const op = inP * (1 - outP);
+        const y = (1 - inP) * 26 - outP * 14;
+        const scale = 0.98 + inP * 0.02 - outP * 0.01;
+        return { opacity: op, y, scale };
+      }
+
+      const el = {
+        camera: document.getElementById("camera"),
+        bgMetal: document.getElementById("bg-metal"),
+        bgConcrete: document.getElementById("bg-concrete"),
+        aroll: document.getElementById("aroll-stand03"),
+        crtOverlay: document.getElementById("crt-overlay"),
+        crtText: document.getElementById("crt-text"),
+        phoneBalance: document.getElementById("phone-balance"),
+        phoneError: document.getElementById("phone-error"),
+        stat3m: document.getElementById("stat-3m"),
+        stat280k: document.getElementById("stat-280k"),
+        flash: document.getElementById("flash-veil"),
+        black: document.getElementById("black-veil"),
+        beats: [1, 2, 3, 4, 5, 6, 7].map((i) => document.getElementById("beat-" + i)),
+      };
+
+      const windows = [
+        [0.00, 13.10], // Beat 1: Tuesday Phone App
+        [13.10, 15.82], // Beat 2: Balance Unavailable Crimson
+        [15.82, 18.08], // Beat 3: TV-Head A-Roll Confrontation
+        [18.08, 24.50], // Beat 4: 3,000,000 Amber Stat
+        [24.50, 30.80], // Beat 5: 280,000 Sole Bank Crimson
+        [30.80, 35.02], // Beat 6: Shuttered Branches
+        [35.02, 42.252], // Beat 7: 7 Days Later President Impeached
+      ];
+
+      function renderAt(tRaw) {
+        const t = Math.max(0, Math.min(DURATION, Number(tRaw) || 0));
+
+        // Safe 3D camera rig (zoom <= 1.08, |x| <= 24, |y| <= 12)
+        const camCycle = easeInOutEntry(clamp01((t % 8.5) / 8.5));
+        const zoom = 1.0 + 0.065 * Math.sin((t / DURATION) * Math.PI);
+        const panX = Math.sin(t * 0.28) * 14;
+        const panY = Math.cos(t * 0.22) * 8;
+        el.camera.style.transform = `translate3d(${panX.toFixed(2)}px, ${panY.toFixed(2)}px, 0) scale(${zoom.toFixed(4)})`;
+
+        // Backgrounds & TV-Head A-Roll switching
+        const isARoll = t >= 15.82 && t < 18.08;
+        const isMetal = (t >= 18.08 && t < 30.80);
+        const isConcrete = (t >= 30.80);
+
+        el.aroll.style.opacity = isARoll ? 1 : 0;
+        el.crtOverlay.style.opacity = isARoll ? 0.92 : 0;
+        el.bgMetal.style.opacity = isMetal ? 1 : 0;
+        el.bgConcrete.style.opacity = isConcrete ? 1 : 0;
+
+        // Beat 1 phone balance vanishes at 9.8s before crimson impact at 13.10s
+        if (t < 9.8) {
+          el.phoneBalance.style.opacity = 1;
+          el.phoneError.style.opacity = 0;
+        } else {
+          const g = easeInOutEntry(clamp01((t - 9.8) / 0.35));
+          el.phoneBalance.style.opacity = (1 - g).toFixed(3);
+          el.phoneError.style.opacity = g.toFixed(3);
+        }
+
+        // Animated counters (deterministic cubicBezier)
+        if (t >= 18.08 && t < 24.50) {
+          const p = easeInOutEntry(clamp01((t - 18.08) / 1.1));
+          const val = Math.round(3000000 * p);
+          el.stat3m.textContent = val.toLocaleString("en-US");
+        } else {
+          el.stat3m.textContent = "3,000,000";
+        }
+
+        if (t >= 24.50 && t < 30.80) {
+          const p = easeInOutEntry(clamp01((t - 24.50) / 0.9));
+          const val = Math.round(280000 * p);
+          el.stat280k.textContent = val.toLocaleString("en-US");
+        } else {
+          el.stat280k.textContent = "280,000";
+        }
+
+        // Apply envelopes to all 7 beats
+        for (let i = 0; i < windows.length; i++) {
+          const [s, e] = windows[i];
+          const env = beatEnvelope(t, s, e, 0.42, 0.28);
+          const node = el.beats[i];
+          node.style.opacity = env.opacity.toFixed(4);
+          node.style.transform = `translate3d(0, ${env.y.toFixed(2)}px, 0) scale(${env.scale.toFixed(4)})`;
+        }
+
+        // Flash cuts (2 tight crimson flashes: 13.10s and 35.02s — well within <=3 cap)
+        const f1 = Math.max(0, 1 - Math.abs(t - 13.10) / 0.14) * 0.42;
+        const f2 = Math.max(0, 1 - Math.abs(t - 35.02) / 0.14) * 0.42;
+        el.flash.style.opacity = Math.max(f1, f2).toFixed(4);
+
+        // Opening fade-in (0.0-0.4s) & closing fade-to-black (41.35-42.25s)
+        const openFade = t < 0.40 ? 1 - easeInOutEntry(t / 0.40) : 0;
+        const closeFade = t > DURATION - 0.90 ? easeExit(clamp01((t - (DURATION - 0.90)) / 0.90)) : 0;
+        el.black.style.opacity = Math.max(openFade, closeFade).toFixed(4);
+      }
+
+      let curTime = 0;
+      const timeline = {
+        duration: () => DURATION,
+        totalDuration: () => DURATION,
+        time: (v) => { if (typeof v === "number") { curTime = v; renderAt(v); } return curTime; },
+        progress: (p) => { if (typeof p === "number") { curTime = p * DURATION; renderAt(curTime); } return curTime / DURATION; },
+        seek: (t) => { curTime = t; renderAt(t); return timeline; },
+        pause: () => timeline,
+        paused: () => true,
+      };
+
+      window.__timelines = window.__timelines || {};
+      window.__timelines["ch01-cold-open"] = timeline;
+      window.__hf = { seek: (t) => timeline.seek(t) };
+      renderAt(0);
+    })();
+  </script>
+</body>
+</html>

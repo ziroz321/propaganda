@@ -1,0 +1,576 @@
+{
+  "projectId": "ep_001_ueno_bank",
+  "chapters": [
+    {
+      "chapterId": "CH01",
+      "mode": "automatic_tts",
+      "rawAudioPath": "C:\\Users\\moh15\\propaganda\\projects\\ep_001_ueno_bank\\audio\\ch01_cold_open_raw.wav",
+      "processedAudioPath": "C:\\Users\\moh15\\propaganda\\projects\\ep_001_ueno_bank\\audio\\ch01_cold_open_vo.wav",
+      "audioSha256": "b2bf54299f44f315f4ae0dd0a7764fa520bfac206e657bdbcd0a36de5671203a",
+      "actualDurationMs": 42252,
+      "silences": [
+        {
+          "startMs": 0,
+          "endMs": 350,
+          "classification": "natural_pause",
+          "removed": false
+        },
+        {
+          "startMs": 41152,
+          "endMs": 42252,
+          "classification": "dramatic_pause",
+          "removed": false
+        }
+      ],
+      "segments": [
+        {
+          "segmentId": "CH01_COLD_OPEN",
+          "text": "It's a Tuesday morning, November 3, 2026. On the way to work, you open your banking app. No balance. No transfer button. Just one cold line on a blank screen, we cannot display your balance. It isn't a server glitch. Overnight, 3 million people in Paraguay, 60% of the entire adult population, were locked out of every scent they owned. For 280,000 of them, when no bank wasn't a side app. It was their only bank. Within hours, panicked crowds jammed shuttered branches. And within seven days, the president of Paraguay himself was thrown out of office and locked inside a military facility.",
+          "startMs": 350,
+          "endMs": 40340,
+          "linkedSceneIds": [
+            "CH01_SC01",
+            "CH01_SC02",
+            "CH01_SC03"
+          ],
+          "words": [
+            {
+              "word": "It's",
+              "startMs": 0,
+              "endMs": 600
+            },
+            {
+              "word": "a",
+              "startMs": 600,
+              "endMs": 640
+            },
+            {
+              "word": "Tuesday",
+              "startMs": 640,
+              "endMs": 900
+            },
+            {
+              "word": "morning,",
+              "startMs": 900,
+              "endMs": 1260
+            },
+            {
+              "word": "November",
+              "startMs": 1660,
+              "endMs": 1980
+            },
+            {
+              "word": "3,",
+              "startMs": 1980,
+              "endMs": 2320
+            },
+            {
+              "word": "2026.",
+              "startMs": 2640,
+              "endMs": 3580
+            },
+            {
+              "word": "On",
+              "startMs": 4200,
+              "endMs": 4560
+            },
+            {
+              "word": "the",
+              "startMs": 4560,
+              "endMs": 4680
+            },
+            {
+              "word": "way",
+              "startMs": 4680,
+              "endMs": 4820
+            },
+            {
+              "word": "to",
+              "startMs": 4820,
+              "endMs": 4960
+            },
+            {
+              "word": "work,",
+              "startMs": 4960,
+              "endMs": 5260
+            },
+            {
+              "word": "you",
+              "startMs": 5620,
+              "endMs": 5820
+            },
+            {
+              "word": "open",
+              "startMs": 5820,
+              "endMs": 6060
+            },
+            {
+              "word": "your",
+              "startMs": 6060,
+              "endMs": 6240
+            },
+            {
+              "word": "banking",
+              "startMs": 6240,
+              "endMs": 6520
+            },
+            {
+              "word": "app.",
+              "startMs": 6520,
+              "endMs": 6920
+            },
+            {
+              "word": "No",
+              "startMs": 7560,
+              "endMs": 7840
+            },
+            {
+              "word": "balance.",
+              "startMs": 7840,
+              "endMs": 8160
+            },
+            {
+              "word": "No",
+              "startMs": 8760,
+              "endMs": 9300
+            },
+            {
+              "word": "transfer",
+              "startMs": 9300,
+              "endMs": 9700
+            },
+            {
+              "word": "button.",
+              "startMs": 9700,
+              "endMs": 10020
+            },
+            {
+              "word": "Just",
+              "startMs": 10820,
+              "endMs": 11100
+            },
+            {
+              "word": "one",
+              "startMs": 11100,
+              "endMs": 11340
+            },
+            {
+              "word": "cold",
+              "startMs": 11340,
+              "endMs": 11600
+            },
+            {
+              "word": "line",
+              "startMs": 11600,
+              "endMs": 11840
+            },
+            {
+              "word": "on",
+              "startMs": 11840,
+              "endMs": 12000
+            },
+            {
+              "word": "a",
+              "startMs": 12000,
+              "endMs": 12120
+            },
+            {
+              "word": "blank",
+              "startMs": 12120,
+              "endMs": 12320
+            },
+            {
+              "word": "screen,",
+              "startMs": 12320,
+              "endMs": 12660
+            },
+            {
+              "word": "we",
+              "startMs": 13100,
+              "endMs": 13280
+            },
+            {
+              "word": "cannot",
+              "startMs": 13280,
+              "endMs": 13520
+            },
+            {
+              "word": "display",
+              "startMs": 13520,
+              "endMs": 13900
+            },
+            {
+              "word": "your",
+              "startMs": 13900,
+              "endMs": 14120
+            },
+            {
+              "word": "balance.",
+              "startMs": 14120,
+              "endMs": 14460
+            },
+            {
+              "word": "It",
+              "startMs": 15160,
+              "endMs": 15500
+            },
+            {
+              "word": "isn't",
+              "startMs": 15500,
+              "endMs": 15740
+            },
+            {
+              "word": "a",
+              "startMs": 15740,
+              "endMs": 15820
+            },
+            {
+              "word": "server",
+              "startMs": 15820,
+              "endMs": 16060
+            },
+            {
+              "word": "glitch.",
+              "startMs": 16060,
+              "endMs": 16360
+            },
+            {
+              "word": "Overnight,",
+              "startMs": 17280,
+              "endMs": 17720
+            },
+            {
+              "word": "3",
+              "startMs": 18080,
+              "endMs": 18360
+            },
+            {
+              "word": "million",
+              "startMs": 18360,
+              "endMs": 18600
+            },
+            {
+              "word": "people",
+              "startMs": 18600,
+              "endMs": 18880
+            },
+            {
+              "word": "in",
+              "startMs": 18880,
+              "endMs": 19100
+            },
+            {
+              "word": "Paraguay,",
+              "startMs": 19100,
+              "endMs": 19600
+            },
+            {
+              "word": "60",
+              "startMs": 20000,
+              "endMs": 20340
+            },
+            {
+              "word": "%",
+              "startMs": 20340,
+              "endMs": 20680
+            },
+            {
+              "word": "of",
+              "startMs": 20680,
+              "endMs": 20860
+            },
+            {
+              "word": "the",
+              "startMs": 20860,
+              "endMs": 20980
+            },
+            {
+              "word": "entire",
+              "startMs": 20980,
+              "endMs": 21300
+            },
+            {
+              "word": "adult",
+              "startMs": 21300,
+              "endMs": 21560
+            },
+            {
+              "word": "population,",
+              "startMs": 21560,
+              "endMs": 22200
+            },
+            {
+              "word": "were",
+              "startMs": 22660,
+              "endMs": 22780
+            },
+            {
+              "word": "locked",
+              "startMs": 22780,
+              "endMs": 23040
+            },
+            {
+              "word": "out",
+              "startMs": 23040,
+              "endMs": 23200
+            },
+            {
+              "word": "of",
+              "startMs": 23200,
+              "endMs": 23320
+            },
+            {
+              "word": "every",
+              "startMs": 23320,
+              "endMs": 23500
+            },
+            {
+              "word": "scent",
+              "startMs": 23500,
+              "endMs": 23720
+            },
+            {
+              "word": "they",
+              "startMs": 23720,
+              "endMs": 23920
+            },
+            {
+              "word": "owned.",
+              "startMs": 23920,
+              "endMs": 24180
+            },
+            {
+              "word": "For",
+              "startMs": 24780,
+              "endMs": 25160
+            },
+            {
+              "word": "280",
+              "startMs": 25160,
+              "endMs": 25800
+            },
+            {
+              "word": ",000",
+              "startMs": 25800,
+              "endMs": 26320
+            },
+            {
+              "word": "of",
+              "startMs": 26320,
+              "endMs": 26460
+            },
+            {
+              "word": "them,",
+              "startMs": 26460,
+              "endMs": 26620
+            },
+            {
+              "word": "when",
+              "startMs": 27080,
+              "endMs": 27200
+            },
+            {
+              "word": "no",
+              "startMs": 27200,
+              "endMs": 27320
+            },
+            {
+              "word": "bank",
+              "startMs": 27320,
+              "endMs": 27520
+            },
+            {
+              "word": "wasn't",
+              "startMs": 27520,
+              "endMs": 27900
+            },
+            {
+              "word": "a",
+              "startMs": 27900,
+              "endMs": 28020
+            },
+            {
+              "word": "side",
+              "startMs": 28020,
+              "endMs": 28220
+            },
+            {
+              "word": "app.",
+              "startMs": 28220,
+              "endMs": 28500
+            },
+            {
+              "word": "It",
+              "startMs": 28500,
+              "endMs": 29360
+            },
+            {
+              "word": "was",
+              "startMs": 29360,
+              "endMs": 29500
+            },
+            {
+              "word": "their",
+              "startMs": 29500,
+              "endMs": 29680
+            },
+            {
+              "word": "only",
+              "startMs": 29680,
+              "endMs": 29900
+            },
+            {
+              "word": "bank.",
+              "startMs": 29900,
+              "endMs": 30260
+            },
+            {
+              "word": "Within",
+              "startMs": 30800,
+              "endMs": 31240
+            },
+            {
+              "word": "hours,",
+              "startMs": 31240,
+              "endMs": 31560
+            },
+            {
+              "word": "panicked",
+              "startMs": 32020,
+              "endMs": 32340
+            },
+            {
+              "word": "crowds",
+              "startMs": 32340,
+              "endMs": 32580
+            },
+            {
+              "word": "jammed",
+              "startMs": 32580,
+              "endMs": 33100
+            },
+            {
+              "word": "shuttered",
+              "startMs": 33100,
+              "endMs": 33460
+            },
+            {
+              "word": "branches.",
+              "startMs": 33460,
+              "endMs": 33760
+            },
+            {
+              "word": "And",
+              "startMs": 34320,
+              "endMs": 34840
+            },
+            {
+              "word": "within",
+              "startMs": 34840,
+              "endMs": 35020
+            },
+            {
+              "word": "seven",
+              "startMs": 35020,
+              "endMs": 35320
+            },
+            {
+              "word": "days,",
+              "startMs": 35320,
+              "endMs": 35620
+            },
+            {
+              "word": "the",
+              "startMs": 36080,
+              "endMs": 36200
+            },
+            {
+              "word": "president",
+              "startMs": 36200,
+              "endMs": 36540
+            },
+            {
+              "word": "of",
+              "startMs": 36540,
+              "endMs": 36760
+            },
+            {
+              "word": "Paraguay",
+              "startMs": 36760,
+              "endMs": 37140
+            },
+            {
+              "word": "himself",
+              "startMs": 37140,
+              "endMs": 37480
+            },
+            {
+              "word": "was",
+              "startMs": 37480,
+              "endMs": 37760
+            },
+            {
+              "word": "thrown",
+              "startMs": 37760,
+              "endMs": 38000
+            },
+            {
+              "word": "out",
+              "startMs": 38000,
+              "endMs": 38220
+            },
+            {
+              "word": "of",
+              "startMs": 38220,
+              "endMs": 38300
+            },
+            {
+              "word": "office",
+              "startMs": 38300,
+              "endMs": 38580
+            },
+            {
+              "word": "and",
+              "startMs": 38580,
+              "endMs": 38800
+            },
+            {
+              "word": "locked",
+              "startMs": 38800,
+              "endMs": 39000
+            },
+            {
+              "word": "inside",
+              "startMs": 39000,
+              "endMs": 39340
+            },
+            {
+              "word": "a",
+              "startMs": 39340,
+              "endMs": 39520
+            },
+            {
+              "word": "military",
+              "startMs": 39520,
+              "endMs": 39760
+            },
+            {
+              "word": "facility.",
+              "startMs": 39760,
+              "endMs": 40340
+            }
+          ]
+        }
+      ],
+      "status": "approved"
+    }
+  ],
+  "totalActualDurationMs": 42252,
+  "meta": {
+    "schemaVersion": "1.0.0",
+    "version": 1,
+    "parentVersion": null,
+    "updatedAt": "2026-12-30T16:28:55.464849+00:00",
+    "updatedBy": "sapi+faster-whisper"
+  }
+}

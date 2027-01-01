@@ -1,0 +1,388 @@
+{
+  "clipPath": "C:\\Users\\moh15\\propaganda\\projects\\train_r1\\track2_editing\\audio\\clip_25s.wav",
+  "durationSec": 25.0,
+  "language": "ar",
+  "segments": [
+    {
+      "id": 1,
+      "startSec": 0.0,
+      "endSec": 5.58,
+      "text": "في ليلة وربعة وعشرين وخمسة وعشرين دسمبر الفنسة وعشرين المكاتب كنتفاضية",
+      "words": [
+        {
+          "word": "في",
+          "startSec": 0.0,
+          "endSec": 0.26
+        },
+        {
+          "word": "ليلة",
+          "startSec": 0.26,
+          "endSec": 0.6
+        },
+        {
+          "word": "وربعة",
+          "startSec": 0.6,
+          "endSec": 0.94
+        },
+        {
+          "word": "وعشرين",
+          "startSec": 0.94,
+          "endSec": 1.46
+        },
+        {
+          "word": "وخمسة",
+          "startSec": 1.46,
+          "endSec": 2.0
+        },
+        {
+          "word": "وعشرين",
+          "startSec": 2.0,
+          "endSec": 2.44
+        },
+        {
+          "word": "دسمبر",
+          "startSec": 2.44,
+          "endSec": 2.94
+        },
+        {
+          "word": "الفنسة",
+          "startSec": 2.94,
+          "endSec": 3.5
+        },
+        {
+          "word": "وعشرين",
+          "startSec": 3.5,
+          "endSec": 4.22
+        },
+        {
+          "word": "المكاتب",
+          "startSec": 4.22,
+          "endSec": 4.9
+        },
+        {
+          "word": "كنتفاضية",
+          "startSec": 4.9,
+          "endSec": 5.58
+        }
+      ]
+    },
+    {
+      "id": 2,
+      "startSec": 5.58,
+      "endSec": 8.14,
+      "text": "والمهند سين في بيوتهم في عجازة الكرسمس",
+      "words": [
+        {
+          "word": "والمهند",
+          "startSec": 5.58,
+          "endSec": 6.16
+        },
+        {
+          "word": "سين",
+          "startSec": 6.16,
+          "endSec": 6.44
+        },
+        {
+          "word": "في",
+          "startSec": 6.44,
+          "endSec": 6.56
+        },
+        {
+          "word": "بيوتهم",
+          "startSec": 6.56,
+          "endSec": 6.94
+        },
+        {
+          "word": "في",
+          "startSec": 6.94,
+          "endSec": 7.1
+        },
+        {
+          "word": "عجازة",
+          "startSec": 7.1,
+          "endSec": 7.46
+        },
+        {
+          "word": "الكرسمس",
+          "startSec": 7.46,
+          "endSec": 8.14
+        }
+      ]
+    },
+    {
+      "id": 3,
+      "startSec": 8.14,
+      "endSec": 11.54,
+      "text": "في التويدة شركة جوجل في حد لدخل بهدوه",
+      "words": [
+        {
+          "word": "في",
+          "startSec": 8.14,
+          "endSec": 8.36
+        },
+        {
+          "word": "التويدة",
+          "startSec": 8.36,
+          "endSec": 9.04
+        },
+        {
+          "word": "شركة",
+          "startSec": 9.04,
+          "endSec": 9.56
+        },
+        {
+          "word": "جوجل",
+          "startSec": 9.56,
+          "endSec": 10.02
+        },
+        {
+          "word": "في",
+          "startSec": 10.02,
+          "endSec": 10.26
+        },
+        {
+          "word": "حد",
+          "startSec": 10.26,
+          "endSec": 10.58
+        },
+        {
+          "word": "لدخل",
+          "startSec": 10.58,
+          "endSec": 10.96
+        },
+        {
+          "word": "بهدوه",
+          "startSec": 10.96,
+          "endSec": 11.54
+        }
+      ]
+    },
+    {
+      "id": 4,
+      "startSec": 11.54,
+      "endSec": 15.44,
+      "text": "واضر ينسخ كودة من من أحد اسمه دلات الزكاء اللي استنواع عن ذها",
+      "words": [
+        {
+          "word": "واضر",
+          "startSec": 11.54,
+          "endSec": 11.98
+        },
+        {
+          "word": "ينسخ",
+          "startSec": 11.98,
+          "endSec": 12.42
+        },
+        {
+          "word": "كودة",
+          "startSec": 12.42,
+          "endSec": 12.86
+        },
+        {
+          "word": "من",
+          "startSec": 12.86,
+          "endSec": 12.98
+        },
+        {
+          "word": "من",
+          "startSec": 12.98,
+          "endSec": 13.2
+        },
+        {
+          "word": "أحد",
+          "startSec": 13.2,
+          "endSec": 13.48
+        },
+        {
+          "word": "اسمه",
+          "startSec": 13.48,
+          "endSec": 13.76
+        },
+        {
+          "word": "دلات",
+          "startSec": 13.76,
+          "endSec": 14.0
+        },
+        {
+          "word": "الزكاء",
+          "startSec": 14.0,
+          "endSec": 14.42
+        },
+        {
+          "word": "اللي",
+          "startSec": 14.42,
+          "endSec": 14.6
+        },
+        {
+          "word": "استنواع",
+          "startSec": 14.6,
+          "endSec": 14.98
+        },
+        {
+          "word": "عن",
+          "startSec": 14.98,
+          "endSec": 15.18
+        },
+        {
+          "word": "ذها",
+          "startSec": 15.18,
+          "endSec": 15.44
+        }
+      ]
+    },
+    {
+      "id": 5,
+      "startSec": 15.44,
+      "endSec": 18.72,
+      "text": "بس أغرب حاجة في الحكية مش إن جوجل تم اخطرقه",
+      "words": [
+        {
+          "word": "بس",
+          "startSec": 15.44,
+          "endSec": 15.86
+        },
+        {
+          "word": "أغرب",
+          "startSec": 15.86,
+          "endSec": 16.24
+        },
+        {
+          "word": "حاجة",
+          "startSec": 16.24,
+          "endSec": 16.52
+        },
+        {
+          "word": "في",
+          "startSec": 16.52,
+          "endSec": 16.68
+        },
+        {
+          "word": "الحكية",
+          "startSec": 16.68,
+          "endSec": 17.06
+        },
+        {
+          "word": "مش",
+          "startSec": 17.06,
+          "endSec": 17.24
+        },
+        {
+          "word": "إن",
+          "startSec": 17.24,
+          "endSec": 17.42
+        },
+        {
+          "word": "جوجل",
+          "startSec": 17.42,
+          "endSec": 17.88
+        },
+        {
+          "word": "تم",
+          "startSec": 17.88,
+          "endSec": 18.06
+        },
+        {
+          "word": "اخطرقه",
+          "startSec": 18.06,
+          "endSec": 18.72
+        }
+      ]
+    },
+    {
+      "id": 6,
+      "startSec": 18.72,
+      "endSec": 21.18,
+      "text": "أغرب حاجة إنه هم سرائو اي بالزبط",
+      "words": [
+        {
+          "word": "أغرب",
+          "startSec": 18.72,
+          "endSec": 19.12
+        },
+        {
+          "word": "حاجة",
+          "startSec": 19.12,
+          "endSec": 19.5
+        },
+        {
+          "word": "إنه",
+          "startSec": 19.5,
+          "endSec": 19.8
+        },
+        {
+          "word": "هم",
+          "startSec": 19.8,
+          "endSec": 19.96
+        },
+        {
+          "word": "سرائو",
+          "startSec": 19.96,
+          "endSec": 20.38
+        },
+        {
+          "word": "اي",
+          "startSec": 20.38,
+          "endSec": 20.54
+        },
+        {
+          "word": "بالزبط",
+          "startSec": 20.54,
+          "endSec": 21.18
+        }
+      ]
+    },
+    {
+      "id": 7,
+      "startSec": 21.18,
+      "endSec": 24.98,
+      "text": "واحد من المدلين اللي تسرأوه ومدل جوجل بينيام اخصوص",
+      "words": [
+        {
+          "word": "واحد",
+          "startSec": 21.18,
+          "endSec": 21.54
+        },
+        {
+          "word": "من",
+          "startSec": 21.54,
+          "endSec": 21.68
+        },
+        {
+          "word": "المدلين",
+          "startSec": 21.68,
+          "endSec": 22.2
+        },
+        {
+          "word": "اللي",
+          "startSec": 22.2,
+          "endSec": 22.4
+        },
+        {
+          "word": "تسرأوه",
+          "startSec": 22.4,
+          "endSec": 23.02
+        },
+        {
+          "word": "ومدل",
+          "startSec": 23.02,
+          "endSec": 23.5
+        },
+        {
+          "word": "جوجل",
+          "startSec": 23.5,
+          "endSec": 24.0
+        },
+        {
+          "word": "بينيام",
+          "startSec": 24.0,
+          "endSec": 24.48
+        },
+        {
+          "word": "اخصوص",
+          "startSec": 24.48,
+          "endSec": 24.98
+        }
+      ]
+    }
+  ]
+}

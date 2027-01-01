@@ -1,0 +1,15 @@
+{
+  "sceneId": "CH01_SC01",
+  "assets": [
+    {
+      "requestId": "CH01_SC01_BG",
+      "slotRole": "background_video",
+      "assetType": "stock_video",
+      "fileName": "background_video_stock_market_chart_gop24.mp4",
+      "sourcePath": "C:\\Users\\moh15\\propaganda\\projects\\ep_001_one_man_crisis\\assets\\.gop24_cache\\stock_market_chart_gop24.mp4",
+      "sha256": "b23653000a36ee6f19e228d91a4a60a2b98b949b26486fbf23c5168d8438fe69",
+      "arollOffsetSec": null,
+      "arollMirrored": null
+    }
+  ]
+}

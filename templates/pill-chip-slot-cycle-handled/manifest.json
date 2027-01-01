@@ -1,0 +1,14 @@
+{
+  "id": "pill-chip-slot-cycle-handled",
+  "name": "Pill Chip Slot Cycle Handled",
+  "version": "1.0.0",
+  "category": "kinetic_typography",
+  "engine": "hyperframes",
+  "entryFile": "template.html",
+  "schemaFile": "schema.json",
+  "defaultConfigFile": "default.config.json",
+  "contactSheetPath": "preview/contact-sheet.png",
+  "supportsDynamicDuration": true,
+  "description": "Centered sentence framing an adaptive-width capsule wheel whose pre-measured width smoothly interpolates between words, physically pushing flanking headline words apart while half-speed parallax ghost items float above and below.",
+  "tags": ["shotcraft", "chip", "slot-cycle", "adaptive-width", "parallax", "ghost-items"]
+}

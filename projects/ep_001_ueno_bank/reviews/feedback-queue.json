@@ -1,0 +1,41 @@
+[
+  {
+    "id": "fb_001",
+    "projectId": "ep_001_ueno_bank",
+    "sceneId": "CH01_SC01",
+    "timestampSec": 0.0,
+    "category": "audio_visual_sync",
+    "severity": "warning",
+    "observation": "Current timeline/rhythm-plan.json (67.15s condensed 32-shot director cut) uses estimated planning durations; authoritative audio/audio-timeline.json has not yet been generated for the full ~420s script.",
+    "suggestion": "Keep rhythm-plan.json strictly for Stage A pacing review; once full chapter English voiceover is recorded/generated, run Stage B audio lock so every scene startMs/endMs uses timingSource='audio_locked'.",
+    "status": "pending",
+    "createdBy": "review_quality",
+    "createdAt": "2026-12-30T17:23:00Z"
+  },
+  {
+    "id": "fb_002",
+    "projectId": "ep_001_ueno_bank",
+    "sceneId": "CH01_SC01",
+    "timestampSec": 0.0,
+    "category": "brand_consistency",
+    "severity": "warning",
+    "observation": "Two stock B-roll assets in assets/assets.json (broll_commuter_phone_dark, broll_city_aerial_dark) remain status='pending' because PIXABAY_API_KEY is not yet configured in the local environment.",
+    "suggestion": "Set PIXABAY_API_KEY to fetch both stock clips via mcp/pixabay, or generate dark-noir stills via image-generator before starting HyperFrames scene rendering.",
+    "status": "pending",
+    "createdBy": "review_quality",
+    "createdAt": "2026-12-30T17:23:00Z"
+  },
+  {
+    "id": "fb_003",
+    "projectId": "ep_001_ueno_bank",
+    "sceneId": "CH02_SC02",
+    "timestampSec": 26.8,
+    "category": "audio_visual_sync",
+    "severity": "info",
+    "observation": "Shot sh_15 ($146M Cap Breach) notes 'SFX: slam_tight peak @ 1.8s' — ensure the Stage B audio mixer subtracts the WAV internal peak offset rather than placing file start at +1.8s.",
+    "suggestion": "Measure peak_offset_ms of the chosen impact WAV in packages/brand-kit/assets/sfx and compute sfx_start_ms = target_cut_ms - peak_offset_ms when generating timeline.json.",
+    "status": "pending",
+    "createdBy": "review_quality",
+    "createdAt": "2026-12-30T17:23:00Z"
+  }
+]

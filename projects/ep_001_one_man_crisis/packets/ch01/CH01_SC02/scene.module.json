@@ -1,0 +1,19 @@
+{
+  "schemaVersion": "propaganda.scene-module.v1",
+  "sceneId": "CH01_SC02",
+  "mode": "template",
+  "templateId": "neon-frame-forerun",
+  "templateConfig": {
+    "durationSec": 4.67,
+    "brandName": "MERIDIAN",
+    "greeting": "Audit Overview",
+    "dateLabel": "INVESTIGATION",
+    "accentColor": "#DC2626",
+    "secondaryAccent": "#22D3EE",
+    "bgColor": "#07080A"
+  },
+  "cameraPreset": "cut_zoom_in",
+  "openingVisual": "Massive, frantic blocks of stock hit the tape all at once.",
+  "closingVisual": "Massive, frantic blocks of stock hit the tape all at once.",
+  "appliedTriggerIds": []
+}

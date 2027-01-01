@@ -1,0 +1,86 @@
+[
+  {
+    "sfx_id": "amb_window_rain_dsp_01",
+    "at_ms": 150,
+    "gain_db": -20.0,
+    "align_to_peak": false,
+    "note": "CH01 subtle room/weather ambience bed"
+  },
+  {
+    "sfx_id": "drama_sub_hit_dsp_01",
+    "at_ms": 180,
+    "gain_db": -7.0,
+    "align_to_peak": true,
+    "note": "CH01_SC01 opening tension drop"
+  },
+  {
+    "sfx_id": "ui_soft_lock_dsp_01",
+    "at_ms": 22000,
+    "gain_db": -10.0,
+    "align_to_peak": true,
+    "note": "CH01_SC02 data chart lock"
+  },
+  {
+    "sfx_id": "clock_tick_real_ov_01",
+    "at_ms": 26500,
+    "gain_db": -13.0,
+    "align_to_peak": false,
+    "note": "CH01_SC02 countdown tension"
+  },
+  {
+    "sfx_id": "cam_whoosh_soft_ov_01",
+    "at_ms": 46540,
+    "gain_db": -11.5,
+    "align_to_peak": true,
+    "note": "CH01_SC03 presenter return"
+  },
+  {
+    "sfx_id": "trans_swish_cut_ov_01",
+    "at_ms": 56740,
+    "gain_db": -9.5,
+    "align_to_peak": true,
+    "note": "CH01_SC04 visual cut"
+  },
+  {
+    "sfx_id": "cam_air_pan_ov_01",
+    "at_ms": 77580,
+    "gain_db": -11.5,
+    "align_to_peak": true,
+    "note": "CH01_SC05 spatial camera arrival"
+  },
+  {
+    "sfx_id": "cam_whoosh_soft_ov_01",
+    "at_ms": 102720,
+    "gain_db": -11.5,
+    "align_to_peak": true,
+    "note": "CH01_SC06 presenter return"
+  },
+  {
+    "sfx_id": "paper_turn_real_ov_01",
+    "at_ms": 112160,
+    "gain_db": -9.5,
+    "align_to_peak": true,
+    "note": "CH01_SC07 document reveal"
+  },
+  {
+    "sfx_id": "ui_marker_sweep_dsp_01",
+    "at_ms": 115760,
+    "gain_db": -10.5,
+    "align_to_peak": true,
+    "note": "CH01_SC07 highlighter sweep"
+  },
+  {
+    "sfx_id": "cam_whoosh_soft_ov_01",
+    "at_ms": 136320,
+    "gain_db": -11.5,
+    "align_to_peak": true,
+    "note": "CH01_SC08 presenter return"
+  },
+  {
+    "sfx_id": "drama_verdict_thud_dsp_01",
+    "at_ms": 143480,
+    "gain_db": -8.0,
+    "align_to_peak": true,
+    "note": "CH01 closing turning-point punctuation"
+  }
+]

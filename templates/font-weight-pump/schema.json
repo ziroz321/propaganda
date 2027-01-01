@@ -1,0 +1,38 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Font Weight Pump Config",
+  "type": "object",
+  "required": ["word", "subline", "durationSec"],
+  "properties": {
+    "word": {
+      "type": "string",
+      "description": "Short high-impact word (4-7 uppercase letters) that pumps with the beat."
+    },
+    "subline": {
+      "type": "string",
+      "description": "Documentary thesis line revealed word-by-word after the drop."
+    },
+    "eyebrowLeft": {
+      "type": "string",
+      "description": "Top-left editorial series label."
+    },
+    "bpmLabel": {
+      "type": "string",
+      "description": "Top-right tempo indicator (e.g. '128 BPM')."
+    },
+    "accentColor": {
+      "type": "string",
+      "description": "Primary pulse accent color (default crimson #DC2626)."
+    },
+    "secondaryAccentColor": {
+      "type": "string",
+      "description": "Drop gradient secondary accent color (default amber #F59E0B)."
+    },
+    "durationSec": {
+      "type": "number",
+      "minimum": 3.0,
+      "maximum": 10.0,
+      "description": "Total duration in seconds (default 5.5s)."
+    }
+  }
+}

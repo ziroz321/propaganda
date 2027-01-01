@@ -1,0 +1,58 @@
+{
+  "schemaVersion": "propaganda.scene-spec.v1",
+  "sceneId": "CH02_SC05",
+  "chapterId": "CH02",
+  "orderIndex": 4,
+  "isHook": true,
+  "startSec": 26.28,
+  "endSec": 31.6,
+  "durationSec": 5.32,
+  "narrationText": "Goldman Sachs slammed its doors shut and put him on an internal compliance blacklist.",
+  "clauses": [
+    {
+      "clauseIndex": 4,
+      "text": "Goldman Sachs slammed its doors shut and put him on an internal compliance blacklist.",
+      "startSec": 26.28,
+      "endSec": 30.72,
+      "wordCount": 14
+    }
+  ],
+  "entities": [
+    {
+      "text": "Goldman Sachs",
+      "label": "ORG",
+      "startSec": 26.28,
+      "endSec": 27
+    }
+  ],
+  "rawTriggers": [
+    {
+      "triggerId": "CH02_SC05_TR01",
+      "timeSec": 26.28,
+      "localTimeSec": 0,
+      "word": "Goldman Sachs",
+      "source": "entity_mention",
+      "weight": 0.8,
+      "entityLabel": "ORG"
+    }
+  ],
+  "activeTriggers": [
+    {
+      "triggerId": "CH02_SC05_TR01",
+      "timeSec": 26.28,
+      "localTimeSec": 0,
+      "word": "Goldman Sachs",
+      "source": "entity_mention",
+      "weight": 0.8,
+      "entityLabel": "ORG",
+      "kind": "in_scene_motion",
+      "motionHint": "camera_push_or_callout_highlight"
+    }
+  ],
+  "pauseAfterMs": 880,
+  "sceneType": "evidence_dossier",
+  "selectedTemplateId": "document-highlight-reveal",
+  "buildMode": "template",
+  "activationRatio": 0.65,
+  "cutRatio": 0.25
+}

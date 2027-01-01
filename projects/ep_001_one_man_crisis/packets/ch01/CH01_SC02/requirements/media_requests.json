@@ -1,0 +1,14 @@
+{
+  "schemaVersion": "propaganda.media-requests.v1",
+  "sceneId": "CH01_SC02",
+  "chapterId": "CH01",
+  "requests": [
+    {
+      "requestId": "CH01_SC02_BG",
+      "slotRole": "background_video",
+      "assetType": "stock_video",
+      "query": "software_terminal",
+      "rationale": "Contextual visual backing for software_terminal (CH01_SC02)."
+    }
+  ]
+}

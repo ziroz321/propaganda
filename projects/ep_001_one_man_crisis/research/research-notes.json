@@ -1,0 +1,53 @@
+{
+  "projectId": "ep_001_one_man_crisis",
+  "topic": "How One Man Can Trigger a Global Financial Crisis",
+  "primaryCaseStudy": "Bill Hwang & Archegos Capital Management (March 2021) -> Credit Suisse Collapse (March 2023)",
+  "historicalEchoes": [
+    {
+      "year": 1995,
+      "person": "Nick Leeson",
+      "institution": "Barings Bank (233 years old)",
+      "mechanism": "Unauthorized Nikkei futures & options hidden in error account 88888 on SIMEX",
+      "directLoss": "£827 million (approx £927 million final closeout)",
+      "outcome": "Insolvency; sold to ING for £1"
+    },
+    {
+      "year": 2008,
+      "person": "Jérôme Kerviel",
+      "institution": "Société Générale",
+      "mechanism": "Delta One desk, €50 billion in unauthorized directional bets hidden via fictitious offsetting trades",
+      "directLoss": "€4.9 billion (€4.82 billion net)",
+      "outcome": "3-day emergency liquidation during 2008 downturn"
+    }
+  ],
+  "verifiedNumbers": {
+    "billHwangTigerAsiaFine": "$44 million SEC settlement (2012) + 4-year Hong Kong trading ban + blacklisted by Goldman Sachs",
+    "archegosCapitalGrowth": "$1.5 billion (March 2020) -> $36 billion equity peak (March 22, 2021)",
+    "archegosPeakExposure": "$160+ billion total equity exposure (5:1 to 6:1+ leverage via Total Return Swaps)",
+    "viacomCbsSecretControl": "Over 50% of ViacomCBS outstanding shares via swaps without SEC 13F/13D disclosure",
+    "viacomCbsCatalyst": "March 22, 2021 — $3 billion secondary stock & convertible preferred offering",
+    "viacomCbsCrash": "Over 50% drop from March 19 close within one week",
+    "fireSaleDate": "Friday, March 26, 2021 — $20B to $30B block trades dumped before lunch",
+    "marketValueWiped": "~$100 billion in market capitalization wiped out",
+    "totalBankLosses": "$10+ billion globally across prime brokers",
+    "bankLossesBreakdown": [
+      { "bank": "Credit Suisse", "loss": "$5.5 billion (CHF 4.4B+)", "note": "Slowest to unwind; fatal capital & reputation wound" },
+      { "bank": "Nomura Holdings", "loss": "$2.85 billion", "note": "US prime brokerage division devastated" },
+      { "bank": "Morgan Stanley", "loss": "$911 million", "note": "Sold early on March 26, still took hit on remainder" },
+      { "bank": "UBS", "loss": "$861 million", "note": "Heavy Q1 charge" },
+      { "bank": "MUFG", "loss": "$300 million", "note": "International brokerage hit" },
+      { "bank": "Goldman Sachs", "loss": "Minimal / Near-Zero", "note": "Broke ranks first on Friday morning March 26" },
+      { "bank": "Deutsche Bank", "loss": "Minimal / Near-Zero", "note": "Liquidated early" }
+    ],
+    "creditSuisseCollapse2023": {
+      "age": "167 years old",
+      "takeoverPrice": "CHF 3 billion (~$3.2 billion) emergency rescue by UBS",
+      "at1Wiped": "CHF 16 billion (~$17.2 billion) AT1 bonds wiped to zero",
+      "snbBackstop": "CHF 100 billion (~$104 billion) Swiss National Bank liquidity guarantee"
+    },
+    "criminalOutcome2024": {
+      "convictionDate": "July 2024 — 10 federal counts (racketeering conspiracy, securities fraud, market manipulation, wire fraud)",
+      "sentenceDate": "November 20, 2024 — 18 years in federal prison (Judge Alvin K. Hellerstein)"
+    }
+  }
+}

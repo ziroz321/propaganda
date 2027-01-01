@@ -1,0 +1,68 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "title": "Person Bio Dossier Configuration",
+  "type": "object",
+  "required": [
+    "durationSec",
+    "eyebrow",
+    "name",
+    "role",
+    "rows"
+  ],
+  "properties": {
+    "durationSec": {
+      "type": "number",
+      "minimum": 2.0,
+      "maximum": 30.0,
+      "default": 5.0,
+      "description": "Total composition duration in seconds."
+    },
+    "eyebrow": {
+      "type": "string",
+      "default": "SUBJECT DOSSIER · CASE 01",
+      "description": "Forensic case header above the dossier."
+    },
+    "name": {
+      "type": "string",
+      "default": "Bill Hwang",
+      "description": "Full name of the featured subject."
+    },
+    "role": {
+      "type": "string",
+      "default": "Founder, Archegos Capital",
+      "description": "Title, role, or affiliation of the subject."
+    },
+    "photoPath": {
+      "type": "string",
+      "default": "",
+      "description": "Optional portrait image path; falls back to dark noir vector silhouette if empty."
+    },
+    "verdictStamp": {
+      "type": "string",
+      "default": "BLACKLISTED",
+      "description": "Stamped verdict text slammed onto the dossier (e.g., CONVICTED, BLACKLISTED)."
+    },
+    "accentColor": {
+      "type": "string",
+      "pattern": "^#([A-Fa-f0-9]{6}|[A-Fa-f0-9]{3})$",
+      "default": "#DC2626",
+      "description": "Primary accent color for verdict stamp and forensic highlights."
+    },
+    "rows": {
+      "type": "array",
+      "minItems": 1,
+      "maxItems": 5,
+      "description": "Key-value forensic metadata rows.",
+      "items": {
+        "type": "object",
+        "required": ["label", "value"],
+        "properties": {
+          "label": { "type": "string" },
+          "value": { "type": "string" }
+        },
+        "additionalProperties": false
+      }
+    }
+  },
+  "additionalProperties": true
+}

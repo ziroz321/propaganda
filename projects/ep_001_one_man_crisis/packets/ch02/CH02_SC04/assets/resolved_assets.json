@@ -1,0 +1,15 @@
+{
+  "sceneId": "CH02_SC04",
+  "assets": [
+    {
+      "requestId": "CH02_SC04_BG",
+      "slotRole": "background_video",
+      "assetType": "stock_video",
+      "fileName": "background_video_STAND_02.png",
+      "sourcePath": "C:\\Users\\moh15\\propaganda\\projects\\ep_001_one_man_crisis\\scenes\\ch01\\media\\STAND_02.png",
+      "sha256": "69d27d747e1e9729b3f726bbd73ddb6d8f9b86b97d8e8abaf9df2b6e342dce1b",
+      "arollOffsetSec": null,
+      "arollMirrored": null
+    }
+  ]
+}

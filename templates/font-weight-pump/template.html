@@ -1,0 +1,423 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=1920, height=1080" />
+<title>PROPAGANDA — font-weight-pump</title>
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html, body {
+    width: 1920px; height: 1080px; overflow: hidden;
+    background: #07080A; color: #F4F4F5;
+    font-family: "Space Grotesk", "Inter", "Cairo", sans-serif;
+  }
+  #root {
+    position: relative; width: 1920px; height: 1080px; overflow: hidden;
+    background:
+      radial-gradient(60% 50% at 85% 15%, rgba(245,158,11,0.08) 0%, rgba(245,158,11,0) 70%),
+      radial-gradient(60% 55% at 50% 50%, rgba(220,38,38,0.10) 0%, rgba(220,38,38,0) 75%),
+      #07080A;
+  }
+  #vignette {
+    position: absolute; inset: 0; pointer-events: none;
+    background: radial-gradient(75% 75% at 50% 50%, rgba(0,0,0,0) 44%, rgba(0,0,0,0.68) 100%);
+  }
+  #grain {
+    position: absolute; inset: 0; pointer-events: none; opacity: 0.045;
+    background-image: radial-gradient(rgba(255,255,255,0.65) 0.6px, transparent 0.6px);
+    background-size: 5px 5px;
+  }
+  #back-glow {
+    position: absolute; left: 260px; right: 260px; top: 265px; height: 480px;
+    border-radius: 50%; pointer-events: none; mix-blend-mode: screen;
+  }
+  #eyebrow-l {
+    position: absolute; left: 120px; top: 92px;
+    display: flex; align-items: center; gap: 14px;
+    font-size: 28px; font-weight: 700; letter-spacing: 0.04em; color: #F4F4F5;
+  }
+  #eyebrow-r {
+    position: absolute; right: 120px; top: 96px;
+    font-family: "JetBrains Mono", "IBM Plex Mono", ui-monospace, monospace;
+    font-size: 26px; font-weight: 600; letter-spacing: 0.16em;
+    color: #A1A1AA; font-variant-numeric: tabular-nums;
+  }
+  #bar-ind { color: #71717A; margin-left: 18px; }
+  .word-row-wrap {
+    position: absolute; left: 0; right: 0;
+    display: flex; justify-content: center;
+  }
+  .word-row {
+    display: flex; white-space: pre;
+    font-size: 240px; letter-spacing: -0.01em; line-height: 1;
+  }
+  .char-slot {
+    position: relative; display: inline-block;
+  }
+  .char-spacer { visibility: hidden; font-weight: 900; }
+  .char-vis {
+    position: absolute; left: 50%; top: 0; transform: translateX(-50%);
+  }
+  #streak {
+    position: absolute; top: 501px; width: 600px; height: 6px; border-radius: 3px;
+    mix-blend-mode: screen; pointer-events: none; display: none;
+  }
+  #subline {
+    position: absolute; left: 160px; right: 160px; top: 842px; text-align: center;
+    font-family: "Inter", "IBM Plex Sans Arabic", sans-serif;
+    font-size: 38px; font-weight: 500; color: #A1A1AA;
+  }
+  .sub-word-mask { display: inline-block; overflow: hidden; vertical-align: bottom; margin: 0 7px; }
+  .sub-word { display: inline-block; }
+  #sequencer {
+    position: absolute; left: 0; right: 0; top: 944px;
+    display: flex; justify-content: center; gap: 16px;
+  }
+  .seq-cell {
+    width: 54px; height: 54px; border-radius: 12px; position: relative;
+    background: rgba(244,244,245,0.05);
+  }
+  .seq-cell.drop-cell { width: 132px; }
+  .seq-fill { position: absolute; inset: 0; border-radius: 12px; }
+  .seq-lbl {
+    position: absolute; inset: 0; display: flex; align-items: center; justify-content: center;
+    font-family: "JetBrains Mono", "IBM Plex Mono", ui-monospace, monospace;
+    font-size: 20px; font-weight: 800; letter-spacing: 0.2em; text-transform: uppercase;
+  }
+</style>
+</head>
+<body>
+<div id="root" data-composition-id="font-weight-pump" data-width="1920" data-height="1080" data-fps="30" data-duration="5.5">
+  <div id="back-glow"></div>
+  <div id="eyebrow-l">
+    <svg width="36" height="36" viewBox="0 0 36 36" fill="none">
+      <rect x="2" y="2" width="32" height="32" rx="7" stroke="#DC2626" stroke-width="2.6" />
+      <line x1="10" y1="18" x2="26" y2="18" stroke="#F4F4F5" stroke-width="2.6" />
+    </svg>
+    <span id="eyebrow-l-txt">black ledger</span>
+  </div>
+  <div id="eyebrow-r"><span id="bpm-txt">128 BPM</span><span id="bar-ind">BAR 1 / 2</span></div>
+
+  <div id="echo-top" class="word-row-wrap"><div id="row-top" class="word-row"></div></div>
+  <div id="echo-bot" class="word-row-wrap"><div id="row-bot" class="word-row"></div></div>
+  <div id="main-wrap" class="word-row-wrap" style="top:385px"><div id="row-main" class="word-row"></div></div>
+
+  <div id="streak"></div>
+  <div id="subline"></div>
+  <div id="sequencer"></div>
+
+  <div id="vignette"></div>
+  <div id="grain"></div>
+</div>
+<script>
+/*__PROPAGANDA_CONFIG__*/
+(function () {
+  const cfg = Object.assign({
+    word: "CRISIS",
+    subline: "Every market cycle breaks on the same fault line.",
+    eyebrowLeft: "black ledger",
+    bpmLabel: "128 BPM",
+    accentColor: "#DC2626",
+    secondaryAccentColor: "#F59E0B",
+    durationSec: 5.5
+  }, window.__PROPAGANDA_CONFIG__ || {});
+
+  const root = document.getElementById("root");
+  const durTotal = Math.max(3.0, Number(cfg.durationSec) || 5.5);
+  root.setAttribute("data-duration", String(durTotal));
+
+  document.getElementById("eyebrow-l-txt").textContent = cfg.eyebrowLeft || "black ledger";
+  document.getElementById("bpm-txt").textContent = cfg.bpmLabel || "128 BPM";
+
+  const backGlow = document.getElementById("back-glow");
+  const eyebrowL = document.getElementById("eyebrow-l");
+  const eyebrowR = document.getElementById("eyebrow-r");
+  const barInd = document.getElementById("bar-ind");
+  const echoTop = document.getElementById("echo-top");
+  const echoBot = document.getElementById("echo-bot");
+  const mainWrap = document.getElementById("main-wrap");
+  const streakEl = document.getElementById("streak");
+  const sublineEl = document.getElementById("subline");
+  const sequencerEl = document.getElementById("sequencer");
+
+  function hexToRgb(h) {
+    const s = (h || "#DC2626").replace("#", "");
+    const n = parseInt(s.length === 3 ? s.split("").map(c => c + c).join("") : s, 16);
+    return [(n >> 16) & 255, (n >> 8) & 255, n & 255];
+  }
+  const C1 = hexToRgb(cfg.accentColor);
+  const C2 = hexToRgb(cfg.secondaryAccentColor);
+  const INK = [244, 244, 245];
+  const mixRgbArr = (a, b, k) => [
+    Math.round(a[0] + (b[0] - a[0]) * k),
+    Math.round(a[1] + (b[1] - a[1]) * k),
+    Math.round(a[2] + (b[2] - a[2]) * k)
+  ];
+  const rgbStr = (arr) => `rgb(${arr[0]},${arr[1]},${arr[2]})`;
+  const rgbaStr = (arr, a) => `rgba(${arr[0]},${arr[1]},${arr[2]},${a.toFixed(3)})`;
+
+  const chars = String(cfg.word || "CRISIS").split("");
+  const centerIdx = (chars.length - 1) / 2;
+  const SIZE = chars.length > 7 ? 200 : 240;
+  const CY = 505;
+  mainWrap.style.top = (CY - SIZE / 2) + "px";
+
+  function buildRow(container) {
+    container.style.fontSize = SIZE + "px";
+    return chars.map((ch) => {
+      const slot = document.createElement("span");
+      slot.className = "char-slot";
+      const sp = document.createElement("span");
+      sp.className = "char-spacer";
+      sp.textContent = ch === " " ? "\u00a0" : ch;
+      const vis = document.createElement("span");
+      vis.className = "char-vis";
+      vis.textContent = ch === " " ? "\u00a0" : ch;
+      slot.appendChild(sp);
+      slot.appendChild(vis);
+      container.appendChild(slot);
+      return vis;
+    });
+  }
+
+  const rowMain = buildRow(document.getElementById("row-main"));
+  const rowTop = buildRow(document.getElementById("row-top"));
+  const rowBot = buildRow(document.getElementById("row-bot"));
+
+  // Build word-by-word subline
+  const subWords = String(cfg.subline || "").split(/\s+/).filter(Boolean).map((w) => {
+    const m = document.createElement("span");
+    m.className = "sub-word-mask";
+    const s = document.createElement("span");
+    s.className = "sub-word";
+    s.textContent = w;
+    m.appendChild(s);
+    sublineEl.appendChild(m);
+    return s;
+  });
+
+  const BEATS = [16, 30, 44, 58, 72, 86, 100, 114];
+  const DROP = 128;
+  const DOWN = { 0: true, 4: true };
+  const W_REST = 250;
+  const W_PEAK = 900;
+  const W_FINAL = 780;
+  const DECAY = 9;
+  const SPREAD = 1.6;
+  const ECHO_IN = 64;
+  const ECHO_DY = 0.85 * SIZE;
+  const LAG = 2;
+  const BASE_FRAMES = 165;
+
+  // Build 8+1 step sequencer
+  const allSteps = BEATS.concat([DROP]);
+  const seqCells = allSteps.map((b, i) => {
+    const isDrop = i === BEATS.length;
+    const dn = Boolean(DOWN[i]) || isDrop;
+    const cell = document.createElement("div");
+    cell.className = "seq-cell" + (isDrop ? " drop-cell" : "");
+    if (i === 4 || isDrop) cell.style.marginLeft = "22px";
+    cell.style.boxShadow = `inset 0 0 0 1.5px ${dn ? rgbaStr(C2, 0.42) : "rgba(244,244,245,0.16)"}`;
+    const fill = document.createElement("div");
+    fill.className = "seq-fill";
+    fill.style.background = dn ? cfg.secondaryAccentColor : cfg.accentColor;
+    cell.appendChild(fill);
+    let lbl = null;
+    if (isDrop) {
+      lbl = document.createElement("span");
+      lbl.className = "seq-lbl";
+      lbl.textContent = "DROP";
+      cell.appendChild(lbl);
+    }
+    sequencerEl.appendChild(cell);
+    return { cell, fill, lbl, beat: b, isDrop, dn, colArr: dn ? C2 : C1 };
+  });
+
+  function cubicBezier(p1x, p1y, p2x, p2y) {
+    return function (t) {
+      if (t <= 0) return 0;
+      if (t >= 1) return 1;
+      let u = t;
+      for (let i = 0; i < 6; i++) {
+        const inv = 1 - u;
+        const x = 3 * inv * inv * u * p1x + 3 * inv * u * u * p2x + u * u * u;
+        const dx = 3 * inv * inv * p1x + 6 * inv * u * (p2x - p1x) + 3 * u * u * (1 - p2x);
+        if (Math.abs(dx) < 1e-5) break;
+        u = Math.max(0, Math.min(1, u - (x - t) / dx));
+      }
+      const inv = 1 - u;
+      return 3 * inv * inv * u * p1y + 3 * inv * u * u * p2y + u * u * u;
+    };
+  }
+  const easeOut = cubicBezier(0.16, 1, 0.3, 1);
+  const easeIn = cubicBezier(0.55, 0.05, 0.85, 0.15);
+  const easeInOut = cubicBezier(0.65, 0, 0.35, 1);
+  const easeOutIn = cubicBezier(0.15, 0.85, 0.85, 0.15);
+
+  function solveSpring(tSec, stiffness, damping, mass) {
+    if (tSec <= 0) return 0;
+    const w0 = Math.sqrt(stiffness / mass);
+    const zeta = damping / (2 * Math.sqrt(stiffness * mass));
+    if (zeta < 1) {
+      const wd = w0 * Math.sqrt(1 - zeta * zeta);
+      return 1 - Math.exp(-zeta * w0 * tSec) * (Math.cos(wd * tSec) + (zeta * w0 / wd) * Math.sin(wd * tSec));
+    }
+    return 1 - Math.exp(-w0 * tSec) * (1 + w0 * tSec);
+  }
+
+  function clamp01(v) { return Math.max(0, Math.min(1, v)); }
+  function mix(a, b, t) { return a + (b - a) * t; }
+  function ramp(f, start, dur, fn) {
+    const p = clamp01((f - start) / dur);
+    return fn ? fn(p) : p;
+  }
+
+  function envAt(frame, beat, decay) {
+    const dt = frame - beat;
+    if (dt < 0 || dt >= decay) return 0;
+    return Math.pow(1 - dt / decay, 0.8);
+  }
+  function pulse(frame, decay) {
+    let env = 0, beat = -1;
+    for (let i = 0; i < BEATS.length; i++) {
+      const e = envAt(frame, BEATS[i], decay);
+      if (e > env) { env = e; beat = i; }
+    }
+    return { env, beat };
+  }
+  function dropEnv(frame, decay) {
+    const dt = frame - DROP;
+    if (dt < 0) return 0;
+    const fin = (W_FINAL - W_REST) / (W_PEAK - W_REST);
+    return fin + (1 - fin) * Math.pow(1 - clamp01(dt / (decay + 4)), 1.4);
+  }
+
+  function updateRow(nodes, frame, lag, isOutline) {
+    const f = frame - lag;
+    const isDrop = f >= DROP;
+    for (let i = 0; i < nodes.length; i++) {
+      const decay = DECAY + Math.max(0, Math.abs(i - centerIdx) - 0.5) * SPREAD;
+      const p = pulse(f, decay);
+      const de = dropEnv(f, decay);
+      const e = Math.max(p.env, de);
+      const weight = Math.round(W_REST + (W_PEAK - W_REST) * e);
+      const down = p.beat >= 0 && Boolean(DOWN[p.beat]);
+      const hitArr = down ? C2 : C1;
+      const gradArr = mixRgbArr(C1, C2, chars.length > 1 ? i / (chars.length - 1) : 0);
+      const tint = isDrop ? 1 : Math.min(1, p.env * 1.25);
+      const colArr = isDrop ? gradArr : mixRgbArr(INK, hitArr, tint);
+      const shine = isDrop ? 0.35 + 0.65 * Math.pow(1 - clamp01((f - DROP) / 24), 2) : p.env;
+
+      const el = nodes[i];
+      el.style.fontWeight = String(weight);
+      if (isOutline) {
+        el.style.color = "transparent";
+        el.style.webkitTextStroke = `2px ${rgbaStr(isDrop ? C1 : INK, 0.52)}`;
+        el.style.textShadow = "none";
+      } else {
+        el.style.color = rgbStr(colArr);
+        // Subtle stroke boost guarantees crisp visual pump even on non-variable fallback fonts
+        const strokePx = e > 0.05 ? (e * 5.5).toFixed(2) : "0";
+        el.style.webkitTextStroke = e > 0.05 ? `${strokePx}px ${rgbStr(colArr)}` : "0px transparent";
+        el.style.textShadow = shine > 0.05
+          ? `0 0 ${(18 * shine).toFixed(1)}px ${rgbaStr(isDrop ? gradArr : hitArr, 0.5 * shine)}, 0 0 ${(68 * shine).toFixed(1)}px ${rgbaStr(isDrop ? gradArr : hitArr, 0.35 * shine)}`
+          : "none";
+      }
+    }
+  }
+
+  function seek(tSec) {
+    const t = Math.max(0, Math.min(durTotal, tSec));
+    const frame = (t / durTotal) * BASE_FRAMES;
+
+    const p = pulse(frame, DECAY);
+    const dEnv = frame >= DROP ? Math.pow(1 - clamp01((frame - DROP) / 16), 1.2) : 0;
+    const down = p.beat >= 0 && Boolean(DOWN[p.beat]);
+    const scaleX = 1 + 0.06 * (down ? p.env : 0) + 0.08 * dEnv;
+    const intro = ramp(frame, 0, 12, easeOut);
+
+    const echoIn = ramp(frame, ECHO_IN, 10, easeOut);
+    const ep = pulse(frame - LAG, DECAY + 2);
+    const eDrop = frame >= DROP + LAG ? Math.pow(1 - clamp01((frame - DROP - LAG) / 18), 1.6) : 0;
+    const echoPush = mix(-40, 0, echoIn) + 26 * ep.env * echoIn + 60 * eDrop;
+
+    const breathe = 0.5 + 0.5 * Math.sin(frame / 9);
+    const glowA = 0.1 + 0.05 * breathe * (1 - clamp01(frame / 16)) + 0.3 * p.env * (down ? 1.3 : 1) + 0.4 * dEnv + (frame >= DROP ? 0.12 : 0);
+    const glowCol = (down || frame >= DROP) ? C2 : C1;
+    backGlow.style.background = `radial-gradient(ellipse 50% 50% at 50% 50%, ${rgbaStr(glowCol, Math.min(0.6, glowA))} 0%, rgba(0,0,0,0) 100%)`;
+
+    eyebrowL.style.opacity = intro.toFixed(4);
+    eyebrowR.style.opacity = intro.toFixed(4);
+    barInd.textContent = frame >= BEATS[4] ? "BAR 2 / 2" : "BAR 1 / 2";
+
+    // Echo rows
+    const echoScaleX = 1 + (scaleX - 1) * 0.5;
+    echoTop.style.top = (CY - SIZE / 2 - (ECHO_DY + echoPush)).toFixed(2) + "px";
+    echoTop.style.opacity = (echoIn * 0.72).toFixed(4);
+    echoTop.style.transform = `scaleX(${echoScaleX.toFixed(4)})`;
+
+    echoBot.style.top = (CY - SIZE / 2 + (ECHO_DY + echoPush)).toFixed(2) + "px";
+    echoBot.style.opacity = (echoIn * 0.72).toFixed(4);
+    echoBot.style.transform = `scaleX(${echoScaleX.toFixed(4)})`;
+
+    mainWrap.style.transform = `scaleX(${scaleX.toFixed(4)})`;
+
+    updateRow(rowMain, frame, 0, false);
+    updateRow(rowTop, frame, LAG, true);
+    updateRow(rowBot, frame, LAG, true);
+
+    // Drop horizontal light streak
+    const streak = ramp(frame, DROP, 16, easeOut);
+    if (streak > 0 && streak < 1) {
+      streakEl.style.display = "block";
+      streakEl.style.left = mix(-600, 1920, streak).toFixed(2) + "px";
+      streakEl.style.background = `linear-gradient(90deg, rgba(255,255,255,0) 0%, rgba(255,255,255,0.92) 70%, rgba(255,255,255,0) 100%)`;
+      streakEl.style.boxShadow = `0 0 30px ${rgbaStr(C2, 0.85)}`;
+      streakEl.style.opacity = (1 - streak * 0.6).toFixed(4);
+    } else {
+      streakEl.style.display = "none";
+    }
+
+    // Subline word-by-word rise after drop
+    for (let i = 0; i < subWords.length; i++) {
+      const sp = ramp(frame, DROP + 8 + i * 2.5, 14, easeOut);
+      subWords[i].style.transform = `translateY(${((1 - sp) * 115).toFixed(2)}%)`;
+      subWords[i].style.opacity = Math.min(1, sp * 1.6).toFixed(4);
+    }
+
+    // Step sequencer
+    sequencerEl.style.opacity = intro.toFixed(4);
+    for (let i = 0; i < seqCells.length; i++) {
+      const c = seqCells[i];
+      const e = c.isDrop ? dEnv : envAt(frame, c.beat, DECAY);
+      const passed = frame >= c.beat;
+      c.cell.style.transform = `scale(${(1 + 0.12 * e).toFixed(3)})`;
+      const fillOp = e > 0.02
+        ? Math.max(c.isDrop ? 0.9 : 0, 0.35 + 0.65 * e)
+        : (passed ? (c.isDrop ? 0.9 : 0.28) : 0);
+      c.fill.style.opacity = fillOp.toFixed(4);
+      c.fill.style.boxShadow = e > 0.02 ? `0 0 ${(30 * e).toFixed(1)}px ${rgbaStr(c.colArr, 0.8)}` : "none";
+      if (c.lbl) {
+        c.lbl.style.color = passed ? "#07080A" : "#71717A";
+      }
+    }
+  }
+
+  const tl = {
+    _t: 0,
+    seek(t) { this._t = t; seek(t); return this; },
+    time(t) { if (t === undefined) return this._t; this._t = t; seek(t); return this; },
+    progress(p) { if (p === undefined) return this._t / durTotal; return this.seek(p * durTotal); },
+    duration() { return durTotal; },
+    totalDuration() { return durTotal; },
+    pause() { return this; },
+    paused() { return true; },
+  };
+  window.__timelines = window.__timelines || {};
+  window.__timelines["font-weight-pump"] = tl;
+  window.__hf = { seek };
+  seek(0);
+})();
+</script>
+</body>
+</html>

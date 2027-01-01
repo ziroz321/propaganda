@@ -1,0 +1,125 @@
+{
+  "schemaVersion": "propaganda.scene-spec.v1",
+  "sceneId": "CH02_SC13",
+  "chapterId": "CH02",
+  "orderIndex": 12,
+  "isHook": false,
+  "startSec": 96.34,
+  "endSec": 105,
+  "durationSec": 8.66,
+  "narrationText": "Getting Wall Street's doors back open was only half the trick. To grow unchecked, Hwang needed to disappear completely from Washington's radar.",
+  "clauses": [
+    {
+      "clauseIndex": 19,
+      "text": "Getting Wall Street's doors back open was only half the trick.",
+      "startSec": 96.34,
+      "endSec": 99.9,
+      "wordCount": 11
+    },
+    {
+      "clauseIndex": 20,
+      "text": "To grow unchecked, Hwang needed to disappear completely from Washington's radar.",
+      "startSec": 99.9,
+      "endSec": 104.1,
+      "wordCount": 11
+    }
+  ],
+  "entities": [
+    {
+      "text": "only half",
+      "label": "CARDINAL",
+      "startSec": 98.42,
+      "endSec": 99.06
+    },
+    {
+      "text": "Hwang",
+      "label": "GPE",
+      "startSec": 101.22,
+      "endSec": 101.62
+    },
+    {
+      "text": "Washington",
+      "label": "GPE",
+      "startSec": 103.38,
+      "endSec": 103.94
+    }
+  ],
+  "rawTriggers": [
+    {
+      "triggerId": "CH02_SC13_TR01",
+      "timeSec": 98.42,
+      "localTimeSec": 2.08,
+      "word": "only half",
+      "source": "numeric_fact",
+      "weight": 0.8,
+      "entityLabel": "CARDINAL"
+    },
+    {
+      "triggerId": "CH02_SC13_TR04",
+      "timeSec": 99.9,
+      "localTimeSec": 3.56,
+      "word": "To",
+      "source": "clause_boundary",
+      "weight": 0.65
+    },
+    {
+      "triggerId": "CH02_SC13_TR02",
+      "timeSec": 101.22,
+      "localTimeSec": 4.88,
+      "word": "Hwang",
+      "source": "entity_mention",
+      "weight": 0.8,
+      "entityLabel": "GPE"
+    },
+    {
+      "triggerId": "CH02_SC13_TR03",
+      "timeSec": 103.38,
+      "localTimeSec": 7.04,
+      "word": "Washington",
+      "source": "entity_mention",
+      "weight": 0.8,
+      "entityLabel": "GPE"
+    }
+  ],
+  "activeTriggers": [
+    {
+      "triggerId": "CH02_SC13_TR01",
+      "timeSec": 98.42,
+      "localTimeSec": 2.08,
+      "word": "only half",
+      "source": "numeric_fact",
+      "weight": 0.8,
+      "entityLabel": "CARDINAL",
+      "kind": "shot_cut",
+      "motionHint": "switch_angle_or_broll"
+    },
+    {
+      "triggerId": "CH02_SC13_TR02",
+      "timeSec": 101.22,
+      "localTimeSec": 4.88,
+      "word": "Hwang",
+      "source": "entity_mention",
+      "weight": 0.8,
+      "entityLabel": "GPE",
+      "kind": "in_scene_motion",
+      "motionHint": "camera_push_or_callout_highlight"
+    },
+    {
+      "triggerId": "CH02_SC13_TR03",
+      "timeSec": 103.38,
+      "localTimeSec": 7.04,
+      "word": "Washington",
+      "source": "entity_mention",
+      "weight": 0.8,
+      "entityLabel": "GPE",
+      "kind": "in_scene_motion",
+      "motionHint": "camera_push_or_callout_highlight"
+    }
+  ],
+  "pauseAfterMs": 900,
+  "sceneType": "kinetic_statement",
+  "selectedTemplateId": "kinetic-quote-statement",
+  "buildMode": "template",
+  "activationRatio": 0.8,
+  "cutRatio": 0.45
+}

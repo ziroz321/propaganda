@@ -1,0 +1,14 @@
+{
+  "id": "integration-hub-map",
+  "name": "Integration Hub Map",
+  "version": "1.0.0",
+  "category": "whiteboard_diagram",
+  "engine": "hyperframes",
+  "entryFile": "template.html",
+  "schemaFile": "schema.json",
+  "defaultConfigFile": "default.config.json",
+  "contactSheetPath": "preview/contact-sheet.png",
+  "supportsDynamicDuration": true,
+  "description": "A front-facing corporate document flips 180 degrees in one fast ease-out sweep with a 2-frame edge flash to reveal a central investigative ledger hub, followed by two-beat simultaneous pop-in of five entity tiles and simultaneous glowing conduit connections with continuous comet transport pulses.",
+  "tags": ["shotcraft", "ui-entrance", "flip", "hub", "network", "whiteboard_diagram"]
+}

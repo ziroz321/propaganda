@@ -1,0 +1,114 @@
+{
+  "schemaVersion": "propaganda.scene-spec.v1",
+  "sceneId": "CH01_SC04",
+  "chapterId": "CH01",
+  "orderIndex": 3,
+  "isHook": true,
+  "startSec": 22,
+  "endSec": 30.36,
+  "durationSec": 8.36,
+  "narrationText": "Household media giants Viacom, CBS, and Discovery went into vertical freefall, losing more than half their value inside a single week.",
+  "clauses": [
+    {
+      "clauseIndex": 3,
+      "text": "Household media giants Viacom, CBS, and Discovery went into vertical freefall, losing more than half their value inside a single week.",
+      "startSec": 22,
+      "endSec": 29.72,
+      "wordCount": 21
+    }
+  ],
+  "entities": [
+    {
+      "text": "Viacom",
+      "label": "ORG",
+      "startSec": 23.32,
+      "endSec": 24
+    },
+    {
+      "text": "CBS",
+      "label": "ORG",
+      "startSec": 24,
+      "endSec": 24.44
+    },
+    {
+      "text": "more than half",
+      "label": "CARDINAL",
+      "startSec": 27.48,
+      "endSec": 28.04
+    },
+    {
+      "text": "a single week",
+      "label": "DATE",
+      "startSec": 29,
+      "endSec": 29.72
+    }
+  ],
+  "rawTriggers": [
+    {
+      "triggerId": "CH01_SC04_TR01",
+      "timeSec": 23.32,
+      "localTimeSec": 1.32,
+      "word": "Viacom",
+      "source": "entity_mention",
+      "weight": 0.8,
+      "entityLabel": "ORG"
+    },
+    {
+      "triggerId": "CH01_SC04_TR02",
+      "timeSec": 24,
+      "localTimeSec": 2,
+      "word": "CBS",
+      "source": "entity_mention",
+      "weight": 0.8,
+      "entityLabel": "ORG"
+    },
+    {
+      "triggerId": "CH01_SC04_TR03",
+      "timeSec": 27.48,
+      "localTimeSec": 5.48,
+      "word": "more than half",
+      "source": "numeric_fact",
+      "weight": 0.8,
+      "entityLabel": "CARDINAL"
+    },
+    {
+      "triggerId": "CH01_SC04_TR04",
+      "timeSec": 29,
+      "localTimeSec": 7,
+      "word": "a single week",
+      "source": "entity_mention",
+      "weight": 0.8,
+      "entityLabel": "DATE"
+    }
+  ],
+  "activeTriggers": [
+    {
+      "triggerId": "CH01_SC04_TR01",
+      "timeSec": 23.32,
+      "localTimeSec": 1.32,
+      "word": "Viacom",
+      "source": "entity_mention",
+      "weight": 0.8,
+      "entityLabel": "ORG",
+      "kind": "in_scene_motion",
+      "motionHint": "camera_push_or_callout_highlight"
+    },
+    {
+      "triggerId": "CH01_SC04_TR03",
+      "timeSec": 27.48,
+      "localTimeSec": 5.48,
+      "word": "more than half",
+      "source": "numeric_fact",
+      "weight": 0.8,
+      "entityLabel": "CARDINAL",
+      "kind": "in_scene_motion",
+      "motionHint": "camera_push_or_callout_highlight"
+    }
+  ],
+  "pauseAfterMs": 640,
+  "sceneType": "system_diagram",
+  "selectedTemplateId": "bezier-source-converge-merge",
+  "buildMode": "template",
+  "activationRatio": 0.6,
+  "cutRatio": 0.2
+}

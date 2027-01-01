@@ -1,0 +1,56 @@
+{
+  "schemaVersion": "propaganda.scene-spec.v1",
+  "sceneId": "CH01_SC14",
+  "chapterId": "CH01",
+  "orderIndex": 13,
+  "isHook": false,
+  "startSec": 112.16,
+  "endSec": 119.68,
+  "durationSec": 7.52,
+  "narrationText": "Pause and think about what that kind of trust requires. The world's biggest investment banks are supposed to be Fort Knox for risk management.",
+  "clauses": [
+    {
+      "clauseIndex": 19,
+      "text": "Pause and think about what that kind of trust requires.",
+      "startSec": 112.16,
+      "endSec": 115.24,
+      "wordCount": 10
+    },
+    {
+      "clauseIndex": 20,
+      "text": "The world's biggest investment banks are supposed to be Fort Knox for risk management.",
+      "startSec": 115.24,
+      "endSec": 119.68,
+      "wordCount": 14
+    }
+  ],
+  "entities": [],
+  "rawTriggers": [
+    {
+      "triggerId": "CH01_SC14_TR01",
+      "timeSec": 115.24,
+      "localTimeSec": 3.08,
+      "word": "The",
+      "source": "clause_boundary",
+      "weight": 0.65
+    }
+  ],
+  "activeTriggers": [
+    {
+      "triggerId": "CH01_SC14_TR01",
+      "timeSec": 115.24,
+      "localTimeSec": 3.08,
+      "word": "The",
+      "source": "clause_boundary",
+      "weight": 0.65,
+      "kind": "in_scene_motion",
+      "motionHint": "camera_push_or_callout_highlight"
+    }
+  ],
+  "pauseAfterMs": 0,
+  "sceneType": "system_diagram",
+  "selectedTemplateId": "bezier-source-converge-merge",
+  "buildMode": "template",
+  "activationRatio": 0.6,
+  "cutRatio": 0.2
+}

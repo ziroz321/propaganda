@@ -1,0 +1,468 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "type": "object",
+  "properties": {
+    "projectId": {
+      "type": "string",
+      "minLength": 1
+    },
+    "sourceVideoPath": {
+      "type": "string",
+      "minLength": 1
+    },
+    "engines": {
+      "type": "object",
+      "properties": {
+        "diarization": {
+          "default": "none",
+          "type": "string"
+        },
+        "ocr": {
+          "default": "none",
+          "type": "string"
+        },
+        "cueDetector": {
+          "default": "regex_deictic_v1",
+          "type": "string"
+        }
+      },
+      "required": [
+        "diarization",
+        "ocr",
+        "cueDetector"
+      ],
+      "additionalProperties": false
+    },
+    "speakers": {
+      "default": [],
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "speakerId": {
+            "type": "string",
+            "minLength": 1
+          },
+          "role": {
+            "type": "string",
+            "enum": [
+              "narrator",
+              "guest_evidence",
+              "archive_clip",
+              "unknown"
+            ]
+          },
+          "displayName": {
+            "type": "string"
+          },
+          "totalSpeechSec": {
+            "type": "number",
+            "minimum": 0
+          },
+          "sharePct": {
+            "type": "number",
+            "minimum": 0,
+            "maximum": 100
+          },
+          "segmentCount": {
+            "type": "integer",
+            "minimum": 0,
+            "maximum": 9007199254740991
+          },
+          "notes": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "speakerId",
+          "role",
+          "totalSpeechSec",
+          "sharePct",
+          "segmentCount"
+        ],
+        "additionalProperties": false
+      }
+    },
+    "audioEvidence": {
+      "default": [],
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "evidenceId": {
+            "type": "string",
+            "minLength": 1
+          },
+          "speakerId": {
+            "type": "string",
+            "minLength": 1
+          },
+          "speakerRole": {
+            "type": "string",
+            "enum": [
+              "narrator",
+              "guest_evidence",
+              "archive_clip",
+              "unknown"
+            ]
+          },
+          "speakerLabel": {
+            "type": "string"
+          },
+          "startSec": {
+            "type": "number",
+            "minimum": 0
+          },
+          "endSec": {
+            "type": "number",
+            "exclusiveMinimum": 0
+          },
+          "durationSec": {
+            "type": "number",
+            "exclusiveMinimum": 0
+          },
+          "segmentIds": {
+            "default": [],
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "transcriptText": {
+            "type": "string"
+          },
+          "audioClipPath": {
+            "type": "string",
+            "minLength": 1
+          },
+          "videoClipPath": {
+            "type": "string"
+          },
+          "reusePolicy": {
+            "default": "reference_only",
+            "type": "string",
+            "enum": [
+              "reuse_raw",
+              "recreate_in_brand_style",
+              "quote_only",
+              "reference_only"
+            ]
+          },
+          "verificationStatus": {
+            "default": "extracted",
+            "type": "string",
+            "enum": [
+              "extracted",
+              "watch_verified",
+              "approved",
+              "rejected"
+            ]
+          },
+          "contextSummary": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "evidenceId",
+          "speakerId",
+          "speakerRole",
+          "startSec",
+          "endSec",
+          "durationSec",
+          "segmentIds",
+          "transcriptText",
+          "audioClipPath",
+          "reusePolicy",
+          "verificationStatus"
+        ],
+        "additionalProperties": false
+      }
+    },
+    "deicticCues": {
+      "default": [],
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "cueId": {
+            "type": "string",
+            "minLength": 1
+          },
+          "segmentId": {
+            "type": "string",
+            "minLength": 1
+          },
+          "shotId": {
+            "type": "string"
+          },
+          "timestampSec": {
+            "type": "number",
+            "minimum": 0
+          },
+          "matchedPhrases": {
+            "minItems": 1,
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "transcriptText": {
+            "type": "string"
+          },
+          "framePaths": {
+            "minItems": 1,
+            "type": "array",
+            "items": {
+              "type": "string",
+              "minLength": 1
+            }
+          },
+          "primaryFramePath": {
+            "type": "string",
+            "minLength": 1
+          },
+          "ocrText": {
+            "default": "",
+            "type": "string"
+          },
+          "visualDescription": {
+            "type": "string"
+          },
+          "reusePolicy": {
+            "default": "reference_only",
+            "type": "string",
+            "enum": [
+              "reuse_raw",
+              "recreate_in_brand_style",
+              "quote_only",
+              "reference_only"
+            ]
+          },
+          "verificationStatus": {
+            "default": "extracted",
+            "type": "string",
+            "enum": [
+              "extracted",
+              "watch_verified",
+              "approved",
+              "rejected"
+            ]
+          }
+        },
+        "required": [
+          "cueId",
+          "segmentId",
+          "timestampSec",
+          "matchedPhrases",
+          "transcriptText",
+          "framePaths",
+          "primaryFramePath",
+          "ocrText",
+          "reusePolicy",
+          "verificationStatus"
+        ],
+        "additionalProperties": false
+      }
+    },
+    "visualDocuments": {
+      "default": [],
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "docId": {
+            "type": "string",
+            "minLength": 1
+          },
+          "shotId": {
+            "type": "string"
+          },
+          "timestampSec": {
+            "type": "number",
+            "minimum": 0
+          },
+          "category": {
+            "default": "document",
+            "type": "string",
+            "enum": [
+              "document",
+              "social_post",
+              "chart_data",
+              "news_headline",
+              "interview_clip",
+              "screenshot_ui",
+              "other"
+            ]
+          },
+          "framePath": {
+            "type": "string",
+            "minLength": 1
+          },
+          "ocrText": {
+            "type": "string"
+          },
+          "ocrLineCount": {
+            "type": "integer",
+            "minimum": 0,
+            "maximum": 9007199254740991
+          },
+          "ocrWordCount": {
+            "type": "integer",
+            "minimum": 0,
+            "maximum": 9007199254740991
+          },
+          "avgOcrConfidence": {
+            "default": 0,
+            "type": "number",
+            "minimum": 0,
+            "maximum": 1
+          },
+          "titleOrSummary": {
+            "type": "string"
+          },
+          "linkedSegmentIds": {
+            "default": [],
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "reusePolicy": {
+            "default": "recreate_in_brand_style",
+            "type": "string",
+            "enum": [
+              "reuse_raw",
+              "recreate_in_brand_style",
+              "quote_only",
+              "reference_only"
+            ]
+          },
+          "verificationStatus": {
+            "default": "extracted",
+            "type": "string",
+            "enum": [
+              "extracted",
+              "watch_verified",
+              "approved",
+              "rejected"
+            ]
+          }
+        },
+        "required": [
+          "docId",
+          "timestampSec",
+          "category",
+          "framePath",
+          "ocrText",
+          "ocrLineCount",
+          "ocrWordCount",
+          "avgOcrConfidence",
+          "linkedSegmentIds",
+          "reusePolicy",
+          "verificationStatus"
+        ],
+        "additionalProperties": false
+      }
+    },
+    "summaryStats": {
+      "type": "object",
+      "properties": {
+        "totalSpeakers": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 9007199254740991
+        },
+        "audioEvidenceCount": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 9007199254740991
+        },
+        "deicticCueCount": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 9007199254740991
+        },
+        "visualDocumentCount": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 9007199254740991
+        }
+      },
+      "required": [
+        "totalSpeakers",
+        "audioEvidenceCount",
+        "deicticCueCount",
+        "visualDocumentCount"
+      ],
+      "additionalProperties": false
+    },
+    "meta": {
+      "type": "object",
+      "properties": {
+        "schemaVersion": {
+          "default": "1.0.0",
+          "type": "string"
+        },
+        "version": {
+          "default": 1,
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 9007199254740991
+        },
+        "parentVersion": {
+          "default": null,
+          "anyOf": [
+            {
+              "type": "integer",
+              "minimum": 1,
+              "maximum": 9007199254740991
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "inputHash": {
+          "type": "string"
+        },
+        "updatedAt": {
+          "anyOf": [
+            {
+              "type": "string",
+              "format": "date-time",
+              "pattern": "^(?:(?:\\d\\d[2468][048]|\\d\\d[13579][26]|\\d\\d0[48]|[02468][048]00|[13579][26]00)-02-29|\\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\\d|30)|(?:02)-(?:0[1-9]|1\\d|2[0-8])))T(?:(?:[01]\\d|2[0-3]):[0-5]\\d:[0-5]\\d(?:\\.\\d+)?(?:Z|([+-](?:[01]\\d|2[0-3]):[0-5]\\d)))$"
+            },
+            {
+              "type": "string",
+              "minLength": 10
+            }
+          ]
+        },
+        "updatedBy": {
+          "default": "system",
+          "type": "string"
+        }
+      },
+      "required": [
+        "schemaVersion",
+        "version",
+        "parentVersion",
+        "updatedAt",
+        "updatedBy"
+      ],
+      "additionalProperties": false
+    }
+  },
+  "required": [
+    "projectId",
+    "sourceVideoPath",
+    "engines",
+    "speakers",
+    "audioEvidence",
+    "deicticCues",
+    "visualDocuments",
+    "summaryStats",
+    "meta"
+  ],
+  "additionalProperties": false
+}

@@ -1,0 +1,475 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=1920, height=1080, initial-scale=1.0" />
+<title>Icon Field Colorize</title>
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+  html, body, #root {
+    width: 1920px;
+    height: 1080px;
+    overflow: hidden;
+    background: #07080A;
+    font-family: "Inter", "IBM Plex Sans Arabic", -apple-system, BlinkMacSystemFont, sans-serif;
+    -webkit-font-smoothing: antialiased;
+  }
+  #root { position: relative; }
+  .layer { position: absolute; inset: 0; pointer-events: none; }
+  #stage-glow {
+    position: absolute; inset: 0;
+  }
+  #row-spill-layer {
+    position: absolute; inset: 0;
+    transform-origin: 50% 50%;
+  }
+  .row-spill {
+    position: absolute;
+    left: -100px;
+    right: -100px;
+    opacity: 0;
+  }
+  #icons-layer {
+    position: absolute; inset: 0;
+    transform-origin: 50% 50%;
+  }
+  .tile {
+    position: absolute;
+    width: 66px;
+    height: 66px;
+    will-change: transform, opacity;
+  }
+  .tile-face {
+    position: absolute;
+    inset: 0;
+    border-radius: 16px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+  .tile-clip {
+    position: absolute;
+    inset: 0;
+    display: none;
+  }
+  .tile-flash {
+    position: absolute;
+    inset: 0;
+    border-radius: 16px;
+    mix-blend-mode: screen;
+    display: none;
+  }
+  #vignette {
+    position: absolute; inset: 0;
+    background: radial-gradient(ellipse 75% 75% at 50% 50%, rgba(7,8,10,0) 35%, rgba(7,8,10,0.68) 100%);
+  }
+  #scrim {
+    position: absolute; inset: 0;
+    background: radial-gradient(ellipse 46% 44% at 50% 50%, rgba(7, 8, 10, 0.92) 0%, rgba(7, 8, 10, 0.78) 45%, rgba(7, 8, 10, 0) 100%);
+    opacity: 0;
+  }
+  #title-wrap {
+    position: absolute; inset: 0;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    z-index: 20;
+  }
+  #eyebrow {
+    font-family: "JetBrains Mono", "IBM Plex Mono", ui-monospace, monospace;
+    font-size: 24px;
+    font-weight: 600;
+    letter-spacing: 0.22em;
+    color: #9CA3AF;
+    text-transform: uppercase;
+    padding: 8px 18px;
+    border-radius: 999px;
+    border: 1px solid rgba(244, 244, 245, 0.14);
+    background: rgba(17, 19, 24, 0.75);
+  }
+  .headline-row {
+    font-family: "Space Grotesk", "Inter", "Cairo", sans-serif;
+    font-size: 126px;
+    font-weight: 700;
+    line-height: 1.05;
+    letter-spacing: -0.035em;
+    display: flex;
+    gap: 0.24em;
+    text-align: center;
+  }
+  #line1 { margin-top: 28px; }
+  #line2 { margin-top: 6px; }
+  .word-clip { display: inline-block; overflow: hidden; padding-bottom: 0.08em; }
+  .word-inner { display: inline-block; will-change: transform, opacity; }
+</style>
+</head>
+<body>
+<div id="root" data-composition-id="icon-field-colorize" data-width="1920" data-height="1080" data-fps="30" data-duration="5.67">
+  <div id="stage-glow" class="layer"></div>
+  <div id="row-spill-layer" class="layer"></div>
+  <div id="icons-layer" class="layer"></div>
+  <div id="vignette" class="layer"></div>
+  <div id="scrim" class="layer"></div>
+  <div id="title-wrap">
+    <div id="eyebrow"></div>
+    <div id="line1" class="headline-row"></div>
+    <div id="line2" class="headline-row"></div>
+  </div>
+</div>
+<script>
+(function () {
+  /*__PROPAGANDA_CONFIG__*/
+  const DEFAULT_CONFIG = {
+    durationSec: 5.67,
+    eyebrow: "GLOBAL CONGLOMERATE MATRIX",
+    headlineLine1: "Every sector,",
+    headlineLine2: "one monopoly.",
+    bgColor: "#07080A",
+    inkColor: "#F4F4F5",
+    waveColors: ["#F59E0B", "#EA580C", "#DC2626", "#BE123C"]
+  };
+  const cfg = Object.assign({}, DEFAULT_CONFIG, window.__PROPAGANDA_CONFIG__ || {});
+  const root = document.getElementById("root");
+  const DUR_SEC = Math.max(2, Number(cfg.durationSec) || 5.67);
+  const REF_FRAMES = 170;
+  root.setAttribute("data-duration", String(DUR_SEC));
+  root.style.background = cfg.bgColor;
+
+  // PROPAGANDA 4-curve Cubic Bezier + Spring
+  function cubicBezier(x1, y1, x2, y2) {
+    function sampleX(t) { return ((1 - 3 * x2 + 3 * x1) * t + (3 * x2 - 6 * x1)) * t * t + 3 * x1 * t; }
+    function sampleY(t) { return ((1 - 3 * y2 + 3 * y1) * t + (3 * y2 - 6 * y1)) * t * t + 3 * y1 * t; }
+    function derivX(t) { return 3 * (1 - 3 * x2 + 3 * x1) * t * t + 2 * (3 * x2 - 6 * x1) * t + 3 * x1; }
+    return function (x) {
+      if (x <= 0) return 0;
+      if (x >= 1) return 1;
+      let t = x;
+      for (let i = 0; i < 6; i++) {
+        const dx = sampleX(t) - x;
+        const d = derivX(t);
+        if (Math.abs(dx) < 1e-5 || Math.abs(d) < 1e-6) break;
+        t -= dx / d;
+      }
+      t = Math.max(0, Math.min(1, t));
+      return sampleY(t);
+    };
+  }
+  const easeOut = cubicBezier(0.16, 1, 0.3, 1);
+  const easeIn = cubicBezier(0.55, 0.05, 0.85, 0.15);
+  const easeInOut = cubicBezier(0.65, 0, 0.35, 1);
+  const easeOutIn = cubicBezier(0.15, 0.85, 0.85, 0.15);
+
+  function solveSpring(tSec, stiffness, damping, mass) {
+    if (tSec <= 0) return 0;
+    const m = mass || 1;
+    const w0 = Math.sqrt(stiffness / m);
+    const zeta = damping / (2 * Math.sqrt(stiffness * m));
+    if (zeta < 1) {
+      const wd = w0 * Math.sqrt(1 - zeta * zeta);
+      return 1 - Math.exp(-zeta * w0 * tSec) * (Math.cos(wd * tSec) + (zeta * w0 / wd) * Math.sin(wd * tSec));
+    }
+    return 1 - Math.exp(-w0 * tSec) * (1 + w0 * tSec);
+  }
+
+  function clamp01(v) { return v < 0 ? 0 : v > 1 ? 1 : v; }
+  function mix(a, b, t) { return a + (b - a) * t; }
+  function ramp(frame, start, dur, easeFn) {
+    const t = clamp01((frame - start) / Math.max(0.0001, dur));
+    return easeFn ? easeFn(t) : t;
+  }
+
+  function hexToRgb(hex) {
+    const h = String(hex || "#DC2626").replace("#", "");
+    const n = parseInt(h.length === 3 ? h.split("").map(c => c + c).join("") : h, 16);
+    return [(n >> 16) & 255, (n >> 8) & 255, n & 255];
+  }
+  function shade(c, k) {
+    return [
+      Math.round(Math.max(0, Math.min(255, c[0] + k * 255))),
+      Math.round(Math.max(0, Math.min(255, c[1] + k * 255))),
+      Math.round(Math.max(0, Math.min(255, c[2] + k * 255)))
+    ];
+  }
+  function css(c, a) {
+    return `rgba(${c[0]},${c[1]},${c[2]},${a === undefined ? 1 : a})`;
+  }
+
+  function mulberry32(a) {
+    return function () {
+      let t = (a += 0x6d2b79f5);
+      t = Math.imul(t ^ (t >>> 15), t | 1);
+      t ^= t + Math.imul(t ^ (t >>> 7), t | 61);
+      return ((t ^ (t >>> 14)) >>> 0) / 4294967296;
+    };
+  }
+
+  // 16 solid geometric investigative/sector icons (viewBox 0 0 24 24)
+  const SHAPE_PATHS = [
+    '<path d="M12 2L3 7v2h18V7l-9-5zm-6 9v7H4v2h16v-2h-2v-7h-3v7h-2v-7h-2v7H9v-7H6z"/>', // Bank
+    '<path d="M13 2L4 14h6l-1 8 9-12h-6z"/>', // Energy bolt
+    '<path d="M12 2a10 10 0 1 0 0 20 10 10 0 0 0 0-20zm-1 17.9A8 8 0 0 1 4.1 13H8c.2 2.4.9 4.6 2 6.9zm0-8.9H4.1A8 8 0 0 1 11 4.1V11zm2 0V4.1A8 8 0 0 1 19.9 11H13zm0 2h6.9A8 8 0 0 1 13 19.9V13z"/>', // Globe
+    '<path d="M4 19h16v2H2V3h2v16zm4-4h3v2H8v-2zm4-5h3v7h-3v-7zm4-4h3v11h-3V6z"/>', // Market bars
+    '<path d="M12 2L4 5v6c0 5.5 3.4 10.6 8 12 4.6-1.4 8-6.5 8-12V5l-8-3z"/>', // Shield
+    '<path d="M7 7h10v10H7V7zm-4 3h2v4H3v-4zm16 0h2v4h-2v-4zM10 3h4v2h-4V3zm0 16h4v2h-4v-2z"/>', // AI Chip
+    '<path d="M12 3c-3.9 0-7 3.1-7 7 0 5.3 7 11 7 11s7-5.7 7-11c0-3.9-3.1-7-7-7zm0 9.5a2.5 2.5 0 1 1 0-5 2.5 2.5 0 0 1 0 5z"/>', // Location pin
+    '<path d="M18 8h-1V6a5 5 0 0 0-10 0v2H6a2 2 0 0 0-2 2v10a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V10a2 2 0 0 0-2-2zm-8-2a2 2 0 0 1 4 0v2h-4V6z"/>', // Lock
+    '<path d="M3 21h18v-2H3v2zm2-4h4V7H5v10zm6 0h4V3h-4v14zm6 0h2v-7h-2v7z"/>', // Towers
+    '<path d="M12 2l2.8 6.3 6.7.6-5.1 4.5 1.5 6.6L12 16.5 6.1 20l1.5-6.6L2.5 8.9l6.7-.6z"/>', // Star
+    '<path d="M12 5C6.5 5 2 9.5 2 12s4.5 7 10 7 10-4.5 10-7-4.5-7-10-7zm0 11a4 4 0 1 1 0-8 4 4 0 0 1 0 8z"/>', // Eye
+    '<path d="M20 7h-4V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v2H4a2 2 0 0 0-2 2v10a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2V9a2 2 0 0 0-2-2zm-10-2h4v2h-4V5z"/>', // Briefcase
+    '<path d="M12 2C9 6.5 5 10 5 14.5a7 7 0 0 0 14 0C19 10 15 6.5 12 2z"/>', // Oil drop
+    '<path d="M4 19h16v2H4v-2zm2-2h12v-5l-4 2v-4l-4 2V6H6v11z"/>', // Factory
+    '<path d="M21.5 15.5L14 12V5.5a2 2 0 1 0-4 0V12l-7.5 3.5v2l7.5-2v4l-2.5 2V23l4.5-1 4.5 1v-1.5l-2.5-2v-4l7.5 2z"/>', // Aviation
+    '<path d="M20.3 6.7L9.6 17.4l-5.9-5.9 2.1-2.1 3.8 3.8 8.6-8.6z"/>' // Audit check
+  ];
+
+  const COLS = 17, ROWS = 10;
+  const CELL_X = 108, CELL_Y = 106;
+  const TILE = 66;
+  const X0 = (1920 - ((COLS - 1) * CELL_X + CELL_X / 2 + TILE)) / 2;
+  const Y0 = (1080 - ((ROWS - 1) * CELL_Y + TILE)) / 2;
+  const GRAYS = ["#525B6B", "#647084", "#434B59"];
+  const FLIP = 4;
+
+  const wc = Array.isArray(cfg.waveColors) && cfg.waveColors.length === 4 ? cfg.waveColors : DEFAULT_CONFIG.waveColors;
+  const WAVES = [
+    { color: hexToRgb(wc[0]), fromRow: 0, start: 66 },
+    { color: hexToRgb(wc[1]), fromRow: 3, start: 72 },
+    { color: hexToRgb(wc[2]), fromRow: 5, start: 78 },
+    { color: hexToRgb(wc[3]), fromRow: 8, start: 84 }
+  ];
+
+  // Build row spill DOM nodes
+  const rowSpillLayer = document.getElementById("row-spill-layer");
+  const rowSpillEls = [];
+  for (let r = 0; r < ROWS; r++) {
+    const d = document.createElement("div");
+    d.className = "row-spill";
+    d.style.top = (Y0 + r * CELL_Y + TILE / 2 - CELL_Y * 1.1).toFixed(1) + "px";
+    d.style.height = (CELL_Y * 2.2).toFixed(1) + "px";
+    rowSpillLayer.appendChild(d);
+    rowSpillEls.push(d);
+  }
+
+  // Build 170 icon tiles deterministically
+  const rnd = mulberry32(20260718);
+  const iconsLayer = document.getElementById("icons-layer");
+  const ICONS = [];
+
+  for (let idx = 0; idx < ROWS * COLS; idx++) {
+    const r = Math.floor(idx / COLS);
+    const c = idx % COLS;
+    const r1 = rnd(), r2 = rnd(), r3 = rnd();
+    const x = X0 + c * CELL_X + (r % 2) * (CELL_X / 2);
+    const y = Y0 + r * CELL_Y;
+    const dist = Math.hypot(x + TILE / 2 - 960, y + TILE / 2 - 540) / Math.hypot(960, 540);
+    const batch = Math.min(9, Math.floor((dist * 0.75 + r1 * 0.35) * 10));
+    const gray = GRAYS[Math.floor(r2 * GRAYS.length)];
+    const shapeMarkup = SHAPE_PATHS[Math.floor(r3 * SHAPE_PATHS.length) % SHAPE_PATHS.length];
+
+    const tile = document.createElement("div");
+    tile.className = "tile";
+    tile.style.left = x.toFixed(1) + "px";
+    tile.style.top = y.toFixed(1) + "px";
+    tile.style.opacity = "0";
+
+    const baseFace = document.createElement("div");
+    baseFace.className = "tile-face";
+    baseFace.innerHTML = `<svg viewBox="0 0 24 24" width="32" height="32" style="display:block;fill:${gray}">${shapeMarkup}</svg>`;
+    const baseSvg = baseFace.firstChild;
+
+    const clipWrap = document.createElement("div");
+    clipWrap.className = "tile-clip";
+    const clipFace = document.createElement("div");
+    clipFace.className = "tile-face";
+    clipFace.innerHTML = `<svg viewBox="0 0 24 24" width="32" height="32" style="display:block;fill:#07080A">${shapeMarkup}</svg>`;
+    const clipSvg = clipFace.firstChild;
+    clipWrap.appendChild(clipFace);
+
+    const flashEl = document.createElement("div");
+    flashEl.className = "tile-flash";
+
+    tile.appendChild(baseFace);
+    tile.appendChild(clipWrap);
+    tile.appendChild(flashEl);
+    iconsLayer.appendChild(tile);
+
+    const arrive = WAVES.filter((w) => r >= w.fromRow).map((w) => ({
+      w,
+      at: w.start + (r - w.fromRow) * 1.4 + c * 0.25 + r3 * 1.5
+    }));
+
+    ICONS.push({
+      r, c, x, y,
+      t0: 2 + batch * 4.4 + r2 * 3,
+      gray,
+      jit: (r1 - 0.5) * 0.08,
+      arrive,
+      tile, baseFace, baseSvg, clipWrap, clipFace, clipSvg, flashEl
+    });
+  }
+
+  function applyFaceStyle(faceEl, svgEl, gray, tint, glowK) {
+    if (!tint) {
+      faceEl.style.background = "linear-gradient(180deg, #1E222B 0%, #12151C 100%)";
+      faceEl.style.boxShadow = "inset 0 1px 0 rgba(255,255,255,0.08), inset 0 0 0 1px rgba(244,244,245,0.06), 0 6px 14px -6px rgba(0,0,0,0.75)";
+      svgEl.style.fill = gray;
+    } else {
+      const top = shade(tint, 0.08);
+      const bot = shade(tint, -0.08);
+      const shd = shade(tint, -0.25);
+      faceEl.style.background = `linear-gradient(180deg, ${css(top)} 0%, ${css(tint)} 55%, ${css(bot)} 100%)`;
+      faceEl.style.boxShadow = `inset 0 1px 0 rgba(255,255,255,0.45), inset 0 -2px 0 ${css(shd, 0.55)}, 0 0 ${(26 * glowK).toFixed(1)}px ${css(tint, 0.44 * glowK)}, 0 10px 22px -8px ${css(shd, 0.65)}`;
+      svgEl.style.fill = "rgba(7, 8, 10, 0.88)";
+    }
+  }
+
+  // Headline setup
+  const eyebrowEl = document.getElementById("eyebrow");
+  eyebrowEl.textContent = cfg.eyebrow;
+
+  function buildWords(id, text, color, startF) {
+    const el = document.getElementById(id);
+    el.style.color = color;
+    const words = String(text || "").trim().split(/\s+/).filter(Boolean);
+    return words.map((w, idx) => {
+      const clip = document.createElement("span");
+      clip.className = "word-clip";
+      const inner = document.createElement("span");
+      inner.className = "word-inner";
+      inner.textContent = w;
+      clip.appendChild(inner);
+      el.appendChild(clip);
+      return { el: inner, start: startF + idx * 5 };
+    });
+  }
+  const words1 = buildWords("line1", cfg.headlineLine1, cfg.inkColor, 124);
+  const words2 = buildWords("line2", cfg.headlineLine2, wc[0], 132);
+
+  const stageGlow = document.getElementById("stage-glow");
+  const scrimEl = document.getElementById("scrim");
+  let currentTime = 0;
+
+  function seek(tSec) {
+    currentTime = Math.max(0, Math.min(DUR_SEC, Number(tSec) || 0));
+    const norm = currentTime / DUR_SEC;
+    const f = norm * (REF_FRAMES - 1);
+
+    const inhale = ramp(f, 56, 10, easeInOut) * (1 - ramp(f, 66, 8, easeOut));
+    const push = 1 + 0.04 * ramp(f, 0, REF_FRAMES, easeInOut);
+    const litAll = ramp(f, 66, 34, easeOut);
+
+    stageGlow.style.background = `radial-gradient(ellipse 65% 55% at 50% 0%, ${css(WAVES[0].color, 0.14 + 0.12 * litAll)} 0%, rgba(7,8,10,0) 70%), radial-gradient(ellipse 70% 50% at 50% 105%, ${css(WAVES[2].color, 0.10 + 0.14 * litAll)} 0%, rgba(7,8,10,0) 72%)`;
+    rowSpillLayer.style.transform = `scale(${push.toFixed(5)})`;
+    iconsLayer.style.transform = `scale(${push.toFixed(5)})`;
+    iconsLayer.style.opacity = (1 - 0.12 * inhale).toFixed(4);
+
+    const rowLit = new Array(ROWS).fill(0);
+    const rowColor = new Array(ROWS).fill(null);
+
+    for (let i = 0; i < ICONS.length; i++) {
+      const ic = ICONS[i];
+      const op = ramp(f, ic.t0, 7, easeOut);
+      if (op <= 0.001) {
+        ic.tile.style.opacity = "0";
+        continue;
+      }
+      const spT = (f - ic.t0) / 30;
+      const appearScale = mix(0.6, 1, Math.min(1.08, solveSpring(spT, 260, 16, 0.85)));
+      const lift = (1 - ramp(f, ic.t0, 13, easeOut)) * 10;
+
+      let prev = null;
+      let cur = null;
+      let p = 0;
+      let since = -1;
+      for (let j = 0; j < ic.arrive.length; j++) {
+        const a = ic.arrive[j];
+        const q = clamp01((f - a.at) / FLIP);
+        if (q > 0) {
+          prev = cur;
+          cur = shade(a.w.color, ic.jit);
+          p = q;
+          since = f - a.at;
+        }
+      }
+      if (cur) {
+        rowLit[ic.r] += 1 / COLS;
+        rowColor[ic.r] = cur;
+      }
+      const flipping = p > 0 && p < 1;
+      const pop = flipping ? 1 + Math.sin(p * Math.PI) * 0.22 : 1;
+      const flash = since >= FLIP ? Math.max(0, 1 - (since - FLIP) / 5) : 0;
+      const glowK = since >= 0 ? 1 + 1.2 * Math.max(0, 1 - since / 12) : 1;
+
+      ic.tile.style.opacity = op.toFixed(4);
+      ic.tile.style.transform = `translateY(${lift.toFixed(2)}px) scale(${(appearScale * pop).toFixed(4)})`;
+
+      applyFaceStyle(ic.baseFace, ic.baseSvg, ic.gray, flipping ? prev : cur, glowK);
+
+      if (flipping) {
+        ic.clipWrap.style.display = "block";
+        ic.clipWrap.style.clipPath = `inset(0 0 ${((1 - easeOut(p)) * 100).toFixed(2)}% 0 round 16px)`;
+        applyFaceStyle(ic.clipFace, ic.clipSvg, ic.gray, cur, glowK);
+      } else {
+        ic.clipWrap.style.display = "none";
+      }
+
+      if (flash > 0.005) {
+        ic.flashEl.style.display = "block";
+        ic.flashEl.style.background = `rgba(255, 244, 226, ${(0.45 * flash).toFixed(3)})`;
+      } else {
+        ic.flashEl.style.display = "none";
+      }
+    }
+
+    // Update row spill light bands
+    for (let r = 0; r < ROWS; r++) {
+      const c = rowColor[r];
+      if (!c || rowLit[r] <= 0.001) {
+        rowSpillEls[r].style.opacity = "0";
+      } else {
+        rowSpillEls[r].style.opacity = "1";
+        rowSpillEls[r].style.background = `linear-gradient(180deg, ${css(c, 0)} 0%, ${css(c, 0.16 * rowLit[r])} 50%, ${css(c, 0)} 100%)`;
+      }
+    }
+
+    // Scrim + Title reveal
+    const titleP = ramp(f, 118, 22, easeOut);
+    scrimEl.style.opacity = titleP.toFixed(4);
+
+    const ebOp = ramp(f, 120, 14, easeOut);
+    const ebY = (1 - ramp(f, 120, 18, easeOut)) * 12;
+    eyebrowEl.style.opacity = ebOp.toFixed(4);
+    eyebrowEl.style.transform = `translateY(${ebY.toFixed(2)}px)`;
+
+    for (let i = 0; i < words1.length; i++) {
+      const wp = ramp(f, words1[i].start, 20, easeOut);
+      words1[i].el.style.opacity = wp.toFixed(4);
+      words1[i].el.style.transform = `translateY(${((1 - wp) * 105).toFixed(2)}%)`;
+    }
+    for (let i = 0; i < words2.length; i++) {
+      const wp = ramp(f, words2[i].start, 20, easeOut);
+      words2[i].el.style.opacity = wp.toFixed(4);
+      words2[i].el.style.transform = `translateY(${((1 - wp) * 105).toFixed(2)}%)`;
+    }
+  }
+
+  const tl = {
+    seek(t) { seek(t); return tl; },
+    time(t) { if (t === undefined) return currentTime; seek(t); return tl; },
+    progress(p) { if (p === undefined) return currentTime / DUR_SEC; seek(p * DUR_SEC); return tl; },
+    duration() { return DUR_SEC; },
+    totalDuration() { return DUR_SEC; },
+    pause() { return tl; },
+    paused() { return true; }
+  };
+
+  window.__timelines = window.__timelines || {};
+  window.__timelines["icon-field-colorize"] = tl;
+  window.__hf = { seek };
+  seek(0);
+})();
+</script>
+</body>
+</html>

@@ -1,0 +1,22 @@
+{
+  "id": "dataviz-landscape-open",
+  "name": "DataViz Landscape Open",
+  "version": "1.0.0",
+  "category": "charts_infographics",
+  "engine": "hyperframes",
+  "entryFile": "template.html",
+  "schemaFile": "schema.json",
+  "defaultConfigFile": "default.config.json",
+  "contactSheetPath": "preview/contact-sheet.png",
+  "supportsDynamicDuration": true,
+  "description": "True-perspective dark data-river landscape opening where 11 tributary streams tangentially merge into a glowing crimson trunk toward a right-third vanishing point, with depth-of-field blur, pinned entity labels, flowing data pulses, and a low-altitude camera flyover.",
+  "tags": [
+    "shotcraft",
+    "opening",
+    "dataviz",
+    "perspective",
+    "landscape",
+    "camera",
+    "noir"
+  ]
+}

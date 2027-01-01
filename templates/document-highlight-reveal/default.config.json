@@ -1,0 +1,11 @@
+{
+  "backgroundPath": "@brand-kit/backgrounds/landscape-16x9/slate-scratched-concrete-1080p.jpg",
+  "sourceLabel": "التقرير المالي السنوي — البند الرابع",
+  "lines": [
+    { "text": "أظهرت السجلات تحويلات مالية متكررة عبر ثلاث شركات وسيطة", "highlight": false, "appearAtMs": 200 },
+    { "text": "بقيمة تجاوزت ٤.٢ مليار دولار خلال ثمانية عشر شهراً فقط", "highlight": true, "appearAtMs": 1400 },
+    { "text": "دون أي إفصاح رسمي في البيانات المقدّمة للمستثمرين", "highlight": false, "appearAtMs": 3200 }
+  ],
+  "highlightColor": "#DC2626",
+  "durationSec": 7
+}

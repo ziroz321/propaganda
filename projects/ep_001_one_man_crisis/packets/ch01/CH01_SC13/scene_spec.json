@@ -1,0 +1,144 @@
+{
+  "schemaVersion": "propaganda.scene-spec.v1",
+  "sceneId": "CH01_SC13",
+  "chapterId": "CH01",
+  "orderIndex": 12,
+  "isHook": false,
+  "startSec": 102.72,
+  "endSec": 112.16,
+  "durationSec": 9.44,
+  "narrationText": "When his trades snapped, the blast tore from New York to Tokyo to Zurich, leaving over $10 billion in global bank losses behind.",
+  "clauses": [
+    {
+      "clauseIndex": 18,
+      "text": "When his trades snapped, the blast tore from New York to Tokyo to Zurich, leaving over $10 billion in global bank losses behind.",
+      "startSec": 102.72,
+      "endSec": 111.48,
+      "wordCount": 23
+    }
+  ],
+  "entities": [
+    {
+      "text": "New York",
+      "label": "GPE",
+      "startSec": 105.56,
+      "endSec": 106.2
+    },
+    {
+      "text": "Tokyo",
+      "label": "GPE",
+      "startSec": 106.4,
+      "endSec": 106.96
+    },
+    {
+      "text": "Zurich",
+      "label": "GPE",
+      "startSec": 107.16,
+      "endSec": 107.92
+    },
+    {
+      "text": "over $10 billion",
+      "label": "MONEY",
+      "startSec": 108.32,
+      "endSec": 109.84
+    }
+  ],
+  "rawTriggers": [
+    {
+      "triggerId": "CH01_SC13_TR01",
+      "timeSec": 105.56,
+      "localTimeSec": 2.84,
+      "word": "New York",
+      "source": "entity_mention",
+      "weight": 0.8,
+      "entityLabel": "GPE"
+    },
+    {
+      "triggerId": "CH01_SC13_TR02",
+      "timeSec": 106.4,
+      "localTimeSec": 3.68,
+      "word": "Tokyo",
+      "source": "entity_mention",
+      "weight": 0.8,
+      "entityLabel": "GPE"
+    },
+    {
+      "triggerId": "CH01_SC13_TR03",
+      "timeSec": 107.16,
+      "localTimeSec": 4.44,
+      "word": "Zurich",
+      "source": "entity_mention",
+      "weight": 0.8,
+      "entityLabel": "GPE"
+    },
+    {
+      "triggerId": "CH01_SC13_TR04",
+      "timeSec": 108.32,
+      "localTimeSec": 5.6,
+      "word": "over $10 billion",
+      "source": "numeric_fact",
+      "weight": 0.95,
+      "entityLabel": "MONEY"
+    },
+    {
+      "triggerId": "CH01_SC13_TR05",
+      "timeSec": 108.48,
+      "localTimeSec": 5.76,
+      "word": "$10",
+      "source": "numeric_fact",
+      "weight": 0.92,
+      "entityLabel": "NUMBER"
+    }
+  ],
+  "activeTriggers": [
+    {
+      "triggerId": "CH01_SC13_TR01",
+      "timeSec": 105.56,
+      "localTimeSec": 2.84,
+      "word": "New York",
+      "source": "entity_mention",
+      "weight": 0.8,
+      "entityLabel": "GPE",
+      "kind": "shot_cut",
+      "motionHint": "switch_angle_or_broll"
+    },
+    {
+      "triggerId": "CH01_SC13_TR02",
+      "timeSec": 106.4,
+      "localTimeSec": 3.68,
+      "word": "Tokyo",
+      "source": "entity_mention",
+      "weight": 0.8,
+      "entityLabel": "GPE",
+      "kind": "in_scene_motion",
+      "motionHint": "camera_push_or_callout_highlight"
+    },
+    {
+      "triggerId": "CH01_SC13_TR04",
+      "timeSec": 108.32,
+      "localTimeSec": 5.6,
+      "word": "over $10 billion",
+      "source": "numeric_fact",
+      "weight": 0.95,
+      "entityLabel": "MONEY",
+      "kind": "shot_cut",
+      "motionHint": "switch_angle_or_broll"
+    },
+    {
+      "triggerId": "CH01_SC13_TR05",
+      "timeSec": 108.48,
+      "localTimeSec": 5.76,
+      "word": "$10",
+      "source": "numeric_fact",
+      "weight": 0.92,
+      "entityLabel": "NUMBER",
+      "kind": "in_scene_motion",
+      "motionHint": "camera_push_or_callout_highlight"
+    }
+  ],
+  "pauseAfterMs": 680,
+  "sceneType": "cinematic_broll",
+  "buildMode": "custom",
+  "activationRatio": 0.7,
+  "cutRatio": 0.6
+}

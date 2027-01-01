@@ -1,0 +1,80 @@
+{
+  "schemaVersion": "propaganda.scene-spec.v1",
+  "sceneId": "CH02_SC15",
+  "chapterId": "CH02",
+  "orderIndex": 14,
+  "isHook": false,
+  "startSec": 115.5,
+  "endSec": 126.44,
+  "durationSec": 10.94,
+  "narrationText": "Under American securities law, that designation acted like an invisibility cloak. Traditional hedge funds have to register with the SEC, submit to regular oversight, and open their books to regulators.",
+  "clauses": [
+    {
+      "clauseIndex": 23,
+      "text": "Under American securities law, that designation acted like an invisibility cloak.",
+      "startSec": 115.5,
+      "endSec": 120.22,
+      "wordCount": 11
+    },
+    {
+      "clauseIndex": 24,
+      "text": "Traditional hedge funds have to register with the SEC, submit to regular oversight, and open their books to regulators.",
+      "startSec": 120.22,
+      "endSec": 125.98,
+      "wordCount": 19
+    }
+  ],
+  "entities": [
+    {
+      "text": "SEC",
+      "label": "ORG",
+      "startSec": 122.14,
+      "endSec": 122.94
+    }
+  ],
+  "rawTriggers": [
+    {
+      "triggerId": "CH02_SC15_TR03",
+      "timeSec": 119.57,
+      "localTimeSec": 4.07,
+      "word": "[PAUSE]",
+      "source": "dramatic_pause",
+      "weight": 0.88
+    },
+    {
+      "triggerId": "CH02_SC15_TR02",
+      "timeSec": 120.22,
+      "localTimeSec": 4.72,
+      "word": "Traditional",
+      "source": "clause_boundary",
+      "weight": 0.65
+    },
+    {
+      "triggerId": "CH02_SC15_TR01",
+      "timeSec": 122.14,
+      "localTimeSec": 6.64,
+      "word": "SEC",
+      "source": "entity_mention",
+      "weight": 0.8,
+      "entityLabel": "ORG"
+    }
+  ],
+  "activeTriggers": [
+    {
+      "triggerId": "CH02_SC15_TR03",
+      "timeSec": 119.57,
+      "localTimeSec": 4.07,
+      "word": "[PAUSE]",
+      "source": "dramatic_pause",
+      "weight": 0.88,
+      "kind": "in_scene_motion",
+      "motionHint": "camera_push_or_callout_highlight"
+    }
+  ],
+  "pauseAfterMs": 460,
+  "sceneType": "aroll_studio",
+  "selectedTemplateId": "a-roll-tv-presenter",
+  "buildMode": "template",
+  "activationRatio": 0.45,
+  "cutRatio": 0.15
+}

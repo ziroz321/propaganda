@@ -1,0 +1,12 @@
+{
+  "durationSec": 5.0,
+  "eyebrow": "GLOBAL CONTAGION ROUTE",
+  "title": "New York to Zurich & Tokyo",
+  "accentColor": "#DC2626",
+  "routeStat": "$10B BANK LOSSES",
+  "nodes": [
+    { "label": "NEW YORK", "sublabel": "Midtown HQ", "x": 28, "y": 40 },
+    { "label": "ZURICH", "sublabel": "Credit Suisse", "x": 52, "y": 36 },
+    { "label": "TOKYO", "sublabel": "Nomura Holdings", "x": 82, "y": 42 }
+  ]
+}

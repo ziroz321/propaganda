@@ -1,0 +1,14 @@
+{
+  "schemaVersion": "propaganda.media-requests.v1",
+  "sceneId": "CH02_SC19",
+  "chapterId": "CH02",
+  "requests": [
+    {
+      "requestId": "CH02_SC19_BG",
+      "slotRole": "background_video",
+      "assetType": "stock_video",
+      "query": "Just 12 months later March 2021 more than $160 billion",
+      "rationale": "Contextual visual backing for data_chart_crash (CH02_SC19)."
+    }
+  ]
+}

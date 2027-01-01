@@ -1,0 +1,7 @@
+file 'C:/Users/moh15/propaganda/projects/ep_001_one_man_crisis/audio/sfx/ch01_master.wav'
+file 'C:/Users/moh15/propaganda/projects/ep_001_one_man_crisis/audio/sfx/ch02_master.wav'
+file 'C:/Users/moh15/propaganda/projects/ep_001_one_man_crisis/audio/sfx/ch03_master.wav'
+file 'C:/Users/moh15/propaganda/projects/ep_001_one_man_crisis/audio/sfx/ch04_master.wav'
+file 'C:/Users/moh15/propaganda/projects/ep_001_one_man_crisis/audio/sfx/ch05_master.wav'
+file 'C:/Users/moh15/propaganda/projects/ep_001_one_man_crisis/audio/sfx/ch06_master.wav'
+file 'C:/Users/moh15/propaganda/projects/ep_001_one_man_crisis/audio/sfx/ch07_master.wav'

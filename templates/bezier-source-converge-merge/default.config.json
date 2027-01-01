@@ -1,0 +1,13 @@
+{
+  "durationSec": 5.6,
+  "caption": "Four jurisdictions. One beneficial owner.",
+  "hubLabel": "APEX",
+  "accentColor": "#DC2626",
+  "bgColor": "#07080A",
+  "sources": [
+    { "label": "CAYMAN TRUST", "icon": "bank" },
+    { "label": "DELAWARE LLC", "icon": "shell" },
+    { "label": "ZURICH VAULT", "icon": "ledger" },
+    { "label": "CYPRUS WIRE", "icon": "wire" }
+  ]
+}

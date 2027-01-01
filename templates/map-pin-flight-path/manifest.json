@@ -1,0 +1,23 @@
+{
+  "id": "map-pin-flight-path",
+  "name": "Map Pin Flight Path",
+  "version": "1.0.0",
+  "category": "research",
+  "engine": "hyperframes",
+  "entryFile": "template.html",
+  "schemaFile": "schema.json",
+  "defaultConfigFile": "default.config.json",
+  "contactSheetPath": "preview/contact-sheet.png",
+  "supportsDynamicDuration": true,
+  "description": "Connects 2 to 4 global financial or geopolitical hubs on a dark vector world map with glowing dashed Bezier flight arcs, radar pulse pins, and smooth camera pan/zoom.",
+  "tags": [
+    "map",
+    "flight-path",
+    "geopolitics",
+    "finance",
+    "contagion",
+    "research",
+    "investigative",
+    "noir"
+  ]
+}

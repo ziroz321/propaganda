@@ -1,0 +1,12 @@
+{
+  "schemaVersion": "propaganda.scene-module.v1",
+  "sceneId": "CH01_SC03",
+  "mode": "custom",
+  "cameraPreset": "cut_zoom_in",
+  "openingVisual": "20 billion climbing toward $30 billion dumped at steep discounts with ze",
+  "closingVisual": "20 billion climbing toward $30 billion dumped at steep discounts with ze",
+  "appliedTriggerIds": [
+    "CH01_SC03_TR02",
+    "CH01_SC03_TR03"
+  ]
+}

@@ -1,0 +1,606 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<title>Integration Hub Map</title>
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html, body, #root {
+    width: 1920px;
+    height: 1080px;
+    overflow: hidden;
+    background: #07080A;
+    font-family: "Space Grotesk", "Inter", "Cairo", sans-serif;
+    -webkit-font-smoothing: antialiased;
+  }
+  #stage {
+    position: relative;
+    width: 1920px;
+    height: 1080px;
+    overflow: hidden;
+  }
+  .bg-ambient {
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+  }
+  #bgRectsLayer {
+    position: absolute;
+    inset: 0;
+    transform-origin: 50% 50%;
+    pointer-events: none;
+  }
+  .bg-rect {
+    position: absolute;
+    border-radius: 12px;
+    filter: blur(0.8px);
+  }
+  .hub-persp {
+    position: absolute;
+    inset: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    perspective: 1500px;
+  }
+  #flipCard {
+    position: relative;
+    transform-style: preserve-3d;
+    flex-shrink: 0;
+  }
+  .card-face {
+    position: absolute;
+    inset: 0;
+    backface-visibility: hidden;
+    -webkit-backface-visibility: hidden;
+  }
+  .card-back {
+    transform: rotateY(180deg);
+  }
+  .panel-shell {
+    width: 820px;
+    height: 520px;
+    border-radius: 14px;
+    overflow: hidden;
+    background: linear-gradient(180deg, #161922 0%, #111318 100%);
+    color: #F4F4F5;
+    border: 1px solid rgba(255, 255, 255, 0.14);
+  }
+  .front-shell {
+    background: linear-gradient(180deg, #F4F4F5 0%, #EAEAEF 100%);
+    color: #111318;
+    border: 1px solid rgba(255, 255, 255, 0.65);
+  }
+  .tile-wrap {
+    position: absolute;
+    width: 112px;
+    height: 112px;
+    will-change: transform, opacity;
+  }
+  .tile-box {
+    width: 112px;
+    height: 112px;
+    border-radius: 26px;
+    background: linear-gradient(180deg, #1F232F 0%, #12151C 100%);
+    border: 1.5px solid rgba(255, 255, 255, 0.16);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+  }
+  .tile-lbl {
+    font-family: "JetBrains Mono", "IBM Plex Mono", monospace;
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 0.1em;
+    color: #A1A1AA;
+  }
+  .port-ripple {
+    position: absolute;
+    border-radius: 50%;
+    border: 2.5px solid rgba(255, 255, 255, 0.92);
+    pointer-events: none;
+  }
+  #overexpose {
+    position: absolute;
+    border-radius: 18px;
+    background: #FFFFFF;
+    pointer-events: none;
+    backface-visibility: hidden;
+  }
+  #bloomLayer {
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    opacity: 0;
+  }
+  .vignette {
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    background: radial-gradient(ellipse 75% 75% at 50% 50%, transparent 42%, rgba(4, 3, 8, 0.62) 100%);
+  }
+</style>
+</head>
+<body>
+<div id="root" data-composition-id="integration-hub-map" data-width="1920" data-height="1080" data-fps="30" data-duration="5.0">
+  <div id="stage">
+    <div id="bgAmbient" class="bg-ambient"></div>
+    <div id="bgRectsLayer"></div>
+
+    <svg id="pipesSvg" width="1920" height="1080" style="position:absolute;inset:0;pointer-events:none;">
+      <defs id="pipesDefs">
+        <filter id="ihm-glow" filterUnits="userSpaceOnUse" x="0" y="0" width="1920" height="1080">
+          <feGaussianBlur stdDeviation="8" result="b" />
+          <feMerge>
+            <feMergeNode in="b" />
+            <feMergeNode in="SourceGraphic" />
+          </feMerge>
+        </filter>
+        <filter id="ihm-soft" filterUnits="userSpaceOnUse" x="0" y="0" width="1920" height="1080">
+          <feGaussianBlur stdDeviation="3.5" />
+        </filter>
+      </defs>
+      <g id="pipesMount"></g>
+    </svg>
+
+    <div id="tilesMount"></div>
+
+    <div class="hub-persp">
+      <div id="flipCard">
+        <div class="card-face">
+          <div id="frontZoom">
+            <div id="frontPanel" class="panel-shell front-shell" style="padding:30px 34px;"></div>
+          </div>
+        </div>
+        <div class="card-face card-back">
+          <div id="backZoom">
+            <div id="hubPanel" class="panel-shell" style="padding:26px 30px;display:flex;gap:26px;"></div>
+          </div>
+        </div>
+        <div id="overexpose"></div>
+      </div>
+    </div>
+
+    <div id="ripplesMount"></div>
+
+    <div id="bloomLayer">
+      <div style="position:absolute;left:300px;top:60px;width:1100px;height:900px;background:radial-gradient(closest-side,rgba(255,255,255,0.96),rgba(255,220,220,0.72) 42%,rgba(220,38,38,0.36) 68%,transparent 88%);filter:blur(26px);"></div>
+      <div style="position:absolute;left:1150px;top:150px;width:700px;height:620px;background:radial-gradient(closest-side,rgba(220,38,38,0.75),rgba(245,158,11,0.35) 60%,transparent 85%);filter:blur(34px);"></div>
+      <div style="position:absolute;left:40px;top:480px;width:620px;height:520px;background:radial-gradient(closest-side,rgba(34,211,238,0.72),rgba(59,130,246,0.32) 60%,transparent 85%);filter:blur(30px);"></div>
+    </div>
+    <div class="vignette"></div>
+  </div>
+</div>
+
+<script>
+(function () {
+  const DEFAULTS = {
+    durationSec: 5.0,
+    frontTitle: "Annual Filing · 2023",
+    hubTitle: "MERIDIAN NETWORK",
+    accentColor: "#DC2626",
+    secondaryAccent: "#22D3EE",
+    bgColor: "#07080A"
+  };
+
+window.__PROPAGANDA_CONFIG__ = {"durationSec":5,"frontTitle":"Annual Filing · 2023","hubTitle":"MERIDIAN NETWORK","accentColor":"#DC2626","secondaryAccent":"#22D3EE","bgColor":"#07080A"};
+  const cfg = Object.assign({}, DEFAULTS, window.__PROPAGANDA_CONFIG__ || {});
+  const dur = Math.max(3.0, Number(cfg.durationSec) || DEFAULTS.durationSec);
+
+  const root = document.getElementById("root");
+  root.setAttribute("data-duration", String(dur));
+  document.documentElement.style.background = cfg.bgColor;
+  document.body.style.background = cfg.bgColor;
+  root.style.background = cfg.bgColor;
+
+  function cubicBezier(p1x, p1y, p2x, p2y) {
+    return function (x) {
+      if (x <= 0) return 0;
+      if (x >= 1) return 1;
+      let t = x;
+      for (let i = 0; i < 8; i++) {
+        const mt = 1 - t;
+        const bx = 3 * mt * mt * t * p1x + 3 * mt * t * t * p2x + t * t * t;
+        const dx = 3 * mt * mt * p1x + 6 * mt * t * (p2x - p1x) + 3 * t * t * (1 - p2x);
+        if (Math.abs(dx) < 1e-6) break;
+        t = Math.max(0, Math.min(1, t - (bx - x) / dx));
+      }
+      const mt = 1 - t;
+      return 3 * mt * mt * t * p1y + 3 * mt * t * t * p2y + t * t * t;
+    };
+  }
+  const easeOut = cubicBezier(0.16, 1, 0.3, 1);
+  const easeIn = cubicBezier(0.55, 0.05, 0.85, 0.15);
+  const easeInOut = cubicBezier(0.65, 0, 0.35, 1);
+  const easeOutIn = cubicBezier(0.15, 0.85, 0.85, 0.15);
+  const camEase = cubicBezier(0.55, 0, 0.18, 1);
+  const popEase = cubicBezier(0.34, 1.5, 0.64, 1);
+
+  function solveSpring(tSec, stiffness, damping, mass) {
+    if (tSec <= 0) return 0;
+    const m = mass || 1;
+    const w0 = Math.sqrt(stiffness / m);
+    const zeta = damping / (2 * Math.sqrt(stiffness * m));
+    if (zeta < 1) {
+      const wd = w0 * Math.sqrt(1 - zeta * zeta);
+      return 1 - Math.exp(-zeta * w0 * tSec) * (Math.cos(wd * tSec) + (zeta * w0 / wd) * Math.sin(wd * tSec));
+    }
+    return 1 - Math.exp(-w0 * tSec) * (1 + w0 * tSec);
+  }
+
+  function clamp01(v) { return v < 0 ? 0 : v > 1 ? 1 : v; }
+  function ramp(f, start, len, fn) {
+    const p = clamp01((f - start) / Math.max(1e-6, len));
+    return fn ? fn(p) : p;
+  }
+  function hexToRgb(hex) {
+    const h = (hex || "#DC2626").replace("#", "");
+    const n = parseInt(h.length === 3 ? h.split("").map(c => c + c).join("") : h, 16);
+    return [(n >> 16) & 255, (n >> 8) & 255, n & 255];
+  }
+
+  const [ar, ag, ab] = hexToRgb(cfg.accentColor);
+  const [sr, sg, sb] = hexToRgb(cfg.secondaryAccent || "#22D3EE");
+
+  document.getElementById("bgAmbient").style.background =
+    `radial-gradient(ellipse 60% 55% at 50% 50%, rgba(${ar},${ag},${ab},0.16), transparent 70%),` +
+    `radial-gradient(ellipse 45% 40% at 16% 80%, rgba(${sr},${sg},${sb},0.09), transparent 70%),` +
+    `radial-gradient(ellipse 40% 35% at 86% 18%, rgba(245,158,11,0.08), transparent 70%)`;
+
+  // Populate Front Panel (Public Annual Report)
+  document.getElementById("frontPanel").innerHTML = `
+    <div style="display:flex;align-items:center;gap:12px;">
+      <div style="width:26px;height:26px;border-radius:7px;background:${cfg.accentColor};"></div>
+      <div style="font-size:26px;font-weight:700;letter-spacing:-0.02em;">${cfg.frontTitle}</div>
+      <div style="margin-left:auto;font-family:'JetBrains Mono',monospace;font-size:12px;color:#71717A;">FORM 10-K · PUBLIC</div>
+    </div>
+    <div style="display:flex;gap:8px;margin-top:14px;">
+      <div style="font-size:12px;color:#52525B;background:#E4E4E7;border-radius:6px;padding:4px 10px;">Consolidated</div>
+      <div style="font-size:12px;color:#52525B;background:#E4E4E7;border-radius:6px;padding:4px 10px;">Audited</div>
+      <div style="font-size:12px;color:#52525B;background:#E4E4E7;border-radius:6px;padding:4px 10px;">FY 2023</div>
+    </div>
+    <div style="height:1px;background:rgba(0,0,0,0.08);margin-top:18px;"></div>
+    <div style="display:flex;gap:38px;margin-top:16px;">
+      <div><div style="font-size:10px;color:#71717A;letter-spacing:0.08em;font-weight:700;">REPORTED ASSETS</div><div style="font-size:16px;font-weight:700;margin-top:4px;">$4.20B</div></div>
+      <div><div style="font-size:10px;color:#71717A;letter-spacing:0.08em;font-weight:700;">OFF-BALANCE</div><div style="font-size:16px;font-weight:700;margin-top:4px;color:${cfg.accentColor};">Not Disclosed</div></div>
+      <div><div style="font-size:10px;color:#71717A;letter-spacing:0.08em;font-weight:700;">AUDITOR</div><div style="font-size:16px;font-weight:700;margin-top:4px;">Vance &amp; Co.</div></div>
+      <div><div style="font-size:10px;color:#71717A;letter-spacing:0.08em;font-weight:700;">JURISDICTION</div><div style="font-size:16px;font-weight:700;margin-top:4px;">Delaware</div></div>
+    </div>
+    <div style="font-size:15px;font-weight:700;margin-top:22px;">Executive Summary</div>
+    <div style="font-size:13px;line-height:1.6;color:#52525B;margin-top:8px;">Management affirms that all capital reserves remain liquid and unencumbered across primary operating subsidiaries throughout the fiscal year.</div>
+    <div style="font-size:13px;line-height:1.6;color:#52525B;margin-top:8px;">Footnote 14 references routine intercompany credit lines managed by independent offshore trustees without material counterparty risk.</div>
+    <div style="font-size:15px;font-weight:700;margin-top:18px;">Disclosures</div>
+    <div style="display:flex;align-items:center;gap:10px;margin-top:9px;font-size:13px;color:#52525B;"><span style="width:12px;height:12px;border-radius:3px;border:1.5px solid ${cfg.accentColor};display:inline-block;"></span>Cross-border wire schedule omitted under exemption 4B</div>
+    <div style="display:flex;align-items:center;gap:10px;margin-top:9px;font-size:13px;color:#52525B;"><span style="width:12px;height:12px;border-radius:3px;border:1.5px solid #A1A1AA;display:inline-block;"></span>Beneficial ownership held via nominee directors</div>
+  `;
+
+  // Populate Hub Panel (Back Side — Central Investigative Ledger)
+  const LIST = [
+    { c: cfg.accentColor, t: "Cayman Wire #402 · $84.5M", s: "Shell Co → Central Ledger · Cleared" },
+    { c: cfg.secondaryAccent, t: "Zurich Escrow Mirror", s: "Offshore Bank · 3 Nominee Signers" },
+    { c: "#F59E0B", t: "Exemption 4B Legal Opinion", s: "Law Firm · Sealed Filing" },
+    { c: cfg.accentColor, t: "Senate Finance Briefing", s: "Lobby Group · Q3 Disclosure" },
+    { c: "#10B981", t: "AAA Tranche Re-Rating", s: "Rating Agency · Override Note" },
+    { c: "#71717A", t: "Delaware Holdings Transfer", s: "Intercompany · Unaudited" }
+  ];
+  document.getElementById("hubPanel").innerHTML = `
+    <div style="flex:2;">
+      <div style="display:flex;align-items:center;gap:10px;">
+        <div style="width:14px;height:14px;border-radius:50%;background:${cfg.accentColor};"></div>
+        <div style="font-family:'JetBrains Mono',monospace;font-size:20px;font-weight:700;letter-spacing:0.12em;">${cfg.hubTitle}</div>
+      </div>
+      <div style="display:flex;gap:16px;margin-top:14px;border-bottom:1px solid rgba(255,255,255,0.08);padding-bottom:8px;font-size:12px;color:#71717A;">
+        <div style="color:${cfg.accentColor};font-weight:700;position:relative;">All Links<div style="position:absolute;left:0;right:0;bottom:-9px;height:2px;background:${cfg.accentColor};"></div></div>
+        <div>Wires</div><div>Shells</div><div>Filings</div><div>Beneficiaries</div>
+      </div>
+      <div style="font-family:'JetBrains Mono',monospace;font-size:11px;color:#71717A;margin-top:14px;letter-spacing:0.08em;">ACTIVE CONDUITS</div>
+      ${LIST.map(it => `
+        <div style="display:flex;gap:11px;align-items:center;margin-top:12px;">
+          <div style="width:20px;height:20px;border-radius:5px;background:${it.c};flex:none;"></div>
+          <div>
+            <div style="font-size:13.5px;font-weight:600;color:#F4F4F5;">${it.t}</div>
+            <div style="font-size:11px;color:#71717A;margin-top:2px;">${it.s}</div>
+          </div>
+        </div>
+      `).join("")}
+    </div>
+    <div style="flex:1;border-left:1px solid rgba(255,255,255,0.08);padding-left:22px;">
+      <div style="height:32px;border-radius:8px;background:rgba(220,38,38,0.14);border:1px solid rgba(220,38,38,0.45);color:#FCA5A5;font-family:'JetBrains Mono',monospace;font-size:11px;font-weight:700;display:flex;align-items:center;justify-content:center;letter-spacing:0.1em;">5 ENTITIES LINKED</div>
+      <div style="font-family:'JetBrains Mono',monospace;font-size:10.5px;color:#71717A;margin-top:24px;letter-spacing:0.08em;">EXPOSURE</div>
+      <div style="font-size:32px;font-weight:800;color:#F4F4F5;margin-top:6px;">$4.82B</div>
+      <div style="font-family:'JetBrains Mono',monospace;font-size:10.5px;color:#71717A;margin-top:24px;letter-spacing:0.08em;">LEDGER STATUS</div>
+      <div style="display:flex;justify-content:space-between;font-size:13px;color:#A1A1AA;margin-top:11px;"><span>Verified</span><span>142</span></div>
+      <div style="display:flex;justify-content:space-between;font-size:13px;color:#A1A1AA;margin-top:10px;"><span>Redacted</span><span>38</span></div>
+      <div style="display:flex;justify-content:space-between;font-size:13px;color:#A1A1AA;margin-top:10px;"><span>Offshore</span><span>19</span></div>
+    </div>
+  `;
+
+  // Background parallax wireframe rects
+  const bgRectsLayer = document.getElementById("bgRectsLayer");
+  const RECTS_SPEC = [
+    { x: 150, y: 255, w: 180, h: 90, col: cfg.accentColor },
+    { x: 660, y: 355, w: 140, h: 80, col: cfg.secondaryAccent },
+    { x: 1700, y: 545, w: 160, h: 100, col: "#F59E0B" },
+    { x: 240, y: 840, w: 200, h: 85, col: cfg.secondaryAccent },
+    { x: 1150, y: 920, w: 170, h: 75, col: cfg.accentColor },
+    { x: 700, y: 950, w: 150, h: 70, col: cfg.secondaryAccent },
+    { x: 1640, y: 820, w: 180, h: 95, col: cfg.accentColor },
+    { x: 90, y: 555, w: 130, h: 80, col: "#F59E0B" },
+    { x: 1330, y: 760, w: 165, h: 90, col: cfg.secondaryAccent }
+  ];
+  const bgRectEls = RECTS_SPEC.map(r => {
+    const d = document.createElement("div");
+    d.className = "bg-rect";
+    d.style.left = r.x + "px";
+    d.style.top = r.y + "px";
+    d.style.width = r.w + "px";
+    d.style.height = r.h + "px";
+    d.style.border = `1.5px solid ${r.col}`;
+    d.style.boxShadow = `0 0 14px ${r.col}55, inset 0 0 12px ${r.col}22`;
+    d.style.opacity = "0";
+    bgRectsLayer.appendChild(d);
+    return d;
+  });
+
+  // 5 Entity Nodes & Conduits (Simultaneous Two-Beat: tIcon=52, tPipe=62, GROW=9)
+  const PIPES = [
+    { label: "SHELL CO", icon: "shell", pos: [452, 262], path: "M 452 322 L 452 440 Q 452 480 492 480 L 552 480", len: 300, end: [552, 480], x1: 452, y1: 322, x2: 552, y2: 480 },
+    { label: "OFFSHORE", icon: "bank",  pos: [252, 612], path: "M 316 612 L 552 612", len: 240, end: [552, 612], x1: 316, y1: 612, x2: 552, y2: 612 },
+    { label: "LAW FIRM", icon: "doc",   pos: [960, 168], path: "M 960 228 L 960 310", len: 86,  end: [960, 310], x1: 960, y1: 228, x2: 960, y2: 310 },
+    { label: "LOBBYIST", icon: "brief", pos: [1488, 272], path: "M 1488 332 L 1488 440 Q 1488 480 1448 480 L 1370 480", len: 280, end: [1370, 480], x1: 1488, y1: 332, x2: 1370, y2: 480 },
+    { label: "RATINGS",  icon: "star",  pos: [1688, 618], path: "M 1626 618 L 1370 618", len: 260, end: [1370, 618], x1: 1626, y1: 618, x2: 1370, y2: 618 }
+  ];
+  const T_ICON = 52, T_PIPE = 62, GROW = 9, ALL_ON = T_PIPE + GROW;
+  const FLOW_SPEED = 4.6, FLOW_PERIOD = 74;
+
+  const TILE_ICONS = {
+    shell: '<rect x="5" y="4" width="14" height="16" rx="2"/><path d="M9 9h6M9 13h6"/>',
+    bank:  '<path d="M3 10h18M5 10v8M9.5 10v8M14.5 10v8M19 10v8M2.5 18h19M12 4l9 6H3z"/>',
+    doc:   '<path d="M6 3h9l4 4v14H6z"/><path d="M15 3v4h4M9 12h6M9 16h4"/>',
+    brief: '<rect x="3" y="7" width="18" height="13" rx="2"/><path d="M8 7V5a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"/>',
+    star:  '<polygon points="12,3 15,9.5 22,10.5 17,15 18.2,21.5 12,18.2 5.8,21.5 7,15 2,10.5 9,9.5"/>'
+  };
+
+  function pointAtPath(path, dist) {
+    const tok = path.match(/[MLQ]|-?[\d.]+/g);
+    let i = 0, cx = 0, cy = 0, rest = dist, last = [0, 0];
+    while (i < tok.length) {
+      const c = tok[i++];
+      if (c === "M") { cx = +tok[i++]; cy = +tok[i++]; last = [cx, cy]; continue; }
+      if (c === "L") {
+        const x = +tok[i++], y = +tok[i++];
+        const L = Math.hypot(x - cx, y - cy);
+        if (rest <= L) { const k = L > 0 ? rest / L : 0; return [cx + (x - cx) * k, cy + (y - cy) * k]; }
+        rest -= L; cx = x; cy = y; last = [cx, cy]; continue;
+      }
+      if (c === "Q") {
+        const qx = +tok[i++], qy = +tok[i++], x = +tok[i++], y = +tok[i++];
+        let px = cx, py = cy;
+        for (let s = 1; s <= 16; s++) {
+          const u = s / 16, v = 1 - u;
+          const nx = v * v * cx + 2 * v * u * qx + u * u * x;
+          const ny = v * v * cy + 2 * v * u * qy + u * u * y;
+          const L = Math.hypot(nx - px, ny - py);
+          if (rest <= L) { const k = L > 0 ? rest / L : 0; return [px + (nx - px) * k, py + (ny - py) * k]; }
+          rest -= L; px = nx; py = ny;
+        }
+        cx = x; cy = y; last = [cx, cy];
+      }
+    }
+    return last;
+  }
+
+  const svgNS = "http://www.w3.org/2000/svg";
+  const pipesDefs = document.getElementById("pipesDefs");
+  const pipesMount = document.getElementById("pipesMount");
+  const tilesMount = document.getElementById("tilesMount");
+  const ripplesMount = document.getElementById("ripplesMount");
+
+  const pipeRefs = [];
+  const tileRefs = [];
+  const rippleRefs = [];
+
+  PIPES.forEach((p, i) => {
+    const grad = document.createElementNS(svgNS, "linearGradient");
+    grad.setAttribute("id", `ihm-grad-${i}`);
+    grad.setAttribute("gradientUnits", "userSpaceOnUse");
+    grad.setAttribute("x1", String(p.x1)); grad.setAttribute("y1", String(p.y1));
+    grad.setAttribute("x2", String(p.x2)); grad.setAttribute("y2", String(p.y2));
+    grad.innerHTML = `<stop offset="0%" stop-color="#F59E0B"/><stop offset="48%" stop-color="${cfg.accentColor}"/><stop offset="100%" stop-color="${cfg.secondaryAccent}"/>`;
+    pipesDefs.appendChild(grad);
+
+    const g = document.createElementNS(svgNS, "g");
+    const outer = document.createElementNS(svgNS, "path");
+    outer.setAttribute("d", p.path); outer.setAttribute("fill", "none");
+    outer.setAttribute("stroke", `url(#ihm-grad-${i})`); outer.setAttribute("stroke-width", "11");
+    outer.setAttribute("stroke-linecap", "round"); outer.setAttribute("filter", "url(#ihm-glow)");
+
+    const core = document.createElementNS(svgNS, "path");
+    core.setAttribute("d", p.path); core.setAttribute("fill", "none");
+    core.setAttribute("stroke", "rgba(255,250,255,0.92)"); core.setAttribute("stroke-width", "2.8");
+    core.setAttribute("stroke-linecap", "round");
+
+    const sparkHalo = document.createElementNS(svgNS, "circle");
+    sparkHalo.setAttribute("r", "16"); sparkHalo.setAttribute("fill", "rgba(255,240,240,0.55)");
+    sparkHalo.setAttribute("filter", "url(#ihm-soft)");
+    const sparkCore = document.createElementNS(svgNS, "circle");
+    sparkCore.setAttribute("r", "5.5"); sparkCore.setAttribute("fill", "#FFFFFF");
+
+    const tail = document.createElementNS(svgNS, "path");
+    tail.setAttribute("d", p.path); tail.setAttribute("fill", "none");
+    tail.setAttribute("stroke", "rgba(255,255,255,0.72)"); tail.setAttribute("stroke-width", "7.5");
+    tail.setAttribute("stroke-linecap", "round"); tail.setAttribute("stroke-dasharray", `26 ${FLOW_PERIOD - 26}`);
+    tail.setAttribute("filter", "url(#ihm-soft)");
+
+    const head = document.createElementNS(svgNS, "path");
+    head.setAttribute("d", p.path); head.setAttribute("fill", "none");
+    head.setAttribute("stroke", "#FFFFFF"); head.setAttribute("stroke-width", "5.5");
+    head.setAttribute("stroke-linecap", "round"); head.setAttribute("stroke-dasharray", `7 ${FLOW_PERIOD - 7}`);
+
+    g.appendChild(outer); g.appendChild(core); g.appendChild(sparkHalo); g.appendChild(sparkCore); g.appendChild(tail); g.appendChild(head);
+    pipesMount.appendChild(g);
+    pipeRefs.push({ g, outer, core, sparkHalo, sparkCore, tail, head });
+
+    const tw = document.createElement("div");
+    tw.className = "tile-wrap";
+    tw.style.left = (p.pos[0] - 56) + "px";
+    tw.style.top = (p.pos[1] - 56) + "px";
+    tw.innerHTML = `<div class="tile-box">
+      <svg width="42" height="42" viewBox="0 0 24 24" fill="none" stroke="#F4F4F5" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">${TILE_ICONS[p.icon]}</svg>
+      <div class="tile-lbl">${p.label}</div>
+    </div>`;
+    tilesMount.appendChild(tw);
+    tileRefs.push({ wrap: tw, box: tw.firstChild });
+
+    const rip = document.createElement("div");
+    rip.className = "port-ripple";
+    rip.style.opacity = "0";
+    ripplesMount.appendChild(rip);
+    rippleRefs.push(rip);
+  });
+
+  const PW = 820, PH = 520;
+  const flipCard = document.getElementById("flipCard");
+  const frontZoom = document.getElementById("frontZoom");
+  const backZoom = document.getElementById("backZoom");
+  const frontPanel = document.getElementById("frontPanel");
+  const hubPanel = document.getElementById("hubPanel");
+  const overexpose = document.getElementById("overexpose");
+  const bloomLayer = document.getElementById("bloomLayer");
+  const pipesSvg = document.getElementById("pipesSvg");
+
+  function seek(tSec) {
+    const clamped = Math.max(0, Math.min(dur, tSec));
+    const frame = (clamped / dur) * 150;
+
+    const cam = camEase(clamp01(frame / 96));
+    const zoom = 2.05 + (1.0 - 2.05) * cam;
+    const rotY = ramp(frame, 14, 35, easeOut) * 180;
+    const panX = 130 + (0 - 130) * cam;
+    const panY = 120 + (25 - 120) * cam;
+
+    // 2-frame white-hot edge flash around ~90° (f19..27)
+    let bloom = 0;
+    if (frame >= 19 && frame < 21) bloom = (frame - 19) / 2;
+    else if (frame >= 21 && frame < 23) bloom = 1 - 0.75 * ((frame - 21) / 2);
+    else if (frame >= 23 && frame < 27) bloom = 0.25 * (1 - (frame - 23) / 4);
+
+    const breathe = frame > ALL_ON ? 0.5 + 0.5 * Math.sin((frame - ALL_ON) * 0.16) : 0;
+    const panelGlow = bloom * 1.1 + breathe * 0.18;
+    const mapIn = ramp(frame, 34, 26);
+
+    bgRectsLayer.style.transform = `translate(${(panX * 0.18).toFixed(2)}px, ${(panY * 0.18).toFixed(2)}px) scale(${(1 + (zoom - 1) * 0.1).toFixed(4)})`;
+    const settle = 1 - 0.38 * ramp(frame, 90, 30);
+    for (let i = 0; i < bgRectEls.length; i++) {
+      const on = ramp(frame, 36 + i * 4, 20, easeOut);
+      bgRectEls[i].style.opacity = (on * settle * 0.48).toFixed(3);
+    }
+
+    flipCard.style.width = (PW * zoom).toFixed(2) + "px";
+    flipCard.style.height = (PH * zoom).toFixed(2) + "px";
+    flipCard.style.transform = `translate(${panX.toFixed(2)}px, ${panY.toFixed(2)}px) rotateY(${rotY.toFixed(3)}deg)`;
+    frontZoom.style.zoom = zoom.toFixed(4);
+    backZoom.style.zoom = zoom.toFixed(4);
+
+    const pShadow = `0 40px 90px -24px rgba(0,0,0,0.85), 0 0 ${(50 + panelGlow * 90).toFixed(1)}px rgba(${ar},${ag},${ab},${(0.14 + panelGlow * 0.42).toFixed(3)}), 0 0 ${(140 + panelGlow * 100).toFixed(1)}px rgba(${sr},${sg},${sb},${(0.08 + panelGlow * 0.22).toFixed(3)})`;
+    frontPanel.style.boxShadow = pShadow;
+    hubPanel.style.boxShadow = pShadow;
+
+    overexpose.style.inset = (-6 * zoom).toFixed(1) + "px";
+    overexpose.style.opacity = Math.min(0.95, bloom * 1.05).toFixed(3);
+    overexpose.style.filter = `blur(${(5 * zoom).toFixed(1)}px)`;
+    overexpose.style.transform = rotY > 90 ? "rotateY(180deg) translateZ(1px)" : "translateZ(1px)";
+    bloomLayer.style.opacity = bloom.toFixed(3);
+
+    pipesSvg.style.opacity = mapIn.toFixed(3);
+
+    for (let i = 0; i < PIPES.length; i++) {
+      const p = PIPES[i];
+      const pr = pipeRefs[i];
+      const grow = ramp(frame, T_PIPE, GROW, easeOut);
+      if (grow <= 0.001) {
+        pr.g.setAttribute("opacity", "0");
+      } else {
+        pr.g.setAttribute("opacity", "1");
+        const dashOn = p.len * grow;
+        const pulse = frame > ALL_ON ? 0.84 + 0.16 * Math.sin((frame - ALL_ON) * 0.16 + i) : 1;
+        pr.outer.setAttribute("stroke-dasharray", `${dashOn.toFixed(1)} ${p.len + 60}`);
+        pr.outer.setAttribute("opacity", (0.9 * pulse).toFixed(3));
+        pr.core.setAttribute("stroke-dasharray", `${dashOn.toFixed(1)} ${p.len + 60}`);
+        pr.core.setAttribute("opacity", (0.82 * pulse).toFixed(3));
+
+        if (grow < 0.999) {
+          const [hx, hy] = pointAtPath(p.path, dashOn);
+          pr.sparkHalo.setAttribute("cx", hx.toFixed(1)); pr.sparkHalo.setAttribute("cy", hy.toFixed(1));
+          pr.sparkHalo.setAttribute("opacity", "1");
+          pr.sparkCore.setAttribute("cx", hx.toFixed(1)); pr.sparkCore.setAttribute("cy", hy.toFixed(1));
+          pr.sparkCore.setAttribute("opacity", "1");
+        } else {
+          pr.sparkHalo.setAttribute("opacity", "0");
+          pr.sparkCore.setAttribute("opacity", "0");
+        }
+
+        const flowIn = ramp(frame, ALL_ON, 8);
+        if (grow >= 0.999 && flowIn > 0.001) {
+          const flowOffset = -((frame - T_PIPE) * FLOW_SPEED + i * 37);
+          pr.tail.setAttribute("stroke-dashoffset", flowOffset.toFixed(1));
+          pr.tail.setAttribute("opacity", (0.40 * flowIn).toFixed(3));
+          pr.head.setAttribute("stroke-dashoffset", (flowOffset - 19).toFixed(1));
+          pr.head.setAttribute("opacity", (0.95 * flowIn).toFixed(3));
+        } else {
+          pr.tail.setAttribute("opacity", "0");
+          pr.head.setAttribute("opacity", "0");
+        }
+      }
+
+      // Tile simultaneous pop-in (tIcon = 52)
+      const appear = ramp(frame, T_ICON, 13);
+      const tr = tileRefs[i];
+      if (appear <= 0.001) {
+        tr.wrap.style.opacity = "0";
+      } else {
+        const pop = popEase(appear);
+        const on = ramp(frame, ALL_ON - 2, 10, easeOut) * (frame > ALL_ON ? 0.82 + 0.18 * breathe : 1);
+        tr.wrap.style.opacity = Math.min(1, appear * 2.2).toFixed(3);
+        tr.wrap.style.transform = `translateY(${((1 - pop) * 22).toFixed(2)}px) scale(${(0.72 + 0.28 * pop).toFixed(4)})`;
+        tr.box.style.boxShadow = `0 18px 40px -12px rgba(0,0,0,0.82), 0 0 ${(18 + on * 42).toFixed(1)}px rgba(${ar},${ag},${ab},${(on * 0.55).toFixed(3)})`;
+      }
+
+      // Port ripple at hub edge
+      const rk = ramp(frame, ALL_ON - 1, 14);
+      const rip = rippleRefs[i];
+      if (rk > 0.001 && rk < 0.999) {
+        const rad = 6 + easeOut(rk) * 28;
+        rip.style.left = (p.end[0] - rad).toFixed(1) + "px";
+        rip.style.top = (p.end[1] - rad).toFixed(1) + "px";
+        rip.style.width = (rad * 2).toFixed(1) + "px";
+        rip.style.height = (rad * 2).toFixed(1) + "px";
+        rip.style.opacity = ((1 - rk) * 0.85).toFixed(3);
+      } else {
+        rip.style.opacity = "0";
+      }
+    }
+  }
+
+  let curTime = 0;
+  let isPaused = true;
+  const tl = {
+    seek(t) { curTime = t; seek(t); return tl; },
+    time(t) { if (t === undefined) return curTime; return tl.seek(t); },
+    progress(p) { if (p === undefined) return curTime / dur; return tl.seek(p * dur); },
+    duration() { return dur; },
+    totalDuration() { return dur; },
+    pause() { isPaused = true; return tl; },
+    paused(v) { if (v === undefined) return isPaused; isPaused = !!v; return tl; }
+  };
+
+  window.__timelines = window.__timelines || {};
+  window.__timelines["integration-hub-map"] = tl;
+  window.__hf = { seek };
+  seek(0);
+})();
+</script>
+</body>
+</html>

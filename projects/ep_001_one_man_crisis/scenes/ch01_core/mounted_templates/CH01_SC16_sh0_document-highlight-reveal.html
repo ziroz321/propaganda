@@ -1,0 +1,156 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=1920, height=1080" />
+<title>PROPAGANDA — document-highlight-reveal</title>
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html, body {
+    width: 1920px; height: 1080px; overflow: hidden;
+    background: #07080A; color: #F4F4F5;
+    font-family: "Cairo", "IBM Plex Sans Arabic", "Segoe UI", sans-serif;
+  }
+  #root { position: relative; width: 1920px; height: 1080px; overflow: hidden; background: #07080A; }
+  #bg-img {
+    position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover;
+    transform: scale(1.14); opacity: 0.22; filter: grayscale(1) contrast(1.2);
+  }
+  #cam-world {
+    position: absolute; inset: 0; padding: 120px 180px;
+    display: flex; flex-direction: column; justify-content: center;
+    transform-origin: center center;
+  }
+  #source-row {
+    display: flex; align-items: center; gap: 20px; margin-bottom: 52px;
+  }
+  #source-rule { width: 52px; height: 3px; background: #DC2626; }
+  #source-label { font-size: 30px; font-weight: 700; color: #A1A1AA; }
+  #lines { display: flex; flex-direction: column; gap: 36px; max-width: 1480px; }
+  .doc-line {
+    position: relative; font-size: 56px; font-weight: 700; line-height: 1.45;
+    color: #E4E4E7; padding: 6px 14px; display: inline-block; align-self: flex-start;
+  }
+  .doc-line .hl-bg {
+    position: absolute; inset: 0; background: #DC2626; opacity: 0.88; z-index: 0;
+    transform-origin: right center; transform: scaleX(0);
+  }
+  .doc-line .txt { position: relative; z-index: 1; }
+  .doc-line.is-hl .txt { color: #FFFFFF; font-weight: 900; }
+</style>
+</head>
+<body>
+<div id="root" data-composition-id="document-highlight-reveal" data-width="1920" data-height="1080" data-fps="30" data-duration="7">
+  <img id="bg-img" alt="" />
+  <div id="cam-world">
+    <div id="source-row">
+      <div id="source-rule"></div>
+      <div id="source-label"></div>
+    </div>
+    <div id="lines"></div>
+  </div>
+</div>
+<script>
+window.__PROPAGANDA_CONFIG__ = {"backgroundPath":"../media/bk_slate-scratched-concrete-1080p.jpg","sourceLabel":"التقرير المالي السنوي — البند الرابع","lines":[{"text":"أظهرت السجلات تحويلات مالية متكررة عبر ثلاث شركات وسيطة","highlight":false,"appearAtMs":200},{"text":"بقيمة تجاوزت ٤.٢ مليار دولار خلال ثمانية عشر شهراً فقط","highlight":true,"appearAtMs":1400},{"text":"دون أي إفصاح رسمي في البيانات المقدّمة للمستثمرين","highlight":false,"appearAtMs":3200}],"highlightColor":"#DC2626","durationSec":7,"eyebrow":"BILL HWANG","title":"But Bill Hwang didn't have a spotless pedigree."};
+(function () {
+  const cfg = Object.assign({
+    backgroundPath: "",
+    sourceLabel: "وثيقة رسمية",
+    lines: [],
+    highlightColor: "#DC2626",
+    durationSec: 7
+  }, window.__PROPAGANDA_CONFIG__ || {});
+
+  const root = document.getElementById("root");
+  root.setAttribute("data-duration", String(cfg.durationSec));
+  if (cfg.backgroundPath) document.getElementById("bg-img").src = cfg.backgroundPath;
+  document.getElementById("source-label").textContent = cfg.sourceLabel;
+  document.getElementById("source-rule").style.background = cfg.highlightColor;
+
+  const camWorld = document.getElementById("cam-world");
+  const sourceRow = document.getElementById("source-row");
+  const linesEl = document.getElementById("lines");
+
+  const lineNodes = (cfg.lines || []).map((item, idx) => {
+    const el = document.createElement("div");
+    el.className = "doc-line" + (item.highlight ? " is-hl" : "");
+    const hl = document.createElement("div");
+    hl.className = "hl-bg";
+    hl.style.background = cfg.highlightColor;
+    const txt = document.createElement("span");
+    txt.className = "txt";
+    txt.textContent = item.text;
+    el.appendChild(hl);
+    el.appendChild(txt);
+    linesEl.appendChild(el);
+    return { el, hl, highlight: !!item.highlight, appearSec: (item.appearAtMs ?? idx * 1200) / 1000 };
+  });
+
+  function cubicBezier(p1x, p1y, p2x, p2y) {
+    return function (t) {
+      if (t <= 0) return 0;
+      if (t >= 1) return 1;
+      let u = t;
+      for (let i = 0; i < 6; i++) {
+        const inv = 1 - u;
+        const x = 3 * inv * inv * u * p1x + 3 * inv * u * u * p2x + u * u * u;
+        const dx = 3 * inv * inv * p1x + 6 * inv * u * (p2x - p1x) + 3 * u * u * (1 - p2x);
+        if (Math.abs(dx) < 1e-5) break;
+        u = Math.max(0, Math.min(1, u - (x - t) / dx));
+      }
+      const inv = 1 - u;
+      return 3 * inv * inv * u * p1y + 3 * inv * u * u * p2y + u * u * u;
+    };
+  }
+  const easeEnter = cubicBezier(0.1, 0.7, 0.5, 1);
+  const easeExit = cubicBezier(0.5, 0, 0.9, 0.3);
+
+  function seek(tSec) {
+    const dur = Math.max(0.5, Number(cfg.durationSec) || 7);
+    const t = Math.max(0, Math.min(dur, tSec));
+    const exitStart = Math.max(0, dur - 0.28);
+    const pExit = t > exitStart ? easeExit((t - exitStart) / 0.28) : 0;
+
+    const zoom = 1.0 + 0.065 * easeEnter(t / dur);
+    const fx = Math.sin(t * 0.72) * 4.5;
+    const fy = Math.cos(t * 0.56) * 3.5;
+    const rx = Math.sin(t * 0.48 + 0.4) * 0.9;
+    const ry = Math.cos(t * 0.62) * 1.1;
+    camWorld.style.transform =
+      `perspective(1400px) translate3d(${fx.toFixed(2)}px, ${fy.toFixed(2)}px, 0px) ` +
+      `rotateX(${rx.toFixed(3)}deg) rotateY(${ry.toFixed(3)}deg) scale(${zoom.toFixed(4)})`;
+
+    const pSrc = easeEnter(Math.min(1, t / 0.5));
+    sourceRow.style.opacity = String(pSrc * (1 - pExit));
+    sourceRow.style.transform = `translateX(${((1 - pSrc) * 28).toFixed(2)}px)`;
+
+    for (const node of lineNodes) {
+      const pLine = easeEnter(Math.max(0, Math.min(1, (t - node.appearSec) / 0.55)));
+      node.el.style.opacity = String(pLine * (1 - pExit));
+      node.el.style.transform = `translateY(${((1 - pLine) * 24 - pExit * 18).toFixed(2)}px)`;
+      if (node.highlight) {
+        const pHl = easeEnter(Math.max(0, Math.min(1, (t - (node.appearSec + 0.35)) / 0.65)));
+        node.hl.style.transform = `scaleX(${pHl.toFixed(4)})`;
+      }
+    }
+  }
+
+  const durTotal = Math.max(0.5, Number(cfg.durationSec) || 7);
+  const tl = {
+    _t: 0,
+    seek(t) { this._t = t; seek(t); return this; },
+    time(t) { if (t === undefined) return this._t; this._t = t; seek(t); return this; },
+    progress(p) { if (p === undefined) return this._t / durTotal; return this.seek(p * durTotal); },
+    duration() { return durTotal; },
+    totalDuration() { return durTotal; },
+    pause() { return this; },
+    paused() { return true; },
+  };
+  window.__timelines = window.__timelines || {};
+  window.__timelines["document-highlight-reveal"] = tl;
+  window.__hf = { seek };
+  seek(0);
+})();
+</script>
+</body>
+</html>

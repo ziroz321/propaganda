@@ -1,0 +1,117 @@
+{
+  "schemaVersion": "propaganda.scene-spec.v1",
+  "sceneId": "CH02_SC03",
+  "chapterId": "CH02",
+  "orderIndex": 2,
+  "isHook": true,
+  "startSec": 7.28,
+  "endSec": 17.2,
+  "durationSec": 9.92,
+  "narrationText": "Back in 2012, Bill Hwang's previous hedge fund, Tiger Asia Management, pleaded guilty to wire fraud tied to illegal insider trading in Chinese bank stocks.",
+  "clauses": [
+    {
+      "clauseIndex": 2,
+      "text": "Back in 2012, Bill Hwang's previous hedge fund, Tiger Asia Management, pleaded guilty to wire fraud tied to illegal insider trading in Chinese bank stocks.",
+      "startSec": 7.28,
+      "endSec": 16.52,
+      "wordCount": 25
+    }
+  ],
+  "entities": [
+    {
+      "text": "2012",
+      "label": "DATE",
+      "startSec": 7.6,
+      "endSec": 8.56
+    },
+    {
+      "text": "Bill Hwang's",
+      "label": "PERSON",
+      "startSec": 8.56,
+      "endSec": 9.16
+    },
+    {
+      "text": "Tiger Asia Management",
+      "label": "ORG",
+      "startSec": 10.16,
+      "endSec": 11.56
+    }
+  ],
+  "rawTriggers": [
+    {
+      "triggerId": "CH02_SC03_TR01",
+      "timeSec": 7.6,
+      "localTimeSec": 0.32,
+      "word": "2012",
+      "source": "entity_mention",
+      "weight": 0.8,
+      "entityLabel": "DATE"
+    },
+    {
+      "triggerId": "CH02_SC03_TR02",
+      "timeSec": 8.56,
+      "localTimeSec": 1.28,
+      "word": "Bill Hwang's",
+      "source": "entity_mention",
+      "weight": 0.8,
+      "entityLabel": "PERSON"
+    },
+    {
+      "triggerId": "CH02_SC03_TR03",
+      "timeSec": 10.16,
+      "localTimeSec": 2.88,
+      "word": "Tiger Asia Management",
+      "source": "entity_mention",
+      "weight": 0.8,
+      "entityLabel": "ORG"
+    },
+    {
+      "triggerId": "CH02_SC03_TR04",
+      "timeSec": 16.49,
+      "localTimeSec": 9.21,
+      "word": "[PAUSE]",
+      "source": "dramatic_pause",
+      "weight": 0.88
+    }
+  ],
+  "activeTriggers": [
+    {
+      "triggerId": "CH02_SC03_TR01",
+      "timeSec": 7.6,
+      "localTimeSec": 0.32,
+      "word": "2012",
+      "source": "entity_mention",
+      "weight": 0.8,
+      "entityLabel": "DATE",
+      "kind": "in_scene_motion",
+      "motionHint": "camera_push_or_callout_highlight"
+    },
+    {
+      "triggerId": "CH02_SC03_TR02",
+      "timeSec": 8.56,
+      "localTimeSec": 1.28,
+      "word": "Bill Hwang's",
+      "source": "entity_mention",
+      "weight": 0.8,
+      "entityLabel": "PERSON",
+      "kind": "in_scene_motion",
+      "motionHint": "camera_push_or_callout_highlight"
+    },
+    {
+      "triggerId": "CH02_SC03_TR04",
+      "timeSec": 16.49,
+      "localTimeSec": 9.21,
+      "word": "[PAUSE]",
+      "source": "dramatic_pause",
+      "weight": 0.88,
+      "kind": "shot_cut",
+      "motionHint": "switch_angle_or_broll"
+    }
+  ],
+  "pauseAfterMs": 680,
+  "sceneType": "evidence_dossier",
+  "selectedTemplateId": "person-bio-dossier",
+  "buildMode": "template",
+  "activationRatio": 0.65,
+  "cutRatio": 0.25
+}

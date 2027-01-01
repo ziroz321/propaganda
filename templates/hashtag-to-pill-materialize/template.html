@@ -1,0 +1,317 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=1920, height=1080" />
+<title>PROPAGANDA — hashtag-to-pill-materialize</title>
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html, body {
+    width: 1920px; height: 1080px; overflow: hidden;
+    background: #07080A; color: #F4F4F5;
+    font-family: "Space Grotesk", "Inter", "Cairo", sans-serif;
+  }
+  #root {
+    position: relative; width: 1920px; height: 1080px; overflow: hidden;
+    background: linear-gradient(180deg, #090B0E 0%, #07080A 100%);
+  }
+  #grain {
+    position: absolute; inset: 0; pointer-events: none; opacity: 0.045;
+    background-image: radial-gradient(rgba(255,255,255,0.65) 0.6px, transparent 0.6px);
+    background-size: 5px 5px;
+  }
+  #page-layer {
+    position: absolute; inset: 0; display: none;
+  }
+  #page-meta {
+    position: absolute; left: 164px; right: 160px; top: 86px;
+    display: flex; align-items: center;
+    font-family: "JetBrains Mono", "IBM Plex Mono", ui-monospace, monospace;
+    font-size: 28px; font-weight: 500; color: #71717A; letter-spacing: 0.06em;
+  }
+  #page-time { margin-left: auto; }
+  #page-rule {
+    position: absolute; left: 164px; right: 160px; top: 144px; height: 1px;
+    background: linear-gradient(90deg, rgba(244,244,245,0.20), rgba(244,244,245,0.05));
+  }
+  #page-title {
+    position: absolute; left: 160px; top: 176px;
+    font-size: 118px; font-weight: 800; color: #F4F4F5; letter-spacing: -0.025em;
+  }
+  #page-body {
+    position: absolute; left: 160px; top: 618px;
+    font-family: "Inter", "IBM Plex Sans Arabic", sans-serif;
+    font-size: 62px; font-weight: 450; color: #A1A1AA; line-height: 1.38;
+  }
+  #type-layer {
+    position: absolute; inset: 0;
+    display: flex; align-items: center; justify-content: center;
+  }
+  #type-row { display: flex; align-items: center; }
+  #typed-text {
+    font-size: 132px; font-weight: 600; color: #F4F4F5;
+    letter-spacing: 1px; white-space: pre;
+  }
+  #cursor {
+    display: inline-block; width: 8px; height: 148px;
+    background: #DC2626; margin-left: 10px; border-radius: 2px;
+  }
+  #pill-anchor {
+    position: absolute; left: 0; top: 0;
+    transform-origin: 0 0;
+    display: none;
+  }
+  #pill-center { transform: translate(-50%, -50%); }
+  #pill-body {
+    width: 740px; height: 236px; border-radius: 118px;
+    display: flex; align-items: center; padding-left: 88px; gap: 54px;
+  }
+  #pill-word {
+    font-size: 128px; font-weight: 600; letter-spacing: 1px;
+  }
+</style>
+</head>
+<body>
+<div id="root" data-composition-id="hashtag-to-pill-materialize" data-width="1920" data-height="1080" data-fps="30" data-duration="4">
+  <svg width="0" height="0" style="position:absolute" aria-hidden="true">
+    <filter id="htm-blur" x="-30%" y="-30%" width="160%" height="160%">
+      <feGaussianBlur id="htm-fe" stdDeviation="0 0" />
+    </filter>
+  </svg>
+
+  <div id="page-layer">
+    <div id="page-meta">
+      <span id="page-crumb"></span>
+      <span id="page-time"></span>
+    </div>
+    <div id="page-rule"></div>
+    <div id="page-title"></div>
+    <div id="page-body"></div>
+  </div>
+
+  <div id="type-layer">
+    <div id="type-row">
+      <span id="typed-text"></span>
+      <span id="cursor"></span>
+    </div>
+  </div>
+
+  <div id="pill-anchor">
+    <div id="pill-center">
+      <div id="pill-body">
+        <svg id="pill-icon" width="96" height="96" viewBox="0 0 48 48" style="display:block;flex-shrink:0">
+          <rect x="6" y="8" width="36" height="32" rx="5" fill="none" stroke="currentColor" stroke-width="3.6" />
+          <line x1="14" y1="18" x2="34" y2="18" stroke="currentColor" stroke-width="3.4" stroke-linecap="round" />
+          <line x1="14" y1="26" x2="34" y2="26" stroke="currentColor" stroke-width="3.4" stroke-linecap="round" />
+          <line x1="14" y1="34" x2="25" y2="34" stroke="currentColor" stroke-width="3.4" stroke-linecap="round" />
+        </svg>
+        <span id="pill-word"></span>
+      </div>
+    </div>
+  </div>
+
+  <div id="grain"></div>
+</div>
+<script>
+/*__PROPAGANDA_CONFIG__*/
+(function () {
+  const cfg = Object.assign({
+    tagWord: "bailout",
+    breadcrumb: "Archive / Financial Filings",
+    timestampLabel: "Declassified 2024",
+    pageTitle: "The Bailout Ledger",
+    bodyLines: [
+      "Three emergency facilities opened overnight",
+      "to backstop insolvent shadow-bank desks,",
+      "while public oversight remained sealed."
+    ],
+    accentColor: "#DC2626",
+    durationSec: 4.0
+  }, window.__PROPAGANDA_CONFIG__ || {});
+
+  const root = document.getElementById("root");
+  const durTotal = Math.max(2.5, Number(cfg.durationSec) || 4.0);
+  root.setAttribute("data-duration", String(durTotal));
+
+  const tagClean = String(cfg.tagWord || "bailout").replace(/^#/, "");
+  const fullTyped = "#" + tagClean;
+
+  const pageLayer = document.getElementById("page-layer");
+  const typeLayer = document.getElementById("type-layer");
+  const typedText = document.getElementById("typed-text");
+  const cursorEl = document.getElementById("cursor");
+  const pillAnchor = document.getElementById("pill-anchor");
+  const pillBody = document.getElementById("pill-body");
+  const pillIcon = document.getElementById("pill-icon");
+  const pillWord = document.getElementById("pill-word");
+  const htmFe = document.getElementById("htm-fe");
+
+  cursorEl.style.background = cfg.accentColor;
+  pillWord.textContent = tagClean;
+  document.getElementById("page-crumb").textContent = cfg.breadcrumb || "Archive / Financial Filings";
+  document.getElementById("page-time").textContent = cfg.timestampLabel || "Declassified 2024";
+  document.getElementById("page-title").textContent = cfg.pageTitle || "The Bailout Ledger";
+  document.getElementById("page-body").innerHTML = (cfg.bodyLines || []).map(l => `<div>${l}</div>`).join("");
+
+  function hexToRgb(h) {
+    const s = (h || "#DC2626").replace("#", "");
+    const n = parseInt(s.length === 3 ? s.split("").map(c => c + c).join("") : s, 16);
+    return [(n >> 16) & 255, (n >> 8) & 255, n & 255];
+  }
+  const ACC = hexToRgb(cfg.accentColor);
+
+  // Deterministic mulberry32 for human-jittered typing
+  function mulberry32(seed) {
+    let a = seed >>> 0;
+    return function () {
+      a = (a + 0x6d2b79f5) >>> 0;
+      let t = a;
+      t = Math.imul(t ^ (t >>> 15), t | 1);
+      t ^= t + Math.imul(t ^ (t >>> 7), t | 61);
+      return ((t ^ (t >>> 14)) >>> 0) / 4294967296;
+    };
+  }
+  const rand = mulberry32(20260717);
+  const TYPE_AT = [];
+  let fAcc = 5;
+  const maxStep = fullTyped.length > 8 ? 3 : 4;
+  for (let i = 0; i < fullTyped.length; i++) {
+    TYPE_AT.push(fAcc);
+    fAcc += maxStep + Math.floor(rand() * 3);
+  }
+
+  function cubicBezier(p1x, p1y, p2x, p2y) {
+    return function (t) {
+      if (t <= 0) return 0;
+      if (t >= 1) return 1;
+      let u = t;
+      for (let i = 0; i < 6; i++) {
+        const inv = 1 - u;
+        const x = 3 * inv * inv * u * p1x + 3 * inv * u * u * p2x + u * u * u;
+        const dx = 3 * inv * inv * p1x + 6 * inv * u * (p2x - p1x) + 3 * u * u * (1 - p2x);
+        if (Math.abs(dx) < 1e-5) break;
+        u = Math.max(0, Math.min(1, u - (x - t) / dx));
+      }
+      const inv = 1 - u;
+      return 3 * inv * inv * u * p1y + 3 * inv * u * u * p2y + u * u * u;
+    };
+  }
+  const easeOut = cubicBezier(0.16, 1, 0.3, 1);
+  const easeIn = cubicBezier(0.55, 0.05, 0.85, 0.15);
+  const easeInOut = cubicBezier(0.65, 0, 0.35, 1);
+  const easeOutIn = cubicBezier(0.15, 0.85, 0.85, 0.15);
+  const MOVE_EASE = cubicBezier(0.5, 0, 0.25, 1);
+  const easeOutQuad = (t) => 1 - (1 - t) * (1 - t);
+
+  function solveSpring(tSec, stiffness, damping, mass) {
+    if (tSec <= 0) return 0;
+    const w0 = Math.sqrt(stiffness / mass);
+    const zeta = damping / (2 * Math.sqrt(stiffness * mass));
+    if (zeta < 1) {
+      const wd = w0 * Math.sqrt(1 - zeta * zeta);
+      return 1 - Math.exp(-zeta * w0 * tSec) * (Math.cos(wd * tSec) + (zeta * w0 / wd) * Math.sin(wd * tSec));
+    }
+    return 1 - Math.exp(-w0 * tSec) * (1 + w0 * tSec);
+  }
+
+  function clamp01(v) { return Math.max(0, Math.min(1, v)); }
+  function interp(val, a, b, o0, o1, fn) {
+    const p = clamp01((val - a) / (b - a));
+    const e = fn ? fn(p) : p;
+    return o0 + (o1 - o0) * e;
+  }
+
+  const MORPH = 48;
+  const MOVE_START = 66;
+  const MOVE_END = 80;
+  const REVEAL = 83;
+  const BASE_FRAMES = 120;
+
+  const HERO = { x: 960, y: 540 };
+  const SLOT = { x: 365, y: 473 };
+  const END_SCALE = 0.554;
+
+  function moveAt(f) { return interp(f, MOVE_START, MOVE_END, 0, 1, MOVE_EASE); }
+  function pxAt(f) { return HERO.x + (SLOT.x - HERO.x) * moveAt(f); }
+  function pyAt(f) { return HERO.y + (SLOT.y - HERO.y) * moveAt(f); }
+
+  function stylePill(revealed, lift) {
+    if (revealed) {
+      pillBody.style.background = `linear-gradient(180deg, rgba(${ACC[0]},${ACC[1]},${ACC[2]},0.24) 0%, rgba(${ACC[0]},${ACC[1]},${ACC[2]},0.16) 100%)`;
+      pillBody.style.boxShadow = `inset 0 2px 0 rgba(255,255,255,0.12), inset 0 0 0 2px rgba(${ACC[0]},${ACC[1]},${ACC[2]},0.45)`;
+      pillIcon.style.color = cfg.accentColor;
+      pillWord.style.color = "#F4F4F5";
+    } else {
+      pillBody.style.background = "linear-gradient(180deg, #222630 0%, #161920 100%)";
+      pillBody.style.boxShadow =
+        `inset 0 3px 0 rgba(255,255,255,0.14), ` +
+        `0 ${(lift * 1.8).toFixed(1)}px ${(lift * 4.5).toFixed(1)}px rgba(0,0,0,${(0.35 + lift * 0.03).toFixed(3)})`;
+      pillIcon.style.color = "#A1A1AA";
+      pillWord.style.color = "#F4F4F5";
+    }
+  }
+
+  function seek(tSec) {
+    const t = Math.max(0, Math.min(durTotal, tSec));
+    const frame = (t / durTotal) * BASE_FRAMES;
+
+    const revealed = frame >= REVEAL;
+    root.style.background = revealed
+      ? "linear-gradient(180deg, #111318 0%, #0B0D11 100%)"
+      : "linear-gradient(180deg, #090B0E 0%, #07080A 100%)";
+
+    pageLayer.style.display = revealed ? "block" : "none";
+
+    if (frame < MORPH) {
+      typeLayer.style.display = "flex";
+      pillAnchor.style.display = "none";
+      let count = 0;
+      for (let i = 0; i < TYPE_AT.length; i++) {
+        if (frame >= TYPE_AT[i]) count++;
+      }
+      typedText.textContent = fullTyped.slice(0, count);
+    } else {
+      typeLayer.style.display = "none";
+      pillAnchor.style.display = "block";
+
+      const mt = moveAt(frame);
+      const px = pxAt(frame);
+      const py = pyAt(frame);
+      const ps = 1 + (END_SCALE - 1) * mt;
+      const settle = interp(frame, MORPH, MORPH + 3, 1.03, 1, easeOutQuad);
+      const lift = 10 * (1 - interp(mt, 0.35, 1, 0, 1));
+
+      const vx = Math.abs(pxAt(frame + 0.5) - pxAt(frame - 0.5));
+      const vy = Math.abs(pyAt(frame + 0.5) - pyAt(frame - 0.5));
+      const bx = Math.min(7, vx * 0.1);
+      const by = Math.min(7, vy * 0.1);
+      if (bx > 0.2 || by > 0.2) {
+        htmFe.setAttribute("stdDeviation", `${bx.toFixed(2)} ${by.toFixed(2)}`);
+        pillAnchor.style.filter = "url(#htm-blur)";
+      } else {
+        pillAnchor.style.filter = "none";
+      }
+
+      stylePill(revealed, revealed ? 0 : lift);
+      pillAnchor.style.transform = `translate(${px.toFixed(2)}px, ${py.toFixed(2)}px) scale(${(ps * settle).toFixed(4)})`;
+    }
+  }
+
+  const tl = {
+    _t: 0,
+    seek(t) { this._t = t; seek(t); return this; },
+    time(t) { if (t === undefined) return this._t; this._t = t; seek(t); return this; },
+    progress(p) { if (p === undefined) return this._t / durTotal; return this.seek(p * durTotal); },
+    duration() { return durTotal; },
+    totalDuration() { return durTotal; },
+    pause() { return this; },
+    paused() { return true; },
+  };
+  window.__timelines = window.__timelines || {};
+  window.__timelines["hashtag-to-pill-materialize"] = tl;
+  window.__hf = { seek };
+  seek(0);
+})();
+</script>
+</body>
+</html>

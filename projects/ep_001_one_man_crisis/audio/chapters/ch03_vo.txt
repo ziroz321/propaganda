@@ -1,0 +1,15 @@
+If you or any everyday investor walk into a brokerage account to buy a hundred dollars of stock with borrowed money, federal law stops you right down the middle. You have to put up at least fifty percent of the purchase price in your own cash, capping normal stock market leverage at two-to-one. Regulators built that guardrail — known as Regulation T — after the crash of 1929 for one clear reason: to stop reckless borrowed money from blowing up the entire financial system.
+
+On paper, Regulation T looks airtight. The problem is that Wall Street engineered a completely legal side door that walks right around it.
+
+Here's how the workaround actually operates. Instead of buying shares in your own name, you walk up to a major investment bank and sign a private contract. The bank steps onto the open market, uses its own massive balance sheet to buy the actual shares, and holds legal title to that stock on its own books. You never officially own a single share. Instead, you post a much smaller security deposit — typically just fifteen to twenty percent of the stock's value. In return, the bank promises to pay you every dollar that stock climbs, and you promise to cover every dollar it drops.
+
+Wall Street calls this private side bet a Total Return Swap. Look at what that contract instantly unlocks. Because you're only posting fifteen to twenty percent collateral instead of fifty percent, you shatter the two-to-one ceiling completely. Suddenly, you're operating at five-to-one, six-to-one, or even higher leverage on every dollar you put down. One billion dollars of cash suddenly commands five or six billion dollars in stock market firepower.
+
+Extreme leverage wasn't even the deadliest part of the contract. The real power of a Total Return Swap is that it erases your name completely.
+
+Under normal stock market rules, if any investor buys more than five percent of a public American company, federal law forces a public filing called Form 13D — flashing a bright warning siren across Wall Street. Big institutional managers also have to publish quarterly holdings on Form 13F so rivals and regulators can see every major bet. Because the banks held legal title to the shares underneath Bill Hwang's swaps, the banks' names showed up on ownership filings — never his. Combine Total Return Swaps with Archegos's Family Office exemption, and the disclosure system went pitch black. Zero Form 13Fs. Zero Form 13Ds. One trader could secretly control over half of a major American corporation without filing a single sheet of paper.
+
+Inside that legal blackout, Archegos went nuclear. Between March 2020 and March 2021, Hwang's personal equity exploded twenty-four-fold — from one point five billion dollars to thirty-six billion dollars at its peak. Stacked with five-to-one and six-to-one swap leverage, his total exposure surged past one hundred sixty billion dollars. Yet no single bank on earth would ever lend one man one hundred sixty billion dollars against a tiny handful of stocks.
+
+Therefore, Hwang used an even simpler trick. How do you hide a hundred-sixty-billion-dollar bet from the very banks funding it?

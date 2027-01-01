@@ -1,0 +1,14 @@
+{
+  "id": "trailer-grammar-moves",
+  "name": "Trailer Bumper Cold Open",
+  "version": "1.0.0",
+  "category": "transitions_effects",
+  "engine": "hyperframes",
+  "entryFile": "template.html",
+  "schemaFile": "schema.json",
+  "defaultConfigFile": "default.config.json",
+  "contactSheetPath": "preview/contact-sheet.png",
+  "supportsDynamicDuration": true,
+  "description": "High-energy cold-open trailer grammar: three equal-length hard cuts across contrasting investigative dashboards and a 2.2x close-up (each with linear micro-push), followed by a pure black silent beat and a breathing title-card reveal that locks into a crisp hold.",
+  "tags": ["shotcraft", "trailer", "cold-open", "hard-cut", "blackout", "title-reveal", "rhythm"]
+}

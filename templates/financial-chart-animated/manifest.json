@@ -1,0 +1,14 @@
+{
+  "id": "financial-chart-animated",
+  "name": "Financial Chart Animated",
+  "version": "1.0.0",
+  "category": "charts_infographics",
+  "engine": "hyperframes",
+  "entryFile": "template.html",
+  "schemaFile": "schema.json",
+  "defaultConfigFile": "default.config.json",
+  "contactSheetPath": "preview/contact-sheet.png",
+  "supportsDynamicDuration": true,
+  "description": "رسم بياني مالي حركي عائم بدون بطاقات مع رسم مسار SVG تدريجي وتسميات عربية آمنة ضد التداخل.",
+  "tags": ["chart", "finance", "svg", "crash", "growth", "cardless"]
+}

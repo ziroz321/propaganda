@@ -1,0 +1,2908 @@
+{
+  "projectId": "ep_001_one_man_crisis",
+  "chapters": [
+    {
+      "chapterId": "CH04",
+      "mode": "automatic_tts",
+      "rawAudioPath": "C:\\Users\\moh15\\propaganda\\projects\\ep_001_one_man_crisis\\audio\\chapters\\ch04_vo_raw.wav",
+      "processedAudioPath": "C:\\Users\\moh15\\propaganda\\projects\\ep_001_one_man_crisis\\audio\\chapters\\ch04_vo.wav",
+      "audioSha256": "9cd3426d39b420d4e326f41d48bc9a4aec05ffaad79abc1c6b835a31ecd6c191",
+      "actualDurationMs": 186280,
+      "silences": [
+        {
+          "startMs": 1710,
+          "endMs": 2320,
+          "classification": "natural_pause",
+          "removed": false
+        },
+        {
+          "startMs": 6300,
+          "endMs": 6750,
+          "classification": "natural_pause",
+          "removed": false
+        },
+        {
+          "startMs": 9170,
+          "endMs": 9720,
+          "classification": "natural_pause",
+          "removed": false
+        },
+        {
+          "startMs": 10140,
+          "endMs": 10440,
+          "classification": "natural_pause",
+          "removed": false
+        },
+        {
+          "startMs": 12790,
+          "endMs": 13140,
+          "classification": "natural_pause",
+          "removed": false
+        },
+        {
+          "startMs": 13860,
+          "endMs": 14110,
+          "classification": "natural_pause",
+          "removed": false
+        },
+        {
+          "startMs": 14600,
+          "endMs": 14890,
+          "classification": "natural_pause",
+          "removed": false
+        },
+        {
+          "startMs": 18430,
+          "endMs": 18800,
+          "classification": "natural_pause",
+          "removed": false
+        },
+        {
+          "startMs": 21730,
+          "endMs": 22180,
+          "classification": "natural_pause",
+          "removed": false
+        },
+        {
+          "startMs": 25420,
+          "endMs": 25730,
+          "classification": "natural_pause",
+          "removed": false
+        },
+        {
+          "startMs": 29440,
+          "endMs": 29890,
+          "classification": "natural_pause",
+          "removed": false
+        },
+        {
+          "startMs": 35200,
+          "endMs": 36020,
+          "classification": "dramatic_pause",
+          "removed": false
+        },
+        {
+          "startMs": 40720,
+          "endMs": 41000,
+          "classification": "natural_pause",
+          "removed": false
+        },
+        {
+          "startMs": 42510,
+          "endMs": 43090,
+          "classification": "natural_pause",
+          "removed": false
+        },
+        {
+          "startMs": 44340,
+          "endMs": 44730,
+          "classification": "natural_pause",
+          "removed": false
+        },
+        {
+          "startMs": 45160,
+          "endMs": 45540,
+          "classification": "natural_pause",
+          "removed": false
+        },
+        {
+          "startMs": 46430,
+          "endMs": 46860,
+          "classification": "natural_pause",
+          "removed": false
+        },
+        {
+          "startMs": 49310,
+          "endMs": 49660,
+          "classification": "natural_pause",
+          "removed": false
+        },
+        {
+          "startMs": 53470,
+          "endMs": 54410,
+          "classification": "dramatic_pause",
+          "removed": false
+        },
+        {
+          "startMs": 55630,
+          "endMs": 55960,
+          "classification": "natural_pause",
+          "removed": false
+        },
+        {
+          "startMs": 58060,
+          "endMs": 58430,
+          "classification": "natural_pause",
+          "removed": false
+        },
+        {
+          "startMs": 64770,
+          "endMs": 65100,
+          "classification": "natural_pause",
+          "removed": false
+        },
+        {
+          "startMs": 67070,
+          "endMs": 67730,
+          "classification": "dramatic_pause",
+          "removed": false
+        },
+        {
+          "startMs": 70400,
+          "endMs": 71270,
+          "classification": "dramatic_pause",
+          "removed": false
+        },
+        {
+          "startMs": 73500,
+          "endMs": 73830,
+          "classification": "natural_pause",
+          "removed": false
+        },
+        {
+          "startMs": 75390,
+          "endMs": 75740,
+          "classification": "natural_pause",
+          "removed": false
+        },
+        {
+          "startMs": 79530,
+          "endMs": 79860,
+          "classification": "natural_pause",
+          "removed": false
+        },
+        {
+          "startMs": 83260,
+          "endMs": 83950,
+          "classification": "dramatic_pause",
+          "removed": false
+        },
+        {
+          "startMs": 89520,
+          "endMs": 89910,
+          "classification": "natural_pause",
+          "removed": false
+        },
+        {
+          "startMs": 90680,
+          "endMs": 91060,
+          "classification": "natural_pause",
+          "removed": false
+        },
+        {
+          "startMs": 92330,
+          "endMs": 93050,
+          "classification": "dramatic_pause",
+          "removed": false
+        },
+        {
+          "startMs": 97620,
+          "endMs": 98060,
+          "classification": "natural_pause",
+          "removed": false
+        },
+        {
+          "startMs": 99840,
+          "endMs": 100500,
+          "classification": "dramatic_pause",
+          "removed": false
+        },
+        {
+          "startMs": 103660,
+          "endMs": 104160,
+          "classification": "natural_pause",
+          "removed": false
+        },
+        {
+          "startMs": 108900,
+          "endMs": 109340,
+          "classification": "natural_pause",
+          "removed": false
+        },
+        {
+          "startMs": 111150,
+          "endMs": 111680,
+          "classification": "natural_pause",
+          "removed": false
+        },
+        {
+          "startMs": 112560,
+          "endMs": 112850,
+          "classification": "natural_pause",
+          "removed": false
+        },
+        {
+          "startMs": 120730,
+          "endMs": 121070,
+          "classification": "natural_pause",
+          "removed": false
+        },
+        {
+          "startMs": 124650,
+          "endMs": 125370,
+          "classification": "dramatic_pause",
+          "removed": false
+        },
+        {
+          "startMs": 130250,
+          "endMs": 130990,
+          "classification": "dramatic_pause",
+          "removed": false
+        },
+        {
+          "startMs": 133010,
+          "endMs": 133410,
+          "classification": "natural_pause",
+          "removed": false
+        },
+        {
+          "startMs": 137230,
+          "endMs": 137970,
+          "classification": "dramatic_pause",
+          "removed": false
+        },
+        {
+          "startMs": 141550,
+          "endMs": 142080,
+          "classification": "natural_pause",
+          "removed": false
+        },
+        {
+          "startMs": 143540,
+          "endMs": 144050,
+          "classification": "natural_pause",
+          "removed": false
+        },
+        {
+          "startMs": 146710,
+          "endMs": 147040,
+          "classification": "natural_pause",
+          "removed": false
+        },
+        {
+          "startMs": 148080,
+          "endMs": 148690,
+          "classification": "natural_pause",
+          "removed": false
+        },
+        {
+          "startMs": 155080,
+          "endMs": 155900,
+          "classification": "dramatic_pause",
+          "removed": false
+        },
+        {
+          "startMs": 158650,
+          "endMs": 159250,
+          "classification": "natural_pause",
+          "removed": false
+        },
+        {
+          "startMs": 162340,
+          "endMs": 162850,
+          "classification": "natural_pause",
+          "removed": false
+        },
+        {
+          "startMs": 165880,
+          "endMs": 166480,
+          "classification": "natural_pause",
+          "removed": false
+        },
+        {
+          "startMs": 168070,
+          "endMs": 168510,
+          "classification": "natural_pause",
+          "removed": false
+        },
+        {
+          "startMs": 172070,
+          "endMs": 172640,
+          "classification": "natural_pause",
+          "removed": false
+        },
+        {
+          "startMs": 174140,
+          "endMs": 174390,
+          "classification": "natural_pause",
+          "removed": false
+        },
+        {
+          "startMs": 174930,
+          "endMs": 175470,
+          "classification": "natural_pause",
+          "removed": false
+        },
+        {
+          "startMs": 176780,
+          "endMs": 177090,
+          "classification": "natural_pause",
+          "removed": false
+        },
+        {
+          "startMs": 178620,
+          "endMs": 179030,
+          "classification": "natural_pause",
+          "removed": false
+        },
+        {
+          "startMs": 181640,
+          "endMs": 182040,
+          "classification": "natural_pause",
+          "removed": false
+        }
+      ],
+      "segments": [
+        {
+          "segmentId": "CH04_SEG001",
+          "text": "The answer was shockingly simple.",
+          "startMs": 80,
+          "endMs": 2320,
+          "linkedSceneIds": [],
+          "words": [
+            {
+              "word": "The",
+              "startMs": 80,
+              "endMs": 240
+            },
+            {
+              "word": "answer",
+              "startMs": 240,
+              "endMs": 720
+            },
+            {
+              "word": "was",
+              "startMs": 720,
+              "endMs": 880
+            },
+            {
+              "word": "shockingly",
+              "startMs": 880,
+              "endMs": 1480
+            },
+            {
+              "word": "simple.",
+              "startMs": 1480,
+              "endMs": 2320
+            }
+          ]
+        },
+        {
+          "segmentId": "CH04_SEG002",
+          "text": "Bill Hwang never walked into one bank and asked for $160 billion.",
+          "startMs": 2320,
+          "endMs": 6720,
+          "linkedSceneIds": [],
+          "words": [
+            {
+              "word": "Bill",
+              "startMs": 2320,
+              "endMs": 2520
+            },
+            {
+              "word": "Hwang",
+              "startMs": 2520,
+              "endMs": 3040
+            },
+            {
+              "word": "never",
+              "startMs": 3040,
+              "endMs": 3280
+            },
+            {
+              "word": "walked",
+              "startMs": 3280,
+              "endMs": 3560
+            },
+            {
+              "word": "into",
+              "startMs": 3560,
+              "endMs": 3880
+            },
+            {
+              "word": "one",
+              "startMs": 3880,
+              "endMs": 4120
+            },
+            {
+              "word": "bank",
+              "startMs": 4120,
+              "endMs": 4320
+            },
+            {
+              "word": "and",
+              "startMs": 4320,
+              "endMs": 4480
+            },
+            {
+              "word": "asked",
+              "startMs": 4480,
+              "endMs": 4720
+            },
+            {
+              "word": "for",
+              "startMs": 4720,
+              "endMs": 4880
+            },
+            {
+              "word": "$160",
+              "startMs": 4880,
+              "endMs": 5640
+            },
+            {
+              "word": "billion.",
+              "startMs": 5640,
+              "endMs": 6720
+            }
+          ]
+        },
+        {
+          "segmentId": "CH04_SEG003",
+          "text": "Any risk officer on Earth would have laughed him out of the lobby.",
+          "startMs": 6720,
+          "endMs": 9720,
+          "linkedSceneIds": [],
+          "words": [
+            {
+              "word": "Any",
+              "startMs": 6720,
+              "endMs": 6920
+            },
+            {
+              "word": "risk",
+              "startMs": 6920,
+              "endMs": 7200
+            },
+            {
+              "word": "officer",
+              "startMs": 7200,
+              "endMs": 7560
+            },
+            {
+              "word": "on",
+              "startMs": 7560,
+              "endMs": 7680
+            },
+            {
+              "word": "Earth",
+              "startMs": 7680,
+              "endMs": 8000
+            },
+            {
+              "word": "would",
+              "startMs": 8000,
+              "endMs": 8120
+            },
+            {
+              "word": "have",
+              "startMs": 8120,
+              "endMs": 8240
+            },
+            {
+              "word": "laughed",
+              "startMs": 8240,
+              "endMs": 8520
+            },
+            {
+              "word": "him",
+              "startMs": 8520,
+              "endMs": 8640
+            },
+            {
+              "word": "out",
+              "startMs": 8640,
+              "endMs": 8760
+            },
+            {
+              "word": "of",
+              "startMs": 8760,
+              "endMs": 8800
+            },
+            {
+              "word": "the",
+              "startMs": 8800,
+              "endMs": 8880
+            },
+            {
+              "word": "lobby.",
+              "startMs": 8880,
+              "endMs": 9720
+            }
+          ]
+        },
+        {
+          "segmentId": "CH04_SEG004",
+          "text": "Instead, he walked into six fierce Wall Street rivals, Credit Suisse, Nomura, Morgan Stanley, Goldman Sachs, UBS, and",
+          "startMs": 9720,
+          "endMs": 17920,
+          "linkedSceneIds": [],
+          "words": [
+            {
+              "word": "Instead,",
+              "startMs": 9720,
+              "endMs": 10360
+            },
+            {
+              "word": "he",
+              "startMs": 10360,
+              "endMs": 10560
+            },
+            {
+              "word": "walked",
+              "startMs": 10560,
+              "endMs": 10800
+            },
+            {
+              "word": "into",
+              "startMs": 10800,
+              "endMs": 11120
+            },
+            {
+              "word": "six",
+              "startMs": 11120,
+              "endMs": 11520
+            },
+            {
+              "word": "fierce",
+              "startMs": 11520,
+              "endMs": 11880
+            },
+            {
+              "word": "Wall",
+              "startMs": 11880,
+              "endMs": 12080
+            },
+            {
+              "word": "Street",
+              "startMs": 12080,
+              "endMs": 12400
+            },
+            {
+              "word": "rivals,",
+              "startMs": 12400,
+              "endMs": 13120
+            },
+            {
+              "word": "Credit",
+              "startMs": 13120,
+              "endMs": 13480
+            },
+            {
+              "word": "Suisse,",
+              "startMs": 13480,
+              "endMs": 14120
+            },
+            {
+              "word": "Nomura,",
+              "startMs": 14120,
+              "endMs": 14920
+            },
+            {
+              "word": "Morgan",
+              "startMs": 14920,
+              "endMs": 15240
+            },
+            {
+              "word": "Stanley,",
+              "startMs": 15240,
+              "endMs": 15880
+            },
+            {
+              "word": "Goldman",
+              "startMs": 15880,
+              "endMs": 16320
+            },
+            {
+              "word": "Sachs,",
+              "startMs": 16320,
+              "endMs": 16880
+            },
+            {
+              "word": "UBS,",
+              "startMs": 16880,
+              "endMs": 17640
+            },
+            {
+              "word": "and",
+              "startMs": 17640,
+              "endMs": 17920
+            }
+          ]
+        },
+        {
+          "segmentId": "CH04_SEG005",
+          "text": "Deutsche Bank, and placed the exact same bet at every single desk.",
+          "startMs": 17920,
+          "endMs": 21680,
+          "linkedSceneIds": [],
+          "words": [
+            {
+              "word": "Deutsche",
+              "startMs": 17920,
+              "endMs": 18240
+            },
+            {
+              "word": "Bank,",
+              "startMs": 18240,
+              "endMs": 18760
+            },
+            {
+              "word": "and",
+              "startMs": 18760,
+              "endMs": 18960
+            },
+            {
+              "word": "placed",
+              "startMs": 18960,
+              "endMs": 19240
+            },
+            {
+              "word": "the",
+              "startMs": 19240,
+              "endMs": 19400
+            },
+            {
+              "word": "exact",
+              "startMs": 19400,
+              "endMs": 19800
+            },
+            {
+              "word": "same",
+              "startMs": 19800,
+              "endMs": 20080
+            },
+            {
+              "word": "bet",
+              "startMs": 20080,
+              "endMs": 20400
+            },
+            {
+              "word": "at",
+              "startMs": 20400,
+              "endMs": 20600
+            },
+            {
+              "word": "every",
+              "startMs": 20600,
+              "endMs": 21080
+            },
+            {
+              "word": "single",
+              "startMs": 21080,
+              "endMs": 21440
+            },
+            {
+              "word": "desk.",
+              "startMs": 21440,
+              "endMs": 21680
+            }
+          ]
+        },
+        {
+          "segmentId": "CH04_SEG006",
+          "text": "Prime brokers guard their client books like nuclear launch codes.",
+          "startMs": 22200,
+          "endMs": 25720,
+          "linkedSceneIds": [],
+          "words": [
+            {
+              "word": "Prime",
+              "startMs": 22200,
+              "endMs": 22480
+            },
+            {
+              "word": "brokers",
+              "startMs": 22480,
+              "endMs": 22960
+            },
+            {
+              "word": "guard",
+              "startMs": 22960,
+              "endMs": 23200
+            },
+            {
+              "word": "their",
+              "startMs": 23200,
+              "endMs": 23360
+            },
+            {
+              "word": "client",
+              "startMs": 23360,
+              "endMs": 23720
+            },
+            {
+              "word": "books",
+              "startMs": 23720,
+              "endMs": 24080
+            },
+            {
+              "word": "like",
+              "startMs": 24080,
+              "endMs": 24320
+            },
+            {
+              "word": "nuclear",
+              "startMs": 24320,
+              "endMs": 24800
+            },
+            {
+              "word": "launch",
+              "startMs": 24800,
+              "endMs": 25120
+            },
+            {
+              "word": "codes.",
+              "startMs": 25120,
+              "endMs": 25720
+            }
+          ]
+        },
+        {
+          "segmentId": "CH04_SEG007",
+          "text": "None of those six giants could legally call a rival and compare notes.",
+          "startMs": 25720,
+          "endMs": 29800,
+          "linkedSceneIds": [],
+          "words": [
+            {
+              "word": "None",
+              "startMs": 25720,
+              "endMs": 25880
+            },
+            {
+              "word": "of",
+              "startMs": 25880,
+              "endMs": 26000
+            },
+            {
+              "word": "those",
+              "startMs": 26000,
+              "endMs": 26240
+            },
+            {
+              "word": "six",
+              "startMs": 26240,
+              "endMs": 26520
+            },
+            {
+              "word": "giants",
+              "startMs": 26520,
+              "endMs": 26920
+            },
+            {
+              "word": "could",
+              "startMs": 26920,
+              "endMs": 27120
+            },
+            {
+              "word": "legally",
+              "startMs": 27120,
+              "endMs": 27640
+            },
+            {
+              "word": "call",
+              "startMs": 27640,
+              "endMs": 27840
+            },
+            {
+              "word": "a",
+              "startMs": 27840,
+              "endMs": 28080
+            },
+            {
+              "word": "rival",
+              "startMs": 28080,
+              "endMs": 28440
+            },
+            {
+              "word": "and",
+              "startMs": 28440,
+              "endMs": 28640
+            },
+            {
+              "word": "compare",
+              "startMs": 28640,
+              "endMs": 29080
+            },
+            {
+              "word": "notes.",
+              "startMs": 29080,
+              "endMs": 29800
+            }
+          ]
+        },
+        {
+          "segmentId": "CH04_SEG008",
+          "text": "And Hwang wasn't spreading that borrowed money safely across hundreds of companies in the broader stock market.",
+          "startMs": 29800,
+          "endMs": 35160,
+          "linkedSceneIds": [],
+          "words": [
+            {
+              "word": "And",
+              "startMs": 29800,
+              "endMs": 30040
+            },
+            {
+              "word": "Hwang",
+              "startMs": 30040,
+              "endMs": 30440
+            },
+            {
+              "word": "wasn't",
+              "startMs": 30440,
+              "endMs": 30720
+            },
+            {
+              "word": "spreading",
+              "startMs": 30720,
+              "endMs": 31120
+            },
+            {
+              "word": "that",
+              "startMs": 31120,
+              "endMs": 31400
+            },
+            {
+              "word": "borrowed",
+              "startMs": 31400,
+              "endMs": 31800
+            },
+            {
+              "word": "money",
+              "startMs": 31800,
+              "endMs": 32120
+            },
+            {
+              "word": "safely",
+              "startMs": 32120,
+              "endMs": 32560
+            },
+            {
+              "word": "across",
+              "startMs": 32560,
+              "endMs": 33040
+            },
+            {
+              "word": "hundreds",
+              "startMs": 33040,
+              "endMs": 33440
+            },
+            {
+              "word": "of",
+              "startMs": 33440,
+              "endMs": 33600
+            },
+            {
+              "word": "companies",
+              "startMs": 33600,
+              "endMs": 34040
+            },
+            {
+              "word": "in",
+              "startMs": 34040,
+              "endMs": 34120
+            },
+            {
+              "word": "the",
+              "startMs": 34120,
+              "endMs": 34280
+            },
+            {
+              "word": "broader",
+              "startMs": 34280,
+              "endMs": 34680
+            },
+            {
+              "word": "stock",
+              "startMs": 34680,
+              "endMs": 34960
+            },
+            {
+              "word": "market.",
+              "startMs": 34960,
+              "endMs": 35160
+            }
+          ]
+        },
+        {
+          "segmentId": "CH04_SEG009",
+          "text": "He concentrated nearly all of his $160 billion firepower into roughly eight stocks.",
+          "startMs": 36080,
+          "endMs": 43080,
+          "linkedSceneIds": [],
+          "words": [
+            {
+              "word": "He",
+              "startMs": 36080,
+              "endMs": 36280
+            },
+            {
+              "word": "concentrated",
+              "startMs": 36280,
+              "endMs": 36960
+            },
+            {
+              "word": "nearly",
+              "startMs": 36960,
+              "endMs": 37520
+            },
+            {
+              "word": "all",
+              "startMs": 37520,
+              "endMs": 37800
+            },
+            {
+              "word": "of",
+              "startMs": 37800,
+              "endMs": 37960
+            },
+            {
+              "word": "his",
+              "startMs": 37960,
+              "endMs": 38120
+            },
+            {
+              "word": "$160",
+              "startMs": 38120,
+              "endMs": 39240
+            },
+            {
+              "word": "billion",
+              "startMs": 39240,
+              "endMs": 40120
+            },
+            {
+              "word": "firepower",
+              "startMs": 40120,
+              "endMs": 41000
+            },
+            {
+              "word": "into",
+              "startMs": 41000,
+              "endMs": 41240
+            },
+            {
+              "word": "roughly",
+              "startMs": 41240,
+              "endMs": 41680
+            },
+            {
+              "word": "eight",
+              "startMs": 41680,
+              "endMs": 42040
+            },
+            {
+              "word": "stocks.",
+              "startMs": 42040,
+              "endMs": 43080
+            }
+          ]
+        },
+        {
+          "segmentId": "CH04_SEG010",
+          "text": "Names like Discovery, Baidu, Tencent Music, Chinese tutoring company GSX TechEdu, and above all, American media giant ViacomCBS.",
+          "startMs": 43080,
+          "endMs": 53240,
+          "linkedSceneIds": [],
+          "words": [
+            {
+              "word": "Names",
+              "startMs": 43080,
+              "endMs": 43440
+            },
+            {
+              "word": "like",
+              "startMs": 43440,
+              "endMs": 43760
+            },
+            {
+              "word": "Discovery,",
+              "startMs": 43760,
+              "endMs": 44680
+            },
+            {
+              "word": "Baidu,",
+              "startMs": 44680,
+              "endMs": 45520
+            },
+            {
+              "word": "Tencent",
+              "startMs": 45520,
+              "endMs": 46080
+            },
+            {
+              "word": "Music,",
+              "startMs": 46080,
+              "endMs": 46840
+            },
+            {
+              "word": "Chinese",
+              "startMs": 46840,
+              "endMs": 47280
+            },
+            {
+              "word": "tutoring",
+              "startMs": 47280,
+              "endMs": 47720
+            },
+            {
+              "word": "company",
+              "startMs": 47720,
+              "endMs": 48160
+            },
+            {
+              "word": "GSX",
+              "startMs": 48160,
+              "endMs": 48720
+            },
+            {
+              "word": "TechEdu,",
+              "startMs": 48720,
+              "endMs": 49640
+            },
+            {
+              "word": "and",
+              "startMs": 49640,
+              "endMs": 50000
+            },
+            {
+              "word": "above",
+              "startMs": 50000,
+              "endMs": 50400
+            },
+            {
+              "word": "all,",
+              "startMs": 50400,
+              "endMs": 50800
+            },
+            {
+              "word": "American",
+              "startMs": 50800,
+              "endMs": 51400
+            },
+            {
+              "word": "media",
+              "startMs": 51400,
+              "endMs": 51760
+            },
+            {
+              "word": "giant",
+              "startMs": 51760,
+              "endMs": 52120
+            },
+            {
+              "word": "ViacomCBS.",
+              "startMs": 52120,
+              "endMs": 53240
+            }
+          ]
+        },
+        {
+          "segmentId": "CH04_SEG011",
+          "text": "Piece by hidden piece across those six rival swap desks, one unregistered trader quietly accumulated control of more",
+          "startMs": 54440,
+          "endMs": 62200,
+          "linkedSceneIds": [],
+          "words": [
+            {
+              "word": "Piece",
+              "startMs": 54440,
+              "endMs": 54800
+            },
+            {
+              "word": "by",
+              "startMs": 54800,
+              "endMs": 55000
+            },
+            {
+              "word": "hidden",
+              "startMs": 55000,
+              "endMs": 55360
+            },
+            {
+              "word": "piece",
+              "startMs": 55360,
+              "endMs": 55960
+            },
+            {
+              "word": "across",
+              "startMs": 55960,
+              "endMs": 56360
+            },
+            {
+              "word": "those",
+              "startMs": 56360,
+              "endMs": 56640
+            },
+            {
+              "word": "six",
+              "startMs": 56640,
+              "endMs": 57040
+            },
+            {
+              "word": "rival",
+              "startMs": 57040,
+              "endMs": 57400
+            },
+            {
+              "word": "swap",
+              "startMs": 57400,
+              "endMs": 57720
+            },
+            {
+              "word": "desks,",
+              "startMs": 57720,
+              "endMs": 58560
+            },
+            {
+              "word": "one",
+              "startMs": 58560,
+              "endMs": 59040
+            },
+            {
+              "word": "unregistered",
+              "startMs": 59040,
+              "endMs": 59720
+            },
+            {
+              "word": "trader",
+              "startMs": 59720,
+              "endMs": 60240
+            },
+            {
+              "word": "quietly",
+              "startMs": 60240,
+              "endMs": 60720
+            },
+            {
+              "word": "accumulated",
+              "startMs": 60720,
+              "endMs": 61400
+            },
+            {
+              "word": "control",
+              "startMs": 61400,
+              "endMs": 61880
+            },
+            {
+              "word": "of",
+              "startMs": 61880,
+              "endMs": 62040
+            },
+            {
+              "word": "more",
+              "startMs": 62040,
+              "endMs": 62200
+            }
+          ]
+        },
+        {
+          "segmentId": "CH04_SEG012",
+          "text": "than 50% of ViacomCBS's entire publicly traded stock.",
+          "startMs": 62200,
+          "endMs": 66960,
+          "linkedSceneIds": [],
+          "words": [
+            {
+              "word": "than",
+              "startMs": 62200,
+              "endMs": 62520
+            },
+            {
+              "word": "50%",
+              "startMs": 62520,
+              "endMs": 63400
+            },
+            {
+              "word": "of",
+              "startMs": 63400,
+              "endMs": 63480
+            },
+            {
+              "word": "ViacomCBS's",
+              "startMs": 63480,
+              "endMs": 65120
+            },
+            {
+              "word": "entire",
+              "startMs": 65120,
+              "endMs": 65800
+            },
+            {
+              "word": "publicly",
+              "startMs": 65800,
+              "endMs": 66360
+            },
+            {
+              "word": "traded",
+              "startMs": 66360,
+              "endMs": 66760
+            },
+            {
+              "word": "stock.",
+              "startMs": 66760,
+              "endMs": 66960
+            }
+          ]
+        },
+        {
+          "segmentId": "CH04_SEG013",
+          "text": "Here's why that prime broker blindfold was so lethal.",
+          "startMs": 67760,
+          "endMs": 71240,
+          "linkedSceneIds": [],
+          "words": [
+            {
+              "word": "Here's",
+              "startMs": 67760,
+              "endMs": 68080
+            },
+            {
+              "word": "why",
+              "startMs": 68080,
+              "endMs": 68280
+            },
+            {
+              "word": "that",
+              "startMs": 68280,
+              "endMs": 68480
+            },
+            {
+              "word": "prime",
+              "startMs": 68480,
+              "endMs": 68760
+            },
+            {
+              "word": "broker",
+              "startMs": 68760,
+              "endMs": 69080
+            },
+            {
+              "word": "blindfold",
+              "startMs": 69080,
+              "endMs": 69680
+            },
+            {
+              "word": "was",
+              "startMs": 69680,
+              "endMs": 69800
+            },
+            {
+              "word": "so",
+              "startMs": 69800,
+              "endMs": 70040
+            },
+            {
+              "word": "lethal.",
+              "startMs": 70040,
+              "endMs": 71240
+            }
+          ]
+        },
+        {
+          "segmentId": "CH04_SEG014",
+          "text": "Inside Credit Suisse's risk department or on Nomura's trading floor, their individual slice of ViacomCBS looked completely manageable.",
+          "startMs": 71240,
+          "endMs": 79480,
+          "linkedSceneIds": [],
+          "words": [
+            {
+              "word": "Inside",
+              "startMs": 71240,
+              "endMs": 71760
+            },
+            {
+              "word": "Credit",
+              "startMs": 71760,
+              "endMs": 72080
+            },
+            {
+              "word": "Suisse's",
+              "startMs": 72080,
+              "endMs": 72560
+            },
+            {
+              "word": "risk",
+              "startMs": 72560,
+              "endMs": 72920
+            },
+            {
+              "word": "department",
+              "startMs": 72920,
+              "endMs": 73760
+            },
+            {
+              "word": "or",
+              "startMs": 73760,
+              "endMs": 73960
+            },
+            {
+              "word": "on",
+              "startMs": 73960,
+              "endMs": 74080
+            },
+            {
+              "word": "Nomura's",
+              "startMs": 74080,
+              "endMs": 74720
+            },
+            {
+              "word": "trading",
+              "startMs": 74720,
+              "endMs": 75120
+            },
+            {
+              "word": "floor,",
+              "startMs": 75120,
+              "endMs": 75720
+            },
+            {
+              "word": "their",
+              "startMs": 75720,
+              "endMs": 76040
+            },
+            {
+              "word": "individual",
+              "startMs": 76040,
+              "endMs": 76600
+            },
+            {
+              "word": "slice",
+              "startMs": 76600,
+              "endMs": 76960
+            },
+            {
+              "word": "of",
+              "startMs": 76960,
+              "endMs": 77040
+            },
+            {
+              "word": "ViacomCBS",
+              "startMs": 77040,
+              "endMs": 78160
+            },
+            {
+              "word": "looked",
+              "startMs": 78160,
+              "endMs": 78520
+            },
+            {
+              "word": "completely",
+              "startMs": 78520,
+              "endMs": 79080
+            },
+            {
+              "word": "manageable.",
+              "startMs": 79080,
+              "endMs": 79480
+            }
+          ]
+        },
+        {
+          "segmentId": "CH04_SEG015",
+          "text": "A modest routine stake held by a lucrative private client.",
+          "startMs": 79860,
+          "endMs": 83940,
+          "linkedSceneIds": [],
+          "words": [
+            {
+              "word": "A",
+              "startMs": 79860,
+              "endMs": 80060
+            },
+            {
+              "word": "modest",
+              "startMs": 80060,
+              "endMs": 80620
+            },
+            {
+              "word": "routine",
+              "startMs": 80620,
+              "endMs": 81140
+            },
+            {
+              "word": "stake",
+              "startMs": 81140,
+              "endMs": 81500
+            },
+            {
+              "word": "held",
+              "startMs": 81500,
+              "endMs": 81780
+            },
+            {
+              "word": "by",
+              "startMs": 81780,
+              "endMs": 81820
+            },
+            {
+              "word": "a",
+              "startMs": 81820,
+              "endMs": 82060
+            },
+            {
+              "word": "lucrative",
+              "startMs": 82060,
+              "endMs": 82540
+            },
+            {
+              "word": "private",
+              "startMs": 82540,
+              "endMs": 82860
+            },
+            {
+              "word": "client.",
+              "startMs": 82860,
+              "endMs": 83940
+            }
+          ]
+        },
+        {
+          "segmentId": "CH04_SEG016",
+          "text": "Not a single risk committee could see that five competitors down the street were holding the exact same",
+          "startMs": 83940,
+          "endMs": 89180,
+          "linkedSceneIds": [],
+          "words": [
+            {
+              "word": "Not",
+              "startMs": 83940,
+              "endMs": 84140
+            },
+            {
+              "word": "a",
+              "startMs": 84140,
+              "endMs": 84340
+            },
+            {
+              "word": "single",
+              "startMs": 84340,
+              "endMs": 84660
+            },
+            {
+              "word": "risk",
+              "startMs": 84660,
+              "endMs": 84980
+            },
+            {
+              "word": "committee",
+              "startMs": 84980,
+              "endMs": 85340
+            },
+            {
+              "word": "could",
+              "startMs": 85340,
+              "endMs": 85620
+            },
+            {
+              "word": "see",
+              "startMs": 85620,
+              "endMs": 85860
+            },
+            {
+              "word": "that",
+              "startMs": 85860,
+              "endMs": 86140
+            },
+            {
+              "word": "five",
+              "startMs": 86140,
+              "endMs": 86420
+            },
+            {
+              "word": "competitors",
+              "startMs": 86420,
+              "endMs": 87020
+            },
+            {
+              "word": "down",
+              "startMs": 87020,
+              "endMs": 87220
+            },
+            {
+              "word": "the",
+              "startMs": 87220,
+              "endMs": 87300
+            },
+            {
+              "word": "street",
+              "startMs": 87300,
+              "endMs": 87660
+            },
+            {
+              "word": "were",
+              "startMs": 87660,
+              "endMs": 87820
+            },
+            {
+              "word": "holding",
+              "startMs": 87820,
+              "endMs": 88220
+            },
+            {
+              "word": "the",
+              "startMs": 88220,
+              "endMs": 88340
+            },
+            {
+              "word": "exact",
+              "startMs": 88340,
+              "endMs": 88860
+            },
+            {
+              "word": "same",
+              "startMs": 88860,
+              "endMs": 89180
+            }
+          ]
+        },
+        {
+          "segmentId": "CH04_SEG017",
+          "text": "stock as collateral for the exact same man.",
+          "startMs": 89180,
+          "endMs": 92140,
+          "linkedSceneIds": [],
+          "words": [
+            {
+              "word": "stock",
+              "startMs": 89180,
+              "endMs": 89860
+            },
+            {
+              "word": "as",
+              "startMs": 89860,
+              "endMs": 90100
+            },
+            {
+              "word": "collateral",
+              "startMs": 90100,
+              "endMs": 91020
+            },
+            {
+              "word": "for",
+              "startMs": 91020,
+              "endMs": 91140
+            },
+            {
+              "word": "the",
+              "startMs": 91140,
+              "endMs": 91300
+            },
+            {
+              "word": "exact",
+              "startMs": 91300,
+              "endMs": 91780
+            },
+            {
+              "word": "same",
+              "startMs": 91780,
+              "endMs": 92100
+            },
+            {
+              "word": "man.",
+              "startMs": 92100,
+              "endMs": 92140
+            }
+          ]
+        },
+        {
+          "segmentId": "CH04_SEG018",
+          "text": "Six blindfolded giants were all leaning against the exact same fragile wall, each convinced it was standing alone.",
+          "startMs": 93100,
+          "endMs": 100620,
+          "linkedSceneIds": [],
+          "words": [
+            {
+              "word": "Six",
+              "startMs": 93100,
+              "endMs": 93420
+            },
+            {
+              "word": "blindfolded",
+              "startMs": 93420,
+              "endMs": 94180
+            },
+            {
+              "word": "giants",
+              "startMs": 94180,
+              "endMs": 94580
+            },
+            {
+              "word": "were",
+              "startMs": 94580,
+              "endMs": 94780
+            },
+            {
+              "word": "all",
+              "startMs": 94780,
+              "endMs": 94980
+            },
+            {
+              "word": "leaning",
+              "startMs": 94980,
+              "endMs": 95340
+            },
+            {
+              "word": "against",
+              "startMs": 95340,
+              "endMs": 95620
+            },
+            {
+              "word": "the",
+              "startMs": 95620,
+              "endMs": 95820
+            },
+            {
+              "word": "exact",
+              "startMs": 95820,
+              "endMs": 96340
+            },
+            {
+              "word": "same",
+              "startMs": 96340,
+              "endMs": 96780
+            },
+            {
+              "word": "fragile",
+              "startMs": 96780,
+              "endMs": 97300
+            },
+            {
+              "word": "wall,",
+              "startMs": 97300,
+              "endMs": 98060
+            },
+            {
+              "word": "each",
+              "startMs": 98060,
+              "endMs": 98340
+            },
+            {
+              "word": "convinced",
+              "startMs": 98340,
+              "endMs": 98940
+            },
+            {
+              "word": "it",
+              "startMs": 98940,
+              "endMs": 99100
+            },
+            {
+              "word": "was",
+              "startMs": 99100,
+              "endMs": 99220
+            },
+            {
+              "word": "standing",
+              "startMs": 99220,
+              "endMs": 99580
+            },
+            {
+              "word": "alone.",
+              "startMs": 99580,
+              "endMs": 100620
+            }
+          ]
+        },
+        {
+          "segmentId": "CH04_SEG019",
+          "text": "Worse still, splitting the bet didn't just hide the danger.",
+          "startMs": 100620,
+          "endMs": 103500,
+          "linkedSceneIds": [],
+          "words": [
+            {
+              "word": "Worse",
+              "startMs": 100620,
+              "endMs": 100860
+            },
+            {
+              "word": "still,",
+              "startMs": 100860,
+              "endMs": 101380
+            },
+            {
+              "word": "splitting",
+              "startMs": 101380,
+              "endMs": 101860
+            },
+            {
+              "word": "the",
+              "startMs": 101860,
+              "endMs": 102020
+            },
+            {
+              "word": "bet",
+              "startMs": 102020,
+              "endMs": 102300
+            },
+            {
+              "word": "didn't",
+              "startMs": 102300,
+              "endMs": 102540
+            },
+            {
+              "word": "just",
+              "startMs": 102540,
+              "endMs": 102860
+            },
+            {
+              "word": "hide",
+              "startMs": 102860,
+              "endMs": 103140
+            },
+            {
+              "word": "the",
+              "startMs": 103140,
+              "endMs": 103300
+            },
+            {
+              "word": "danger.",
+              "startMs": 103300,
+              "endMs": 103500
+            }
+          ]
+        },
+        {
+          "segmentId": "CH04_SEG020",
+          "text": "It turned Bill Hwang's portfolio into a self-feeding financial mirage.",
+          "startMs": 104140,
+          "endMs": 109340,
+          "linkedSceneIds": [],
+          "words": [
+            {
+              "word": "It",
+              "startMs": 104140,
+              "endMs": 104300
+            },
+            {
+              "word": "turned",
+              "startMs": 104300,
+              "endMs": 104620
+            },
+            {
+              "word": "Bill",
+              "startMs": 104620,
+              "endMs": 104820
+            },
+            {
+              "word": "Hwang's",
+              "startMs": 104820,
+              "endMs": 105260
+            },
+            {
+              "word": "portfolio",
+              "startMs": 105260,
+              "endMs": 106100
+            },
+            {
+              "word": "into",
+              "startMs": 106100,
+              "endMs": 106340
+            },
+            {
+              "word": "a",
+              "startMs": 106340,
+              "endMs": 106660
+            },
+            {
+              "word": "self-feeding",
+              "startMs": 106660,
+              "endMs": 107620
+            },
+            {
+              "word": "financial",
+              "startMs": 107620,
+              "endMs": 108260
+            },
+            {
+              "word": "mirage.",
+              "startMs": 108260,
+              "endMs": 109340
+            }
+          ]
+        },
+        {
+          "segmentId": "CH04_SEG021",
+          "text": "Watch how the loop actually worked.",
+          "startMs": 109340,
+          "endMs": 111780,
+          "linkedSceneIds": [],
+          "words": [
+            {
+              "word": "Watch",
+              "startMs": 109340,
+              "endMs": 109580
+            },
+            {
+              "word": "how",
+              "startMs": 109580,
+              "endMs": 109700
+            },
+            {
+              "word": "the",
+              "startMs": 109700,
+              "endMs": 109900
+            },
+            {
+              "word": "loop",
+              "startMs": 109900,
+              "endMs": 110220
+            },
+            {
+              "word": "actually",
+              "startMs": 110220,
+              "endMs": 110780
+            },
+            {
+              "word": "worked.",
+              "startMs": 110780,
+              "endMs": 111780
+            }
+          ]
+        },
+        {
+          "segmentId": "CH04_SEG022",
+          "text": "Day after day, Hwang's six prime brokers bought massive blocks of ViacomCBS and Discovery on the open market",
+          "startMs": 111780,
+          "endMs": 119180,
+          "linkedSceneIds": [],
+          "words": [
+            {
+              "word": "Day",
+              "startMs": 111780,
+              "endMs": 112020
+            },
+            {
+              "word": "after",
+              "startMs": 112020,
+              "endMs": 112380
+            },
+            {
+              "word": "day,",
+              "startMs": 112380,
+              "endMs": 112700
+            },
+            {
+              "word": "Hwang's",
+              "startMs": 112700,
+              "endMs": 113340
+            },
+            {
+              "word": "six",
+              "startMs": 113340,
+              "endMs": 113740
+            },
+            {
+              "word": "prime",
+              "startMs": 113740,
+              "endMs": 114060
+            },
+            {
+              "word": "brokers",
+              "startMs": 114060,
+              "endMs": 114540
+            },
+            {
+              "word": "bought",
+              "startMs": 114540,
+              "endMs": 115060
+            },
+            {
+              "word": "massive",
+              "startMs": 115060,
+              "endMs": 115500
+            },
+            {
+              "word": "blocks",
+              "startMs": 115500,
+              "endMs": 115860
+            },
+            {
+              "word": "of",
+              "startMs": 115860,
+              "endMs": 115900
+            },
+            {
+              "word": "ViacomCBS",
+              "startMs": 115900,
+              "endMs": 117180
+            },
+            {
+              "word": "and",
+              "startMs": 117180,
+              "endMs": 117460
+            },
+            {
+              "word": "Discovery",
+              "startMs": 117460,
+              "endMs": 118180
+            },
+            {
+              "word": "on",
+              "startMs": 118180,
+              "endMs": 118300
+            },
+            {
+              "word": "the",
+              "startMs": 118300,
+              "endMs": 118500
+            },
+            {
+              "word": "open",
+              "startMs": 118500,
+              "endMs": 118820
+            },
+            {
+              "word": "market",
+              "startMs": 118820,
+              "endMs": 119180
+            }
+          ]
+        },
+        {
+          "segmentId": "CH04_SEG023",
+          "text": "to hedge his swap contracts.",
+          "startMs": 119180,
+          "endMs": 120580,
+          "linkedSceneIds": [],
+          "words": [
+            {
+              "word": "to",
+              "startMs": 119180,
+              "endMs": 119340
+            },
+            {
+              "word": "hedge",
+              "startMs": 119340,
+              "endMs": 119700
+            },
+            {
+              "word": "his",
+              "startMs": 119700,
+              "endMs": 119860
+            },
+            {
+              "word": "swap",
+              "startMs": 119860,
+              "endMs": 120220
+            },
+            {
+              "word": "contracts.",
+              "startMs": 120220,
+              "endMs": 120580
+            }
+          ]
+        },
+        {
+          "segmentId": "CH04_SEG024",
+          "text": "That relentless wall of buying pushed the share prices straight upward.",
+          "startMs": 121380,
+          "endMs": 125340,
+          "linkedSceneIds": [],
+          "words": [
+            {
+              "word": "That",
+              "startMs": 121380,
+              "endMs": 121580
+            },
+            {
+              "word": "relentless",
+              "startMs": 121580,
+              "endMs": 122100
+            },
+            {
+              "word": "wall",
+              "startMs": 122100,
+              "endMs": 122340
+            },
+            {
+              "word": "of",
+              "startMs": 122340,
+              "endMs": 122460
+            },
+            {
+              "word": "buying",
+              "startMs": 122460,
+              "endMs": 122860
+            },
+            {
+              "word": "pushed",
+              "startMs": 122860,
+              "endMs": 123140
+            },
+            {
+              "word": "the",
+              "startMs": 123140,
+              "endMs": 123260
+            },
+            {
+              "word": "share",
+              "startMs": 123260,
+              "endMs": 123540
+            },
+            {
+              "word": "prices",
+              "startMs": 123540,
+              "endMs": 123940
+            },
+            {
+              "word": "straight",
+              "startMs": 123940,
+              "endMs": 124340
+            },
+            {
+              "word": "upward.",
+              "startMs": 124340,
+              "endMs": 125340
+            }
+          ]
+        },
+        {
+          "segmentId": "CH04_SEG025",
+          "text": "Higher stock prices instantly inflated the value of Archegos's existing holdings on paper.",
+          "startMs": 125340,
+          "endMs": 130140,
+          "linkedSceneIds": [],
+          "words": [
+            {
+              "word": "Higher",
+              "startMs": 125340,
+              "endMs": 125660
+            },
+            {
+              "word": "stock",
+              "startMs": 125660,
+              "endMs": 125980
+            },
+            {
+              "word": "prices",
+              "startMs": 125980,
+              "endMs": 126460
+            },
+            {
+              "word": "instantly",
+              "startMs": 126460,
+              "endMs": 127020
+            },
+            {
+              "word": "inflated",
+              "startMs": 127020,
+              "endMs": 127580
+            },
+            {
+              "word": "the",
+              "startMs": 127580,
+              "endMs": 127740
+            },
+            {
+              "word": "value",
+              "startMs": 127740,
+              "endMs": 128060
+            },
+            {
+              "word": "of",
+              "startMs": 128060,
+              "endMs": 128180
+            },
+            {
+              "word": "Archegos's",
+              "startMs": 128180,
+              "endMs": 128860
+            },
+            {
+              "word": "existing",
+              "startMs": 128860,
+              "endMs": 129380
+            },
+            {
+              "word": "holdings",
+              "startMs": 129380,
+              "endMs": 129820
+            },
+            {
+              "word": "on",
+              "startMs": 129820,
+              "endMs": 129980
+            },
+            {
+              "word": "paper.",
+              "startMs": 129980,
+              "endMs": 130140
+            }
+          ]
+        },
+        {
+          "segmentId": "CH04_SEG026",
+          "text": "Seeing bigger paper equity on their screens, the bank's automated risk models unlocked billions more in fresh credit.",
+          "startMs": 130940,
+          "endMs": 137780,
+          "linkedSceneIds": [],
+          "words": [
+            {
+              "word": "Seeing",
+              "startMs": 130940,
+              "endMs": 131220
+            },
+            {
+              "word": "bigger",
+              "startMs": 131220,
+              "endMs": 131580
+            },
+            {
+              "word": "paper",
+              "startMs": 131580,
+              "endMs": 131860
+            },
+            {
+              "word": "equity",
+              "startMs": 131860,
+              "endMs": 132260
+            },
+            {
+              "word": "on",
+              "startMs": 132260,
+              "endMs": 132340
+            },
+            {
+              "word": "their",
+              "startMs": 132340,
+              "endMs": 132540
+            },
+            {
+              "word": "screens,",
+              "startMs": 132540,
+              "endMs": 133340
+            },
+            {
+              "word": "the",
+              "startMs": 133340,
+              "endMs": 133500
+            },
+            {
+              "word": "bank's",
+              "startMs": 133500,
+              "endMs": 133820
+            },
+            {
+              "word": "automated",
+              "startMs": 133820,
+              "endMs": 134260
+            },
+            {
+              "word": "risk",
+              "startMs": 134260,
+              "endMs": 134540
+            },
+            {
+              "word": "models",
+              "startMs": 134540,
+              "endMs": 134940
+            },
+            {
+              "word": "unlocked",
+              "startMs": 134940,
+              "endMs": 135660
+            },
+            {
+              "word": "billions",
+              "startMs": 135660,
+              "endMs": 136300
+            },
+            {
+              "word": "more",
+              "startMs": 136300,
+              "endMs": 136540
+            },
+            {
+              "word": "in",
+              "startMs": 136540,
+              "endMs": 136700
+            },
+            {
+              "word": "fresh",
+              "startMs": 136700,
+              "endMs": 137020
+            },
+            {
+              "word": "credit.",
+              "startMs": 137020,
+              "endMs": 137780
+            }
+          ]
+        },
+        {
+          "segmentId": "CH04_SEG027",
+          "text": "Hwang took that newly borrowed cash and bought even more of the exact same shares, shoving prices even",
+          "startMs": 137780,
+          "endMs": 143300,
+          "linkedSceneIds": [],
+          "words": [
+            {
+              "word": "Hwang",
+              "startMs": 137780,
+              "endMs": 138220
+            },
+            {
+              "word": "took",
+              "startMs": 138220,
+              "endMs": 138420
+            },
+            {
+              "word": "that",
+              "startMs": 138420,
+              "endMs": 138540
+            },
+            {
+              "word": "newly",
+              "startMs": 138540,
+              "endMs": 138940
+            },
+            {
+              "word": "borrowed",
+              "startMs": 138940,
+              "endMs": 139340
+            },
+            {
+              "word": "cash",
+              "startMs": 139340,
+              "endMs": 139580
+            },
+            {
+              "word": "and",
+              "startMs": 139580,
+              "endMs": 139700
+            },
+            {
+              "word": "bought",
+              "startMs": 139700,
+              "endMs": 139940
+            },
+            {
+              "word": "even",
+              "startMs": 139940,
+              "endMs": 140180
+            },
+            {
+              "word": "more",
+              "startMs": 140180,
+              "endMs": 140340
+            },
+            {
+              "word": "of",
+              "startMs": 140340,
+              "endMs": 140460
+            },
+            {
+              "word": "the",
+              "startMs": 140460,
+              "endMs": 140580
+            },
+            {
+              "word": "exact",
+              "startMs": 140580,
+              "endMs": 140940
+            },
+            {
+              "word": "same",
+              "startMs": 140940,
+              "endMs": 141180
+            },
+            {
+              "word": "shares,",
+              "startMs": 141180,
+              "endMs": 142060
+            },
+            {
+              "word": "shoving",
+              "startMs": 142060,
+              "endMs": 142500
+            },
+            {
+              "word": "prices",
+              "startMs": 142500,
+              "endMs": 142980
+            },
+            {
+              "word": "even",
+              "startMs": 142980,
+              "endMs": 143300
+            }
+          ]
+        },
+        {
+          "segmentId": "CH04_SEG028",
+          "text": "higher.",
+          "startMs": 143300,
+          "endMs": 143500,
+          "linkedSceneIds": [],
+          "words": [
+            {
+              "word": "higher.",
+              "startMs": 143300,
+              "endMs": 143500
+            }
+          ]
+        },
+        {
+          "segmentId": "CH04_SEG029",
+          "text": "Economists have a name for this kind of feedback loop, reflexivity, when the sheer force of your own",
+          "startMs": 144060,
+          "endMs": 150380,
+          "linkedSceneIds": [],
+          "words": [
+            {
+              "word": "Economists",
+              "startMs": 144060,
+              "endMs": 144820
+            },
+            {
+              "word": "have",
+              "startMs": 144820,
+              "endMs": 144980
+            },
+            {
+              "word": "a",
+              "startMs": 144980,
+              "endMs": 145180
+            },
+            {
+              "word": "name",
+              "startMs": 145180,
+              "endMs": 145460
+            },
+            {
+              "word": "for",
+              "startMs": 145460,
+              "endMs": 145580
+            },
+            {
+              "word": "this",
+              "startMs": 145580,
+              "endMs": 145780
+            },
+            {
+              "word": "kind",
+              "startMs": 145780,
+              "endMs": 145940
+            },
+            {
+              "word": "of",
+              "startMs": 145940,
+              "endMs": 146060
+            },
+            {
+              "word": "feedback",
+              "startMs": 146060,
+              "endMs": 146500
+            },
+            {
+              "word": "loop,",
+              "startMs": 146500,
+              "endMs": 147180
+            },
+            {
+              "word": "reflexivity,",
+              "startMs": 147180,
+              "endMs": 148540
+            },
+            {
+              "word": "when",
+              "startMs": 148540,
+              "endMs": 148780
+            },
+            {
+              "word": "the",
+              "startMs": 148780,
+              "endMs": 148900
+            },
+            {
+              "word": "sheer",
+              "startMs": 148900,
+              "endMs": 149340
+            },
+            {
+              "word": "force",
+              "startMs": 149340,
+              "endMs": 149740
+            },
+            {
+              "word": "of",
+              "startMs": 149740,
+              "endMs": 149820
+            },
+            {
+              "word": "your",
+              "startMs": 149820,
+              "endMs": 150060
+            },
+            {
+              "word": "own",
+              "startMs": 150060,
+              "endMs": 150380
+            }
+          ]
+        },
+        {
+          "segmentId": "CH04_SEG030",
+          "text": "buying manufactures the very rally that convinces lenders to hand you more debt.",
+          "startMs": 150380,
+          "endMs": 155100,
+          "linkedSceneIds": [],
+          "words": [
+            {
+              "word": "buying",
+              "startMs": 150380,
+              "endMs": 151020
+            },
+            {
+              "word": "manufactures",
+              "startMs": 151020,
+              "endMs": 151780
+            },
+            {
+              "word": "the",
+              "startMs": 151780,
+              "endMs": 152060
+            },
+            {
+              "word": "very",
+              "startMs": 152060,
+              "endMs": 152540
+            },
+            {
+              "word": "rally",
+              "startMs": 152540,
+              "endMs": 153020
+            },
+            {
+              "word": "that",
+              "startMs": 153020,
+              "endMs": 153220
+            },
+            {
+              "word": "convinces",
+              "startMs": 153220,
+              "endMs": 153780
+            },
+            {
+              "word": "lenders",
+              "startMs": 153780,
+              "endMs": 154220
+            },
+            {
+              "word": "to",
+              "startMs": 154220,
+              "endMs": 154380
+            },
+            {
+              "word": "hand",
+              "startMs": 154380,
+              "endMs": 154580
+            },
+            {
+              "word": "you",
+              "startMs": 154580,
+              "endMs": 154740
+            },
+            {
+              "word": "more",
+              "startMs": 154740,
+              "endMs": 154860
+            },
+            {
+              "word": "debt.",
+              "startMs": 154860,
+              "endMs": 155100
+            }
+          ]
+        },
+        {
+          "segmentId": "CH04_SEG031",
+          "text": "Bill Hwang wasn't just riding a lucky bull market.",
+          "startMs": 155900,
+          "endMs": 159220,
+          "linkedSceneIds": [],
+          "words": [
+            {
+              "word": "Bill",
+              "startMs": 155900,
+              "endMs": 156060
+            },
+            {
+              "word": "Hwang",
+              "startMs": 156060,
+              "endMs": 156580
+            },
+            {
+              "word": "wasn't",
+              "startMs": 156580,
+              "endMs": 156860
+            },
+            {
+              "word": "just",
+              "startMs": 156860,
+              "endMs": 157180
+            },
+            {
+              "word": "riding",
+              "startMs": 157180,
+              "endMs": 157620
+            },
+            {
+              "word": "a",
+              "startMs": 157620,
+              "endMs": 157820
+            },
+            {
+              "word": "lucky",
+              "startMs": 157820,
+              "endMs": 158140
+            },
+            {
+              "word": "bull",
+              "startMs": 158140,
+              "endMs": 158420
+            },
+            {
+              "word": "market.",
+              "startMs": 158420,
+              "endMs": 159220
+            }
+          ]
+        },
+        {
+          "segmentId": "CH04_SEG032",
+          "text": "His borrowed billions were inflating his own collateral, and six rival banks kept lending against the illusion.",
+          "startMs": 159220,
+          "endMs": 165780,
+          "linkedSceneIds": [],
+          "words": [
+            {
+              "word": "His",
+              "startMs": 159220,
+              "endMs": 159460
+            },
+            {
+              "word": "borrowed",
+              "startMs": 159460,
+              "endMs": 159900
+            },
+            {
+              "word": "billions",
+              "startMs": 159900,
+              "endMs": 160460
+            },
+            {
+              "word": "were",
+              "startMs": 160460,
+              "endMs": 160860
+            },
+            {
+              "word": "inflating",
+              "startMs": 160860,
+              "endMs": 161500
+            },
+            {
+              "word": "his",
+              "startMs": 161500,
+              "endMs": 161660
+            },
+            {
+              "word": "own",
+              "startMs": 161660,
+              "endMs": 161860
+            },
+            {
+              "word": "collateral,",
+              "startMs": 161860,
+              "endMs": 162780
+            },
+            {
+              "word": "and",
+              "startMs": 162780,
+              "endMs": 163180
+            },
+            {
+              "word": "six",
+              "startMs": 163180,
+              "endMs": 163540
+            },
+            {
+              "word": "rival",
+              "startMs": 163540,
+              "endMs": 163940
+            },
+            {
+              "word": "banks",
+              "startMs": 163940,
+              "endMs": 164380
+            },
+            {
+              "word": "kept",
+              "startMs": 164380,
+              "endMs": 164740
+            },
+            {
+              "word": "lending",
+              "startMs": 164740,
+              "endMs": 165140
+            },
+            {
+              "word": "against",
+              "startMs": 165140,
+              "endMs": 165380
+            },
+            {
+              "word": "the",
+              "startMs": 165380,
+              "endMs": 165500
+            },
+            {
+              "word": "illusion.",
+              "startMs": 165500,
+              "endMs": 165780
+            }
+          ]
+        },
+        {
+          "segmentId": "CH04_SEG033",
+          "text": "By late March 2021, his paper equity topped $36 billion, and the machine looked completely unstoppable.",
+          "startMs": 166480,
+          "endMs": 175480,
+          "linkedSceneIds": [],
+          "words": [
+            {
+              "word": "By",
+              "startMs": 166480,
+              "endMs": 166640
+            },
+            {
+              "word": "late",
+              "startMs": 166640,
+              "endMs": 166920
+            },
+            {
+              "word": "March",
+              "startMs": 166920,
+              "endMs": 167280
+            },
+            {
+              "word": "2021,",
+              "startMs": 167280,
+              "endMs": 168440
+            },
+            {
+              "word": "his",
+              "startMs": 168440,
+              "endMs": 168680
+            },
+            {
+              "word": "paper",
+              "startMs": 168680,
+              "endMs": 169000
+            },
+            {
+              "word": "equity",
+              "startMs": 169000,
+              "endMs": 169400
+            },
+            {
+              "word": "topped",
+              "startMs": 169400,
+              "endMs": 169800
+            },
+            {
+              "word": "$36",
+              "startMs": 169800,
+              "endMs": 171040
+            },
+            {
+              "word": "billion,",
+              "startMs": 171040,
+              "endMs": 172520
+            },
+            {
+              "word": "and",
+              "startMs": 172520,
+              "endMs": 172680
+            },
+            {
+              "word": "the",
+              "startMs": 172680,
+              "endMs": 172800
+            },
+            {
+              "word": "machine",
+              "startMs": 172800,
+              "endMs": 173120
+            },
+            {
+              "word": "looked",
+              "startMs": 173120,
+              "endMs": 173480
+            },
+            {
+              "word": "completely",
+              "startMs": 173480,
+              "endMs": 174400
+            },
+            {
+              "word": "unstoppable.",
+              "startMs": 174400,
+              "endMs": 175480
+            }
+          ]
+        },
+        {
+          "segmentId": "CH04_SEG034",
+          "text": "That machine works forever as long as the stock never drops.",
+          "startMs": 175480,
+          "endMs": 178440,
+          "linkedSceneIds": [],
+          "words": [
+            {
+              "word": "That",
+              "startMs": 175480,
+              "endMs": 175680
+            },
+            {
+              "word": "machine",
+              "startMs": 175680,
+              "endMs": 176080
+            },
+            {
+              "word": "works",
+              "startMs": 176080,
+              "endMs": 176320
+            },
+            {
+              "word": "forever",
+              "startMs": 176320,
+              "endMs": 177040
+            },
+            {
+              "word": "as",
+              "startMs": 177040,
+              "endMs": 177200
+            },
+            {
+              "word": "long",
+              "startMs": 177200,
+              "endMs": 177360
+            },
+            {
+              "word": "as",
+              "startMs": 177360,
+              "endMs": 177480
+            },
+            {
+              "word": "the",
+              "startMs": 177480,
+              "endMs": 177600
+            },
+            {
+              "word": "stock",
+              "startMs": 177600,
+              "endMs": 177920
+            },
+            {
+              "word": "never",
+              "startMs": 177920,
+              "endMs": 178120
+            },
+            {
+              "word": "drops.",
+              "startMs": 178120,
+              "endMs": 178440
+            }
+          ]
+        },
+        {
+          "segmentId": "CH04_SEG035",
+          "text": "But on Monday, March 22nd, 2021, ViacomCBS's own CEO accidentally pulled the pin.",
+          "startMs": 178960,
+          "endMs": 186080,
+          "linkedSceneIds": [],
+          "words": [
+            {
+              "word": "But",
+              "startMs": 178960,
+              "endMs": 179160
+            },
+            {
+              "word": "on",
+              "startMs": 179160,
+              "endMs": 179400
+            },
+            {
+              "word": "Monday,",
+              "startMs": 179400,
+              "endMs": 179840
+            },
+            {
+              "word": "March",
+              "startMs": 179840,
+              "endMs": 180040
+            },
+            {
+              "word": "22nd,",
+              "startMs": 180040,
+              "endMs": 180880
+            },
+            {
+              "word": "2021,",
+              "startMs": 180880,
+              "endMs": 181920
+            },
+            {
+              "word": "ViacomCBS's",
+              "startMs": 181920,
+              "endMs": 183360
+            },
+            {
+              "word": "own",
+              "startMs": 183360,
+              "endMs": 183720
+            },
+            {
+              "word": "CEO",
+              "startMs": 183720,
+              "endMs": 184600
+            },
+            {
+              "word": "accidentally",
+              "startMs": 184600,
+              "endMs": 185360
+            },
+            {
+              "word": "pulled",
+              "startMs": 185360,
+              "endMs": 185720
+            },
+            {
+              "word": "the",
+              "startMs": 185720,
+              "endMs": 185880
+            },
+            {
+              "word": "pin.",
+              "startMs": 185880,
+              "endMs": 186080
+            }
+          ]
+        }
+      ],
+      "status": "completed"
+    }
+  ],
+  "totalActualDurationMs": 186280,
+  "meta": {
+    "schemaVersion": "1.0.0",
+    "version": 1,
+    "parentVersion": null,
+    "updatedAt": "2026-12-31T14:37:47.004934+00:00",
+    "updatedBy": "process_audio.py"
+  }
+}
