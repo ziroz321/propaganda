@@ -2,7 +2,14 @@ import { execFileSync } from "node:child_process";
 import { existsSync, mkdirSync, readFileSync, writeFileSync } from "node:fs";
 import { join } from "node:path";
 import { z } from "zod";
+import { StyleDnaSchema, type FormatProfile } from "@propaganda/schemas";
 import type { PropagandaWorkflowEngine } from "./dag-runner.js";
+import {
+  deriveFormatProfileFromStyleDna,
+  loadFormatProfile,
+  loadProjectFormatProfile,
+  writeProjectFormatProfile,
+} from "./format-loader.js";
 
 export const Stage0BlueprintSchema = z.object({
   title: z.string().min(3),
@@ -43,12 +50,24 @@ export function sanitizeSlug(raw: string): string {
 
 export function createProjectScaffold(
   engine: PropagandaWorkflowEngine,
-  params: { slug: string; topic: string; sourceUrl?: string; targetDurationMin?: number }
-): { slug: string; projectDir: string } {
+  params: {
+    slug: string;
+    topic: string;
+    sourceUrl?: string;
+    targetDurationMin?: number;
+    targetDurationSec?: number;
+    formatProfileId?: string;
+    brandKitId?: string;
+    language?: string;
+    allowMusic?: boolean;
+    referenceStyleDnaPath?: string;
+  }
+): { slug: string; projectDir: string; formatProfile: FormatProfile } {
   const slug = sanitizeSlug(params.slug);
   const projectDir = join(engine.repoRoot, "projects", slug);
   const dirs = [
     "source",
+    "analysis",
     "research",
     "story",
     "script",
@@ -64,6 +83,47 @@ export function createProjectScaffold(
     mkdirSync(join(projectDir, d), { recursive: true });
   }
 
+  let profile: FormatProfile;
+  if (params.referenceStyleDnaPath) {
+    const dnaAbs = join(engine.repoRoot, params.referenceStyleDnaPath);
+    if (!existsSync(dnaAbs)) {
+      throw new Error(`Reference style-dna.json not found: ${dnaAbs}`);
+    }
+    const dna = StyleDnaSchema.parse(JSON.parse(readFileSync(dnaAbs, "utf8")));
+    profile = deriveFormatProfileFromStyleDna(dna, {
+      repoRoot: engine.repoRoot,
+      profileId: `${slug}-ref`,
+      language: params.language,
+      allowMusicOverride: params.allowMusic,
+      derivedFromStyleDnaPath: params.referenceStyleDnaPath,
+    });
+  } else {
+    profile = loadFormatProfile(engine.repoRoot, params.formatProfileId ?? "reference-adaptive");
+  }
+
+  if (params.language) {
+    profile = {
+      ...profile,
+      language: params.language,
+      rtl: ["ar", "he", "fa", "ur", "ps"].includes(params.language.toLowerCase().split("-")[0]),
+    };
+  }
+  if (params.brandKitId) {
+    profile = { ...profile, brandKitId: params.brandKitId };
+  }
+  if (typeof params.allowMusic === "boolean") {
+    profile = {
+      ...profile,
+      audioPolicy: { ...profile.audioPolicy, allowMusic: params.allowMusic },
+    };
+  }
+
+  writeProjectFormatProfile(projectDir, profile);
+
+  const durationSec =
+    params.targetDurationSec ??
+    (params.targetDurationMin ? Math.round(params.targetDurationMin * 60) : profile.targetDurationSec.default);
+
   const cfgPath = join(projectDir, "project-config.json");
   if (!existsSync(cfgPath)) {
     writeFileSync(
@@ -72,10 +132,21 @@ export function createProjectScaffold(
         {
           projectId: slug,
           topic: params.topic,
+          formatProfileId: profile.profileId,
+          brandKitId: profile.brandKitId,
+          category: profile.category,
           sourceUrl: params.sourceUrl ?? null,
-          targetDurationMin: params.targetDurationMin ?? 10,
-          language: "en",
-          zeroMusic: true,
+          referenceSource: params.referenceStyleDnaPath
+            ? { styleDnaPath: params.referenceStyleDnaPath }
+            : null,
+          targetDurationMin: Number((durationSec / 60).toFixed(2)),
+          targetDurationSec: durationSec,
+          aspectRatio: profile.visualPolicy.aspectRatio,
+          language: profile.language,
+          rtl: profile.rtl,
+          zeroMusic: !profile.audioPolicy.allowMusic,
+          audioPolicy: profile.audioPolicy,
+          presenterPolicy: profile.presenterPolicy,
           createdAt: new Date().toISOString(),
         },
         null,
@@ -91,17 +162,41 @@ export function createProjectScaffold(
     rootPath: projectDir,
     stage: "stage0_scaffold",
   });
-  return { slug, projectDir };
+  return { slug, projectDir, formatProfile: profile };
 }
 
 export async function runStage0StoryArchitect(
   engine: PropagandaWorkflowEngine,
-  params: { slug: string; topic: string; targetDurationMin?: number; chapterCount?: number }
+  params: {
+    slug: string;
+    topic: string;
+    targetDurationMin?: number;
+    targetDurationSec?: number;
+    chapterCount?: number;
+    formatProfileId?: string;
+    brandKitId?: string;
+    language?: string;
+    allowMusic?: boolean;
+    referenceStyleDnaPath?: string;
+  }
 ): Promise<Stage0Blueprint> {
-  const { slug, projectDir } = createProjectScaffold(engine, params);
-  engine.emit("event", { type: "stage0_story", ts: new Date().toISOString(), slug, topic: params.topic });
+  const { slug, projectDir, formatProfile } = createProjectScaffold(engine, params);
+  engine.emit("event", {
+    type: "stage0_story",
+    ts: new Date().toISOString(),
+    slug,
+    topic: params.topic,
+    formatProfileId: formatProfile.profileId,
+    category: formatProfile.category,
+  });
 
-  const chapterCount = params.chapterCount ?? Math.max(3, Math.min(7, Math.round((params.targetDurationMin ?? 10) / 2.5)));
+  const totalSec =
+    params.targetDurationSec ??
+    (params.targetDurationMin ? Math.round(params.targetDurationMin * 60) : formatProfile.targetDurationSec.default);
+  const chapterCount =
+    params.chapterCount ??
+    (totalSec <= 90 ? 1 : Math.max(3, Math.min(7, Math.round(totalSec / 150))));
+
   const res = await engine.router.callStructured({
     tier: "tier2_scene_workers",
     taskName: `stage0_story_${slug}`,
@@ -109,16 +204,19 @@ export async function runStage0StoryArchitect(
     messages: [
       {
         role: "system",
-        content:
-          "You are PROPAGANDA Story Architect. Design a gripping English investigative documentary Story Blueprint (finance, corporations, power, collapses) with a high-stakes Hook (CH01) and escalating chapters. Use real, verifiable historical facts only. Return strict JSON.",
+        content: formatProfile.prompts.storySystemPrompt,
       },
       {
         role: "user",
         content: JSON.stringify({
           slug,
           topic: params.topic,
-          targetDurationMin: params.targetDurationMin ?? 10,
+          language: formatProfile.language,
+          category: formatProfile.category,
+          aspectRatio: formatProfile.visualPolicy.aspectRatio,
+          targetDurationSec: totalSec,
           chapterCount,
+          pacingProfile: formatProfile.pacingProfile,
         }),
       },
     ],
@@ -139,12 +237,19 @@ export async function runStage0Scriptwriter(
   if (!existsSync(bpPath)) {
     throw new Error(`Story blueprint not found: ${bpPath}`);
   }
+  const formatProfile = loadProjectFormatProfile(engine.repoRoot, params.slug);
   const blueprint = JSON.parse(readFileSync(bpPath, "utf8")) as Stage0Blueprint;
   const chKey = params.chapterId.toUpperCase();
   const chapterMeta =
     blueprint.chapters.find((c) => c.chapterId.toUpperCase() === chKey) ?? blueprint.chapters[0];
 
-  engine.emit("event", { type: "stage0_script", ts: new Date().toISOString(), slug: params.slug, chapterId: chKey });
+  engine.emit("event", {
+    type: "stage0_script",
+    ts: new Date().toISOString(),
+    slug: params.slug,
+    chapterId: chKey,
+    formatProfileId: formatProfile.profileId,
+  });
 
   const res = await engine.router.callStructured({
     tier: "tier2_scene_workers",
@@ -153,16 +258,18 @@ export async function runStage0Scriptwriter(
     messages: [
       {
         role: "system",
-        content:
-          "You are PROPAGANDA Documentary Scriptwriter. Write punchy, spoken English investigative narration for this chapter. Short cinematic sentences, concrete verified numbers/dates/entities, zero stage directions or brackets inside narrationParagraphs (pure spoken voiceover text). Return strict JSON.",
+        content: formatProfile.prompts.scriptSystemPrompt,
       },
       {
         role: "user",
         content: JSON.stringify({
           episodeTitle: blueprint.title,
           angle: blueprint.angle,
+          language: formatProfile.language,
+          category: formatProfile.category,
+          pacingProfile: formatProfile.pacingProfile,
           chapter: chapterMeta,
-          targetWords: Math.round((chapterMeta.targetDurationSec / 60) * 145),
+          targetWords: Math.round((chapterMeta.targetDurationSec / 60) * formatProfile.wpmRange.default),
         }),
       },
     ],
@@ -180,11 +287,12 @@ export async function runStage0Scriptwriter(
 
 export function runStage0VoiceoverAndTimeScript(
   engine: PropagandaWorkflowEngine,
-  params: { slug: string; chapterId: string; voice?: string }
+  params: { slug: string; chapterId: string; voice?: string; language?: string }
 ): { rawWav: string; processedWav: string; masterWav: string; timelinePath: string } {
   const chLower = params.chapterId.toLowerCase();
   const chUpper = params.chapterId.toUpperCase();
   const projectDir = join(engine.repoRoot, "projects", params.slug);
+  const formatProfile = loadProjectFormatProfile(engine.repoRoot, params.slug);
   const voTxt = join(projectDir, "audio", "chapters", `${chLower}_vo.txt`);
   const rawWav = join(projectDir, "audio", "chapters", `${chLower}_vo_raw.wav`);
   const processedWav = join(projectDir, "audio", "chapters", `${chLower}_vo.wav`);
@@ -196,10 +304,13 @@ export function runStage0VoiceoverAndTimeScript(
   }
 
   const pyExe = join(engine.repoRoot, "workers/python-media/.venv/Scripts/python.exe");
-  const voice = params.voice ?? "Charon";
+  const voice = params.voice ?? formatProfile.audioPolicy.defaultVoice;
+  const language = params.language ?? (formatProfile.language === "en" ? "en-US" : formatProfile.language);
+  const targetLufs = formatProfile.audioPolicy.targetLufs;
+  const truePeak = formatProfile.audioPolicy.truePeakDbtp;
 
   // 1. Gemini TTS (NEVER pass --style for gemini-3.8-flash-tts!)
-  engine.emit("event", { type: "stage0_voiceover", ts: new Date().toISOString(), slug: params.slug, chapterId: chUpper, voice });
+  engine.emit("event", { type: "stage0_voiceover", ts: new Date().toISOString(), slug: params.slug, chapterId: chUpper, voice, language });
   execFileSync(
     pyExe,
     [
@@ -214,7 +325,7 @@ export function runStage0VoiceoverAndTimeScript(
     { cwd: engine.repoRoot, encoding: "utf8", maxBuffer: 10 * 1024 * 1024 }
   );
 
-  // 2. Silence processing + gemini-transcribe-1 word-level TimeScript
+  // 2. Silence processing + word-level TimeScript
   engine.emit("event", { type: "stage0_timescript", ts: new Date().toISOString(), slug: params.slug, chapterId: chUpper });
   execFileSync(
     pyExe,
@@ -235,13 +346,13 @@ export function runStage0VoiceoverAndTimeScript(
       "--transcriber",
       "auto",
       "--language",
-      "en-US",
+      language,
       "--trim-dead-air",
     ],
     { cwd: engine.repoRoot, encoding: "utf8", maxBuffer: 10 * 1024 * 1024 }
   );
 
-  // 3. Loudness normalize (-14 LUFS / -1.5 dBTP, zero_music: true) into master WAV
+  // 3. Loudness normalize using active formatProfile audioPolicy
   execFileSync(
     "ffmpeg",
     [
@@ -252,7 +363,7 @@ export function runStage0VoiceoverAndTimeScript(
       "-i",
       processedWav,
       "-af",
-      "loudnorm=I=-14:TP=-1.5:LRA=11",
+      `loudnorm=I=${targetLufs}:TP=${truePeak}:LRA=11`,
       "-ar",
       "48000",
       "-ac",

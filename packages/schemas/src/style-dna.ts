@@ -34,9 +34,39 @@ export const StyleDnaSchema = z.object({
     avgLuma: z.number().min(0).max(255),
     avgContrast: z.number().nonnegative(),
     avgSaturation: z.number().min(0).max(255),
-    theme: z.enum(["dark_noir", "high_contrast_mono", "balanced_editorial", "bright_clean"]),
+    theme: z.enum([
+      "dark_noir",
+      "high_contrast_mono",
+      "balanced_editorial",
+      "bright_clean",
+      "vibrant_social",
+      "cinematic_warm",
+      "minimal_corporate",
+    ]),
     palette: z.array(ExtractedColorSwatchSchema).min(1),
   }),
+  detectedFormat: z
+    .object({
+      suggestedAspectRatio: z.enum(["16:9", "9:16", "1:1", "4:5"]).optional(),
+      suggestedCategory: z
+        .enum([
+          "documentary",
+          "short_vertical",
+          "explainer",
+          "commercial_ad",
+          "news_recap",
+          "tutorial",
+          "storytelling",
+          "podcast_clip",
+          "reference_custom",
+        ])
+        .optional(),
+      hasBackgroundMusic: z.boolean().optional(),
+      estimatedWpm: z.number().positive().optional(),
+      suggestedPresenterMode: z.enum(["none", "tv-head", "talking-head", "avatar"]).optional(),
+      hasCaptions: z.boolean().optional(),
+    })
+    .optional(),
   rules: z.object({
     recommendedBeatRangeSec: z.tuple([z.number().positive(), z.number().positive()]),
     cardlessCinema: z.boolean().default(true),

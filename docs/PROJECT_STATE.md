@@ -1,8 +1,9 @@
 # PROPAGANDA — Project State Snapshot
 
 **Project Root:** `C:\Users\moh15\propaganda`  
-**Channel Language:** English (`en`)  
-**Last Updated:** 2026-12-31
+**Engine Mode:** Universal Reference-Driven AI Video Production Engine (`config/formats/*.json` + `config/brand_kits/*.json`)  
+**Default Format:** `reference-adaptive` (with `investigative-doc` preserved for classic PROPAGANDA episodes)  
+**Last Updated:** 2027-01-01
 
 ## Completed & Verified Milestones
 

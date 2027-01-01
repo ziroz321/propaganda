@@ -1,6 +1,8 @@
 # PROPAGANDA — Agent Skills Library
 
-Operational production skills for **PROPAGANDA** (English-language investigative documentary channel), formatted in standard `SKILL.md` for Antigravity and Claude Code.
+Operational production skills for **PROPAGANDA** (Universal Reference-Driven AI Video Production Engine), formatted in standard `SKILL.md` for Antigravity and Claude Code.
+
+> **Format-Adaptive Rule:** Every skill adapts its pacing, tone, aspect ratio, audio policy, captions, language, and presenter behavior from the active project's `format-profile.json` (selected from `config/formats/*.json` or derived from any reference video's `style-dna.json`). Classic `investigative-doc` rules apply only when that preset is active.
 
 ## Complete 6-Skill Production Pipeline
 
@@ -37,9 +39,9 @@ Operational production skills for **PROPAGANDA** (English-language investigative
 | **Asset Director** | [`propaganda-asset-director/SKILL.md`](./propaganda-asset-director/SKILL.md) | OpenMontage (`asset-director`, `broll-planning`) + `brand-kit` + `AssetsManifestSchema` | `assets/assets.json` |
 | **Continuous QA Reviewer** | [`propaganda-qa-reviewer/SKILL.md`](./propaganda-qa-reviewer/SKILL.md) | OpenMontage (`reviewer`, CHAI rules) + `video-shotcraft` (`final-review`) + `FeedbackItemSchema` | `reviews/feedback-queue.json` |
 
-## Shared Non-Negotiable Production Rules
-- **Channel Language:** English (`en`) — `150–160 wpm` documentary cadence.
-- **Cardless Cinema:** Zero web cards, rounded boxes, pill badges, or HUD/dev junk labels (`LIVE TELEMETRY`, `ALERT //`, `LOG #01`).
-- **`zero_music: true`:** Voiceover + SFX only (`-14 LUFS`, `av_drift_sec < 0.05`).
+## Shared Universal Production Rules
+- **Format-Driven Cadence & Language:** Follow `wpmRange`, `language`, `rtl`, and `visualPolicy` (`16:9` / `9:16` / `1:1` / `4:5`) from the active `format-profile.json`.
+- **Visual Purity (Per Profile):** Enforce `cardless` and `forbidHudJunkLabels` as defined in the active profile (`investigative-doc` keeps strict Cardless Cinema + blank CRT screen).
+- **Audio Policy (Per Profile):** Follow `audioPolicy.allowMusic`, `musicDuckDb`, `targetLufs` (`-14 LUFS`), and tight A/V sync (`av_drift_sec < 0.05`).
 - **Creative-First Strategy:** Produce free `bespoke` scenes first; promote approved standout shots to `templates/` selectively.
 - **Human-in-the-Loop:** Every creative stage ends with `status: "awaiting_approval"` before advancing; QA Reviewer is strictly advisory.

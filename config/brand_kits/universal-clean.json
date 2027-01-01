@@ -1,0 +1,22 @@
+{
+  "schemaVersion": "propaganda.brand-kit.v1",
+  "brandKitId": "universal-clean",
+  "label": "Universal Clean Editorial",
+  "description": "Genre-neutral, high-contrast visual identity pack suitable as a clean base for any video format or reference-derived palette.",
+  "palette": {
+    "background": "#0B0D12",
+    "surface": "#141923",
+    "primary": "#F2F4F8",
+    "secondary": "#98A2B3",
+    "accent": "#3B82F6",
+    "text": "#FFFFFF"
+  },
+  "typography": {
+    "displayFont": "Space Grotesk",
+    "bodyFont": "Inter",
+    "monoFont": "JetBrains Mono",
+    "rtlFont": "IBM Plex Sans Arabic"
+  },
+  "presenterMode": "none",
+  "sfxPackId": "core-cinema"
+}

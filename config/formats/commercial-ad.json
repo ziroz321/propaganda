@@ -1,0 +1,56 @@
+{
+  "schemaVersion": "propaganda.format-profile.v1",
+  "profileId": "commercial-ad",
+  "label": "Commercial / Product Launch Ad",
+  "description": "High-impact promotional video for products, apps, SaaS launches, or brands with problem-solution arc, visual polish, music bed, and strong CTA.",
+  "category": "commercial_ad",
+  "brandKitId": "universal-clean",
+  "language": "en",
+  "rtl": false,
+  "targetDurationSec": { "min": 15, "max": 120, "default": 45 },
+  "wpmRange": { "min": 140, "max": 175, "default": 155 },
+  "beatDurationSec": { "min": 1.5, "max": 4.5 },
+  "pacingProfile": "fast_dynamic",
+  "audioPolicy": {
+    "allowMusic": true,
+    "musicDuckDb": -12,
+    "targetLufs": -14,
+    "truePeakDbtp": -1.5,
+    "defaultVoice": "Charon",
+    "sfxDensity": "dynamic"
+  },
+  "presenterPolicy": {
+    "mode": "none",
+    "maxGapSec": null,
+    "requireBlankCrt": false
+  },
+  "visualPolicy": {
+    "aspectRatio": "16:9",
+    "previewResolution": "360p",
+    "finalResolution": "1080p",
+    "fps": 30,
+    "theme": "minimal_corporate",
+    "cardless": false,
+    "forbidHudJunkLabels": true,
+    "captionsEnabled": true,
+    "captionStyle": "kinetic_word",
+    "safeZoneMarginPct": 8
+  },
+  "allowedSceneTypes": [
+    "hook_montage",
+    "kinetic_statement",
+    "software_terminal",
+    "data_chart_crash",
+    "cinematic_broll"
+  ],
+  "referenceDriven": false,
+  "derivedFromStyleDnaPath": null,
+  "prompts": {
+    "storySystemPrompt": "You are PROPAGANDA Commercial Director. Design a persuasive product/brand video blueprint using Hook -> Pain Point -> Product Reveal -> Proof/Benefits -> Unmistakable CTA. Return strict JSON.",
+    "scriptSystemPrompt": "You are PROPAGANDA Commercial Copywriter. Write crisp, benefit-driven, energetic voiceover copy with sharp rhythm and an actionable closing CTA. Pure spoken text only. Return strict JSON.",
+    "routerSystemPrompt": "You are PROPAGANDA Scene Router for commercial ads. Use energetic hook_montage, product/UI software_terminal demos, proof stats, and bold kinetic_statement CTAs. Return strict JSON.",
+    "sceneWorkerSystemPrompt": "You are a PROPAGANDA Scene Worker producing sleek commercial ad scenes. Populate every headline, stat, and feature label strictly from the product brief and narration. Zero placeholders.",
+    "supervisorSystemPrompt": "You are PROPAGANDA Chapter Supervisor for commercials. Time crisp whip, flash_cut, and cut_zoom transitions to build momentum into the reveal and CTA. Return strict JSON.",
+    "qaRubric": "Verify clear value proposition, strong opening hook, sharp brand consistency, legible CTA, and polished audio mix."
+  }
+}

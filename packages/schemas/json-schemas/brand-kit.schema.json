@@ -1,0 +1,115 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "type": "object",
+  "properties": {
+    "schemaVersion": {
+      "default": "propaganda.brand-kit.v1",
+      "type": "string",
+      "const": "propaganda.brand-kit.v1"
+    },
+    "brandKitId": {
+      "type": "string",
+      "pattern": "^[a-z0-9-]+$"
+    },
+    "label": {
+      "type": "string",
+      "minLength": 1
+    },
+    "description": {
+      "type": "string",
+      "minLength": 1
+    },
+    "palette": {
+      "type": "object",
+      "properties": {
+        "background": {
+          "type": "string",
+          "pattern": "^#[0-9A-Fa-f]{6}$"
+        },
+        "surface": {
+          "type": "string",
+          "pattern": "^#[0-9A-Fa-f]{6}$"
+        },
+        "primary": {
+          "type": "string",
+          "pattern": "^#[0-9A-Fa-f]{6}$"
+        },
+        "secondary": {
+          "type": "string",
+          "pattern": "^#[0-9A-Fa-f]{6}$"
+        },
+        "accent": {
+          "type": "string",
+          "pattern": "^#[0-9A-Fa-f]{6}$"
+        },
+        "text": {
+          "type": "string",
+          "pattern": "^#[0-9A-Fa-f]{6}$"
+        }
+      },
+      "required": [
+        "background",
+        "surface",
+        "primary",
+        "secondary",
+        "accent",
+        "text"
+      ],
+      "additionalProperties": false
+    },
+    "typography": {
+      "type": "object",
+      "properties": {
+        "displayFont": {
+          "type": "string",
+          "minLength": 1
+        },
+        "bodyFont": {
+          "type": "string",
+          "minLength": 1
+        },
+        "monoFont": {
+          "type": "string",
+          "minLength": 1
+        },
+        "rtlFont": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "displayFont",
+        "bodyFont",
+        "monoFont"
+      ],
+      "additionalProperties": false
+    },
+    "presenterMode": {
+      "default": "none",
+      "type": "string",
+      "enum": [
+        "none",
+        "tv-head",
+        "talking-head",
+        "avatar"
+      ]
+    },
+    "logoPath": {
+      "type": "string"
+    },
+    "sfxPackId": {
+      "default": "core-cinema",
+      "type": "string"
+    }
+  },
+  "required": [
+    "schemaVersion",
+    "brandKitId",
+    "label",
+    "description",
+    "palette",
+    "typography",
+    "presenterMode",
+    "sfxPackId"
+  ],
+  "additionalProperties": false
+}

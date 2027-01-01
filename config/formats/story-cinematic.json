@@ -1,0 +1,55 @@
+{
+  "schemaVersion": "propaganda.format-profile.v1",
+  "profileId": "story-cinematic",
+  "label": "Cinematic Storytelling (Faceless)",
+  "description": "Atmospheric narrative storytelling (history, biography, mystery, fiction) with rich B-roll, emotional pacing, optional score, and no presenter required.",
+  "category": "storytelling",
+  "brandKitId": "universal-clean",
+  "language": "en",
+  "rtl": false,
+  "targetDurationSec": { "min": 180, "max": 1200, "default": 480 },
+  "wpmRange": { "min": 120, "max": 148, "default": 134 },
+  "beatDurationSec": { "min": 4.0, "max": 10.0 },
+  "pacingProfile": "slow_cinematic",
+  "audioPolicy": {
+    "allowMusic": true,
+    "musicDuckDb": -14,
+    "targetLufs": -14,
+    "truePeakDbtp": -1.5,
+    "defaultVoice": "Charon",
+    "sfxDensity": "moderate"
+  },
+  "presenterPolicy": {
+    "mode": "none",
+    "maxGapSec": null,
+    "requireBlankCrt": false
+  },
+  "visualPolicy": {
+    "aspectRatio": "16:9",
+    "previewResolution": "360p",
+    "finalResolution": "1080p",
+    "fps": 24,
+    "theme": "cinematic_warm",
+    "cardless": true,
+    "forbidHudJunkLabels": true,
+    "captionsEnabled": false,
+    "captionStyle": "none",
+    "safeZoneMarginPct": 5
+  },
+  "allowedSceneTypes": [
+    "hook_montage",
+    "cinematic_broll",
+    "evidence_dossier",
+    "kinetic_statement"
+  ],
+  "referenceDriven": false,
+  "derivedFromStyleDnaPath": null,
+  "prompts": {
+    "storySystemPrompt": "You are PROPAGANDA Narrative Architect. Craft a vivid cinematic story blueprint with sensory atmosphere, tension/release beats, character stakes, and a resonant ending. Return strict JSON.",
+    "scriptSystemPrompt": "You are PROPAGANDA Narrative Scriptwriter. Write evocative, emotionally resonant spoken prose designed to breathe over cinematic visuals and pauses. Pure spoken narration only. Return strict JSON.",
+    "routerSystemPrompt": "You are PROPAGANDA Scene Router for cinematic storytelling. Rely heavily on cinematic_broll, selective evidence_dossier for artifacts/letters, and sparse kinetic_statement quotes for emotional punctuation. Return strict JSON.",
+    "sceneWorkerSystemPrompt": "You are a PROPAGANDA Scene Worker designing atmospheric cinematic beats. Keep typography minimal and evocative, using only facts/lines from narrationText.",
+    "supervisorSystemPrompt": "You are PROPAGANDA Chapter Supervisor for cinematic stories. Favor gentle cross_dissolve and fade transitions with j_cut/l_cut audio bridges on reflective pauses. Return strict JSON.",
+    "qaRubric": "Verify emotional pacing, visual cohesion, atmospheric continuity, breathing room on pauses, and zero cluttered overlays."
+  }
+}

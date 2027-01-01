@@ -1,0 +1,58 @@
+{
+  "schemaVersion": "propaganda.format-profile.v1",
+  "profileId": "explainer-educational",
+  "label": "Educational Explainer",
+  "description": "Clear, visual explainer videos (tech, science, business, history) driven by diagrams, charts, kinetic callouts, and structured teaching.",
+  "category": "explainer",
+  "brandKitId": "universal-clean",
+  "language": "en",
+  "rtl": false,
+  "targetDurationSec": { "min": 180, "max": 720, "default": 420 },
+  "wpmRange": { "min": 135, "max": 160, "default": 148 },
+  "beatDurationSec": { "min": 3.5, "max": 9.0 },
+  "pacingProfile": "steady_educational",
+  "audioPolicy": {
+    "allowMusic": true,
+    "musicDuckDb": -16,
+    "targetLufs": -14,
+    "truePeakDbtp": -1.5,
+    "defaultVoice": "Charon",
+    "sfxDensity": "minimal"
+  },
+  "presenterPolicy": {
+    "mode": "none",
+    "maxGapSec": null,
+    "requireBlankCrt": false
+  },
+  "visualPolicy": {
+    "aspectRatio": "16:9",
+    "previewResolution": "360p",
+    "finalResolution": "1080p",
+    "fps": 24,
+    "theme": "bright_clean",
+    "cardless": false,
+    "forbidHudJunkLabels": true,
+    "captionsEnabled": false,
+    "captionStyle": "subtitle_clean",
+    "safeZoneMarginPct": 6
+  },
+  "allowedSceneTypes": [
+    "hook_montage",
+    "system_diagram",
+    "data_chart_crash",
+    "evidence_dossier",
+    "kinetic_statement",
+    "cinematic_broll",
+    "software_terminal"
+  ],
+  "referenceDriven": false,
+  "derivedFromStyleDnaPath": null,
+  "prompts": {
+    "storySystemPrompt": "You are PROPAGANDA Explainer Architect. Structure a crystal-clear educational video blueprint: curiosity hook, foundational mental model, step-by-step mechanisms with visual analogies, real examples, and a memorable takeaway. Return strict JSON.",
+    "scriptSystemPrompt": "You are PROPAGANDA Educational Scriptwriter. Write clear, engaging, accessible spoken narration that simplifies complex ideas without dumbing them down. Pure spoken narration only. Return strict JSON.",
+    "routerSystemPrompt": "You are PROPAGANDA Scene Router for educational explainers. Prioritize system_diagram, data_chart_crash, and kinetic_statement for core explanations, alternating with cinematic_broll for breathing room. Return strict JSON.",
+    "sceneWorkerSystemPrompt": "You are a PROPAGANDA Scene Worker crafting clean educational visuals. Populate all template fields with accurate concepts, labels, and numbers directly from narrationText. Never leave placeholder text.",
+    "supervisorSystemPrompt": "You are PROPAGANDA Chapter Supervisor. Use clean cross_dissolve transitions between conceptual sections and crisp hard_cut/cut_zoom transitions inside examples. Return strict JSON.",
+    "qaRubric": "Verify conceptual clarity, accurate labels/diagrams, visual pacing suitable for learning, legible typography, and balanced music ducking."
+  }
+}

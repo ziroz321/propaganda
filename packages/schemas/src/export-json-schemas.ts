@@ -18,6 +18,7 @@ import {
   ScenePacketSpecSchema,
   TransitionsManifestSchema,
 } from "./scene-packet.js";
+import { BrandKitConfigSchema, FormatProfileSchema } from "./format-profile.js";
 
 const __dirname = dirname(fileURLToPath(import.meta.url));
 const outDir = resolve(__dirname, "../json-schemas");
@@ -43,6 +44,8 @@ const schemas: Record<string, z.ZodType> = {
   "critique-report.schema.json": SceneCritiqueSchema,
   "transitions-manifest.schema.json": TransitionsManifestSchema,
   "model-tiers.schema.json": ModelTiersConfigSchema,
+  "format-profile.schema.json": FormatProfileSchema,
+  "brand-kit.schema.json": BrandKitConfigSchema,
 };
 
 for (const [filename, schema] of Object.entries(schemas)) {

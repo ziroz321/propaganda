@@ -127,7 +127,10 @@
             "dark_noir",
             "high_contrast_mono",
             "balanced_editorial",
-            "bright_clean"
+            "bright_clean",
+            "vibrant_social",
+            "cinematic_warm",
+            "minimal_corporate"
           ]
         },
         "palette": {
@@ -173,6 +176,54 @@
         "theme",
         "palette"
       ],
+      "additionalProperties": false
+    },
+    "detectedFormat": {
+      "type": "object",
+      "properties": {
+        "suggestedAspectRatio": {
+          "type": "string",
+          "enum": [
+            "16:9",
+            "9:16",
+            "1:1",
+            "4:5"
+          ]
+        },
+        "suggestedCategory": {
+          "type": "string",
+          "enum": [
+            "documentary",
+            "short_vertical",
+            "explainer",
+            "commercial_ad",
+            "news_recap",
+            "tutorial",
+            "storytelling",
+            "podcast_clip",
+            "reference_custom"
+          ]
+        },
+        "hasBackgroundMusic": {
+          "type": "boolean"
+        },
+        "estimatedWpm": {
+          "type": "number",
+          "exclusiveMinimum": 0
+        },
+        "suggestedPresenterMode": {
+          "type": "string",
+          "enum": [
+            "none",
+            "tv-head",
+            "talking-head",
+            "avatar"
+          ]
+        },
+        "hasCaptions": {
+          "type": "boolean"
+        }
+      },
       "additionalProperties": false
     },
     "rules": {

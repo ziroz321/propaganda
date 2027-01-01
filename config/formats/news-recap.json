@@ -1,0 +1,57 @@
+{
+  "schemaVersion": "propaganda.format-profile.v1",
+  "profileId": "news-recap",
+  "label": "News & Briefing Recap",
+  "description": "Tight editorial news roundup (AI, tech, finance, world updates) using headline cutouts, data callouts, crisp transitions, and neutral pacing.",
+  "category": "news_recap",
+  "brandKitId": "universal-clean",
+  "language": "en",
+  "rtl": false,
+  "targetDurationSec": { "min": 60, "max": 480, "default": 180 },
+  "wpmRange": { "min": 150, "max": 175, "default": 162 },
+  "beatDurationSec": { "min": 2.5, "max": 6.0 },
+  "pacingProfile": "fast_dynamic",
+  "audioPolicy": {
+    "allowMusic": true,
+    "musicDuckDb": -16,
+    "targetLufs": -14,
+    "truePeakDbtp": -1.5,
+    "defaultVoice": "Charon",
+    "sfxDensity": "moderate"
+  },
+  "presenterPolicy": {
+    "mode": "none",
+    "maxGapSec": null,
+    "requireBlankCrt": false
+  },
+  "visualPolicy": {
+    "aspectRatio": "16:9",
+    "previewResolution": "360p",
+    "finalResolution": "1080p",
+    "fps": 30,
+    "theme": "balanced_editorial",
+    "cardless": false,
+    "forbidHudJunkLabels": true,
+    "captionsEnabled": false,
+    "captionStyle": "subtitle_clean",
+    "safeZoneMarginPct": 6
+  },
+  "allowedSceneTypes": [
+    "hook_montage",
+    "evidence_dossier",
+    "data_chart_crash",
+    "kinetic_statement",
+    "cinematic_broll",
+    "software_terminal"
+  ],
+  "referenceDriven": false,
+  "derivedFromStyleDnaPath": null,
+  "prompts": {
+    "storySystemPrompt": "You are PROPAGANDA News Producer. Organize verified updates into a tight briefing blueprint: lead headline hook, crisp story blocks with what happened + why it matters, and quick closing outlook. Return strict JSON.",
+    "scriptSystemPrompt": "You are PROPAGANDA News Anchor Writer. Write authoritative, concise, broadcast-ready narration with verified dates, sources, and numbers. Pure spoken text only. Return strict JSON.",
+    "routerSystemPrompt": "You are PROPAGANDA Scene Router for news briefings. Alternate evidence_dossier headlines, data_chart_crash stats, kinetic_statement takeaways, and crisp cinematic_broll. Return strict JSON.",
+    "sceneWorkerSystemPrompt": "You are a PROPAGANDA Scene Worker producing clean editorial news visuals. Use only verified names, dates, and figures from narrationText.",
+    "supervisorSystemPrompt": "You are PROPAGANDA Chapter Supervisor for news briefings. Use brisk hard_cut and whip transitions between distinct stories. Return strict JSON.",
+    "qaRubric": "Verify factual neutrality, accurate dates/figures, crisp editorial pacing, and clear story separation."
+  }
+}

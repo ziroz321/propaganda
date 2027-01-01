@@ -1,0 +1,54 @@
+{
+  "schemaVersion": "propaganda.format-profile.v1",
+  "profileId": "podcast-clip",
+  "label": "Podcast & Audio Clip",
+  "description": "Audio-first clip format (1:1, 9:16, or 16:9) designed for interviews, commentary, and quotes with kinetic captions and clean framing.",
+  "category": "podcast_clip",
+  "brandKitId": "universal-clean",
+  "language": "en",
+  "rtl": false,
+  "targetDurationSec": { "min": 30, "max": 180, "default": 60 },
+  "wpmRange": { "min": 135, "max": 175, "default": 152 },
+  "beatDurationSec": { "min": 2.5, "max": 7.0 },
+  "pacingProfile": "balanced",
+  "audioPolicy": {
+    "allowMusic": false,
+    "musicDuckDb": -18,
+    "targetLufs": -14,
+    "truePeakDbtp": -1.5,
+    "defaultVoice": "Charon",
+    "sfxDensity": "minimal"
+  },
+  "presenterPolicy": {
+    "mode": "talking-head",
+    "maxGapSec": null,
+    "requireBlankCrt": false
+  },
+  "visualPolicy": {
+    "aspectRatio": "1:1",
+    "previewResolution": "360p",
+    "finalResolution": "1080p",
+    "fps": 30,
+    "theme": "balanced_editorial",
+    "cardless": true,
+    "forbidHudJunkLabels": true,
+    "captionsEnabled": true,
+    "captionStyle": "kinetic_word",
+    "safeZoneMarginPct": 8
+  },
+  "allowedSceneTypes": [
+    "kinetic_statement",
+    "cinematic_broll",
+    "aroll_studio"
+  ],
+  "referenceDriven": false,
+  "derivedFromStyleDnaPath": null,
+  "prompts": {
+    "storySystemPrompt": "You are PROPAGANDA Podcast Clip Editor. Frame a sharp, standalone audio-first insight clip with an immediate thesis hook, concise argument, and memorable closing quote. Return strict JSON.",
+    "scriptSystemPrompt": "You are PROPAGANDA Podcast Scriptwriter. Write natural, authentic conversational narration preserving a human voice and punchy phrasing. Pure spoken text only. Return strict JSON.",
+    "routerSystemPrompt": "You are PROPAGANDA Scene Router for podcast clips. Keep focus on expressive kinetic_statement quotes and clean visual framing without over-editing. Return strict JSON.",
+    "sceneWorkerSystemPrompt": "You are a PROPAGANDA Scene Worker crafting clean kinetic caption and quote layouts for audio-first clips. Use exact narration phrases.",
+    "supervisorSystemPrompt": "You are PROPAGANDA Chapter Supervisor for podcast clips. Use smooth minimal transitions preserving spoken flow. Return strict JSON.",
+    "qaRubric": "Verify crisp speech clarity, accurate kinetic captions, uncluttered framing, and strong standalone insight."
+  }
+}

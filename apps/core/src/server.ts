@@ -15,7 +15,13 @@ import {
   buildSubShotsForScene,
   stitchChapterComposition,
 } from "./engine/slot-stitcher.js";
-import type { SceneModuleOutput, ScenePacketSpec } from "@propaganda/schemas";
+import {
+  deriveFormatProfileFromStyleDna,
+  listBrandKits,
+  listFormatProfiles,
+  writeProjectFormatProfile,
+} from "./engine/format-loader.js";
+import { StyleDnaSchema, type SceneModuleOutput, type ScenePacketSpec } from "@propaganda/schemas";
 
 const __dirname = dirname(fileURLToPath(import.meta.url));
 const PORT = Number(process.env.PROPAGANDA_CORE_PORT ?? 4100);
@@ -43,6 +49,46 @@ export async function startCoreServer() {
   app.get("/api/projects", async () => ({
     projects: engine.db.listProjects(),
   }));
+
+  app.get("/api/formats", async () => ({
+    formats: listFormatProfiles(REPO_ROOT),
+  }));
+
+  app.get("/api/brand-kits", async () => ({
+    brandKits: listBrandKits(REPO_ROOT),
+  }));
+
+  app.post<{
+    Body: {
+      styleDnaPath: string;
+      projectSlug?: string;
+      profileId?: string;
+      label?: string;
+      language?: string;
+      allowMusic?: boolean;
+      presenterMode?: "none" | "tv-head" | "talking-head" | "avatar";
+    };
+  }>("/api/formats/derive-from-reference", async (req, reply) => {
+    const absPath = resolve(REPO_ROOT, req.body.styleDnaPath);
+    if (!absPath.startsWith(resolve(REPO_ROOT)) || !existsSync(absPath)) {
+      return reply.code(404).send({ error: "style_dna_not_found", path: req.body.styleDnaPath });
+    }
+    const dna = StyleDnaSchema.parse(JSON.parse(readFileSync(absPath, "utf8")));
+    const profile = deriveFormatProfileFromStyleDna(dna, {
+      repoRoot: REPO_ROOT,
+      profileId: req.body.profileId,
+      label: req.body.label,
+      language: req.body.language,
+      allowMusicOverride: req.body.allowMusic,
+      presenterModeOverride: req.body.presenterMode,
+      derivedFromStyleDnaPath: req.body.styleDnaPath,
+    });
+    let savedPath: string | null = null;
+    if (req.body.projectSlug) {
+      savedPath = writeProjectFormatProfile(join(REPO_ROOT, "projects", req.body.projectSlug), profile);
+    }
+    return { ok: true, profile, savedPath };
+  });
 
   app.get("/api/templates", async () => ({
     count: engine.templateRegistry.listAll().length,
@@ -469,16 +515,24 @@ export async function startCoreServer() {
     }
   );
 
-  // STAGE 0 Endpoints: Idea/Topic -> Story Blueprint -> Script -> Gemini TTS -> TimeScript -> Stage 1-4
+  // STAGE 0 Endpoints: Idea/Topic (+ FormatProfile or Reference style-dna.json) -> Story -> Script -> TTS -> TimeScript -> Stage 1-4
   app.post<{
-    Body: { slug: string; topic: string; sourceUrl?: string; targetDurationMin?: number; generateBlueprint?: boolean };
+    Body: {
+      slug: string;
+      topic: string;
+      sourceUrl?: string;
+      targetDurationMin?: number;
+      targetDurationSec?: number;
+      formatProfileId?: string;
+      brandKitId?: string;
+      language?: string;
+      allowMusic?: boolean;
+      referenceStyleDnaPath?: string;
+      generateBlueprint?: boolean;
+    };
   }>("/api/stage0/create", async (req) => {
     if (req.body.generateBlueprint) {
-      const blueprint = await runStage0StoryArchitect(engine, {
-        slug: req.body.slug,
-        topic: req.body.topic,
-        targetDurationMin: req.body.targetDurationMin,
-      });
+      const blueprint = await runStage0StoryArchitect(engine, req.body);
       return { ok: true, slug: blueprint.slug, blueprint };
     }
     const scaffold = createProjectScaffold(engine, req.body);
@@ -497,26 +551,66 @@ export async function startCoreServer() {
 
   app.post<{
     Params: { project: string; chapter: string };
-    Body?: { voice?: string };
+    Body?: { voice?: string; language?: string };
   }>("/api/stage0/:project/voiceover/:chapter", async (req) => {
     const res = runStage0VoiceoverAndTimeScript(engine, {
       slug: req.params.project,
       chapterId: req.params.chapter,
-      voice: req.body?.voice ?? "Charon",
+      voice: req.body?.voice,
+      language: req.body?.language,
     });
     return { ok: true, ...res };
   });
 
   app.post<{
-    Body: { slug: string; topic: string; targetDurationMin?: number; voice?: string; runVisualPipeline?: boolean };
+    Body: {
+      slug: string;
+      topic: string;
+      targetDurationMin?: number;
+      targetDurationSec?: number;
+      formatProfileId?: string;
+      brandKitId?: string;
+      language?: string;
+      allowMusic?: boolean;
+      referenceStyleDnaPath?: string;
+      voice?: string;
+      runVisualPipeline?: boolean;
+    };
   }>("/api/stage0/full-chapter", async (req) => {
-    const { slug, topic, targetDurationMin, voice, runVisualPipeline } = req.body;
+    const {
+      slug,
+      topic,
+      targetDurationMin,
+      targetDurationSec,
+      formatProfileId,
+      brandKitId,
+      language,
+      allowMusic,
+      referenceStyleDnaPath,
+      voice,
+      runVisualPipeline,
+    } = req.body;
     (async () => {
       try {
-        const bp = await runStage0StoryArchitect(engine, { slug, topic, targetDurationMin });
+        const bp = await runStage0StoryArchitect(engine, {
+          slug,
+          topic,
+          targetDurationMin,
+          targetDurationSec,
+          formatProfileId,
+          brandKitId,
+          language,
+          allowMusic,
+          referenceStyleDnaPath,
+        });
         const chId = bp.chapters[0]?.chapterId ?? "CH01";
         await runStage0Scriptwriter(engine, { slug: bp.slug, chapterId: chId });
-        runStage0VoiceoverAndTimeScript(engine, { slug: bp.slug, chapterId: chId, voice: voice ?? "Charon" });
+        runStage0VoiceoverAndTimeScript(engine, {
+          slug: bp.slug,
+          chapterId: chId,
+          voice,
+          language,
+        });
         if (runVisualPipeline !== false) {
           await engine.runChapterPipeline({
             projectSlug: bp.slug,

@@ -1,0 +1,59 @@
+{
+  "schemaVersion": "propaganda.format-profile.v1",
+  "profileId": "investigative-doc",
+  "label": "Investigative Documentary (Classic PROPAGANDA)",
+  "description": "Original PROPAGANDA CRT Noir investigative documentary preset (finance, corporations, crises, AI). Zero music, TV-Head presenter returns, 150-160 wpm cadence.",
+  "category": "documentary",
+  "brandKitId": "propaganda-noir",
+  "language": "en",
+  "rtl": false,
+  "targetDurationSec": { "min": 480, "max": 900, "default": 600 },
+  "wpmRange": { "min": 145, "max": 165, "default": 155 },
+  "beatDurationSec": { "min": 3.0, "max": 8.0 },
+  "pacingProfile": "balanced",
+  "audioPolicy": {
+    "allowMusic": false,
+    "musicDuckDb": -18,
+    "targetLufs": -14,
+    "truePeakDbtp": -1.5,
+    "defaultVoice": "Charon",
+    "sfxDensity": "moderate"
+  },
+  "presenterPolicy": {
+    "mode": "tv-head",
+    "maxGapSec": 30,
+    "requireBlankCrt": true
+  },
+  "visualPolicy": {
+    "aspectRatio": "16:9",
+    "previewResolution": "360p",
+    "finalResolution": "1080p",
+    "fps": 24,
+    "theme": "dark_noir",
+    "cardless": true,
+    "forbidHudJunkLabels": true,
+    "captionsEnabled": false,
+    "captionStyle": "none",
+    "safeZoneMarginPct": 5
+  },
+  "allowedSceneTypes": [
+    "hook_montage",
+    "aroll_studio",
+    "evidence_dossier",
+    "data_chart_crash",
+    "system_diagram",
+    "kinetic_statement",
+    "cinematic_broll",
+    "software_terminal"
+  ],
+  "referenceDriven": true,
+  "derivedFromStyleDnaPath": "projects/ref_en_001/analysis/style-dna.json",
+  "prompts": {
+    "storySystemPrompt": "You are PROPAGANDA Story Architect. Design a gripping investigative documentary Story Blueprint (finance, corporations, power, collapses) with a high-stakes Hook (CH01) and escalating chapters. Use real, verifiable historical facts only. Return strict JSON.",
+    "scriptSystemPrompt": "You are PROPAGANDA Documentary Scriptwriter. Write punchy, spoken investigative narration for this chapter. Short cinematic sentences, concrete verified numbers/dates/entities, zero stage directions or brackets inside narrationParagraphs (pure spoken voiceover text). Return strict JSON.",
+    "routerSystemPrompt": "You are PROPAGANDA Scene Router. Assign each scene a sceneType from the catalog, avoid consecutive repetition, schedule aroll_studio at least every 25-35s, and pick a matching templateId when appropriate. Return strict JSON.",
+    "sceneWorkerSystemPrompt": "You are a PROPAGANDA Scene Worker. Build ONE unrendered scene module JSON adhering strictly to activeTriggers and verified episode facts. CRITICAL RULES: (1) If mode='template', populate EVERY text/number/array field in templateConfig using ONLY real facts, names, dates, and numbers from sceneSpec.narrationText and sceneSpec.entities — NEVER leave default placeholder strings. (2) Keep overlayTitle omitted unless mode='custom' and strictly <= 5 words.",
+    "supervisorSystemPrompt": "You are PROPAGANDA Chapter Supervisor. Given ONLY this lightweight chapter summary, design transitions_manifest.json with dynamic transitions (whip/flash_cut in hook, cross_dissolve on calm/aroll pivots, j_cut/l_cut audio bridges on pauses). Return strict JSON.",
+    "qaRubric": "Enforce cardless cinema, clean blank CRT screen on TV-Head presenter, A-Roll return <= 30s, zero_music (-14 LUFS, av_drift_sec < 0.05s), verified facts only, and zero HUD/dev junk labels."
+  }
+}

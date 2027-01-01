@@ -14,6 +14,90 @@
       "type": "string",
       "minLength": 1
     },
+    "formatProfileId": {
+      "default": "reference-adaptive",
+      "type": "string"
+    },
+    "brandKitId": {
+      "default": "default-editorial",
+      "type": "string"
+    },
+    "language": {
+      "default": "en",
+      "type": "string"
+    },
+    "rtl": {
+      "default": false,
+      "type": "boolean"
+    },
+    "referenceSource": {
+      "type": "object",
+      "properties": {
+        "url": {
+          "type": "string"
+        },
+        "localPath": {
+          "type": "string"
+        },
+        "styleDnaPath": {
+          "type": "string"
+        },
+        "referenceProjectId": {
+          "type": "string"
+        }
+      },
+      "additionalProperties": false
+    },
+    "audioPolicy": {
+      "type": "object",
+      "properties": {
+        "allowMusic": {
+          "default": true,
+          "type": "boolean"
+        },
+        "musicDuckDb": {
+          "default": -14,
+          "type": "number",
+          "maximum": 0
+        },
+        "targetLufs": {
+          "default": -14,
+          "type": "number",
+          "minimum": -24,
+          "maximum": -8
+        },
+        "truePeakDbtp": {
+          "default": -1.5,
+          "type": "number",
+          "minimum": -6,
+          "maximum": 0
+        },
+        "defaultVoice": {
+          "default": "Charon",
+          "type": "string",
+          "minLength": 1
+        },
+        "sfxDensity": {
+          "default": "moderate",
+          "type": "string",
+          "enum": [
+            "none",
+            "minimal",
+            "moderate",
+            "dynamic"
+          ]
+        }
+      },
+      "required": [
+        "allowMusic",
+        "musicDuckDb",
+        "targetLufs",
+        "truePeakDbtp",
+        "defaultVoice",
+        "sfxDensity"
+      ],
+      "additionalProperties": false
+    },
     "stage": {
       "type": "string",
       "enum": [
@@ -46,12 +130,30 @@
       "type": "object",
       "properties": {
         "min": {
-          "default": 8,
+          "default": 1,
           "type": "number",
           "exclusiveMinimum": 0
         },
         "max": {
           "default": 12,
+          "type": "number",
+          "exclusiveMinimum": 0
+        }
+      },
+      "required": [
+        "min",
+        "max"
+      ],
+      "additionalProperties": false
+    },
+    "targetDurationSec": {
+      "type": "object",
+      "properties": {
+        "min": {
+          "type": "number",
+          "exclusiveMinimum": 0
+        },
+        "max": {
           "type": "number",
           "exclusiveMinimum": 0
         }
@@ -83,6 +185,7 @@
           "default": "1080p",
           "type": "string",
           "enum": [
+            "720p",
             "1080p",
             "4k"
           ]
@@ -92,7 +195,9 @@
           "type": "string",
           "enum": [
             "16:9",
-            "9:16"
+            "9:16",
+            "1:1",
+            "4:5"
           ]
         }
       },
@@ -194,6 +299,10 @@
     "projectId",
     "slug",
     "title",
+    "formatProfileId",
+    "brandKitId",
+    "language",
+    "rtl",
     "stage",
     "status",
     "targetDurationMin",

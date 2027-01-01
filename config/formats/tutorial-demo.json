@@ -1,0 +1,56 @@
+{
+  "schemaVersion": "propaganda.format-profile.v1",
+  "profileId": "tutorial-demo",
+  "label": "Tutorial & Technical Demo",
+  "description": "Step-by-step software, coding, or workflow tutorials driven by UI/terminal simulations, clear chapter steps, and steady instructional pacing.",
+  "category": "tutorial",
+  "brandKitId": "universal-clean",
+  "language": "en",
+  "rtl": false,
+  "targetDurationSec": { "min": 180, "max": 1200, "default": 480 },
+  "wpmRange": { "min": 125, "max": 152, "default": 138 },
+  "beatDurationSec": { "min": 4.0, "max": 10.0 },
+  "pacingProfile": "steady_educational",
+  "audioPolicy": {
+    "allowMusic": false,
+    "musicDuckDb": -20,
+    "targetLufs": -14,
+    "truePeakDbtp": -1.5,
+    "defaultVoice": "Charon",
+    "sfxDensity": "minimal"
+  },
+  "presenterPolicy": {
+    "mode": "none",
+    "maxGapSec": null,
+    "requireBlankCrt": false
+  },
+  "visualPolicy": {
+    "aspectRatio": "16:9",
+    "previewResolution": "360p",
+    "finalResolution": "1080p",
+    "fps": 30,
+    "theme": "high_contrast_mono",
+    "cardless": false,
+    "forbidHudJunkLabels": false,
+    "captionsEnabled": false,
+    "captionStyle": "subtitle_clean",
+    "safeZoneMarginPct": 5
+  },
+  "allowedSceneTypes": [
+    "software_terminal",
+    "system_diagram",
+    "kinetic_statement",
+    "data_chart_crash",
+    "cinematic_broll"
+  ],
+  "referenceDriven": false,
+  "derivedFromStyleDnaPath": null,
+  "prompts": {
+    "storySystemPrompt": "You are PROPAGANDA Tutorial Architect. Break the topic into logical, actionable numbered steps with clear prerequisites, live demos, pitfalls to avoid, and a quick recap. Return strict JSON.",
+    "scriptSystemPrompt": "You are PROPAGANDA Technical Instructor. Write crystal-clear, concise step-by-step spoken instructions explaining the 'why' behind each action. Pure spoken text only. Return strict JSON.",
+    "routerSystemPrompt": "You are PROPAGANDA Scene Router for tutorials. Prioritize software_terminal and system_diagram beats with kinetic_statement step markers. Return strict JSON.",
+    "sceneWorkerSystemPrompt": "You are a PROPAGANDA Scene Worker crafting accurate technical tutorial scenes. Populate commands, UI labels, and diagrams strictly from narrationText.",
+    "supervisorSystemPrompt": "You are PROPAGANDA Chapter Supervisor for tutorials. Use clean hard_cut and subtle cross_dissolve transitions so viewers never lose track of steps. Return strict JSON.",
+    "qaRubric": "Verify technical accuracy, clear step progression, readable code/UI typography, and distraction-free audio."
+  }
+}

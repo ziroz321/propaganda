@@ -10,6 +10,7 @@ import {
   SceneModuleOutputSchema,
   SceneTypeIdSchema,
   TransitionsManifestSchema,
+  type FormatProfile,
   type SceneModuleOutput,
   type ScenePacketSpec,
   type SceneTypeId,
@@ -20,6 +21,7 @@ import { selectTalkingSegment } from "@propaganda/brand-kit";
 import { CoreDatabase } from "../db/client.js";
 import { TemplateRegistry, type RegisteredTemplate } from "./template-registry.js";
 import { stitchChapterComposition, type StitchResult } from "./slot-stitcher.js";
+import { loadProjectFormatProfile } from "./format-loader.js";
 
 export interface SceneTypeCatalogEntry {
   sceneTypeId: SceneTypeId;
@@ -212,11 +214,13 @@ export class PropagandaWorkflowEngine extends EventEmitter {
     ]);
 
     // STAGE 4A: Parallel Unrendered Scene Workers (up to maxParallelWorkers)
-    this.emitEvent("stage_start", { chapterId: dbChapterId, stage: "stage4_workers" });
+    const formatProfile = loadProjectFormatProfile(this.repoRoot, opts.projectSlug);
+    this.emitEvent("stage_start", { chapterId: dbChapterId, stage: "stage4_workers", formatProfileId: formatProfile.profileId });
     const builtCount = await this.runStage4ParallelWorkers(
       dbChapterId,
       opts.maxParallelWorkers ?? 6,
-      Boolean(opts.useLiveLlm)
+      Boolean(opts.useLiveLlm),
+      formatProfile
     );
 
     // STAGE 4B: Chapter Supervisor (lightweight summary only -> transitions_manifest.json)
@@ -225,7 +229,8 @@ export class PropagandaWorkflowEngine extends EventEmitter {
       dbChapterId,
       chapterKey,
       packetsDir,
-      Boolean(opts.useLiveLlm)
+      Boolean(opts.useLiveLlm),
+      formatProfile
     );
 
     // STAGE 4C: Deterministic Slot Stitcher (places unrendered scenes into index.html)
@@ -260,6 +265,17 @@ export class PropagandaWorkflowEngine extends EventEmitter {
     packetsDir: string,
     useLiveLlm: boolean
   ): Promise<void> {
+    const projectSlug = dbChapterId.split(":")[0] ?? dbChapterId;
+    const formatProfile = loadProjectFormatProfile(this.repoRoot, projectSlug);
+    const allowARoll =
+      formatProfile.presenterPolicy.mode !== "none" &&
+      formatProfile.allowedSceneTypes.includes("aroll_studio");
+    const activeCatalog = this.sceneCatalog.filter((c) =>
+      formatProfile.allowedSceneTypes.includes(c.sceneTypeId)
+    );
+    const effectiveCatalog = activeCatalog.length > 0 ? activeCatalog : this.sceneCatalog;
+    const maxPresenterGap = formatProfile.presenterPolicy.maxGapSec ?? 25;
+
     const packets = this.db.listChapterPackets(dbChapterId);
     const specs = packets.map((p) => ({
       row: p,
@@ -287,13 +303,15 @@ export class PropagandaWorkflowEngine extends EventEmitter {
           messages: [
             {
               role: "system",
-              content:
-                "You are PROPAGANDA Scene Router. Assign each scene a sceneType from the catalog, avoid consecutive repetition, schedule aroll_studio at least every 25-35s, and pick a matching templateId when appropriate. Return strict JSON.",
+              content: formatProfile.prompts.routerSystemPrompt,
             },
             {
               role: "user",
               content: JSON.stringify({
-                catalog: this.sceneCatalog.map((c) => ({
+                formatProfileId: formatProfile.profileId,
+                category: formatProfile.category,
+                presenterMode: formatProfile.presenterPolicy.mode,
+                catalog: effectiveCatalog.map((c) => ({
                   sceneTypeId: c.sceneTypeId,
                   maxConsecutive: c.maxConsecutive,
                   preferredTemplates: c.preferredTemplates.slice(0, 5),
@@ -311,7 +329,7 @@ export class PropagandaWorkflowEngine extends EventEmitter {
       }
     }
 
-    // Narrative-Driven Semantic Classifier (replaces blind modulo cycling!)
+    // Narrative-Driven Semantic Classifier honoring active FormatProfile
     let lastType: SceneTypeId | null = null;
     let lastTemplate: string | null = null;
     let timeSinceARoll = 0;
@@ -345,17 +363,26 @@ export class PropagandaWorkflowEngine extends EventEmitter {
         } else if (/(nobody|secret|wrong|never|actually|\?)/.test(txt) && lastType !== "kinetic_statement") {
           st = "kinetic_statement";
           preferredContracts = ["kinetic_quote"];
-        } else if (!spec.isHook && timeSinceARoll >= 18) {
+        } else if (allowARoll && !spec.isHook && timeSinceARoll >= Math.max(14, maxPresenterGap - 10)) {
           st = "aroll_studio";
         } else {
           st = "cinematic_broll";
         }
 
-        if (st === lastType && st !== "hook_montage" && !spec.isHook && timeSinceARoll >= 14) {
-          st = "aroll_studio";
+        if (st === lastType && st !== "hook_montage" && !spec.isHook) {
+          if (allowARoll && timeSinceARoll >= 14) {
+            st = "aroll_studio";
+          } else {
+            st = lastType === "cinematic_broll" ? "kinetic_statement" : "cinematic_broll";
+          }
         }
 
-        const cat: SceneTypeCatalogEntry = this.sceneCatalog.find((c) => c.sceneTypeId === st)!;
+        if (!effectiveCatalog.some((c) => c.sceneTypeId === st)) {
+          st = effectiveCatalog[i % effectiveCatalog.length].sceneTypeId;
+        }
+
+        const cat: SceneTypeCatalogEntry =
+          effectiveCatalog.find((c) => c.sceneTypeId === st) ?? this.sceneCatalog[0];
         const bestTpl: RegisteredTemplate | undefined =
           st === "aroll_studio" || st === "cinematic_broll"
             ? undefined
@@ -493,7 +520,8 @@ export class PropagandaWorkflowEngine extends EventEmitter {
   private async runStage4ParallelWorkers(
     dbChapterId: string,
     maxParallel: number,
-    useLiveLlm: boolean
+    useLiveLlm: boolean,
+    formatProfile: FormatProfile
   ): Promise<number> {
     let builtCount = 0;
 
@@ -524,12 +552,14 @@ export class PropagandaWorkflowEngine extends EventEmitter {
               buildMessages: [
                 {
                   role: "system",
-                  content:
-                    "You are a PROPAGANDA Scene Worker. Build ONE unrendered scene module JSON adhering strictly to activeTriggers and verified episode facts. CRITICAL RULES: (1) If mode='template', populate EVERY text/number/array field in templateConfig using ONLY real facts, names, dates, and numbers from sceneSpec.narrationText and sceneSpec.entities — NEVER leave default placeholder strings like 'sovereign-ledger', 'Audit Index', or non-English text. (2) Keep overlayTitle omitted unless mode='custom' and strictly <= 5 words.",
+                  content: formatProfile.prompts.sceneWorkerSystemPrompt,
                 },
                 {
                   role: "user",
                   content: JSON.stringify({
+                    formatProfileId: formatProfile.profileId,
+                    category: formatProfile.category,
+                    aspectRatio: formatProfile.visualPolicy.aspectRatio,
                     sceneSpec: {
                       sceneId: spec.sceneId,
                       sceneType: spec.sceneType,
@@ -552,8 +582,7 @@ export class PropagandaWorkflowEngine extends EventEmitter {
               makeCritiqueMessages: (cand) => [
                 {
                   role: "system",
-                  content:
-                    "You are a cross-family PROPAGANDA Scene Critic. Score 0-100. Deduct 40 points if templateConfig still contains any default placeholder text (e.g. 'sovereign-ledger', 'Cayman Reserve') instead of real facts from sceneSpec.narrationText. Return strict JSON.",
+                  content: `You are a cross-family PROPAGANDA Scene Critic. Score 0-100. Rubric: ${formatProfile.prompts.qaRubric} Deduct 40 points if templateConfig still contains any default placeholder text instead of real facts from sceneSpec.narrationText. Return strict JSON.`,
                 },
                 { role: "user", content: JSON.stringify({ narrationText: spec.narrationText, entities: spec.entities, candidate: cand }) },
               ],
@@ -623,7 +652,8 @@ export class PropagandaWorkflowEngine extends EventEmitter {
     dbChapterId: string,
     chapterKey: string,
     packetsDir: string,
-    useLiveLlm: boolean
+    useLiveLlm: boolean,
+    formatProfile: FormatProfile
   ): Promise<TransitionsManifest> {
     const packets = this.db.listChapterPackets(dbChapterId);
     const lightweightSummary = packets.map((p) => {
@@ -653,10 +683,17 @@ export class PropagandaWorkflowEngine extends EventEmitter {
           messages: [
             {
               role: "system",
-              content:
-                "You are PROPAGANDA Chapter Supervisor. Given ONLY this lightweight chapter summary, design transitions_manifest.json with dynamic transitions (whip/flash_cut in hook, cross_dissolve on calm/aroll pivots, j_cut/l_cut audio bridges on pauses). Return strict JSON.",
+              content: formatProfile.prompts.supervisorSystemPrompt,
             },
-            { role: "user", content: JSON.stringify({ chapterId: chapterKey, scenes: lightweightSummary }) },
+            {
+              role: "user",
+              content: JSON.stringify({
+                chapterId: chapterKey,
+                formatProfileId: formatProfile.profileId,
+                pacingProfile: formatProfile.pacingProfile,
+                scenes: lightweightSummary,
+              }),
+            },
           ],
         });
         manifest = res.data;

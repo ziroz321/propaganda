@@ -1,6 +1,6 @@
 {
   "schemaVersion": "propaganda.scene-types-catalog.v1",
-  "description": "Official PROPAGANDA documentary scene types with identity-bound Ratio-Based Motion Triggers (activationRatio, cutRatio) and mapped HyperFrames templates.",
+  "description": "Universal PROPAGANDA scene types with Ratio-Based Motion Triggers (activationRatio, cutRatio) and mapped HyperFrames templates. Active scene types and presenter policies are selected per project via config/formats/*.json or derived from any reference video's style-dna.json.",
   "sceneTypes": [
     {
       "sceneTypeId": "hook_montage",

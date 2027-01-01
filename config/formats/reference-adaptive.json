@@ -1,0 +1,59 @@
+{
+  "schemaVersion": "propaganda.format-profile.v1",
+  "profileId": "reference-adaptive",
+  "label": "Reference-Adaptive (Any Video)",
+  "description": "Universal default profile that adapts pacing, aspect ratio, tone, audio policy, presenter mode, and visual grammar directly from any reference video's style-dna.json.",
+  "category": "reference_custom",
+  "brandKitId": "universal-clean",
+  "language": "en",
+  "rtl": false,
+  "targetDurationSec": { "min": 30, "max": 900, "default": 300 },
+  "wpmRange": { "min": 130, "max": 175, "default": 150 },
+  "beatDurationSec": { "min": 2.0, "max": 7.0 },
+  "pacingProfile": "balanced",
+  "audioPolicy": {
+    "allowMusic": true,
+    "musicDuckDb": -14,
+    "targetLufs": -14,
+    "truePeakDbtp": -1.5,
+    "defaultVoice": "Charon",
+    "sfxDensity": "moderate"
+  },
+  "presenterPolicy": {
+    "mode": "none",
+    "maxGapSec": null,
+    "requireBlankCrt": false
+  },
+  "visualPolicy": {
+    "aspectRatio": "16:9",
+    "previewResolution": "360p",
+    "finalResolution": "1080p",
+    "fps": 24,
+    "theme": "balanced_editorial",
+    "cardless": true,
+    "forbidHudJunkLabels": true,
+    "captionsEnabled": false,
+    "captionStyle": "none",
+    "safeZoneMarginPct": 5
+  },
+  "allowedSceneTypes": [
+    "hook_montage",
+    "aroll_studio",
+    "evidence_dossier",
+    "data_chart_crash",
+    "system_diagram",
+    "kinetic_statement",
+    "cinematic_broll",
+    "software_terminal"
+  ],
+  "referenceDriven": true,
+  "derivedFromStyleDnaPath": null,
+  "prompts": {
+    "storySystemPrompt": "You are PROPAGANDA Story Architect. Design a compelling video blueprint tailored strictly to the requested topic, target audience, duration, and active format/reference style DNA. Open with a strong hook (CH01) and structure escalating, clear chapters. Return strict JSON.",
+    "scriptSystemPrompt": "You are PROPAGANDA Scriptwriter. Write natural, spoken narration matching the requested language, target word count, tone, and pacing from the active format profile and reference style. Use clean spoken text only (no stage directions or brackets inside narrationParagraphs). Return strict JSON.",
+    "routerSystemPrompt": "You are PROPAGANDA Scene Router. Assign each scene a sceneType from the allowed catalog, avoid repetitive consecutive scenes, honor the presenter policy (only use aroll_studio if presenter mode is active), and select a matching templateId when appropriate. Return strict JSON.",
+    "sceneWorkerSystemPrompt": "You are a PROPAGANDA Scene Worker. Build ONE unrendered scene module JSON adhering strictly to activeTriggers, the project's format profile, and verified facts. If mode='template', populate EVERY text/number/array field in templateConfig from real narration facts — never leave default placeholder strings. Keep overlayTitle omitted unless mode='custom' and strictly <= 5 words.",
+    "supervisorSystemPrompt": "You are PROPAGANDA Chapter Supervisor. Given a lightweight chapter summary, design transitions_manifest.json matching the active pacing profile and reference style (dynamic transitions in high-energy beats, smooth dissolves on calm pivots, j_cut/l_cut audio bridges on pauses). Return strict JSON.",
+    "qaRubric": "Verify strict alignment with the project's format profile and reference style-dna.json: pacing, aspect ratio safe zones, visual clarity, audio policy compliance, factual accuracy, and zero placeholder strings."
+  }
+}

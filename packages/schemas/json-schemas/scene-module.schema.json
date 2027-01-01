@@ -28,8 +28,103 @@
       },
       "additionalProperties": {}
     },
+    "templateOffsetSec": {
+      "type": "number",
+      "minimum": 0
+    },
+    "templateSpeed": {
+      "type": "number",
+      "minimum": 0.6,
+      "maximum": 2
+    },
     "customHtml": {
       "type": "string"
+    },
+    "overlayTitle": {
+      "type": "string",
+      "maxLength": 48
+    },
+    "shots": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "shotIndex": {
+            "type": "integer",
+            "minimum": 0,
+            "maximum": 9007199254740991
+          },
+          "startLocalSec": {
+            "type": "number",
+            "minimum": 0
+          },
+          "endLocalSec": {
+            "type": "number",
+            "exclusiveMinimum": 0
+          },
+          "mode": {
+            "type": "string",
+            "enum": [
+              "template",
+              "broll",
+              "aroll"
+            ]
+          },
+          "templateId": {
+            "type": "string"
+          },
+          "templateConfig": {
+            "type": "object",
+            "propertyNames": {
+              "type": "string"
+            },
+            "additionalProperties": {}
+          },
+          "templateOffsetSec": {
+            "default": 0.15,
+            "type": "number",
+            "minimum": 0
+          },
+          "templateSpeed": {
+            "default": 1,
+            "type": "number",
+            "minimum": 0.6,
+            "maximum": 2
+          },
+          "framing": {
+            "default": "wide",
+            "type": "string",
+            "enum": [
+              "wide",
+              "medium",
+              "punch_in",
+              "pan_left",
+              "pan_right"
+            ]
+          },
+          "cutTransition": {
+            "default": "hard_cut",
+            "type": "string",
+            "enum": [
+              "hard_cut",
+              "cut_zoom",
+              "whip",
+              "flash_cut"
+            ]
+          }
+        },
+        "required": [
+          "shotIndex",
+          "startLocalSec",
+          "endLocalSec",
+          "mode",
+          "templateOffsetSec",
+          "templateSpeed",
+          "framing",
+          "cutTransition"
+        ],
+        "additionalProperties": false
+      }
     },
     "cameraPreset": {
       "default": "wide_push",

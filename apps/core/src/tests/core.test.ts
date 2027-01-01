@@ -7,6 +7,13 @@ import { CoreDatabase } from "../db/client.js";
 import { TemplateRegistry } from "../engine/template-registry.js";
 import { buildSubShotsForScene, compileMountedTemplate } from "../engine/slot-stitcher.js";
 import { sanitizeSlug } from "../engine/stage0-creator.js";
+import {
+  deriveFormatProfileFromStyleDna,
+  listBrandKits,
+  listFormatProfiles,
+  loadFormatProfile,
+} from "../engine/format-loader.js";
+import { StyleDnaSchema } from "@propaganda/schemas";
 import { readFileSync, rmSync } from "node:fs";
 import { join } from "node:path";
 import { tmpdir } from "node:os";
@@ -212,4 +219,91 @@ test("2-Track Early-Exit drops Body template back to V1 A-Roll before static tai
 
 test("Stage 0 sanitizeSlug produces clean filesystem-safe episode slugs", () => {
   assert.equal(sanitizeSlug("EP 002: Enron's $74B Collapse!"), "ep_002_enron_s_74b_collapse");
+});
+
+test("FormatProfile & BrandKit library validates all universal presets", () => {
+  const repoRoot = resolve(process.cwd(), "../..");
+  const profiles = listFormatProfiles(repoRoot);
+  assert.ok(profiles.length >= 9, `Expected >=9 format profiles, got ${profiles.length}`);
+  const ids = new Set(profiles.map((p) => p.profileId));
+  for (const required of [
+    "reference-adaptive",
+    "investigative-doc",
+    "short-vertical",
+    "explainer-educational",
+    "commercial-ad",
+    "story-cinematic",
+    "tutorial-demo",
+    "news-recap",
+    "podcast-clip",
+  ]) {
+    assert.ok(ids.has(required), `Missing format profile: ${required}`);
+  }
+
+  const doc = loadFormatProfile(repoRoot, "investigative-doc");
+  assert.equal(doc.audioPolicy.allowMusic, false);
+  assert.equal(doc.presenterPolicy.mode, "tv-head");
+
+  const short = loadFormatProfile(repoRoot, "short-vertical");
+  assert.equal(short.visualPolicy.aspectRatio, "9:16");
+  assert.equal(short.audioPolicy.allowMusic, true);
+  assert.equal(short.presenterPolicy.mode, "none");
+
+  const kits = listBrandKits(repoRoot);
+  assert.ok(kits.length >= 2);
+});
+
+test("deriveFormatProfileFromStyleDna adapts to ANY reference video (9:16 short or 16:9 doc)", () => {
+  const repoRoot = resolve(process.cwd(), "../..");
+  const verticalDna = StyleDnaSchema.parse({
+    projectId: "ref_reel_01",
+    referenceSource: {
+      title: "Fast Product Reel",
+      durationSec: 42,
+      width: 1080,
+      height: 1920,
+      fps: 30,
+    },
+    pacing: {
+      totalShots: 22,
+      cutsPerMinute: 31.4,
+      avgShotSec: 1.9,
+      medianShotSec: 1.7,
+      minShotSec: 0.6,
+      maxShotSec: 4.1,
+      fastCutSharePct: 72,
+      mediumShotSharePct: 24,
+      longHoldSharePct: 4,
+    },
+    visualTone: {
+      avgLuma: 145,
+      avgContrast: 58,
+      avgSaturation: 112,
+      theme: "vibrant_social",
+      palette: [{ hex: "#FF3B5C", sharePct: 35, role: "accent" }],
+    },
+    rules: {
+      recommendedBeatRangeSec: [1.1, 2.8],
+      cardlessCinema: true,
+      forbidDevHudJunkLabels: true,
+      cleanBlankCrtScreen: false,
+      zeroMusic: false,
+      cameraSafety: { maxZoom: 1.12, maxPanX: 30, maxPanY: 20, minSafePaddingPx: 64 },
+      typographyNotes: [],
+      transitionNotes: [],
+      compositionNotes: [],
+    },
+    artifacts: { scenesJsonPath: "scenes.json", sourceJsonPath: "source.json" },
+    meta: { schemaVersion: "1.0.0", createdAt: "2027-01-01T00:00:00.000Z", updatedAt: "2027-01-01T00:00:00.000Z" },
+  });
+
+  const derived = deriveFormatProfileFromStyleDna(verticalDna, { repoRoot, language: "ar" });
+  assert.equal(derived.category, "short_vertical");
+  assert.equal(derived.visualPolicy.aspectRatio, "9:16");
+  assert.equal(derived.pacingProfile, "ultra_fast");
+  assert.equal(derived.audioPolicy.allowMusic, true);
+  assert.equal(derived.presenterPolicy.mode, "none");
+  assert.equal(derived.rtl, true);
+  assert.equal(derived.visualPolicy.captionsEnabled, true);
+  assert.equal(derived.allowedSceneTypes.includes("aroll_studio"), false);
 });

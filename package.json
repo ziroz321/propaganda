@@ -2,7 +2,7 @@
   "name": "propaganda",
   "version": "1.0.0",
   "private": true,
-  "description": "PROPAGANDA — AI-Powered Documentary Video Production System",
+  "description": "PROPAGANDA — Universal Reference-Driven AI Video Production Engine",
   "packageManager": "pnpm@12.31.0",
   "engines": {
     "node": ">=22.0.0"

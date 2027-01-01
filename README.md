@@ -1,7 +1,7 @@
 # PROPAGANDA
 
-**AI-Powered English Investigative Documentary Video Production System**  
-*(Finance, Wealth, Corporations, Economic Crises, AI & Monetization)*
+**Universal Reference-Driven AI Video Production Engine**  
+*(Produce any video format — Reels/Shorts, Ads, Explainers, Tutorials, Stories, News, Podcast Clips, or Documentaries — starting from any reference video or format profile)*
 
 ## Repository Layout
 
@@ -11,7 +11,11 @@ propaganda/
 │   ├── audio-station/         # Interactive SFX Timing, Mix & Taste-Log UI (React + Vite + local FFmpeg API)
 │   ├── core/                  # Core orchestration API server (Fastify) & CLI
 │   └── rhythm-composer/       # Interactive Visual Rhythm & Scene Composer (React + Vite)
-├── config/                    # Model tier routing & scene type catalogs
+├── config/
+│   ├── formats/               # Pluggable Format Profiles (reference-adaptive, short-vertical, commercial-ad, explainer, tutorial, story, news, podcast, investigative-doc)
+│   ├── brand_kits/            # Swappable visual identity configs (universal-clean, propaganda-noir)
+│   ├── model_tiers.json       # Multi-provider LLM tier routing
+│   └── scene_types_catalog.json # Universal scene types & Ratio-Based Motion Triggers
 ├── data/                      # Local SQLite runtime state (gitignored)
 ├── docs/                      # Architecture, Brand Identity, Motion Easing, Strategy & Lessons
 ├── engines/
@@ -66,10 +70,9 @@ pnpm core:cli
 - **Local-only (gitignored):** `.env`, SQLite databases in `data/`, Python `.venv`/`.models`, heavy TV-Head video/GIF animations (`packages/brand-kit/assets/tv-head/`), `projects/_archive/`, all project media (`.mp4/.webm/.wav/.mp3/.png/.jpg`), and duplicated vendored JS inside `projects/`.
 - After cloning on another machine, copy `.env.example` to `.env`, run `pnpm install`, and set up `workers/python-media/.venv` + local FFmpeg/Chrome for rendering.
 
-## Non-Negotiable Production Laws
-1. **English Documentary Cadence:** `150–160 wpm`, `Space Grotesk` / `Inter` / `JetBrains Mono`.
-2. **Preview-First `360p` (`640×360`, `draft`, `24fps`, `--sdr`):** Never render `720p`/`1080p` until approved.
-3. **Zero-Music Policy (`zero_music: true`):** Voiceover + internal-peak-aligned SFX only (`-14 LUFS`, `av_drift_sec < 0.05s`).
-4. **Cardless Cinema & Real Visuals:** No rounded web UI boxes, no HUD/dev junk labels, no plain text-on-black slideware.
-5. **Clean TV-Head CRT Screen:** Keep the presenter's CRT glass clean and blank — zero text/icon overlays on the TV screen; return to A-Roll at least once every `25–30s`.
-6. **Deterministic Motion & 4-Curve Easing:** `.seek()` only (`easeOut`, `easeIn`, `easeInOut`, `easeOutIn` in `docs/motion-easing-guide.md`), hierarchical 4-layer 3D camera rig, zero `requestAnimationFrame`.
+## Core Production Principles (Configurable per Format Profile)
+1. **Reference-Driven Any-Format Engine:** Start from any reference video (`analyze_reference.py` → `style-dna.json` → `deriveFormatProfileFromStyleDna()`) or choose a preset in `config/formats/*.json` (`reference-adaptive`, `investigative-doc`, `short-vertical`, `explainer-educational`, `commercial-ad`, `story-cinematic`, `tutorial-demo`, `news-recap`, `podcast-clip`).
+2. **Swappable Brand Kits & Languages:** Identity packs live in `config/brand_kits/*.json` (`universal-clean`, `propaganda-noir`) — `language`, `rtl`, `aspectRatio` (`16:9` / `9:16` / `1:1` / `4:5`), `wpmRange`, `captions`, and `presenterPolicy` (`none` / `tv-head` / `talking-head` / `avatar`) are configured per project.
+3. **Preview-First `360p` (`draft`, `24fps`, `--sdr`):** Never render `720p`/`1080p` until the preview is approved.
+4. **Profile-Aware Audio Policy:** Supports both `allowMusic: true` (with `-14 dB` ducking defaults) and strict `zero_music` presets like `investigative-doc` (`-14 LUFS`, `av_drift_sec < 0.05s`).
+5. **Deterministic Motion & 4-Curve Easing:** `.seek()` only (`easeOut`, `easeIn`, `easeInOut`, `easeOutIn` in `docs/motion-easing-guide.md`), hierarchical 4-layer 3D camera rig, zero `requestAnimationFrame`.

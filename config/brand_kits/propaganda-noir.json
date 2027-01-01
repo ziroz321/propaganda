@@ -1,0 +1,22 @@
+{
+  "schemaVersion": "propaganda.brand-kit.v1",
+  "brandKitId": "propaganda-noir",
+  "label": "PROPAGANDA CRT Noir",
+  "description": "Original PROPAGANDA dark editorial documentary identity with TV-Head CRT presenter and cyan/amber accents.",
+  "palette": {
+    "background": "#07090D",
+    "surface": "#10141C",
+    "primary": "#E8ECF2",
+    "secondary": "#8C96A6",
+    "accent": "#E5A93B",
+    "text": "#F4F6FA"
+  },
+  "typography": {
+    "displayFont": "Space Grotesk",
+    "bodyFont": "Inter",
+    "monoFont": "JetBrains Mono",
+    "rtlFont": "IBM Plex Sans Arabic"
+  },
+  "presenterMode": "tv-head",
+  "sfxPackId": "core-cinema"
+}
