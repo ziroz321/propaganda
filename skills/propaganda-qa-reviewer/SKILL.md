@@ -3,7 +3,7 @@ name: propaganda-qa-reviewer
 description: >
   Continuous advisory quality-assurance reviewer for PROPAGANDA across all production stages
   (story, script, rhythm-plan, assets, rendered previews, and final MP4). Enforces CHAI critique
-  rules (Accurate, Complete, Constructive), incremental analysis, Cardless Cinema, zero_music: true,
+  rules (Accurate, Complete, Constructive), incremental analysis, Cardless Cinema, and format-profile-driven audio policy,
   slideshow-risk detection, deterministic motion checks, and frame-level visual verification.
   Never modifies production files directly; outputs `reviews/feedback-queue.json` (FeedbackItemSchema)
   and `reviews/qa-report.md`.
@@ -90,9 +90,9 @@ Map every finding to the exact `FeedbackCategorySchema` enum (`packages/schemas/
 - Verify internal-peak SFX alignment (`sfx_start = target_cut - peak_offset`) and at least 1–2 deliberate silence beats (`silent_scene` / `audio_only`) in videos `>= 60s`.
 - **Earshot MCP Audio QA (Warm Session + Isolated Stem Rule):**
   - Export the isolated SFX stem and 5-checkpoint audit report from `workers/python-media/cli/mix_sfx_master.py` (`--sfx-stem-out` and `--audit-out`).
-  - Run Earshot **`realness`** and **`measure`** on the **isolated `sfx_stem.wav`** (never solely on the final mix, where narration masks synthetic SFX artifacts) to enforce `real_recordings_only: true` and catch clipping, DC offset, harsh peaks, and HF/air roll-off above `14 kHz` (`CLAP` stops at `14 kHz`, `AST` at `8 kHz`). Treat `realness` `"uncertain"` on short designed whooshes/risers as `"sounds designed"` — verify source provenance rather than auto-failing.
+  - Run Earshot **`realness`** and **`measure`** on the **isolated `sfx_stem.wav`** (never solely on the final mix, where narration masks synthetic SFX artifacts) to assess recording character when the profile or project requires real recordings, and catch clipping, DC offset, harsh peaks, and HF/air roll-off above `14 kHz` (`CLAP` stops at `14 kHz`, `AST` at `8 kHz`). Treat `realness` `"uncertain"` on short designed whooshes/risers as `"sounds designed"` — verify source provenance rather than auto-failing.
   - Run Earshot **`timeline`** (with `--cues` when cues JSON exists) on the rendered preview MP4 to verify sound-to-cut hits, loudness curve, and deliberate silence gaps.
-  - **No Default Launch Profile:** NEVER score a zero-music documentary against Earshot's bundled `launch_profile.json` (calibrated on 7 music-driven SaaS launch films). Only use **`critique`** when passing a custom documentary profile built via `earshot profile` from approved reference films (`--profile`).
+  - **No Default Launch Profile:** NEVER score a documentary against Earshot's bundled `launch_profile.json` (calibrated on 7 music-driven SaaS launch films). Only use **`critique`** when passing a custom documentary profile built via `earshot profile` from approved reference films (`--profile`).
   - **Tooling & Limits Discipline:** Prefer warm **Earshot MCP** tools over repeated CLI calls (~`22s` cold model load per CLI process). Earshot provides measured evidence, **not** taste or speech transcription (use `process_audio.py` / Whisper for words; ignore fine-grained AudioSet labels on `< 0.5s` one-shots unless wildly wrong like `Speech`/`Music`/`Engine`). Always attach the top 5 listening checkpoints from `--audit-out` for final human-ear sign-off.
 - **Caption / On-Screen Text Dedup:** Flag redundant captions echoing the exact same headline already floating on screen at the same timestamp.
 

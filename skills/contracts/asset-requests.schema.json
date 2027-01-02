@@ -1,0 +1,82 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "PROPAGANDA Visual Asset Requests",
+  "description": "Skill-layer requests and verification ledger. Only delivered files belong in assets/assets.json.",
+  "type": "object",
+  "additionalProperties": false,
+  "properties": {
+    "schemaVersion": { "const": "propaganda.asset-requests.v1" },
+    "projectId": { "type": "string", "minLength": 1 },
+    "status": { "enum": ["draft", "sourcing", "awaiting_user", "ready", "blocked"] },
+    "requests": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+          "requestId": { "type": "string", "minLength": 1 },
+          "sceneIds": { "type": "array", "minItems": 1, "items": { "type": "string", "minLength": 1 } },
+          "required": { "type": "boolean" },
+          "requiresHumanApproval": { "type": "boolean" },
+          "role": { "type": "string", "minLength": 1 },
+          "assetType": { "enum": ["image", "video", "background", "png_element", "icon", "svg", "model_3d", "texture", "map", "document", "archival_footage"] },
+          "storyPurpose": { "type": "string", "minLength": 1 },
+          "creativeBrief": { "type": "string", "minLength": 1 },
+          "sourceStrategy": { "type": "array", "minItems": 1, "items": { "enum": ["reuse_local", "reference_extract", "archive", "stock", "generate", "procedural", "user_supplied"] } },
+          "deliverySpec": {
+            "type": "object",
+            "additionalProperties": false,
+            "properties": {
+              "format": { "enum": ["png", "jpg", "webp", "svg", "glb", "gltf", "mp4", "webm", "pdf"] },
+              "aspectRatio": { "type": "string" },
+              "widthPx": { "type": "integer", "minimum": 1 },
+              "heightPx": { "type": "integer", "minimum": 1 },
+              "background": { "enum": ["transparent", "opaque", "not_applicable"] },
+              "layering": { "enum": ["single_asset", "independent_elements", "full_canvas_aligned_layers", "3d_model_with_textures"] },
+              "noBakedText": { "type": "boolean" },
+              "independentElements": { "type": "array", "items": { "type": "string" } },
+              "minimumDurationMs": { "type": "integer", "minimum": 0 },
+              "frameRate": { "type": "number", "exclusiveMinimum": 0 }
+            },
+            "required": ["format", "layering"]
+          },
+          "references": { "type": "array", "items": { "type": "string" } },
+          "status": { "enum": ["planned", "sourcing", "received", "verified", "approved", "rejected", "blocked"] },
+          "localPath": { "type": "string" },
+          "sha256": { "type": "string", "pattern": "^[a-fA-F0-9]{64}$" },
+          "source": {
+            "type": "object",
+            "additionalProperties": false,
+            "properties": {
+              "provider": { "type": "string" },
+              "url": { "type": "string" },
+              "creator": { "type": "string" },
+              "license": { "type": "string" },
+              "permissionEvidence": { "type": "string" }
+            }
+          },
+          "verification": {
+            "type": "object",
+            "additionalProperties": false,
+            "properties": {
+              "fileExists": { "type": "boolean" },
+              "opens": { "type": "boolean" },
+              "formatMatches": { "type": "boolean" },
+              "dimensionsMatch": { "type": "boolean" },
+              "transparencyChecked": { "type": "boolean" },
+              "layersChecked": { "type": "boolean" },
+              "visualMatch": { "type": "boolean" },
+              "rightsVerified": { "type": "boolean" },
+              "humanApprovalRecorded": { "type": "boolean" },
+              "evidenceNotes": { "type": "array", "items": { "type": "string" } }
+            },
+            "required": ["fileExists", "opens", "formatMatches", "visualMatch", "rightsVerified", "evidenceNotes"]
+          },
+          "blocker": { "type": "string" }
+        },
+        "required": ["requestId", "sceneIds", "required", "requiresHumanApproval", "role", "assetType", "storyPurpose", "creativeBrief", "sourceStrategy", "deliverySpec", "status"]
+      }
+    }
+  },
+  "required": ["schemaVersion", "projectId", "status", "requests"]
+}

@@ -1,37 +1,106 @@
 ---
 name: propaganda-sound-designer
-description: Zero-music investigative documentary SFX design, taste-calibrated sound selection, Openverse CC0 expansion, and Audio Station human-in-the-loop review for PROPAGANDA.
+description: >
+  Plans documentary sound with the same scene-level intent as visual direction. Builds the
+  voiceover, music and SFX layer plan from the active format profile, selects verified SFX,
+  synchronizes cues to visual events and prepares listening checkpoints.
 ---
 
-# PROPAGANDA — Sound Designer Skill (`zero_music: true`)
+# PROPAGANDA — Sound Designer
 
-## 1. Mission & Taste-First Philosophy
-Sound design in PROPAGANDA carries **100% of the sonic pacing** because background music is strictly forbidden (`zero_music: true`). Because SFX selection is deeply creative and taste-driven, **never guess blindly**:
-1. **Read `docs/sound-taste-log.json` FIRST** (if it exists) before choosing SFX for any new episode — honor every human swap, deletion, and preferred `gain_db` recorded in `PROPAGANDA Audio Station`.
-2. Draft a clean, restrained `sfx_events.json` using `packages/brand-kit/assets/sfx/sfx_catalog.json` (`48+` verified SFX with measured `peak_offset_ms`).
-3. Hand off to the user inside **`apps/audio-station`** (`pnpm audio`) for rapid real-time auditioning, hot-swapping, and final `-14 LUFS / -1.5 dBTP` mastering.
+## Mission
 
----
+Sound is a narrative layer, not decoration added after the edit. Design it alongside the visual scene plan so every sound has a reason, timing, mix role and relationship to the action. Protect clarity of narration and preserve deliberate silence.
 
-## 2. Core Sound-Design Rules (Restraint Over Noise)
-- **Zero Background Music:** Strictly VO + curated SFX + deliberate silence.
-- **Peak-Aligned Cut Discipline:** Every impact, whoosh, swipe, and paper turn uses `align_to_peak: true` (`sfx_start = target_cut_ms - peak_offset_ms`).
-- **Anti-Crowding Rule:** Never stack `> 3` SFX cues within a `3.0s` window unless designing an intentional fast montage burst.
-- **Default Gain Ladder (Pre-Loudnorm — 5 Pro Stem Groups, 100% Real CC0 Recordings):**
-  - `ambience_nature` (real rain, server fan hum, wind ambience): `-17 dB` to `-22 dB`
-  - `camera` (soft lens zoom air, smooth pan swishes): `-10 dB` to `-13 dB`
-  - `ui_evidence` (real paper turn, typewriter, camera shutter, pen writing, keyboard click): `-8.5 dB` to `-11 dB`
-  - `transitions` (real fast whoosh, swish cut, short CRT static): `-7.5 dB` to `-9.5 dB`
-  - `drama_impact` (real cinematic boom, riser, clock tick, deep thud): `-5.5 dB` to `-8.0 dB` (sparingly on real turning points!)
-- **On-Demand Real Recordings:** When a scene calls for a real-world texture not in `sfx_catalog.json`, fetch commercial-safe `CC0` Freesound audio via:
-  ```powershell
-  workers\python-media\.venv\Scripts\python.exe workers\python-media\cli\fetch_openverse_sfx.py --query "<keywords>" --category <cat> --limit 1
-  ```
+## Required inputs
 
----
+- Approved scene-production-plan.json files.
+- Active format profile, especially audioPolicy.
+- Processed voiceover and authoritative audio-timeline.json.
+- packages/brand-kit/assets/sfx/sfx_catalog.json.
+- docs/sound-taste-log.json and any approved human sound swaps.
+- Existing sound requests, rendered previews and available stems.
 
-## 3. Mastering & Human Review Loop
-Run `workers/python-media/cli/mix_sfx_master.py` with `--sfx-stem-out` and `--audit-out` to produce:
-- `-14.0 LUFS` / `-1.5 dBTP` mastered WAV
-- Isolated `sfx_stem.wav`
-- `sfx_audit_report.json` listing the **Top 5 Critical Listening Checkpoints** for instant review inside `apps/audio-station`.
+Do not assume the classic investigative-documentary preset is active. Read the actual project's format profile first.
+
+## Three mix layers — separate from SFX catalogue categories
+
+Plan the mix as three distinct layers:
+
+1. Voiceover: the narrative voice, guest evidence and archive speech. It is the timing and intelligibility anchor. Do not bury it under music or effects.
+2. Music: score, pulse or tonal bed. Enable it only when the active format profile's audioPolicy.allowMusic permits it. When music is forbidden, keep this layer explicitly disabled; do not smuggle music-like drones into ambience or label a music bed as SFX.
+3. SFX: discrete sound events and environmental texture. The current catalogue organizes SFX into five categories — camera, transitions, ui_evidence, drama_impact and ambience_nature. These are catalogue categories inside the SFX layer, not the three mix layers.
+
+The current Audio Station preview visibly supports narration playback and grouped SFX events. Do not claim that it already provides a complete independent three-lane mixer UI for music; treat music-lane UI integration as a separate runtime capability if a profile enables it.
+
+## Sound-design procedure
+
+### 1. Read the profile and lock the policy
+
+Follow audioPolicy.allowMusic, targetLufs, truePeakDbtp, musicDuckDb, defaultVoice and sfxDensity from the active format profile. Do not impose zero_music globally or copy the investigative-doc values into another format.
+
+### 2. Read the scene plan before selecting sounds
+
+For each scene and shot, inspect:
+- Narrative purpose and emotional beat.
+- Camera and object motion.
+- Impact, reveal, comparison, evidence placement or transition events.
+- Incoming and outgoing audio bridges.
+- Declared silence beats.
+
+Create sound only where it improves meaning, physicality, tension, scale or continuity. A visual cut does not automatically need a whoosh. Silence is an intentional choice, not an empty slot that must be filled.
+
+### 3. Select and time SFX
+
+Use the local approved catalogue first. Search for a sound by its audible character and scene purpose, not filename alone. Apply docs/sound-taste-log.json before choosing a default.
+
+For every cue record:
+- Stable event ID and catalogue SFX ID.
+- Exact target time in the audio-locked timeline.
+- Intended mix layer/category, gain and duration.
+- Whether it should align to the clip's measured peak offset.
+- The visual event it supports and why it belongs there.
+
+When aligning a transient to an impact, use the catalogue peak_offset_ms. The sound file must begin early enough for its measured peak to land on the target event. Do not shift every sound mechanically; ambience and natural textures may need different alignment.
+
+Use new external recordings only when the local catalogue lacks a suitable sound. Verify the actual source and license. Never label a sound as CC0 or real-world recorded without evidence. Generated/synthesized sounds must be identified honestly and used only when compatible with the profile and the intended sonic register.
+
+### 4. Protect mix clarity and rhythm
+
+Use profile-specific loudness and peak targets. Keep narration intelligible; use music ducking only when music is enabled and the profile defines it. Keep impacts selective. Avoid crowded clusters of cues unless the scene is deliberately designed as a short burst. Preserve room tone or silence where the story needs breathing space.
+
+For every SFX choice, consider whether it competes with a spoken consonant, masks a factual detail, or makes the scene feel more generic. Avoid repetitive one-shot reuse at adjacent cuts.
+
+### 5. Build the final listening review
+
+Prepare critical listening checkpoints covering:
+- Narration intelligibility and timing.
+- Strongest impact or reveal.
+- Most important transition bridge.
+- A quiet passage or deliberate silence.
+- Any scene where layers overlap or a mix change occurs.
+
+Human-ear review remains necessary. Numeric loudness analysis cannot decide whether a cue feels emotionally right.
+
+## Output contract
+
+Create audio/sound-design-plan.json containing:
+- The active profile ID and the effective music policy.
+- The three mix layers and whether each is enabled.
+- Ordered cue events with target times, sync targets, category, gain and peak-alignment choice.
+- Declared silence and ambience intervals.
+- Source/provenance for every non-local sound.
+- Critical listening checkpoints and unresolved decisions.
+
+Do not place unresolved sound requests into the final event list as if the files existed. Keep them clearly pending and block final audio readiness until required sounds are delivered or waived.
+
+## Final checks
+
+- Music policy exactly matches the active format profile.
+- The three mix layers are represented separately.
+- SFX catalogue categories are not treated as mix layers.
+- Every cue has a story reason and a timed visual/audio sync target.
+- Peak alignment uses measured catalogue offsets where applicable.
+- Voiceover remains intelligible and timing remains audio-locked.
+- No sound is claimed to be verified or licensed without actual evidence.
+- Deliberate silence has been preserved.
