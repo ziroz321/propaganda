@@ -1,0 +1,74 @@
+{
+  "schemaVersion": "propaganda.asset-requests.v1",
+  "projectId": "ep_001_one_man_crisis",
+  "status": "sourcing",
+  "requests": [
+    {
+      "requestId": "ASSET_CH01_SC01_NYSE_FLOOR",
+      "sceneIds": [
+        "CH01_SC01"
+      ],
+      "required": true,
+      "requiresHumanApproval": true,
+      "role": "Opening-bell establishing plate",
+      "assetType": "video",
+      "storyPurpose": "Establish the New York Stock Exchange and support the opening-bell context.",
+      "creativeBrief": "Find an authentic, properly licensed wide exchange-floor/opening-bell clip. Prefer verified footage of the March 26, 2021 event if the image implies that exact day. If only generic exchange-floor footage is available, it must be treated as illustrative establishing footage, never date-specific proof. Avoid watermarks, lower-thirds, incompatible date stamps and baked-in ticker labels.",
+      "sourceStrategy": [
+        "reference_extract",
+        "archive",
+        "stock",
+        "user_supplied"
+      ],
+      "deliverySpec": {
+        "format": "mp4",
+        "aspectRatio": "16:9",
+        "widthPx": 1920,
+        "heightPx": 1080,
+        "background": "not_applicable",
+        "layering": "single_asset",
+        "minimumDurationMs": 7120,
+        "frameRate": 24
+      },
+      "references": [
+        "projects/ep_001_one_man_crisis/audio/chapters/ch01_audio_timeline.json#CH01_SEG001",
+        "projects/ep_001_one_man_crisis/timeline/timeline.json#CH01_SC01"
+      ],
+      "status": "planned",
+      "blocker": "No verified source file or license evidence has been attached."
+    },
+    {
+      "requestId": "ASSET_CH01_SC01_TRADING_FLOOR",
+      "sceneIds": [
+        "CH01_SC01"
+      ],
+      "required": true,
+      "requiresHumanApproval": false,
+      "role": "Trading-floor / market-tape texture",
+      "assetType": "video",
+      "storyPurpose": "Provide a documentary environment for the sell-off blocks without pretending to show specific trades.",
+      "creativeBrief": "Find a distinct trading-floor or market-screen close-up with visible but unreadable activity. Avoid identifiable company prices, date stamps, ticker values or claims that the footage depicts the actual event unless provenance is verified. Do not reuse the opening-bell plate.",
+      "sourceStrategy": [
+        "archive",
+        "stock",
+        "user_supplied"
+      ],
+      "deliverySpec": {
+        "format": "mp4",
+        "aspectRatio": "16:9",
+        "widthPx": 1920,
+        "heightPx": 1080,
+        "background": "not_applicable",
+        "layering": "single_asset",
+        "minimumDurationMs": 3800,
+        "frameRate": 24
+      },
+      "references": [
+        "projects/ep_001_one_man_crisis/audio/chapters/ch01_audio_timeline.json#CH01_SEG003",
+        "projects/ep_001_one_man_crisis/timeline/timeline.json#CH01_SC01"
+      ],
+      "status": "planned",
+      "blocker": "No verified source file or license evidence has been attached."
+    }
+  ]
+}

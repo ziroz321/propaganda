@@ -72,7 +72,7 @@ Inspect the available templates before selecting a custom build. Choose:
 - Bespoke scene when the idea needs a unique spatial or editorial explanation.
 - Hybrid when a reusable template can carry a custom visual layer or 3D component.
 
-Do not invent template IDs. If no suitable template exists, describe the gap and nominate it for a separate Template Architect task. Do not turn every scene into a new template.
+Do not invent template IDs. If no suitable template exists, describe the gap and nominate it for a separate Template Architect task. Resolve motion and transition references through `motion-presets/catalog.json` and `transitions/catalog.json`; their IDs do not make unsupported effects executable. Do not turn every scene into a new template.
 
 ### 4. Choose the engine from the actual work
 

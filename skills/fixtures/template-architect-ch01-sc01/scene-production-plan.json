@@ -1,0 +1,432 @@
+{
+  "schemaVersion": "propaganda.scene-production-plan.v1",
+  "projectId": "ep_001_one_man_crisis",
+  "formatProfileId": "investigative-doc",
+  "chapterId": "CH01",
+  "sceneId": "CH01_SC01",
+  "orderIndex": 0,
+  "status": "awaiting_review",
+  "timeRange": {
+    "startMs": 0,
+    "endMs": 22000,
+    "durationMs": 22000,
+    "timingSource": "audio_locked"
+  },
+  "narrativeIntent": {
+    "purpose": "Open the chapter with the NYSE opening bell and make the rapid sell-off understandable.",
+    "viewerTakeaway": "The loss begins around the opening bell; the spoken figure moves from $20B toward $30B before lunch.",
+    "emotionalBeat": "shock",
+    "narrationAnchor": "CH01_SEG001 through CH01_SEG004 in the processed CH01 audio timeline.",
+    "factsToVisualize": [
+      "9:30 AM",
+      "Friday, March 26, 2021",
+      "$20 billion",
+      "Twenty billion climbing toward thirty billion dollars"
+    ]
+  },
+  "visualDirection": {
+    "concept": "Establish the exchange floor, reveal $20B exactly when spoken, preserve the natural pause, then transform the market-tape line into a descending field of independent blocks that grows toward $30B.",
+    "visualMetaphor": "A market tape that turns into a cascade: blocks that initially suggest traded value begin to fall out of alignment and descend.",
+    "visualRegister": "mixed",
+    "styleReferences": [
+      "investigative-doc format profile",
+      "Cardless Cinema",
+      "templates/stat-counter-impact"
+    ],
+    "continuityAnchor": "A crimson descending line at the lower-right screen-space edge is matched into the next scene's chart.",
+    "avoid": [
+      "Do not present generic exchange footage as proof of the March 26, 2021 opening bell.",
+      "Do not invent intraday prices, company names, trade sizes or a market time series.",
+      "Do not bake dates or figures into image assets.",
+      "Do not use a rounded card or synthetic market HUD."
+    ]
+  },
+  "renderDecision": {
+    "approach": "hybrid",
+    "dimension": "2d",
+    "engine": "hyperframes",
+    "templateId": "stat-counter-impact",
+    "reason": "HyperFrames handles editable typography, the counter and vector blocks. Reuse stat-counter-impact only for the single $20B reveal; keep the falling-block sequence bespoke. The counter beat is 4.36s, so set its supported template speed to about 1.15x rather than stretching the whole scene. No true 3D occlusion or perspective camera is needed.",
+    "motionPresetIds": [
+      "motion.ease-out",
+      "motion.ease-in",
+      "motion.ease-in-out",
+      "motion.spring.card-settle"
+    ],
+    "transitionPresetIds": [
+      "transition.hard-cut.match-cut"
+    ],
+    "codeOwnedElements": [
+      "Editable 9:30 AM/date label",
+      "$20B counter",
+      "Procedural falling blocks",
+      "$20B-to-$30B typographic escalation",
+      "Crimson descending match line"
+    ]
+  },
+  "shots": [
+    {
+      "shotId": "CH01_SC01_SH01",
+      "startMs": 0,
+      "endMs": 7120,
+      "visualRole": "broll",
+      "visualAction": "Establish the exchange floor and opening-bell context with a restrained push toward the bell or trading activity.",
+      "composition": "Full-bleed 16:9 footage. Put the editable 9:30 AM/date label in negative space and away from source footage labels.",
+      "focusTarget": "Opening bell / exchange floor.",
+      "layers": [
+        {
+          "layerId": "NYSE_FLOOR_PLATE",
+          "element": "Verified exchange-floor footage",
+          "owner": "asset",
+          "depthPlane": "background",
+          "assetRequestId": "ASSET_CH01_SC01_NYSE_FLOOR"
+        },
+        {
+          "layerId": "OPENING_TIME_LABEL",
+          "element": "Editable 9:30 AM and March 26, 2021 label",
+          "owner": "code",
+          "depthPlane": "screen_space"
+        }
+      ],
+      "camera": {
+        "move": "push_in",
+        "startFrame": "Wide floor establishing frame",
+        "endFrame": "Opening bell or active exchange-floor detail",
+        "pathDescription": "Short restrained push; keep bell and label inside safe area.",
+        "easingPresetId": "motion.camera.ease-in-out",
+        "reason": "Draw the viewer into the exchange floor without competing with the spoken fact.",
+        "safeFrameMarginPct": 8
+      },
+      "motionBeats": [
+        {
+          "atMs": 0,
+          "durationMs": 800,
+          "target": "NYSE footage",
+          "action": "Fade in and begin a slow editorial push.",
+          "easingPresetId": "motion.ease-in-out"
+        },
+        {
+          "atMs": 900,
+          "durationMs": 500,
+          "target": "Time label",
+          "action": "Reveal 9:30 AM and the exact date as editable type.",
+          "easingPresetId": "motion.ease-out"
+        },
+        {
+          "atMs": 5600,
+          "durationMs": 900,
+          "target": "Opening-bell image",
+          "action": "Settle and hold through the end of the opening-bell clause.",
+          "easingPresetId": "motion.ease-out",
+          "isPurposefulHold": true
+        }
+      ]
+    },
+    {
+      "shotId": "CH01_SC01_SH02",
+      "startMs": 7120,
+      "endMs": 11480,
+      "visualRole": "typography",
+      "visualAction": "Reveal $20B on the exact spoken word using stat-counter-impact with every content field explicitly overridden.",
+      "composition": "Single large editable figure with one short supporting phrase; no card or extra data labels.",
+      "focusTarget": "$20B.",
+      "layers": [
+        {
+          "layerId": "TWENTY_BILLION_COUNTER",
+          "element": "Editable $20B counter from stat-counter-impact",
+          "owner": "code",
+          "depthPlane": "screen_space"
+        },
+        {
+          "layerId": "COUNTER_ACCENT",
+          "element": "Thin crimson rule",
+          "owner": "code",
+          "depthPlane": "foreground"
+        }
+      ],
+      "camera": {
+        "move": "locked",
+        "reason": "The figure is the focal point; camera movement would compete with reading."
+      },
+      "motionBeats": [
+        {
+          "atMs": 7120,
+          "durationMs": 700,
+          "target": "$20B counter",
+          "action": "Reveal from zero to twenty billion and settle.",
+          "easingPresetId": "motion.ease-out"
+        },
+        {
+          "atMs": 7820,
+          "durationMs": 800,
+          "target": "$20B counter",
+          "action": "Hold the full value cleanly while the line continues.",
+          "isPurposefulHold": true
+        }
+      ]
+    },
+    {
+      "shotId": "CH01_SC01_SH03",
+      "startMs": 11480,
+      "endMs": 12280,
+      "visualRole": "silent_hold",
+      "visualAction": "Preserve the $20B figure during the natural voiceover pause; do not fill the gap with decorative animation or a sound cue.",
+      "composition": "Keep the number and supporting line stable; let the viewer finish reading.",
+      "focusTarget": "Settled $20B figure.",
+      "layers": [
+        {
+          "layerId": "TWENTY_BILLION_HOLD",
+          "element": "Already revealed $20B figure",
+          "owner": "code",
+          "depthPlane": "screen_space"
+        }
+      ],
+      "camera": {
+        "move": "locked",
+        "reason": "Deliberate breathing space aligned with recorded natural pause."
+      },
+      "motionBeats": [
+        {
+          "atMs": 11480,
+          "durationMs": 800,
+          "target": "$20B figure",
+          "action": "Keep the value still through the natural pause.",
+          "isPurposefulHold": true
+        }
+      ]
+    },
+    {
+      "shotId": "CH01_SC01_SH04",
+      "startMs": 12280,
+      "endMs": 16080,
+      "visualRole": "diagram",
+      "visualAction": "Show trading volume as distinct blocks striking and crossing a market-tape line; blocks move independently.",
+      "composition": "A horizontal tape line anchors the lower third. Independent blocks enter in staggered intervals and fall; no labels imply unsupported trade sizes.",
+      "focusTarget": "Blocks hitting the tape.",
+      "layers": [
+        {
+          "layerId": "MARKET_TAPE_LINE",
+          "element": "Editable horizontal vector line",
+          "owner": "code",
+          "depthPlane": "midground"
+        },
+        {
+          "layerId": "SELL_OFF_BLOCKS",
+          "element": "Independent procedural market blocks",
+          "owner": "code",
+          "depthPlane": "foreground"
+        },
+        {
+          "layerId": "TRADING_FLOOR_BG",
+          "element": "Separate verified trading-floor close-up",
+          "owner": "asset",
+          "depthPlane": "background",
+          "assetRequestId": "ASSET_CH01_SC01_TRADING_FLOOR"
+        }
+      ],
+      "camera": {
+        "move": "push_in",
+        "startFrame": "Tape line with blocks staged above it",
+        "endFrame": "Blocks striking and falling below it",
+        "pathDescription": "Short controlled push; no orbit or simulated 3D depth.",
+        "easingPresetId": "motion.camera.ease-out",
+        "reason": "Increase urgency as the spoken line describes blocks hitting the tape.",
+        "safeFrameMarginPct": 7
+      },
+      "motionBeats": [
+        {
+          "atMs": 12280,
+          "durationMs": 450,
+          "target": "First block",
+          "action": "First independent block strikes the tape.",
+          "easingPresetId": "motion.ease-in"
+        },
+        {
+          "atMs": 12730,
+          "durationMs": 1700,
+          "target": "Remaining blocks",
+          "action": "Stagger blocks into the tape with varied spacing and readable silhouettes.",
+          "easingPresetId": "motion.ease-out",
+          "followThrough": "Small damped settle; no repeated cartoon bounce."
+        },
+        {
+          "atMs": 14500,
+          "durationMs": 850,
+          "target": "Tape and block field",
+          "action": "Hold the compressed field briefly before the value escalation.",
+          "isPurposefulHold": true
+        }
+      ]
+    },
+    {
+      "shotId": "CH01_SC01_SH05",
+      "startMs": 16080,
+      "endMs": 22000,
+      "visualRole": "typography",
+      "visualAction": "Keep $20B as the starting anchor, reveal $30B when spoken, and destabilize the block field as the narration describes the steep-discount dump.",
+      "composition": "Show $20B first; reveal $30B at 17.52s. Use scale, spacing and falling blocks; no intermediate numeric values.",
+      "focusTarget": "$20B to $30B escalation and descending crimson line.",
+      "layers": [
+        {
+          "layerId": "LOSS_RANGE_TYPE",
+          "element": "Editable $20B/$30B figures",
+          "owner": "code",
+          "depthPlane": "screen_space"
+        },
+        {
+          "layerId": "FALLING_BLOCK_FIELD",
+          "element": "Independent falling blocks",
+          "owner": "code",
+          "depthPlane": "foreground"
+        },
+        {
+          "layerId": "NEXT_SCENE_BRIDGE",
+          "element": "Crimson descending line at lower-right match point",
+          "owner": "code",
+          "depthPlane": "screen_space"
+        }
+      ],
+      "camera": {
+        "move": "pull_out",
+        "startFrame": "Tight value and compressed block field",
+        "endFrame": "Wider field and descending line",
+        "pathDescription": "Measured pull-out reveals scale without simulated 3D camera.",
+        "easingPresetId": "motion.camera.ease-in-out",
+        "reason": "Reveal the scale of the sell-off and prepare the graphic handoff.",
+        "safeFrameMarginPct": 8
+      },
+      "motionBeats": [
+        {
+          "atMs": 16080,
+          "durationMs": 900,
+          "target": "$20B anchor",
+          "action": "Re-establish $20B as the start of the narrated escalation.",
+          "easingPresetId": "motion.ease-out"
+        },
+        {
+          "atMs": 17520,
+          "durationMs": 700,
+          "target": "$30B figure",
+          "action": "Reveal $30B only when the narrator says thirty billion.",
+          "easingPresetId": "motion.ease-out"
+        },
+        {
+          "atMs": 18220,
+          "durationMs": 1800,
+          "target": "Falling block field",
+          "action": "Release blocks downward in staggered groups without invented numeric labels.",
+          "easingPresetId": "motion.ease-in",
+          "followThrough": "Blocks leave frame; tape line stays anchored."
+        },
+        {
+          "atMs": 20020,
+          "durationMs": 900,
+          "target": "$30B threshold",
+          "action": "Hold the upper narrated threshold long enough to read.",
+          "isPurposefulHold": true
+        },
+        {
+          "atMs": 20920,
+          "durationMs": 1080,
+          "target": "Crimson bridge line",
+          "action": "Settle the line at the exact lower-right position the next scene's chart inherits.",
+          "easingPresetId": "motion.ease-in-out",
+          "isPurposefulHold": true
+        }
+      ]
+    }
+  ],
+  "assetRequestIds": [
+    "ASSET_CH01_SC01_NYSE_FLOOR",
+    "ASSET_CH01_SC01_TRADING_FLOOR"
+  ],
+  "transitionPlan": {
+    "incoming": {
+      "enabled": false,
+      "manifestType": "hard_cut",
+      "continuityMethod": "hard_cut",
+      "durationMs": 0,
+      "audioBridge": "none",
+      "reason": "Opening scene; no previous scene."
+    },
+    "outgoing": {
+      "enabled": true,
+      "manifestType": "hard_cut",
+      "continuityMethod": "graphic_bridge",
+      "libraryId": "transition.hard-cut.match-cut",
+      "bridgeElement": "Crimson descending market line at lower-right screen-space anchor.",
+      "durationMs": 0,
+      "audioBridge": "none",
+      "reason": "The next scene begins with a market-value chart; match angle, color and position across a hard cut."
+    },
+    "continuityExplanation": "The final line here and the first chart line in CH01_SC02 share the same position, angle and color. This is a match-cut convention authored in both scenes; the runtime still performs a hard cut."
+  },
+  "audioPlan": {
+    "musicPolicy": "inherit_format_profile",
+    "mixLayers": [
+      {
+        "layer": "voiceover",
+        "enabled": true,
+        "reason": "Processed chapter voiceover and word timing are authoritative."
+      },
+      {
+        "layer": "music",
+        "enabled": false,
+        "reason": "The investigative-doc fixture profile disables music; this is not a global PROPAGANDA rule."
+      },
+      {
+        "layer": "sfx",
+        "enabled": true,
+        "reason": "Use a few event-linked accents; preserve the natural pause."
+      }
+    ],
+    "events": [
+      {
+        "eventId": "SND_CH01_SC01_20B_HIT",
+        "atMs": 7120,
+        "layer": "sfx",
+        "purpose": "Restrained low impact at the first $20B reveal.",
+        "syncTarget": "$20B counter begins on the spoken $20 word.",
+        "intensity": "strong",
+        "soundRequestId": "drama_sub_hit_dsp_01"
+      },
+      {
+        "eventId": "SND_CH01_SC01_BLOCKS",
+        "atMs": 12280,
+        "layer": "sfx",
+        "purpose": "Short accent as blocks begin striking the tape.",
+        "syncTarget": "First block strikes the tape.",
+        "intensity": "medium",
+        "soundRequestId": "trans_swish_cut_ov_01"
+      },
+      {
+        "eventId": "SND_CH01_SC01_30B",
+        "atMs": 17520,
+        "layer": "sfx",
+        "purpose": "Second restrained impact when $30B is spoken.",
+        "syncTarget": "$30B figure appears at the narrated word.",
+        "intensity": "strong",
+        "soundRequestId": "drama_verdict_thud_dsp_01"
+      }
+    ],
+    "silenceBeats": [
+      {
+        "startMs": 11530,
+        "endMs": 12100,
+        "reason": "Preserve the natural pause in the processed CH01 voiceover; no SFX or music during it."
+      }
+    ]
+  },
+  "reviewChecks": [
+    "Confirm investigative-doc is the project's active profile before production.",
+    "The selected profile specifies 24 FPS; stat-counter-impact currently declares 30 FPS. Verify/correct this compatibility before render.",
+    "Override every content-bearing field in stat-counter-impact; its default config contains unrelated demo values and Arabic copy.",
+    "Validate resolved template config against its schema; a default-config merge is not validation.",
+    "The $20B counter begins at the spoken $20 word (7.12s); $30B appears at the spoken $30 word (17.52s).",
+    "Do not invent intermediate numeric values or a financial time series.",
+    "Verify both video sources and licenses; generic footage must not be presented as proof of the exact event.",
+    "The outgoing match uses a hard cut; no automatic morph or camera transfer is claimed.",
+    "Check the selected SFX IDs against the current catalogue and apply measured peak offsets.",
+    "Scene implementation remains blocked until both required video assets are verified and any required approval is recorded."
+  ]
+}

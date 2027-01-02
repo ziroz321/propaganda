@@ -1,0 +1,186 @@
+{
+  "schemaVersion": "propaganda.transition-library.v1",
+  "purpose": "Skill-layer reference catalogue; the chapter runtime does not load this JSON directly.",
+  "runtimeBinding": {
+    "manifestSchema": "packages/schemas/src/scene-packet.ts#TransitionsManifestSchema",
+    "implementation": "apps/core/src/engine/slot-stitcher.ts",
+    "runtimeConsumesCatalogDirectly": false
+  },
+  "items": [
+    {
+      "id": "transition.hard-cut.match-cut",
+      "name": "Match Cut / Graphic Bridge",
+      "manifestType": "hard_cut",
+      "runtimeSupport": "verified",
+      "runtimeBehavior": "Immediate scene-slot change; the runtime adds no visual interpolation.",
+      "continuityTechnique": "graphic_bridge",
+      "purpose": "Match a line, silhouette, object scale or motion direction across a cut.",
+      "prerequisites": [
+        "Outgoing and incoming key shapes are mapped.",
+        "Position, scale, angle, color and motion direction match at the boundary."
+      ],
+      "avoidWhen": [
+        "The images have no meaningful correspondence.",
+        "An intermediate morph is required."
+      ],
+      "soundGuidance": "No sound by default; use J-cut only when the next narration intentionally begins over the outgoing image."
+    },
+    {
+      "id": "transition.cross-dissolve.soft",
+      "name": "Soft Cross Dissolve",
+      "manifestType": "cross_dissolve",
+      "runtimeSupport": "limited",
+      "runtimeBehavior": "Incoming scene opacity ramps from 0 to 1; the inspected slot renderer does not implement a symmetric two-sided dissolve.",
+      "continuityTechnique": "dissolve",
+      "purpose": "Soften a change in time, location or emotional register.",
+      "prerequisites": [
+        "The incoming first frame is complete.",
+        "The opacity ramp does not reveal an unintended gap."
+      ],
+      "avoidWhen": [
+        "A crisp factual impact is required.",
+        "Opacity-sensitive compositing is used."
+      ],
+      "soundGuidance": "Optional restrained audio bridge; no automatic whoosh."
+    },
+    {
+      "id": "transition.fade-in",
+      "name": "Fade In",
+      "manifestType": "fade",
+      "runtimeSupport": "limited",
+      "runtimeBehavior": "Uses the same incoming opacity ramp as cross_dissolve; it is not a fade-through-black.",
+      "continuityTechnique": "dissolve",
+      "purpose": "Introduce a chapter opener or quiet beat.",
+      "prerequisites": [
+        "A gradual reveal is intentional.",
+        "The first frame has been previewed."
+      ],
+      "avoidWhen": [
+        "The scene must start on an exact impact frame."
+      ],
+      "soundGuidance": "Usually none; preserve voiceover onset."
+    },
+    {
+      "id": "transition.whip-in",
+      "name": "Whip In",
+      "manifestType": "whip",
+      "runtimeSupport": "limited",
+      "runtimeBehavior": "Incoming scene begins approximately 120px on positive X and settles; cut-dip opacity peaks around 0.22 at the start.",
+      "continuityTechnique": "whip",
+      "purpose": "Carry directional energy into a new image.",
+      "prerequisites": [
+        "Outgoing movement direction is compatible or intentionally opposed.",
+        "Text and subjects remain within safe margins."
+      ],
+      "avoidWhen": [
+        "Calm document reading or repeated mechanical whips."
+      ],
+      "soundGuidance": "Optional transient chosen by Sound Designer, not automatic."
+    },
+    {
+      "id": "transition.flash-cut",
+      "name": "Flash Cut / Dip",
+      "manifestType": "flash_cut",
+      "runtimeSupport": "limited",
+      "runtimeBehavior": "Incoming transition applies a short cut-dip overlay with approximately 0.35 peak opacity; it is not a full white flash.",
+      "continuityTechnique": "hard_cut",
+      "purpose": "Accentuate a sharp reveal or shock cut.",
+      "prerequisites": [
+        "Dip has been checked at target FPS.",
+        "Flash repetition and photosensitive risk are reviewed."
+      ],
+      "avoidWhen": [
+        "Dense charts or documents need immediate reading."
+      ],
+      "soundGuidance": "Impact only when story event merits it."
+    },
+    {
+      "id": "transition.cut-zoom",
+      "name": "Cut Zoom",
+      "manifestType": "cut_zoom",
+      "runtimeSupport": "unverified",
+      "runtimeBehavior": "The enum accepts cut_zoom, but inspected scene-slot and sub-shot render branches show no dedicated cut_zoom implementation. Treat as an immediate cut until tested.",
+      "continuityTechnique": "cut_zoom",
+      "purpose": "Sudden scale jump into a key detail.",
+      "prerequisites": [
+        "Runtime implementation or custom scene animation is verified.",
+        "Before/after focus target and safe crop are specified."
+      ],
+      "avoidWhen": [
+        "Selected only because the enum exists."
+      ],
+      "soundGuidance": "Optional impact only after implementation verification."
+    },
+    {
+      "id": "transition.object-wipe.custom",
+      "name": "Object Wipe",
+      "manifestType": "hard_cut",
+      "runtimeSupport": "scene_level_custom",
+      "runtimeBehavior": "Not a named chapter-slot effect. Build the occluding object in one continuous composition or a tested paired-scene implementation.",
+      "continuityTechnique": "object_wipe",
+      "purpose": "Move a foreground object past the lens to reveal the next visual world.",
+      "prerequisites": [
+        "Same object or matched occluder exists in both states.",
+        "Occlusion covers the frame and remains deterministic."
+      ],
+      "avoidWhen": [
+        "No meaningful object can carry the story."
+      ],
+      "soundGuidance": "Optional cue aligned to occlusion peak."
+    },
+    {
+      "id": "transition.shape-morph.custom",
+      "name": "Shape Morph",
+      "manifestType": "hard_cut",
+      "runtimeSupport": "scene_level_custom",
+      "runtimeBehavior": "Requires a continuous composition or explicit source/destination shape correspondence; not provided by scene-slot manifest.",
+      "continuityTechnique": "shape_morph",
+      "purpose": "Transform one meaningful object or diagram into another.",
+      "prerequisites": [
+        "Source and destination correspondence is explicit.",
+        "Intermediate geometry is deterministic.",
+        "Labels remain readable."
+      ],
+      "avoidWhen": [
+        "Shapes have no semantic/geometric relationship.",
+        "A dissolve is being mislabeled as a morph."
+      ],
+      "soundGuidance": "Subtle material-change texture only when useful."
+    },
+    {
+      "id": "transition.camera-travel.custom",
+      "name": "Continuous Camera Travel",
+      "manifestType": "hard_cut",
+      "runtimeSupport": "scene_level_custom",
+      "runtimeBehavior": "Requires one shared composition or tested shared camera state; chapter slots do not automatically pass Three.js cameras between scenes.",
+      "continuityTechnique": "camera_travel",
+      "purpose": "Travel through a shared spatial world between focal targets.",
+      "prerequisites": [
+        "Both states share coordinates and scale.",
+        "Camera end and start waypoints match.",
+        "Motion is deterministic and safely framed."
+      ],
+      "avoidWhen": [
+        "Worlds are spatially incompatible or use unrelated footage."
+      ],
+      "soundGuidance": "A continuous tone may bridge; avoid default whoosh."
+    },
+    {
+      "id": "transition.motion-match.custom",
+      "name": "Motion Match",
+      "manifestType": "hard_cut",
+      "runtimeSupport": "scene_level_custom",
+      "runtimeBehavior": "Hard cut with coordinated vectors; no automatic optical-flow matching is supplied.",
+      "continuityTechnique": "motion_match",
+      "purpose": "Cut during compatible subject or camera motion.",
+      "prerequisites": [
+        "Outgoing/incoming vectors are specified.",
+        "Scale and screen position align."
+      ],
+      "avoidWhen": [
+        "Motion direction contradicts without intentional impact."
+      ],
+      "soundGuidance": "Carry sound only when physical action continues."
+    }
+  ]
+}

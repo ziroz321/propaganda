@@ -6,7 +6,7 @@ These contracts define the creative-planning handoff between agent skills. They 
 
 The runtime's scene packet describes timing, narration clauses, triggers and a scene type. Its media request describes a small set of runtime slots. Neither is rich enough to describe the director's visual intent, why an engine was chosen, independent image layers, camera choreography, asset delivery requirements, transition continuity and sound events together.
 
-The skill layer therefore uses two planning artifacts:
+The skill layer therefore uses two planning artifacts and two reusable reference registries:
 
 - scene-production-plan.json — the Visual Scene Director's shot-by-shot production blueprint.
 - asset-requests.json — the Asset Director's actionable visual asset request and verification ledger.
@@ -18,10 +18,10 @@ The existing assets/assets.json remains the inventory of files that actually exi
 1. Rhythm Editor defines the beat and timing structure. Once the voiceover is processed, the audio timeline is authoritative for scene boundaries.
 2. Visual Scene Director turns each beat into a visual plan. It owns the storytelling decision, engine choice, composition, motion, continuity and asset intent. It does not source files or write scene code.
 3. Asset Director resolves visual requests and records evidence of file, quality and rights checks.
-4. Sound Designer creates the sound plan in parallel with visual sourcing. It owns music policy, SFX selection, timing, mix intent and listening checkpoints.
-5. Asset fulfillment may involve local reuse, licensed retrieval, generation or user-supplied files. A request is not a delivered asset.
-6. Scene implementation may begin only when every required visual and audio dependency is verified and any explicitly required human approval is recorded.
-7. QA reviews the rendered result against the plan, source evidence and active format profile.
+4. Sound Designer creates the sound plan in parallel with visual sourcing. It owns music policy, SFX selection, timing, mix intent and listening checkpoints.\n5. Template Architect audits the template library and decides reuse, extension, composition, creation or rejection. It creates only reusable visual grammars.
+6. Asset fulfillment may involve local reuse, licensed retrieval, generation or user-supplied files. A request is not a delivered asset.
+7. Scene implementation may begin only when every required visual and audio dependency is verified and any explicitly required human approval is recorded.
+8. QA reviews the rendered result against the plan, source evidence and active format profile.
 
 ## Status semantics
 
@@ -51,7 +51,7 @@ The current application runtime has a known integration gap: Stage 2 writes medi
 - Any element that must move independently must be delivered independently. Never ask for a flattened image containing multiple separately animated elements. For a layered hero image, request a clean background and aligned full-canvas foreground layers; keep text and data labels editable and out of the generated plate.
 - Reuse the existing template, transition and motion libraries before proposing new ones. The director selects and explains; a separate Template Architect or library maintainer builds reusable systems.
 
-## Relationship to runtime schemas
+## Reusable library contracts\n\n- `skills/contracts/reusable-library-contracts.md` defines the time convention: every plan timestamp is an absolute chapter-time millisecond.\n- `transitions/catalog.json` and `motion-presets/catalog.json` are skill-layer registries. The current runtime does not load them directly.\n\n## Relationship to runtime schemas
 
 - packages/schemas/json-schemas/scene-spec.schema.json remains the runtime timing/trigger packet.
 - packages/schemas/json-schemas/media-requests.schema.json remains the current narrow runtime media-slot request.

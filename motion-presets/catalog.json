@@ -1,0 +1,181 @@
+{
+  "schemaVersion": "propaganda.motion-presets.v1",
+  "purpose": "Skill-layer IDs mapped to canonical implementations; curve coefficients and spring constants are not duplicated here.",
+  "implementationSource": "packages/motion-engine/src/easing.js",
+  "guidanceSource": "docs/motion-easing-guide.md",
+  "runtimeConsumesCatalogDirectly": false,
+  "items": [
+    {
+      "id": "motion.ease-in",
+      "kind": "easing",
+      "implementationRef": "SmoothEasing.easeIn",
+      "bestFor": [
+        "Exit acceleration",
+        "Whip acceleration"
+      ],
+      "avoidFor": [
+        "Default entrances",
+        "Long camera pans"
+      ]
+    },
+    {
+      "id": "motion.ease-out",
+      "kind": "easing",
+      "implementationRef": "SmoothEasing.easeOut",
+      "bestFor": [
+        "Entrances",
+        "Counter/chart reveals",
+        "Highlighter sweeps",
+        "Post-impact settle"
+      ],
+      "avoidFor": [
+        "Long camera travel"
+      ]
+    },
+    {
+      "id": "motion.ease-in-out",
+      "kind": "easing",
+      "implementationRef": "SmoothEasing.easeInOut",
+      "bestFor": [
+        "Camera travel",
+        "Maps and evidence-board pans",
+        "Balanced reveals"
+      ],
+      "avoidFor": [
+        "Sudden impact cut"
+      ]
+    },
+    {
+      "id": "motion.ease-out-in",
+      "kind": "easing",
+      "implementationRef": "SmoothEasing.easeOutIn",
+      "bestFor": [
+        "Pass-through with readable center pause"
+      ],
+      "avoidFor": [
+        "Short text with insufficient reading time"
+      ]
+    },
+    {
+      "id": "motion.linear-archival",
+      "kind": "easing",
+      "implementationRef": "SmoothEasing.linearArchival",
+      "bestFor": [
+        "Ultra-slow archival background drift only"
+      ],
+      "avoidFor": [
+        "Primary object or camera motion"
+      ]
+    },
+    {
+      "id": "motion.spring.card-settle",
+      "kind": "spring",
+      "implementationRef": "SPRING_PRESETS.cardSettle",
+      "bestFor": [
+        "Document or editorial object landing"
+      ],
+      "avoidFor": [
+        "Cartoon bounce"
+      ]
+    },
+    {
+      "id": "motion.spring.shadow-lag",
+      "kind": "spring",
+      "implementationRef": "SPRING_PRESETS.shadowLag",
+      "bestFor": [
+        "Delayed shadow/backing response"
+      ],
+      "avoidFor": [
+        "Primary object travel"
+      ]
+    },
+    {
+      "id": "motion.spring.pin-bounce",
+      "kind": "spring",
+      "implementationRef": "SPRING_PRESETS.pinBounce",
+      "bestFor": [
+        "Pins, stamps and small tactile markers"
+      ],
+      "avoidFor": [
+        "Large objects and headlines"
+      ]
+    },
+    {
+      "id": "motion.camera.ease-in",
+      "kind": "camera_track_mode",
+      "implementationRef": "evaluateCameraTrack mode easeIn",
+      "bestFor": [
+        "Accelerating camera departure"
+      ],
+      "avoidFor": [
+        "Stationary reading hold"
+      ]
+    },
+    {
+      "id": "motion.camera.ease-out",
+      "kind": "camera_track_mode",
+      "implementationRef": "evaluateCameraTrack mode easeOut",
+      "bestFor": [
+        "Camera arrival and settle"
+      ],
+      "avoidFor": [
+        "Long multi-waypoint travel"
+      ]
+    },
+    {
+      "id": "motion.camera.ease-in-out",
+      "kind": "camera_track_mode",
+      "implementationRef": "evaluateCameraTrack mode easeInOut",
+      "bestFor": [
+        "Balanced two-keyframe camera move"
+      ],
+      "avoidFor": [
+        "Hard discontinuity"
+      ]
+    },
+    {
+      "id": "motion.camera.arc",
+      "kind": "camera_track_mode",
+      "implementationRef": "evaluateCameraTrack mode arc / createVanWijkArc",
+      "bestFor": [
+        "Long perceptual map/document travel"
+      ],
+      "avoidFor": [
+        "Small element entrance"
+      ]
+    },
+    {
+      "id": "motion.camera.spline",
+      "kind": "camera_track_mode",
+      "implementationRef": "evaluateCameraTrack mode spline / catmullRom1D",
+      "bestFor": [
+        "Travel through three or more waypoints"
+      ],
+      "avoidFor": [
+        "Two-point move"
+      ]
+    },
+    {
+      "id": "motion.camera.hold",
+      "kind": "camera_track_mode",
+      "implementationRef": "evaluateCameraTrack mode hold",
+      "bestFor": [
+        "Readable stillness with optional boundary-safe micro-drift"
+      ],
+      "avoidFor": [
+        "Visible travel"
+      ]
+    },
+    {
+      "id": "motion.camera.cut",
+      "kind": "camera_track_mode",
+      "implementationRef": "evaluateCameraTrack mode cut",
+      "bestFor": [
+        "Intentional instantaneous reframing"
+      ],
+      "avoidFor": [
+        "Smooth interpolated movement"
+      ]
+    }
+  ]
+}

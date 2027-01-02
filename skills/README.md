@@ -15,7 +15,7 @@ This is the intended agent workflow. The existing runtime is not yet fully wired
 7. **Visual Scene Director** — create one scene-production-plan.json per scene. Decide the visual explanation, engine, shot sequence, independent assets, camera/motion choreography, transitions and sound intent.
 8. **Asset Director and Sound Designer (parallel)** — create visual asset requests and a sound-design plan. They use the same approved scene plan but own different deliverables.
 9. **Asset fulfillment and verification gate** — acquire, generate or receive requested files; inspect them and record provenance. Do not start scene building until required visual and sound dependencies are ready.
-10. **Scene implementation and Template Architect** — build bespoke scenes or reusable templates only after the plan and required inputs are approved. Template creation is a separate reusable-library task, not an automatic default for every scene.
+10. **Template Architect / Scene Builder** — audit the template library and decide reuse, extension, composition, creation or rejection. Build bespoke scenes only after the plan and required inputs are approved. Templates are not the default for every scene.
 11. **QA Reviewer** — independently inspect the actual files, rendered frames and audio against the scene plan and active format profile.
 
 ## Skills
@@ -26,16 +26,16 @@ This is the intended agent workflow. The existing runtime is not yet fully wired
 | Story Architect | propaganda-story-architect/SKILL.md | Narrative architecture |
 | Scriptwriter | propaganda-scriptwriter/SKILL.md | Spoken script and factual anchors |
 | Rhythm Editor | propaganda-rhythm-editor/SKILL.md | Beat structure, shot rhythm and audio-locked timing |
-| **Visual Scene Director** | propaganda-visual-scene-director/SKILL.md | Visual storytelling, engine selection, asset intent, camera/motion and continuity plan |
+| **Visual Scene Director** | propaganda-visual-scene-director/SKILL.md | Visual storytelling, engine selection, asset intent, camera/motion and continuity plan |\n| **Template Architect** | propaganda-template-architect/SKILL.md | Reusable template grammar, bundles, deterministic motion and contact-sheet quality gates |
 | Asset Director | propaganda-asset-director/SKILL.md | Visual asset request, sourcing, verification and inventory |
 | Sound Designer | propaganda-sound-designer/SKILL.md | Three mix layers, SFX choices, timing and listening review |
 | QA Reviewer | propaganda-qa-reviewer/SKILL.md | Independent incremental and final quality review |
 
-## Shared production contracts
+## Shared contracts and registries
 
 - skills/contracts/scene-production-plan.schema.json — director's scene/shot plan.
 - skills/contracts/asset-requests.schema.json — visual asset request and readiness ledger.
-- packages/schemas/json-schemas/scene-spec.schema.json — existing runtime timing/trigger packet.
+- skills/contracts/reusable-library-contracts.md — ownership and runtime boundaries for reusable registries.\n- transitions/catalog.json — transition behavior and continuity techniques.\n- motion-presets/catalog.json — IDs mapped to canonical motion-engine implementations.\n- templates/ — reusable template bundles; every ID must exist in the actual registry.\n- packages/schemas/json-schemas/scene-spec.schema.json — existing runtime timing/trigger packet.
 - packages/schemas/json-schemas/media-requests.schema.json — existing narrow runtime media-slot request.
 - packages/schemas/json-schemas/assets.schema.json — actual asset inventory, not a shopping list.
 
