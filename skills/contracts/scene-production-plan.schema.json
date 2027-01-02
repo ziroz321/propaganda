@@ -433,32 +433,7 @@
                 "action"
               ]
             }
-          },
-          "allOf": [
-            {
-              "if": {
-                "properties": {
-                  "startMs": {
-                    "type": "integer"
-                  },
-                  "endMs": {
-                    "type": "integer"
-                  }
-                },
-                "required": [
-                  "startMs",
-                  "endMs"
-                ]
-              },
-              "then": {
-                "properties": {
-                  "endMs": {
-                    "exclusiveMinimum": 0
-                  }
-                }
-              }
-            }
-          ]
+          }
         },
         "required": [
           "shotId",
