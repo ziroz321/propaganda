@@ -5,63 +5,240 @@
   "type": "object",
   "additionalProperties": false,
   "properties": {
-    "schemaVersion": { "const": "propaganda.scene-production-plan.v1" },
-    "projectId": { "type": "string", "minLength": 1 },
-    "formatProfileId": { "type": "string", "minLength": 1 },
-    "chapterId": { "type": "string", "minLength": 1 },
-    "sceneId": { "type": "string", "minLength": 1 },
-    "orderIndex": { "type": "integer", "minimum": 0 },
-    "status": { "enum": ["draft", "awaiting_review", "approved", "blocked"] },
+    "schemaVersion": {
+      "const": "propaganda.scene-production-plan.v1"
+    },
+    "projectId": {
+      "type": "string",
+      "minLength": 1
+    },
+    "formatProfileId": {
+      "type": "string",
+      "minLength": 1
+    },
+    "chapterId": {
+      "type": "string",
+      "minLength": 1
+    },
+    "sceneId": {
+      "type": "string",
+      "minLength": 1
+    },
+    "orderIndex": {
+      "type": "integer",
+      "minimum": 0
+    },
+    "status": {
+      "enum": [
+        "draft",
+        "awaiting_review",
+        "approved",
+        "blocked"
+      ]
+    },
     "timeRange": {
       "type": "object",
       "additionalProperties": false,
       "properties": {
-        "startMs": { "type": "integer", "minimum": 0 },
-        "endMs": { "type": "integer", "minimum": 1 },
-        "durationMs": { "type": "integer", "minimum": 1 },
-        "timingSource": { "enum": ["audio_locked", "estimated"] }
+        "startMs": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "endMs": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "durationMs": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "timingSource": {
+          "enum": [
+            "audio_locked",
+            "estimated"
+          ]
+        }
       },
-      "required": ["startMs", "endMs", "durationMs", "timingSource"]
+      "required": [
+        "startMs",
+        "endMs",
+        "durationMs",
+        "timingSource"
+      ]
     },
     "narrativeIntent": {
       "type": "object",
       "additionalProperties": false,
       "properties": {
-        "purpose": { "type": "string", "minLength": 1 },
-        "viewerTakeaway": { "type": "string", "minLength": 1 },
-        "emotionalBeat": { "enum": ["curiosity", "tension", "shock", "clarity", "doubt", "relief", "consequence", "reflection"] },
-        "narrationAnchor": { "type": "string", "minLength": 1 },
-        "factsToVisualize": { "type": "array", "items": { "type": "string" } }
+        "purpose": {
+          "type": "string",
+          "minLength": 1
+        },
+        "viewerTakeaway": {
+          "type": "string",
+          "minLength": 1
+        },
+        "emotionalBeat": {
+          "enum": [
+            "curiosity",
+            "tension",
+            "shock",
+            "clarity",
+            "doubt",
+            "relief",
+            "consequence",
+            "reflection"
+          ]
+        },
+        "narrationAnchor": {
+          "type": "string",
+          "minLength": 1
+        },
+        "factsToVisualize": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        }
       },
-      "required": ["purpose", "viewerTakeaway", "emotionalBeat", "narrationAnchor", "factsToVisualize"]
+      "required": [
+        "purpose",
+        "viewerTakeaway",
+        "emotionalBeat",
+        "narrationAnchor",
+        "factsToVisualize"
+      ]
     },
     "visualDirection": {
       "type": "object",
       "additionalProperties": false,
       "properties": {
-        "concept": { "type": "string", "minLength": 1 },
-        "visualMetaphor": { "type": "string" },
-        "visualRegister": { "enum": ["documentary_footage", "archival_evidence", "editorial_dossier", "data_visualization", "diagram", "cinematic_environment", "presenter", "kinetic_type", "mixed"] },
-        "styleReferences": { "type": "array", "items": { "type": "string" } },
-        "continuityAnchor": { "type": "string" },
-        "avoid": { "type": "array", "items": { "type": "string" } }
+        "concept": {
+          "type": "string",
+          "minLength": 1
+        },
+        "visualMetaphor": {
+          "type": "string"
+        },
+        "visualRegister": {
+          "enum": [
+            "documentary_footage",
+            "archival_evidence",
+            "editorial_dossier",
+            "data_visualization",
+            "diagram",
+            "cinematic_environment",
+            "presenter",
+            "kinetic_type",
+            "mixed"
+          ]
+        },
+        "styleReferences": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "continuityAnchor": {
+          "type": "string"
+        },
+        "avoid": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        }
       },
-      "required": ["concept", "visualRegister", "styleReferences", "continuityAnchor", "avoid"]
+      "required": [
+        "concept",
+        "visualRegister",
+        "styleReferences",
+        "continuityAnchor",
+        "avoid"
+      ]
     },
     "renderDecision": {
       "type": "object",
       "additionalProperties": false,
       "properties": {
-        "approach": { "enum": ["existing_template", "bespoke", "hybrid"] },
-        "dimension": { "enum": ["2d", "2.5d", "3d", "mixed"] },
-        "engine": { "enum": ["hyperframes", "threejs", "hyperframes_threejs", "remotion", "other"] },
-        "reason": { "type": "string", "minLength": 1 },
-        "templateId": { "type": "string" },
-        "motionPresetIds": { "type": "array", "items": { "type": "string" } },
-        "transitionPresetIds": { "type": "array", "items": { "type": "string" } },
-        "codeOwnedElements": { "type": "array", "items": { "type": "string" } }
+        "approach": {
+          "enum": [
+            "existing_template",
+            "bespoke",
+            "hybrid"
+          ]
+        },
+        "dimension": {
+          "enum": [
+            "2d",
+            "2.5d",
+            "3d",
+            "mixed"
+          ]
+        },
+        "engine": {
+          "enum": [
+            "hyperframes",
+            "threejs",
+            "hyperframes_threejs",
+            "remotion",
+            "other"
+          ]
+        },
+        "reason": {
+          "type": "string",
+          "minLength": 1
+        },
+        "templateId": {
+          "type": "string"
+        },
+        "motionPresetIds": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "transitionPresetIds": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "codeOwnedElements": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        }
       },
-      "required": ["approach", "dimension", "engine", "reason", "motionPresetIds", "transitionPresetIds", "codeOwnedElements"]
+      "required": [
+        "approach",
+        "dimension",
+        "engine",
+        "reason",
+        "motionPresetIds",
+        "transitionPresetIds",
+        "codeOwnedElements"
+      ],
+      "allOf": [
+        {
+          "if": {
+            "properties": {
+              "approach": {
+                "const": "existing_template"
+              }
+            },
+            "required": [
+              "approach"
+            ]
+          },
+          "then": {
+            "required": [
+              "templateId"
+            ]
+          }
+        }
+      ]
     },
     "shots": {
       "type": "array",
@@ -70,13 +247,44 @@
         "type": "object",
         "additionalProperties": false,
         "properties": {
-          "shotId": { "type": "string", "minLength": 1 },
-          "startMs": { "type": "integer", "minimum": 0 },
-          "endMs": { "type": "integer", "minimum": 1 },
-          "visualRole": { "enum": ["aroll", "broll", "evidence", "chart", "diagram", "map", "typography", "3d_environment", "silent_hold", "audio_only"] },
-          "visualAction": { "type": "string", "minLength": 1 },
-          "composition": { "type": "string", "minLength": 1 },
-          "focusTarget": { "type": "string", "minLength": 1 },
+          "shotId": {
+            "type": "string",
+            "minLength": 1
+          },
+          "startMs": {
+            "type": "integer",
+            "minimum": 0
+          },
+          "endMs": {
+            "type": "integer",
+            "minimum": 1
+          },
+          "visualRole": {
+            "enum": [
+              "aroll",
+              "broll",
+              "evidence",
+              "chart",
+              "diagram",
+              "map",
+              "typography",
+              "3d_environment",
+              "silent_hold",
+              "audio_only"
+            ]
+          },
+          "visualAction": {
+            "type": "string",
+            "minLength": 1
+          },
+          "composition": {
+            "type": "string",
+            "minLength": 1
+          },
+          "focusTarget": {
+            "type": "string",
+            "minLength": 1
+          },
           "layers": {
             "type": "array",
             "minItems": 1,
@@ -84,28 +292,106 @@
               "type": "object",
               "additionalProperties": false,
               "properties": {
-                "layerId": { "type": "string", "minLength": 1 },
-                "element": { "type": "string", "minLength": 1 },
-                "owner": { "enum": ["asset", "code", "dynamic_data", "captured_media"] },
-                "depthPlane": { "enum": ["background", "midground", "foreground", "screen_space"] },
-                "assetRequestId": { "type": "string" }
+                "layerId": {
+                  "type": "string",
+                  "minLength": 1
+                },
+                "element": {
+                  "type": "string",
+                  "minLength": 1
+                },
+                "owner": {
+                  "enum": [
+                    "asset",
+                    "code",
+                    "dynamic_data",
+                    "captured_media"
+                  ]
+                },
+                "depthPlane": {
+                  "enum": [
+                    "background",
+                    "midground",
+                    "foreground",
+                    "screen_space"
+                  ]
+                },
+                "assetRequestId": {
+                  "type": "string"
+                }
               },
-              "required": ["layerId", "element", "owner", "depthPlane"]
+              "required": [
+                "layerId",
+                "element",
+                "owner",
+                "depthPlane"
+              ],
+              "allOf": [
+                {
+                  "if": {
+                    "properties": {
+                      "owner": {
+                        "const": "asset"
+                      }
+                    },
+                    "required": [
+                      "owner"
+                    ]
+                  },
+                  "then": {
+                    "required": [
+                      "assetRequestId"
+                    ]
+                  }
+                }
+              ]
             }
           },
           "camera": {
             "type": "object",
             "additionalProperties": false,
             "properties": {
-              "move": { "enum": ["locked", "push_in", "pull_out", "pan", "tilt", "truck", "orbit", "dolly", "crane", "spline_travel", "match_move"] },
-              "startFrame": { "type": "string" },
-              "endFrame": { "type": "string" },
-              "pathDescription": { "type": "string" },
-              "easingPresetId": { "type": "string" },
-              "reason": { "type": "string", "minLength": 1 },
-              "safeFrameMarginPct": { "type": "number", "minimum": 0, "maximum": 30 }
+              "move": {
+                "enum": [
+                  "locked",
+                  "push_in",
+                  "pull_out",
+                  "pan",
+                  "tilt",
+                  "truck",
+                  "orbit",
+                  "dolly",
+                  "crane",
+                  "spline_travel",
+                  "match_move"
+                ]
+              },
+              "startFrame": {
+                "type": "string"
+              },
+              "endFrame": {
+                "type": "string"
+              },
+              "pathDescription": {
+                "type": "string"
+              },
+              "easingPresetId": {
+                "type": "string"
+              },
+              "reason": {
+                "type": "string",
+                "minLength": 1
+              },
+              "safeFrameMarginPct": {
+                "type": "number",
+                "minimum": 0,
+                "maximum": 30
+              }
             },
-            "required": ["move", "reason"]
+            "required": [
+              "move",
+              "reason"
+            ]
           },
           "motionBeats": {
             "type": "array",
@@ -114,37 +400,116 @@
               "type": "object",
               "additionalProperties": false,
               "properties": {
-                "atMs": { "type": "integer", "minimum": 0 },
-                "durationMs": { "type": "integer", "minimum": 0 },
-                "target": { "type": "string", "minLength": 1 },
-                "action": { "type": "string", "minLength": 1 },
-                "easingPresetId": { "type": "string" },
-                "followThrough": { "type": "string" },
-                "isPurposefulHold": { "type": "boolean" }
+                "atMs": {
+                  "type": "integer",
+                  "minimum": 0
+                },
+                "durationMs": {
+                  "type": "integer",
+                  "minimum": 0
+                },
+                "target": {
+                  "type": "string",
+                  "minLength": 1
+                },
+                "action": {
+                  "type": "string",
+                  "minLength": 1
+                },
+                "easingPresetId": {
+                  "type": "string"
+                },
+                "followThrough": {
+                  "type": "string"
+                },
+                "isPurposefulHold": {
+                  "type": "boolean"
+                }
               },
-              "required": ["atMs", "durationMs", "target", "action"]
+              "required": [
+                "atMs",
+                "durationMs",
+                "target",
+                "action"
+              ]
             }
-          }
+          },
+          "allOf": [
+            {
+              "if": {
+                "properties": {
+                  "startMs": {
+                    "type": "integer"
+                  },
+                  "endMs": {
+                    "type": "integer"
+                  }
+                },
+                "required": [
+                  "startMs",
+                  "endMs"
+                ]
+              },
+              "then": {
+                "properties": {
+                  "endMs": {
+                    "exclusiveMinimum": 0
+                  }
+                }
+              }
+            }
+          ]
         },
-        "required": ["shotId", "startMs", "endMs", "visualRole", "visualAction", "composition", "focusTarget", "layers", "camera", "motionBeats"]
+        "required": [
+          "shotId",
+          "startMs",
+          "endMs",
+          "visualRole",
+          "visualAction",
+          "composition",
+          "focusTarget",
+          "layers",
+          "camera",
+          "motionBeats"
+        ]
       }
     },
-    "assetRequestIds": { "type": "array", "items": { "type": "string", "minLength": 1 }, "uniqueItems": true },
+    "assetRequestIds": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "minLength": 1
+      },
+      "uniqueItems": true
+    },
     "transitionPlan": {
       "type": "object",
       "additionalProperties": false,
       "properties": {
-        "incoming": { "$ref": "#/$defs/transition" },
-        "outgoing": { "$ref": "#/$defs/transition" },
-        "continuityExplanation": { "type": "string", "minLength": 1 }
+        "incoming": {
+          "$ref": "#/$defs/transition"
+        },
+        "outgoing": {
+          "$ref": "#/$defs/transition"
+        },
+        "continuityExplanation": {
+          "type": "string",
+          "minLength": 1
+        }
       },
-      "required": ["incoming", "outgoing", "continuityExplanation"]
+      "required": [
+        "incoming",
+        "outgoing",
+        "continuityExplanation"
+      ]
     },
     "audioPlan": {
       "type": "object",
       "additionalProperties": false,
       "properties": {
-        "musicPolicy": { "const": "inherit_format_profile" },
+        "musicPolicy": {
+          "const": "inherit_format_profile"
+        },
         "mixLayers": {
           "type": "array",
           "minItems": 3,
@@ -153,12 +518,74 @@
             "type": "object",
             "additionalProperties": false,
             "properties": {
-              "layer": { "enum": ["voiceover", "music", "sfx"] },
-              "enabled": { "type": "boolean" },
-              "reason": { "type": "string", "minLength": 1 }
+              "layer": {
+                "enum": [
+                  "voiceover",
+                  "music",
+                  "sfx"
+                ]
+              },
+              "enabled": {
+                "type": "boolean"
+              },
+              "reason": {
+                "type": "string",
+                "minLength": 1
+              }
             },
-            "required": ["layer", "enabled", "reason"]
-          }
+            "required": [
+              "layer",
+              "enabled",
+              "reason"
+            ]
+          },
+          "allOf": [
+            {
+              "contains": {
+                "type": "object",
+                "properties": {
+                  "layer": {
+                    "const": "voiceover"
+                  }
+                },
+                "required": [
+                  "layer"
+                ]
+              },
+              "minContains": 1,
+              "maxContains": 1
+            },
+            {
+              "contains": {
+                "type": "object",
+                "properties": {
+                  "layer": {
+                    "const": "music"
+                  }
+                },
+                "required": [
+                  "layer"
+                ]
+              },
+              "minContains": 1,
+              "maxContains": 1
+            },
+            {
+              "contains": {
+                "type": "object",
+                "properties": {
+                  "layer": {
+                    "const": "sfx"
+                  }
+                },
+                "required": [
+                  "layer"
+                ]
+              },
+              "minContains": 1,
+              "maxContains": 1
+            }
+          ]
         },
         "events": {
           "type": "array",
@@ -166,15 +593,48 @@
             "type": "object",
             "additionalProperties": false,
             "properties": {
-              "eventId": { "type": "string", "minLength": 1 },
-              "atMs": { "type": "integer", "minimum": 0 },
-              "layer": { "enum": ["music", "sfx"] },
-              "purpose": { "type": "string", "minLength": 1 },
-              "syncTarget": { "type": "string", "minLength": 1 },
-              "intensity": { "enum": ["subtle", "medium", "strong", "peak"] },
-              "soundRequestId": { "type": "string" }
+              "eventId": {
+                "type": "string",
+                "minLength": 1
+              },
+              "atMs": {
+                "type": "integer",
+                "minimum": 0
+              },
+              "layer": {
+                "enum": [
+                  "music",
+                  "sfx"
+                ]
+              },
+              "purpose": {
+                "type": "string",
+                "minLength": 1
+              },
+              "syncTarget": {
+                "type": "string",
+                "minLength": 1
+              },
+              "intensity": {
+                "enum": [
+                  "subtle",
+                  "medium",
+                  "strong",
+                  "peak"
+                ]
+              },
+              "soundRequestId": {
+                "type": "string"
+              }
             },
-            "required": ["eventId", "atMs", "layer", "purpose", "syncTarget", "intensity"]
+            "required": [
+              "eventId",
+              "atMs",
+              "layer",
+              "purpose",
+              "syncTarget",
+              "intensity"
+            ]
           }
         },
         "silenceBeats": {
@@ -183,34 +643,122 @@
             "type": "object",
             "additionalProperties": false,
             "properties": {
-              "startMs": { "type": "integer", "minimum": 0 },
-              "endMs": { "type": "integer", "minimum": 1 },
-              "reason": { "type": "string", "minLength": 1 }
+              "startMs": {
+                "type": "integer",
+                "minimum": 0
+              },
+              "endMs": {
+                "type": "integer",
+                "minimum": 1
+              },
+              "reason": {
+                "type": "string",
+                "minLength": 1
+              }
             },
-            "required": ["startMs", "endMs", "reason"]
+            "required": [
+              "startMs",
+              "endMs",
+              "reason"
+            ]
           }
         }
       },
-      "required": ["musicPolicy", "mixLayers", "events", "silenceBeats"]
+      "required": [
+        "musicPolicy",
+        "mixLayers",
+        "events",
+        "silenceBeats"
+      ]
     },
-    "reviewChecks": { "type": "array", "items": { "type": "string", "minLength": 1 } }
+    "reviewChecks": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "minLength": 1
+      }
+    }
   },
   "$defs": {
     "transition": {
       "type": "object",
       "additionalProperties": false,
       "properties": {
-        "enabled": { "type": "boolean" },
-        "manifestType": { "enum": ["hard_cut", "whip", "cross_dissolve", "cut_zoom", "flash_cut", "fade"] },
-        "continuityMethod": { "enum": ["hard_cut", "motion_match", "shape_morph", "object_wipe", "camera_travel", "graphic_bridge", "dissolve", "whip", "cut_zoom"] },
-        "libraryId": { "type": "string" },
-        "bridgeElement": { "type": "string" },
-        "durationMs": { "type": "integer", "minimum": 0, "maximum": 1500 },
-        "audioBridge": { "enum": ["none", "j_cut", "l_cut"] },
-        "reason": { "type": "string", "minLength": 1 }
+        "enabled": {
+          "type": "boolean"
+        },
+        "manifestType": {
+          "enum": [
+            "hard_cut",
+            "whip",
+            "cross_dissolve",
+            "cut_zoom",
+            "flash_cut",
+            "fade"
+          ]
+        },
+        "continuityMethod": {
+          "enum": [
+            "hard_cut",
+            "motion_match",
+            "shape_morph",
+            "object_wipe",
+            "camera_travel",
+            "graphic_bridge",
+            "dissolve",
+            "whip",
+            "cut_zoom"
+          ]
+        },
+        "libraryId": {
+          "type": "string"
+        },
+        "bridgeElement": {
+          "type": "string"
+        },
+        "durationMs": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 1500
+        },
+        "audioBridge": {
+          "enum": [
+            "none",
+            "j_cut",
+            "l_cut"
+          ]
+        },
+        "reason": {
+          "type": "string",
+          "minLength": 1
+        }
       },
-      "required": ["enabled", "manifestType", "continuityMethod", "durationMs", "audioBridge", "reason"]
+      "required": [
+        "enabled",
+        "manifestType",
+        "continuityMethod",
+        "durationMs",
+        "audioBridge",
+        "reason"
+      ]
     }
   },
-  "required": ["schemaVersion", "projectId", "formatProfileId", "chapterId", "sceneId", "orderIndex", "status", "timeRange", "narrativeIntent", "visualDirection", "renderDecision", "shots", "assetRequestIds", "transitionPlan", "audioPlan", "reviewChecks"]
+  "required": [
+    "schemaVersion",
+    "projectId",
+    "formatProfileId",
+    "chapterId",
+    "sceneId",
+    "orderIndex",
+    "status",
+    "timeRange",
+    "narrativeIntent",
+    "visualDirection",
+    "renderDecision",
+    "shots",
+    "assetRequestIds",
+    "transitionPlan",
+    "audioPlan",
+    "reviewChecks"
+  ]
 }

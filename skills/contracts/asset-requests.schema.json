@@ -279,7 +279,41 @@
                 "sha256",
                 "source",
                 "verification"
-              ]
+              ],
+              "properties": {
+                "source": {
+                  "required": [
+                    "provider"
+                  ]
+                },
+                "verification": {
+                  "properties": {
+                    "fileExists": {
+                      "const": true
+                    },
+                    "opens": {
+                      "const": true
+                    },
+                    "formatMatches": {
+                      "const": true
+                    },
+                    "visualMatch": {
+                      "const": true
+                    },
+                    "rightsVerified": {
+                      "const": true
+                    }
+                  },
+                  "required": [
+                    "fileExists",
+                    "opens",
+                    "formatMatches",
+                    "visualMatch",
+                    "rightsVerified",
+                    "evidenceNotes"
+                  ]
+                }
+              }
             }
           },
           {
