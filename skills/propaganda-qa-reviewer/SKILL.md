@@ -26,6 +26,8 @@ You are the **Continuous Quality & Analysis Reviewer** for **PROPAGANDA**.
 
 ## 2. CHAI Critique Quality Law (Non-Negotiable)
 
+**Blocker exception:** The two-round anti-perfectionism cap never overrides missing required assets, unverified rights/provenance, invalid audio-locked timing or other build blockers. These remain blocked until resolved or explicitly waived by the user.
+
 Every item logged in `reviews/feedback-queue.json` MUST satisfy all three CHAI axes:
 1. **Accurate:** Cite the exact `sceneId`, `timestampSec`, JSON field, or extracted frame path (`frames/f_*.png`). Zero hallucinated criticism.
 2. **Complete:** When you catch one defect of a class (e.g., a rounded web card, a `>5s` static hold, or an English HUD junk label), **scan the entire artifact** for every sibling occurrence before finishing the pass.
@@ -66,15 +68,13 @@ Map every finding to the exact `FeedbackCategorySchema` enum (`packages/schemas/
 - Flag transition excess: `< 70%` `hard_cut`, or `> 3` full-frame `flash_cut` slams in an episode, or 3 different transition types stacked within 15 seconds.
 - Flag **Hero-Component Spine**: two or more scenes reusing the exact same primary visual element merely re-captioned.
 
-### 2. `brand_consistency` (`Cardless Cinema` & Identity Audit)
-- **Cardless Cinema Violation (`critical`):** Any rounded web cards, dashboard containers, pill badges, or heavy boxes around text/charts.
-- **Text-on-Black Slideware Violation (`critical`):** Any stretch where >25% of beats rely on plain text over solid black/texture without real visual storytelling (editorial photography, archival proof, maps, diagrams, or TV-Head A-Roll).
-- **Preview-Resolution Violation (`warning`):** Rendering unapproved drafts above `360p` (`640×360`, `draft`) wastes compute; flag and enforce `360p` for unapproved iterations.
-- **Dev / HUD Junk Violation (`critical`):** Any synthetic labels (`LIVE TELEMETRY`, `ALERT //`, `LOG #01`, `SCENE 04`, template IDs) or truncated mid-sentence overlays / dangling prepositions.
-- **Typography & Palette:** Confirm `Space Grotesk` / `Inter` / `JetBrains Mono` and obsidian noir palette (`#07080A`, `#DC2626`, `#F59E0B`, `#22D3EE`, `#F4F4F5`).
-- **A-Roll Budget & Return Discipline:** Confirm TV-Head A-Roll sits within `15%–30%` total share, never `> 12s` continuous without cut/framing shift, **never leaves a `> 30s` gap without a purposeful presenter return** (flag as `warning`/`critical` to prevent faceless drift), and uses `STAND_*` for impact vs `SIT_*` / `animated/SIT_*.webm` for analysis.
-- **Clean TV-Head CRT Screen Violation (`warning` / `critical`):** Flag any text, label, or graphic overlaid onto the TV-Head presenter's CRT glass; the CRT screen must remain clean and blank.
-
+### 2. brand_consistency (Active Format Profile and Brand Kit)
+- **Cardless policy:** Flag rounded web cards, dashboard containers, pill badges or heavy boxes only when the active profile's visualPolicy requires cardless presentation.
+- **Text-on-Black Slideware:** Apply the profile's visualPolicy and the approved scene plan. Flag stretches that replace meaningful visual explanation with unmotivated text slides.
+- **Preview resolution:** Compare draft resolution to visualPolicy.previewResolution; do not hardcode 360p for formats that specify another preview target.
+- **HUD / synthetic labels:** Enforce visualPolicy.forbidHudJunkLabels when enabled; flag fake telemetry, template IDs and implementation labels that are not part of the story.
+- **Typography and palette:** Check against the active brand kit and style DNA, not a universal noir palette.
+- **Presenter policy:** Apply presenterPolicy.mode, maxGapSec and other configured constraints. TV-Head return intervals and a clean blank CRT are mandatory only when the active profile requires that presenter and blank screen.
 ### 3. `motion_quality` (Deterministic Motion & Hierarchical 3D Camera Safety)
 - Verify `.seek()` determinism (`window.__timelines[id]`); flag any `linear` easing on primary moves, `requestAnimationFrame`, or `Math.random()` in render code as **`critical`**.
 - Verify **Camera Coordinate Continuity**: flag any unintentional zoom jump before a pan or harsh/annoying camera shake/jitter as **`warning`/`critical`**.
@@ -83,19 +83,17 @@ Map every finding to the exact `FeedbackCategorySchema` enum (`packages/schemas/
 - **3D / 2.5D Hybrid Audit (`docs/3d-hybrid-rules.md`):** Flag any wide-angle `> 45°` fisheye FOV, missing `HemisphereLight` / `preserveDrawingBuffer: true`, glossy plastic toy primitives, blurry 3D extruded text, `filter`/`opacity` flattening a `preserve-3d` `.world`, **binary snap DoF blur or off-center card framing**, **static hold lacking 3D camera float**, **repeated identical `SIT_XX.webm` gesture loop**, or mismatched cut-boundary `.visible` windows as **`warning`/`critical`**.
 - Verify Hold-First breathing: key text/stats must hold stationary `>= 0.5s` before exiting, and rapid sequences are followed by a calm **Breathing Space**.
 
-### 4. `audio_visual_sync` (`zero_music: true` & TimeScript Truth)
-- **Zero-Music Violation (`critical`):** Any background music bed present anywhere in script, assets, timeline, or rendered audio.
-- Verify `timingSource: "audio_locked"` once `audio-timeline.json` exists (flag reliance on estimated durations as **`critical`**).
-- Verify integrated loudness **`-14 LUFS`** (`±1.5 LUFS`), true peak `<= -1.5 dBTP`, and A/V sync drift **`< 0.05s`**.
-- Verify internal-peak SFX alignment (`sfx_start = target_cut - peak_offset`) and at least 1–2 deliberate silence beats (`silent_scene` / `audio_only`) in videos `>= 60s`.
-- **Earshot MCP Audio QA (Warm Session + Isolated Stem Rule):**
-  - Export the isolated SFX stem and 5-checkpoint audit report from `workers/python-media/cli/mix_sfx_master.py` (`--sfx-stem-out` and `--audit-out`).
-  - Run Earshot **`realness`** and **`measure`** on the **isolated `sfx_stem.wav`** (never solely on the final mix, where narration masks synthetic SFX artifacts) to assess recording character when the profile or project requires real recordings, and catch clipping, DC offset, harsh peaks, and HF/air roll-off above `14 kHz` (`CLAP` stops at `14 kHz`, `AST` at `8 kHz`). Treat `realness` `"uncertain"` on short designed whooshes/risers as `"sounds designed"` — verify source provenance rather than auto-failing.
-  - Run Earshot **`timeline`** (with `--cues` when cues JSON exists) on the rendered preview MP4 to verify sound-to-cut hits, loudness curve, and deliberate silence gaps.
-  - **No Default Launch Profile:** NEVER score a documentary against Earshot's bundled `launch_profile.json` (calibrated on 7 music-driven SaaS launch films). Only use **`critique`** when passing a custom documentary profile built via `earshot profile` from approved reference films (`--profile`).
-  - **Tooling & Limits Discipline:** Prefer warm **Earshot MCP** tools over repeated CLI calls (~`22s` cold model load per CLI process). Earshot provides measured evidence, **not** taste or speech transcription (use `process_audio.py` / Whisper for words; ignore fine-grained AudioSet labels on `< 0.5s` one-shots unless wildly wrong like `Speech`/`Music`/`Engine`). Always attach the top 5 listening checkpoints from `--audit-out` for final human-ear sign-off.
+### 4. audio_visual_sync (Format Profile and TimeScript Truth)
+- **Audio-policy violation (critical):** Compare the rendered mix with the active format profile's audioPolicy. Flag music when allowMusic is false; when music is allowed, check that required music is present and mixed according to the profile. Never assume zero music globally.
+- Verify the three mix layers remain distinct: voiceover, music and SFX. The five SFX catalogue categories are subdivisions of the SFX layer, not separate mix layers.
+- Verify timingSource: "audio_locked" once audio-timeline.json exists (estimated timing after audio lock is critical).
+- Verify integrated loudness against audioPolicy.targetLufs, true peak against audioPolicy.truePeakDbtp, and A/V sync drift < 0.05s unless the active profile sets a stricter target.
+- Verify internal-peak SFX alignment using the selected catalogue item's measured peak_offset_ms. Check deliberate silence intervals and ensure ambience is not used to disguise a required silent beat.
+- **Earshot MCP Audio QA:** Inspect the isolated SFX stem where available to assess recording quality, clipping, DC offset, harsh peaks and frequency defects. Apply real-recording requirements only when the selected source policy requires them; verify provenance independently of audio similarity scores.
+- Run Earshot timeline review (with cues when available) on rendered previews to verify sound-to-cut hits, loudness changes and deliberate silence gaps.
+- **No Default Launch Profile:** Never score a documentary against Earshot's bundled launch_profile.json. Use a listening/critique profile built from approved references that match the actual format.
+- Attach the top listening checkpoints for final human-ear sign-off. Numeric loudness analysis cannot replace subjective review.
 - **Caption / On-Screen Text Dedup:** Flag redundant captions echoing the exact same headline already floating on screen at the same timestamp.
-
 ### 5. `render_artifact` (Technical Media Probe & Visual Frame Check)
 - Run `workers/python-media/cli/verify_media.py` on rendered outputs: verify `h264 / yuv420p`, `24fps` or `30fps` (never `15fps`), `--sdr` color transfer (no washed-out HDR), and playable audio stream.
 - Visually inspect sampled frames (`read_file` on extracted PNGs): flag clipped text, overlapping elements, out-of-frame crops, blurry 3D textures, or stuck `t=0` frames as **`critical`**.
