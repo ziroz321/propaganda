@@ -51,7 +51,8 @@
       "motion.ease-out",
       "motion.ease-in",
       "motion.ease-in-out",
-      "motion.spring.card-settle"
+      "motion.camera.ease-in-out",
+      "motion.camera.ease-out"
     ],
     "transitionPresetIds": [
       "transition.hard-cut.match-cut"

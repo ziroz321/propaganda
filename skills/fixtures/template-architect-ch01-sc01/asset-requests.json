@@ -1,7 +1,7 @@
 {
   "schemaVersion": "propaganda.asset-requests.v1",
   "projectId": "ep_001_one_man_crisis",
-  "status": "sourcing",
+  "status": "draft",
   "requests": [
     {
       "requestId": "ASSET_CH01_SC01_NYSE_FLOOR",

@@ -43,7 +43,7 @@ No intermediate numeric values are invented.
 
 ## Asset dependencies
 
-Two distinct video assets are required: an opening-bell/exchange-floor plate and a separate trading-floor texture. Both remain `planned`, not delivered assets. The first requires provenance and human approval if represented as the exact March 26, 2021 event.
+Two distinct video assets are required: an opening-bell/exchange-floor plate and a separate trading-floor texture. Both remain `planned`, not delivered assets. The first requires provenance and human approval if represented as the exact March 26, 2021 event. The project's current `stock_manifest.json` lists only a night-time data-center clip, which is not suitable for this scene. A legacy resolved-assets file points to `stock_market_chart_gop24.mp4`, but that file is absent from the current stock manifest and its local bytes/rights are not verifiable from this repository snapshot; do not treat it as ready.
 
 ## Validation result
 
@@ -51,9 +51,9 @@ Two distinct video assets are required: an opening-bell/exchange-floor plate and
 |---|---|
 | Existing template comparison | PASS — reuse selected; duplicate chart template rejected |
 | Narration/fact mapping | PASS — $20B at 7.12s; $30B at 17.52s |
-| Template config validation | NOT RUN — no config validator or renderer was executed |
-| Two distinct config test | NOT RUN |
-| Contact sheet/rendered frame inspection | NOT RUN |
+| Template manifest/default/two sample configs | PASS — checked against the repository JSON Schemas with a local structural validator; runtime Zod validation was not executed |
+| Two distinct config contract checks | PASS — $20B and $100B sample configs meet the declared template JSON Schema |
+| Contact sheet/rendered frame inspection | NOT RUN — no renderer was executed |
 | 24 FPS compatibility | BLOCKED — template source declares 30 FPS |
 | Visual asset verification | BLOCKED — both required requests remain planned |
 | Transition behavior | PASS WITH LIMITATION — hard cut and manual match convention only |
