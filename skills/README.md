@@ -4,7 +4,7 @@ Operational production skills for the local-first PROPAGANDA documentary/video e
 
 ## Production workflow
 
-This is the intended agent workflow. The existing runtime is not yet fully wired to every skill-layer contract; see skills/contracts/README.md before assuming an artifact is consumed automatically.
+This is the intended agent workflow. The existing runtime is not yet fully wired to every skill-layer contract; see `skills/contracts/README.md` before assuming an artifact is consumed automatically.
 
 1. **Watch Analyst** — inspect a reference video and produce verified evidence, transcript context and style DNA.
 2. **Story Architect** — create the narrative blueprint and send it through the human story gate.
@@ -26,16 +26,21 @@ This is the intended agent workflow. The existing runtime is not yet fully wired
 | Story Architect | propaganda-story-architect/SKILL.md | Narrative architecture |
 | Scriptwriter | propaganda-scriptwriter/SKILL.md | Spoken script and factual anchors |
 | Rhythm Editor | propaganda-rhythm-editor/SKILL.md | Beat structure, shot rhythm and audio-locked timing |
-| **Visual Scene Director** | propaganda-visual-scene-director/SKILL.md | Visual storytelling, engine selection, asset intent, camera/motion and continuity plan |\n| **Template Architect** | propaganda-template-architect/SKILL.md | Reusable template grammar, bundles, deterministic motion and contact-sheet quality gates |
+| Visual Scene Director | propaganda-visual-scene-director/SKILL.md | Visual storytelling, engine selection, asset intent, camera/motion and continuity plan |
 | Asset Director | propaganda-asset-director/SKILL.md | Visual asset request, sourcing, verification and inventory |
 | Sound Designer | propaganda-sound-designer/SKILL.md | Three mix layers, SFX choices, timing and listening review |
+| **Template Architect** | propaganda-template-architect/SKILL.md | Reusable template grammar, bundles, deterministic motion and contact-sheet quality gates |
 | QA Reviewer | propaganda-qa-reviewer/SKILL.md | Independent incremental and final quality review |
 
 ## Shared contracts and registries
 
 - skills/contracts/scene-production-plan.schema.json — director's scene/shot plan.
 - skills/contracts/asset-requests.schema.json — visual asset request and readiness ledger.
-- skills/contracts/reusable-library-contracts.md — ownership and runtime boundaries for reusable registries.\n- transitions/catalog.json — transition behavior and continuity techniques.\n- motion-presets/catalog.json — IDs mapped to canonical motion-engine implementations.\n- templates/ — reusable template bundles; every ID must exist in the actual registry.\n- packages/schemas/json-schemas/scene-spec.schema.json — existing runtime timing/trigger packet.
+- skills/contracts/reusable-library-contracts.md — ownership, absolute chapter-time convention and runtime boundaries.
+- transitions/catalog.json — transition behavior and visual continuity techniques.
+- motion-presets/catalog.json — IDs mapped to canonical motion-engine implementations.
+- templates/ — reusable template bundles; every ID must exist in the actual registry.
+- packages/schemas/json-schemas/scene-spec.schema.json — existing runtime timing/trigger packet.
 - packages/schemas/json-schemas/media-requests.schema.json — existing narrow runtime media-slot request.
 - packages/schemas/json-schemas/assets.schema.json — actual asset inventory, not a shopping list.
 
@@ -47,6 +52,7 @@ This is the intended agent workflow. The existing runtime is not yet fully wired
 - **Assets are real files:** a prompt, URL, search result or request record is not a delivered asset.
 - **No silent fallbacks:** missing required inputs block the scene unless a named and approved alternative is recorded.
 - **Creative-first production:** choose bespoke scenes for storytelling value; promote a proven standout scene into a reusable template only when reuse is justified.
+- **Reusable systems:** templates, transitions and motion presets have separate owners and registries. A template must not secretly own chapter-boundary transitions.
 - **Deterministic output:** time-based animation must be seekable and reproducible. Follow the canonical motion and 3D rules rather than duplicating conflicting numeric values inside each skill.
 - **Human approval is explicit:** never imply a file or creative decision was approved without a recorded approval.
 
