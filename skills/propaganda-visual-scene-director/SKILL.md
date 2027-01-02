@@ -33,7 +33,22 @@ The Visual Scene Director does not create asset requests in place of the Asset D
 
 ## Directing procedure
 
-### 1. Find the visual explanation
+### 0. Reconcile production sources before directing
+
+Before writing any scene plan, establish one authoritative mapping between the approved script, word-level audio timeline, rhythm plan, runtime scene packets and existing scene modules.
+
+- When `timeline/timeline.json` declares `timingSource: "audio_locked"`, use its chapter scene boundaries as the final production segmentation. Use the matching `audio/chapters/<chapter>_audio_timeline.json` segments and word timestamps to verify the narration at each boundary.
+- Never join artifacts by `sceneId` alone. Compare chapter, start/end times, narration text and order. Runtime packet IDs may come from a different segmentation pass.
+- Detect one-to-many and many-to-one mappings. If a scene packet overlaps multiple final timeline scenes, or if the same ID points to materially different narration or timing, record the discrepancy and block that scene until an explicit reconciliation is made. Do not copy the stale module's template choice, data or asset requests into the new plan.
+- Treat the processed audio timeline as the timing source, but do not assume every generated scene module is semantically correct. Confirm that each module's text, numbers, labels, nodes and visual claims are supported by the narration or verified evidence.
+- Every displayed statistic must map to an exact narrated or verified fact. A number in an old `templateConfig` is not evidence. When a template field cannot be traced to a fact, omit it or block the plan pending verification.
+- Record source file paths, IDs, time ranges and the exact conflict in a reconciliation note. Do not silently repair upstream script, timeline or packet files.
+
+If this gate finds a material mismatch, produce a concise reconciliation report and set affected plans to `blocked`. Continue planning only for scenes with reliable, reconciled inputs.
+
+---
+
+## 1. Find the visual explanation
 
 For each narration clause, write down:
 - What the viewer must understand or feel.
